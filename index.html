@@ -2046,11 +2046,17 @@
 .st-count{background:var(--c1-soft);color:var(--c1);font-weight:800;font-size:10.5px;padding:4px 11px;border-radius:999px}
 @media(max-width:600px){.st-tabs{width:100%;flex-wrap:wrap}.st-tab{flex:1;justify-content:center;padding:7px 8px;font-size:11px}.st-row-date{margin-left:0}}
 
-#streakOverlay{position:fixed;left:50%;bottom:28px;z-index:10000030;transform:translate(-50%,20px);opacity:0;visibility:hidden;pointer-events:none;background:#fff;border-radius:14px;padding:12px 18px 12px 16px;border:1px solid #e5e7eb;border-left:4px solid #10b981;box-shadow:0 8px 24px rgba(15,23,42,.12);display:flex;flex-direction:column;gap:1px;min-width:210px;font-family:'Be Vietnam Pro',system-ui,sans-serif}
-#streakOverlay.show{visibility:visible;animation:streakUp 2s cubic-bezier(.2,.8,.2,1) forwards}
-@keyframes streakUp{0%{opacity:0;transform:translate(-50%,20px)}14%{opacity:1;transform:translate(-50%,0)}85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,10px)}}
-#streakOverlay .streak-a{font-size:15px;font-weight:700;color:#111827}
-#streakOverlay .streak-b{font-size:12px;color:#6b7280}
+#streakOverlay{position:fixed;left:50%;top:50%;z-index:10000030;display:flex;align-items:center;gap:10px;height:46px;padding:0 20px 0 14px;border-radius:999px;background:#fff;border:1px solid #eceef2;box-shadow:0 8px 28px rgba(15,23,42,.14);font-family:'Be Vietnam Pro',system-ui,sans-serif;white-space:nowrap;pointer-events:none;opacity:0;visibility:hidden;transform:translate(-50%,-50%) scale(.9)}
+#streakOverlay.show{visibility:visible;animation:streakPill 1.8s cubic-bezier(.2,.9,.3,1.1) forwards}
+@keyframes streakPill{0%{opacity:0;transform:translate(-50%,-46%) scale(.9)}14%{opacity:1;transform:translate(-50%,-50%) scale(1)}84%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-54%) scale(.98)}}
+#streakOverlay .streak-dot{width:22px;height:22px;border-radius:50%;background:#10b981;display:grid;place-items:center;flex:none}
+#streakOverlay .streak-dot svg{width:12px;height:12px;stroke:#fff;fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+#streakOverlay .streak-t{font-size:14px;color:#4b5563;font-weight:600}
+#streakOverlay .streak-win{height:24px;overflow:hidden;min-width:18px;text-align:center}
+#streakOverlay .streak-roll{display:flex;flex-direction:column}
+#streakOverlay .streak-roll div{height:24px;line-height:24px;font-size:17px;font-weight:800;color:#111827;font-variant-numeric:tabular-nums}
+#streakOverlay.show .streak-roll{animation:streakRoll .5s cubic-bezier(.3,.9,.3,1) .12s both}
+@keyframes streakRoll{from{transform:translateY(0)}to{transform:translateY(-24px)}}
 
 /* Performance: giảm layout/paint khi có nhiều câu hỏi; không đổi giao diện. */
 .q-item{content-visibility:auto;contain-intrinsic-size:180px;}
@@ -2243,7 +2249,7 @@
 </head>
 <body>
 
-<div id="streakOverlay" aria-hidden="true"><span class="streak-a" id="streakText">Đúng 3 câu liên tiếp</span><span class="streak-b">Giữ nhịp nhé</span></div>
+<div id="streakOverlay" aria-hidden="true"><span class="streak-dot"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="streak-t">Chuỗi đúng</span><span class="streak-win"><span class="streak-roll"><div id="streakOld">2</div><div id="streakNew">3</div></span></span></div>
 </div>
 
 
@@ -3371,14 +3377,16 @@ let streakAnimationTimer = null;
 function showCorrectStreak(count){
     if(count < 3) return;
     const overlay = document.getElementById("streakOverlay");
-    const text = document.getElementById("streakText");
-    if(!overlay || !text) return;
-    text.textContent = "Đúng " + count + " câu liên tiếp";
+    const oldN = document.getElementById("streakOld");
+    const newN = document.getElementById("streakNew");
+    if(!overlay || !oldN || !newN) return;
+    oldN.textContent = count - 1;
+    newN.textContent = count;
     overlay.classList.remove("show");
     void overlay.offsetWidth;
     overlay.classList.add("show");
     if(streakAnimationTimer) clearTimeout(streakAnimationTimer);
-    streakAnimationTimer = setTimeout(() => overlay.classList.remove("show"), 2000);
+    streakAnimationTimer = setTimeout(() => overlay.classList.remove("show"), 1800);
 }
 
 function buildQuizHTML(){
