@@ -117,7 +117,7 @@ B. Không phù hợp; nếu sát khuẩn nhanh dụng cụ nhiều lần có ngu
 *C. Không phù hợp; mỗi người bệnh phải có bộ dụng cụ riêng để phòng lây chéo.
 D. Không phù hợp; người nhà người bệnh không đồng ý dùng chung dụng cụ
 29. Trong chăm sóc người bệnh viêm phúc mạc, người nhà liên tục hỏi vì sao phải đặt nhiều ống thông. Cách giao tiếp phù hợp nhất của điều dưỡng là:
-A. Giải thích đạt ống là theo chỉ định bác sĩ, nguy cơ nếu tự ý rút và cách phối hợp bảo đảm an toàn.
+A. Giải thích đặt ống là theo chỉ định bác sĩ, nguy cơ nếu tự ý rút và cách phối hợp bảo đảm an toàn.
 B. Giải thích thật cụ thể mục đích từng ống, nguy cơ nếu tự ý rút và cách phối hợp bảo đảm an toàn.
 *C. Giải thích ngắn gọn mục đích từng ống, nguy cơ nếu tự ý rút và cách phối hợp bảo đảm an toàn.
 D. Giải thích cách chăm sóc các loại ống cho người nhà, nguy cơ nếu tự ý rút và cách phối hợp bảo đảm an toàn.
@@ -150,7 +150,7 @@ D. Giải thích, hướng dẫn vận động an toàn và kẹp các ống d�
 A. Theo dõi dấu hiệu sinh tồn, Hướng dẫn người nhà theo dõi các dấu hiệu bất thường, hướng dẫn người nhà chuẩn bị đồ dùng cá nhân.
 B. Hướng dẫn người bệnh nằm đúng tư thế, giúp người bệnh thay quần áo bệnh viện.
 *C. Theo dõi dấu hiệu sinh tồn, vết mổ, dẫn lưu và diễn biến bất thường.
-D. Theo dõi các dấu hiệu biến chứng do thuốc mê, theo dõi dấy hiệu sinh tồn
+D. Theo dõi các dấu hiệu biến chứng do thuốc mê, theo dõi dấu hiệu sinh tồn
 36. Người bệnh sau mổ khó thở, không có dấu hiệu mất máu. Tư thế phù hợp nhất là
 A. Cho người bệnh nằm đầu thấp để tăng lượng máu trở về tim.
 *B. Cho người bệnh nằm đầu cao để hỗ trợ hoạt động hô hấp.
@@ -204,7 +204,7 @@ D. Kiểm tra độ chắc của dây cố định và lượng khí trong bóng
 A. Cần chăm sóc theo thứ tự đã được phân công trong kế hoạch chăm sóc hằng ngày của điều dưỡng trưởng
 B. Người bệnh B vì nguy cơ nôn làm trào ngược vào đường thở, cần đánh giá ngay
 *C. Người bệnh C vì có dấu hiệu đe dọa tuần hoàn và cần đánh giá, xử trí khẩn.
-D. Theo thứ tự giường bệnh, theo phân công của điều dưỡng trưởngđể bảo đảm công bằng.
+D. Theo thứ tự giường bệnh, theo phân công của điều dưỡng trưởng để bảo đảm công bằng.
 48. Đối với người bệnh mổ theo kế hoạch, việc chuẩn bị tinh thần chỉ cần thực hiện khi người bệnh chủ động bày tỏ lo lắng.
 A. Đúng
 *B. Sai
@@ -378,7 +378,7 @@ D. Để phẫu thuật viên quyết định vì việc đóng bụng thuộc t
 86. Người bệnh sau gây mê còn thở chậm và SpO₂ giảm dù đang thở oxy chưa đáp ứng tiêu chuẩn an toàn để chuyển khỏi phòng hồi tỉnh.
 *A. Đúng
 B. Sai
-87. Người bệnh sau gãy xương hở biến chững nghiêm trọng nhất là gì?
+87. Người bệnh sau gãy xương hở biến chứng nghiêm trọng nhất là gì?
 *A. Nhiễm khuẩn và chảy máu
 B. Nhiễm khuẩn và di lệch ổ gãy
 C. Xương gãy đâm vào mạch máu và thần kinh
@@ -440,7 +440,7 @@ D. Các múi dây buộc cần nằm ở mép trong của nẹp.
 A. Duy trì hút dạ dày theo chỉ định và khuyến khích hạn chế vận động sớm tối đa.
 B. Thụt tháo định kỳ để làm sạch đại tràng và khuyến khích vận động sớm khi đủ điều kiện.
 *C. Duy trì hút dạ dày theo chỉ định và khuyến khích vận động sớm khi đủ điều kiện.
-D. Duy trì hút dạ dày theo chỉ định và khuyến khích ăn các thức ăn mềm lỏng đễ tiêu.
+D. Duy trì hút dạ dày theo chỉ định và khuyến khích ăn các thức ăn mềm lỏng dễ tiêu.
 100. Trong bất động tạm thời, nẹp cần đủ dài để bất động trên một khớp và dưới một khớp nơi xương gãy.
 *A. Đúng
 B. Sai
@@ -463,7 +463,7 @@ B. Sai
 105. Người bệnh nữ 52 tuổi được lên lịch cắt túi mật lúc 8 giờ, điều dưỡng phát hiện hồ sơ còn thiếu một kết quả xét nghiệm được bác sĩ gây mê yêu cầu. Xử trí phù hợp nhất là:
 A. Kiểm tra lại yêu cầu, chuyển người bệnh lên phòng mổ và bổ sung kết quả sau.
 *B. Kiểm tra lại yêu cầu, báo cáo và phối hợp hoàn thiện hồ sơ trước khi chuyển người bệnh.
-C. Chuyển người bệnh lên phòng mỗ, Ghi rõ trong hồ sơ bệnh án nội dung “chưa có kết quả” của xét nghiệm được yêu cầu.
+C. Chuyển người bệnh lên phòng mổ, Ghi rõ trong hồ sơ bệnh án nội dung “chưa có kết quả” của xét nghiệm được yêu cầu.
 D. Báo cáo bác sĩ phẫu thuật và yêu cầu người nhà khẩn trương đến khoa xét nghiệm lấy kết quả.
 106. Người bệnh nam 21 tuổi đau âm ỉ quanh rốn 6 giờ, sau đó đau khu trú hố chậu phải, buồn nôn, sốt 37,8°C. Khám có phản ứng thành bụng hố chậu phải và điểm Mac-Burney đau chói. Nhận định phù hợp nhất của điều dưỡng là:
 A. Triệu chứng gợi ý viêm ruột thừa cấp, cần tiếp tục theo dõi và chuẩn bị đặt ống thông dạ dày
@@ -528,7 +528,7 @@ B. Ngày thứ năm sau mổ khi vết mổ tiến triển tốt.
 *C. Ngày thứ bảy sau mổ khi vết mổ tiến triển tốt.
 D. Ngày thứ mười lăm sau mổ khi vết mổ tiến triển tốt.
 120. Người bệnh u xơ tiền liệt tuyến cao tuổi, gầy, bệnh phổi mạn tính và hạn chế vận động. Can thiệp phòng biến chứng trước/sau mổ phù hợp nhất là:
-A. Chú trọng dinh dưỡng, hỗ trợ hô hấp, hạn chế vận độn và phòng loét tì đè.
+A. Chú trọng dinh dưỡng, hỗ trợ hô hấp, hạn chế vận động và phòng loét tì đè.
 *B. Chú trọng dinh dưỡng, hỗ trợ hô hấp, vận động phù hợp và phòng loét tì đè.
 C. Chú trọng dinh dưỡng, hỗ trợ tuần hoàn, vận động phù hợp và phòng loét tì đè.
 D. Chú trọng dinh dưỡng, hỗ trợ hô hấp, vận động phù hợp và phòng nhiễm khuẩn vết mổ.
@@ -642,7 +642,7 @@ A. Đúng
 *B. Sai
 145. Người bệnh ngày thứ ba sau mổ viêm phúc mạc do ruột thừa vỡ, sốt 39°C, vết mổ tấy đỏ, đau tăng, dẫn lưu ra dịch đục hôi. Hành động ưu tiên của điều dưỡng là:
 A. Báo bác sĩ ngay, rút ống dẫn lưu và băng kín vết mổ bằng dụng cụ vô khuẩn
-B. Báo bác sĩ ngay, hướng dân người bệnh tư thế dẫn lưu phù hợp để dịch dẫn lưu thoát nhanh hơn.
+B. Báo bác sĩ ngay, hướng dẫn người bệnh tư thế dẫn lưu phù hợp để dịch dẫn lưu thoát nhanh hơn.
 *C. Báo bác sĩ ngay, đồng thời theo dõi dấu hiệu sinh tồn và tình trạng dẫn lưu.
 D. Báo bác sĩ ngay, băng kín vết mổ và ngừng thay băng để hạn chế nhiễm khuẩn từ ngoài vào.
 146. Người bệnh sốt 39,5°C do nhiễm khuẩn ngoại khoa. Can thiệp nào phù hợp với kế hoạch chăm sóc người bệnh là?
@@ -659,7 +659,7 @@ D. Giải thích dấu hiệu bất thường, hướng dẫn người nhà tự
 A. Ống hút ra ít dịch vàng nhạt và lượng giảm dần
 B. Ống hút dịch dạ dày xuất hiện máu đỏ thẫm lượng ít
 *C. Ống hút dịch dạ dày xuất hiện máu tươi hoặc dịch bất thường
-D. Ống hút ra ít dịch vàng nhạt
+D. Ống hút ra ít dịch vàng nhạt, bụng mềm và người bệnh hết buồn nôn
 149. Sau bó bột 9 ngày, sưng nề đã giảm và bột trở nên quá lỏng. Xử trí phù hợp theo tài liệu là:
 A. Giữ nguyên cho đến đủ thời gian bất động.
 *B. Bó bột mới nếu bột quá lỏng sau khi chi giảm sưng.
@@ -685,7 +685,7 @@ D. Thiếu máu cấp và nguy cơ sốc do đau.
 A. Giữ người bệnh nằm an toàn, hỗ trợ oxy, dìu người bệnh đi vệ sinh nhanh rồi đưa trở lại giường.
 B. Cho người bệnh ngồi tại mép giường và theo dõi thêm tri giác.
 *C. Giữ người bệnh nằm an toàn, hỗ trợ oxy và theo dõi hô hấp sát.
-D. Giữ người bệnh nằm an toàn, hỗ trợ oxy, hướng đãn người nhà hỗ trợ người bệnh đi vệ sinh.
+D. Giữ người bệnh nằm an toàn, hỗ trợ oxy, hướng dẫn người nhà hỗ trợ người bệnh đi vệ sinh.
 155. Người bệnh sau mổ 10 giờ chưa đi tiểu, căng tức nhẹ vùng hạ vị nhưng dấu hiệu sinh tồn ổn định. Bước xử trí phù hợp nhất là:
 A. Đặt sonde bàng quang ngay để giải quyết nhanh tình trạng bí tiểu.
 *B. Hỗ trợ biện pháp không xâm lấn trước và tiếp tục đánh giá khả năng tiểu tiện.
@@ -720,7 +720,7 @@ B. Cho người bệnh nghỉ ngơi rồi đo lại vào sáng hôm sau trước
 *C. Nhận định, ghi chép đầy đủ và báo bác sĩ để đánh giá lại nguy cơ trước mổ.
 D. Nhận định, ghi chép đầy đủ, chú ý theo dõi nhiệt độ vì huyết áp tăng thường gặp khi người bệnh lo lắng.
 162. Tại khoa Cấp cứu, người bệnh nam 28 tuổi bị xe máy va trực tiếp vào cẳng chân phải. Chi sưng nề, bầm tím, biến dạng gập góc và ngắn hơn bên lành; da còn nguyên vẹn. Nhận định phù hợp nhất của điều dưỡng là:
-A. Gãy xương hở do có dáu hiệu gập góc.
+A. Gãy xương hở do có dấu hiệu gập góc.
 *B. Gãy xương kín do ổ gãy chưa thông với bên ngoài.
 C. Chấn thương phần mềm đơn thuần vì da còn nguyên vẹn.
 D. Trật khớp đơn thuần vì có ngắn chi sau chấn thương.
@@ -760,7 +760,7 @@ D. Cho người bệnh ngồi dậy ngay, súc miệng và uống một ít nư�
 170. Ống dẫn lưu bể thận sau mổ chảy chậm, dịch đục, điều dưỡng cần ưu tiên:
 A. Kiểm tra tình trạng ống, kẹp ống dẫn lưu liên tục và bơm rửa khi có chỉ định vì loại ống này có thể bơm rửa.
 *B. Kiểm tra tình trạng ống, theo dõi dịch và bơm rửa khi có chỉ định vì loại ống này có thể bơm rửa.
-C. Kiểm tra tình trạng ống, đặt túy dẫn lưu cao hơn bể thận và bơm rửa khi có chỉ định vì loại ống này có thể bơm rửa.
+C. Kiểm tra tình trạng ống, đặt túi dẫn lưu cao hơn bể thận và bơm rửa khi có chỉ định vì loại ống này có thể bơm rửa.
 D. Kiểm tra tình trạng ống, theo dõi dịch và rút ống khi có chỉ định vì loại ống này không thể bơm rửa.
 171. Trước mổ tắc ruột cơ học, đặt sonde dạ dày chủ yếu nhằm mục đích nào?
 A. Giảm ứ đọng và chướng dạ dày - ruột, đồng thời đẩy nhanh chất chứa xuống đại tràng.
