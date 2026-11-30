@@ -2662,9 +2662,9 @@ window.getFirebaseCorrections = async function(subject){
     }catch(error){ console.error("Firebase đọc lỗi:", error); return {}; }
 };
 
-window.saveFirebaseCorrection = async function(subject,questionId,answer){
+window.saveFirebaseCorrection = async function(subject,questionId,answer,hash){
     try{
-        await set(ref(db,"corrections/"+subject+"/"+questionId),{answer:answer,updatedAt:Date.now()});
+        await set(ref(db,"corrections/"+subject+"/"+questionId),{answer:answer,hash:hash||null,v:2,updatedAt:Date.now()});
         return true;
     }catch(error){ console.error("Firebase ghi lỗi:", error); return false; }
 };
@@ -2859,9 +2859,19 @@ async function loadQuestionFiles(){
         const text=await response.text();
         if(loadToken!==subjectLoadToken || currentSubject!==loadingSubject)return;
         parsedQuestionsDS=parseRawText(text);
-        parsedQuestionsDS.forEach((question,index)=>{ question.id="q_"+(index+1); });
-        window.firebaseCorrections={};
-        lastCorrectionsJSON="{}";
+        parsedQuestionsDS.forEach((question,index)=>{ question.id="q_"+(index+1); question.hash=qHash(question); });
+        let earlyCorrections=null;
+        try{
+            if(typeof window.getFirebaseCorrections==="function"){
+                earlyCorrections=await Promise.race([
+                    Promise.resolve(window.getFirebaseCorrections(loadingSubject)),
+                    new Promise(resolve=>setTimeout(()=>resolve(null),4000))
+                ]);
+            }
+        }catch(e){ earlyCorrections=null; }
+        if(loadToken!==subjectLoadToken || currentSubject!==loadingSubject)return;
+        window.firebaseCorrections=earlyCorrections||{};
+        lastCorrectionsJSON=JSON.stringify(earlyCorrections||{});
         document.getElementById("subjectTitle").innerText="🩺 Môn "+subject.name;
         document.getElementById("cntDS").innerText=parsedQuestionsDS.length;
         document.getElementById("cntTF").innerText=parsedQuestionsDS.filter(q=>q.arr.length===2).length;
@@ -2869,12 +2879,6 @@ async function loadQuestionFiles(){
         clearAllContainers();
         currentTab="";
         switchTab("DS");
-        Promise.resolve(window.getFirebaseCorrections(loadingSubject)).then(corrections=>{
-            if(loadToken!==subjectLoadToken || currentSubject!==loadingSubject)return;
-            window.firebaseCorrections=corrections||{};
-            lastCorrectionsJSON=JSON.stringify(corrections||{});
-            refreshCorrectnessInPlace();
-        }).catch(()=>{});
         window.listenFirebaseCorrections(loadingSubject, corrections=>{
             if(loadToken!==subjectLoadToken || currentSubject!==loadingSubject)return;
             const json=JSON.stringify(corrections||{});
@@ -2955,9 +2959,25 @@ if(answerSoundToggle){
 }
 updateAnswerSoundToggle();
 
+function qHash(q){
+    const str=(q.q+"|"+q.arr.map(o=>o.replace(/^\*/,"").trim()).join("|")).replace(/\s+/g," ").trim();
+    let h=5381;
+    for(let i=0;i<str.length;i++){ h=((h<<5)+h+str.charCodeAt(i))|0; }
+    return (h>>>0).toString(36);
+}
+function getValidCorrection(item){
+    const c=window.firebaseCorrections && window.firebaseCorrections[item.id];
+    if(!c || !c.answer) return null;
+    if(c.v!==2) return null; // dữ liệu cũ lưu theo chữ cái đã xáo -> không đáng tin
+    if(c.hash && item.hash && c.hash!==item.hash){
+        console.warn("Bỏ qua đáp án Firebase vì câu hỏi đã đổi so với lúc sửa:", item.id);
+        return null;
+    }
+    return c;
+}
 function getCorrectAnswer(item){
-    const correction=window.firebaseCorrections && window.firebaseCorrections[item.id];
-    if(correction && correction.answer){ return correction.answer; }
+    const correction=getValidCorrection(item);
+    if(correction){ return correction.answer; }
     const original=item.arr.find(opt=>opt.startsWith("*"));
     if(!original)return null;
     const match=original.match(/^\*?([A-E])/);
@@ -3167,29 +3187,60 @@ function refreshCorrectnessInPlace(){
         const item = parsedQuestionsDS.find(x => x.id === qBlock.dataset.questionId);
         if(!item) return;
         const newCorrect = getCorrectAnswer(item);
-        const correctOption = item.arr.find(opt=>{
-            const match = opt.match(/^\*?([A-E])/);
-            return match && match[1] === newCorrect;
-        });
-        const correctText = correctOption ? correctOption.replace(/^\*?[A-E]\s*[\.\:\s]\s*/,"") : null;
+        const answered = qBlock.classList.contains("answered");
+        let allCorrect = true;
         qBlock.querySelectorAll(".opt").forEach(li=>{
-            const optionText = li.querySelector(".txt")?.innerText || "";
-            const isNowCorrect = correctText !== null && optionText === correctText;
+            const isNowCorrect = !!newCorrect && li.dataset.orig === newCorrect;
             li.dataset.isCorrect = isNowCorrect ? "1" : "0";
-            if(!qBlock.classList.contains("answered")){
-                li.classList.remove("correct","wrong","revealed-correct");
-                const oldBadge = li.querySelector(".reveal-badge");
-                if(oldBadge) oldBadge.remove();
-                if(isNowCorrect && answersRevealed){
-                    li.classList.add("revealed-correct");
-                    const badge = document.createElement("span");
-                    badge.className = "reveal-badge";
-                    badge.innerText = "✓ Đáp án";
-                    li.appendChild(badge);
+            const inp = li.querySelector("input");
+            li.classList.remove("correct","wrong","revealed-correct");
+            const oldBadge = li.querySelector(".reveal-badge");
+            if(oldBadge) oldBadge.remove();
+            const oldCheck = li.querySelector(".check");
+            if(oldCheck) oldCheck.remove();
+            if(answered){
+                if(isNowCorrect){
+                    li.classList.add("correct");
+                    const check = document.createElement("span");
+                    check.className = "check";
+                    check.innerHTML = '<i class="fas fa-check"></i>';
+                    li.appendChild(check);
                 }
+                if(inp && inp.checked && !isNowCorrect){ li.classList.add("wrong"); allCorrect = false; }
+                if(inp && !inp.checked && isNowCorrect){ allCorrect = false; }
+            } else if(isNowCorrect && answersRevealed){
+                li.classList.add("revealed-correct");
+                const badge = document.createElement("span");
+                badge.className = "reveal-badge";
+                badge.innerText = "✓ Đáp án";
+                li.appendChild(badge);
             }
         });
+        if(answered){
+            const oldPill = qBlock.querySelector(".q-tags .tag.ok, .q-tags .tag.no");
+            if(oldPill) oldPill.remove();
+            const pill = document.createElement("span");
+            pill.className = "tag " + (allCorrect ? "ok" : "no");
+            pill.innerHTML = allCorrect
+                ? '<i class="fas fa-check"></i> Chính xác'
+                : '<i class="fas fa-xmark"></i> Sai';
+            const tags = qBlock.querySelector(".q-tags");
+            if(tags) tags.appendChild(pill);
+            qBlock.classList.toggle("wrong-question", !allCorrect);
+        }
+        const status = qBlock.querySelector(".edit-ind");
+        if(status){
+            const edited = !!getValidCorrection(item);
+            status.classList.toggle("edited", edited);
+            status.classList.toggle("original", !edited);
+            status.innerText = edited ? "Đã cập nhật đáp án" : "Đáp án gốc";
+        }
     });
+    correctCount = cachedQuestionNodes.filter(q=>q.classList.contains("answered")&&!q.classList.contains("wrong-question")).length;
+    const ca = document.getElementById("correctAnswer");
+    if(ca) ca.innerText = correctCount;
+    if(typeof updateNavColors==="function") updateNavColors();
+    if(typeof updateTopProgress==="function") updateTopProgress();
 }
 
 function openEditModal(item, qBlock){
@@ -3201,7 +3252,11 @@ function openEditModal(item, qBlock){
     document.getElementById("editPasswordInput").value = "";
     document.getElementById("editPasswordWrap").classList.remove("error");
     document.getElementById("editErrorMsg").classList.remove("show");
-    document.getElementById("editOldAnswer").innerText = editSelectedAnswer || "?";
+    const shownOf = (orig)=>{
+        const li = Array.from(qBlock.querySelectorAll(".opt")).find(x=>x.dataset.orig===orig);
+        return li ? li.querySelector("input").dataset.answerLabel : "?";
+    };
+    document.getElementById("editOldAnswer").innerText = editSelectedAnswer ? shownOf(editSelectedAnswer) : "?";
 
     const newEl = document.getElementById("editNewAnswer");
     newEl.innerText = "?";
@@ -3214,7 +3269,8 @@ function openEditModal(item, qBlock){
     optionNodes.forEach(li=>{
         const inp = li.querySelector("input");
         const textEl = li.querySelector(".txt");
-        const label = inp.dataset.answerLabel;
+        const shown = inp.dataset.answerLabel;   // chữ cái đang hiển thị (đã xáo)
+        const label = li.dataset.orig;           // chữ cái GỐC trong file, đây là giá trị lưu lên Firebase
         const text = textEl ? textEl.innerText : "";
 
         const row = document.createElement("label");
@@ -3234,13 +3290,13 @@ function openEditModal(item, qBlock){
                 r.classList.toggle("selected", r.dataset.label === label);
             });
             const nv = document.getElementById("editNewAnswer");
-            nv.innerText = label;
+            nv.innerText = shown;
             nv.classList.remove("empty");
         });
 
         const lbl = document.createElement("span");
         lbl.className = "edit-option-label";
-        lbl.innerText = label;
+        lbl.innerText = shown;
 
         const txt = document.createElement("span");
         txt.className = "edit-option-text";
@@ -3310,7 +3366,8 @@ async function submitEditAnswer(){
     const success = await window.saveFirebaseCorrection(
         currentSubject,
         editTargetItem.id,
-        editSelectedAnswer
+        editSelectedAnswer,
+        editTargetItem.hash
     );
 
     saveBtn.classList.remove("loading");
@@ -3324,6 +3381,8 @@ async function submitEditAnswer(){
     if(!window.firebaseCorrections){ window.firebaseCorrections={}; }
     window.firebaseCorrections[editTargetItem.id] = {
         answer: editSelectedAnswer,
+        hash: editTargetItem.hash || null,
+        v: 2,
         updatedAt: Date.now()
     };
     lastCorrectionsJSON = JSON.stringify(window.firebaseCorrections);
@@ -3335,8 +3394,7 @@ async function submitEditAnswer(){
     });
     const correctedText = correctedOption ? correctedOption.replace(/^\*?[A-E]\s*[\.\:\s]\s*/,"") : null;
     qBlock.querySelectorAll(".opt").forEach(li=>{
-        const optionText = li.querySelector(".txt")?.innerText || "";
-        const isNowCorrect = correctedText !== null && optionText === correctedText;
+        const isNowCorrect = li.dataset.orig === editSelectedAnswer;
         li.dataset.isCorrect = isNowCorrect ? "1" : "0";
         li.classList.remove("correct","wrong","revealed-correct");
         const oldBadge = li.querySelector(".reveal-badge");
@@ -3368,7 +3426,8 @@ async function submitEditAnswer(){
     }
 
     closeEditModal();
-    showToast("Đã lưu đáp án mới: " + editSelectedAnswer);
+    const _shownLi = Array.from(qBlock.querySelectorAll(".opt")).find(x=>x.dataset.orig===editSelectedAnswer);
+    showToast("Đã lưu đáp án mới: " + (_shownLi ? _shownLi.querySelector("input").dataset.answerLabel : editSelectedAnswer));
 }
 
 
@@ -3485,7 +3544,7 @@ function buildQuizHTML(){
             const label = match ? match[1] : "";
             const clean = opt.replace(/^\*?[A-E]\s*[\.\:\s]\s*/,"");
             const isCorrect = label === correctAnswer;
-            return {text: clean, isCorrect};
+            return {text: clean, isCorrect, origLabel: label};
         });
 
         const shuffled = shuffleArray(rawOptions);
@@ -3493,7 +3552,8 @@ function buildQuizHTML(){
         const optionsData = shuffled.map((opt, idx) => ({
             label: labels[idx],
             text: opt.text,
-            isCorrect: opt.isCorrect
+            isCorrect: opt.isCorrect,
+            origLabel: opt.origLabel
         }));
 
         const optionsList = document.createElement("div");
@@ -3507,6 +3567,7 @@ function buildQuizHTML(){
             if(opt.isCorrect && answersRevealed) cls += " revealed-correct";
             label.className = cls;
             label.dataset.isCorrect = opt.isCorrect ? "1" : "0";
+            label.dataset.orig = opt.origLabel;
 
             const inp = document.createElement("input");
             inp.type = "radio";
@@ -3553,7 +3614,7 @@ function buildQuizHTML(){
 
         const status = document.createElement("span");
         status.className = "edit-ind";
-        const firebaseEdited = window.firebaseCorrections && window.firebaseCorrections[item.id];
+        const firebaseEdited = getValidCorrection(item);
         if(firebaseEdited){
             status.classList.add("edited");
             status.innerText = "Đã cập nhật đáp án";
@@ -3598,8 +3659,8 @@ function buildQuizHTML(){
             allOpts.forEach(li=>{
                 const inp = li.querySelector("input");
                 const optionText = (li.querySelector(".txt")?.innerText || "").trim();
-                const isCorrect = activeCorrectText !== null
-                    ? optionText === activeCorrectText
+                const isCorrect = activeCorrectAnswer
+                    ? li.dataset.orig === activeCorrectAnswer
                     : li.dataset.isCorrect === "1";
                 li.dataset.isCorrect = isCorrect ? "1" : "0";
                 li.style.pointerEvents = "none";
