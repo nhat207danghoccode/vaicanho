@@ -2842,20 +2842,48 @@ window.addEventListener("pageshow", function(event){
     }
 });
 
+const QUESTION_BASES = [
+    "https://nhat207danghoccode.github.io/tkbtest/",
+    "https://nhat207danghoccode.github.io/tkbtest/data/"
+];
+async function fetchQuestionText(file){
+    const cacheKey="qfile_cache_"+file;
+    const bases=[];
+    try{
+        const href=window.location.href;
+        if(/^https?:/i.test(href)) bases.push(new URL(".", href).href);
+    }catch(e){}
+    QUESTION_BASES.forEach(b=>{ if(!bases.includes(b)) bases.push(b); });
+    let lastErr=null;
+    for(const base of bases){
+        try{
+            const url=new URL(file, base);
+            url.searchParams.set("_question_refresh", String(Date.now()));
+            const ctrl=new AbortController();
+            const timer=setTimeout(()=>ctrl.abort(), 12000);
+            const res=await fetch(url.href,{cache:"no-store",signal:ctrl.signal});
+            clearTimeout(timer);
+            if(!res.ok) throw new Error("HTTP "+res.status);
+            const text=await res.text();
+            if(!text.trim()) throw new Error("empty");
+            try{ localStorage.setItem(cacheKey,text); }catch(e){}
+            return text;
+        }catch(e){ lastErr=e; }
+    }
+    try{
+        const cached=localStorage.getItem(cacheKey);
+        if(cached) return cached;
+    }catch(e){}
+    throw lastErr||new Error("fetch failed");
+}
+
 async function loadQuestionFiles(){
     const loadToken=subjectLoadToken;
     const loadingSubject=currentSubject;
 
     try{
         const subject=SUBJECTS[loadingSubject];
-        const questionFileUrl = new URL(subject.ds, window.location.href);
-        questionFileUrl.searchParams.set("_question_refresh", String(Date.now()));
-        const response=await fetch(questionFileUrl.href, {
-            cache:"no-store",
-            headers:{"Cache-Control":"no-cache, no-store, must-revalidate","Pragma":"no-cache"}
-        });
-        if(!response.ok) throw new Error("HTTP "+response.status);
-        const text=await response.text();
+        const text=await fetchQuestionText(subject.ds);
         if(loadToken!==subjectLoadToken || currentSubject!==loadingSubject)return;
         parsedQuestionsDS=parseRawText(text);
         parsedQuestionsDS.forEach((question,index)=>{ question.id="q_"+(index+1); question.hash=qHash(question); });
@@ -2878,16 +2906,29 @@ async function loadQuestionFiles(){
         clearAllContainers();
         currentTab="";
         switchTab("DS");
-        window.listenFirebaseCorrections(loadingSubject, corrections=>{
+        const attachListener=(tries)=>{
             if(loadToken!==subjectLoadToken || currentSubject!==loadingSubject)return;
-            const json=JSON.stringify(corrections||{});
-            if(json===lastCorrectionsJSON)return;
-            lastCorrectionsJSON=json;
-            window.firebaseCorrections=corrections||{};
-            refreshCorrectnessInPlace();
-        });
+            if(typeof window.listenFirebaseCorrections!=="function"){
+                if(tries<50) setTimeout(()=>attachListener(tries+1),200);
+                return;
+            }
+            try{
+                window.listenFirebaseCorrections(loadingSubject, corrections=>{
+                    if(loadToken!==subjectLoadToken || currentSubject!==loadingSubject)return;
+                    const json=JSON.stringify(corrections||{});
+                    if(json===lastCorrectionsJSON)return;
+                    lastCorrectionsJSON=json;
+                    window.firebaseCorrections=corrections||{};
+                    refreshCorrectnessInPlace();
+                });
+            }catch(e){ console.error("Firebase listener lỗi:", e); }
+        };
+        attachListener(0);
     }catch(err){
-        if(loadToken===subjectLoadToken) alert("Không tìm thấy file: "+SUBJECTS[loadingSubject].ds);
+        console.error("Lỗi tải câu hỏi:", err);
+        if(loadToken===subjectLoadToken && !parsedQuestionsDS.length){
+            showToast("Không tải được "+SUBJECTS[loadingSubject].ds+" - kiểm tra mạng", true);
+        }
     }
 }
 
