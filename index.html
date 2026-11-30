@@ -2424,9 +2424,8 @@ B. Đúng"></textarea>
   <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 9h.01M15 9h.01"/></svg>
   Phòng học
 </button>
-<button class="qbtn" type="button" onclick="openFortuneTab()" style="background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;border-color:transparent;font-weight:800">
-  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M7.5 7.5l9 9M16.5 7.5l-9 9"/></svg>
-  Bói toán
+<button id="gtToggleBtn" class="qbtn" type="button" onclick="toggleAiExplain()" style="background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;border-color:transparent;font-weight:800">
+  <i class="fas fa-robot"></i> <span id="gtToggleText">Giải thích AI: Tắt</span>
 </button>
 <button class="qbtn" type="button" onclick="showTomorrowSchedule()">
   <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px;">
@@ -2899,6 +2898,10 @@ function parseRawText(text){
     lines.forEach(line=>{
         let trimmed=line.trim();
         if(!trimmed)return;
+        if(/^GT\s*[:：]/i.test(trimmed)){
+            if(currentQ){ currentQ.gt=trimmed.replace(/^GT\s*[:：]\s*/i,""); }
+            return;
+        }
         if(/^(#?\d+[\.\:\s])/.test(trimmed)){
             if(currentQ){ questions.push(currentQ); }
             let clean=trimmed.replace(/^(#?\d+[\.\:\s]\s*)/,"");
@@ -3608,6 +3611,16 @@ function buildQuizHTML(){
         });
 
         qBody.appendChild(optionsList);
+
+        if(item.gt){
+            const gtBox = document.createElement("div");
+            gtBox.className = "q-gt";
+            const gtHead = document.createElement("b");
+            gtHead.innerHTML = '<i class="fas fa-robot"></i> Giải thích AI: ';
+            gtBox.appendChild(gtHead);
+            gtBox.appendChild(document.createTextNode(item.gt));
+            qBody.appendChild(gtBox);
+        }
 
         const actions = document.createElement("div");
         actions.className = "q-foot";
@@ -4743,6 +4756,13 @@ function openClassroom3D(){
  if(!frame.dataset.loaded){frame.src='1.html';frame.dataset.loaded='1';}
 }
 function closeClassroom3D(){const shell=document.getElementById('classroom3DShell');shell.classList.remove('on');shell.setAttribute('aria-hidden','true');}
+function toggleAiExplain(){
+ const on=!document.body.classList.contains('gt-on');
+ document.body.classList.toggle('gt-on',on);
+ document.getElementById('gtToggleText').textContent='Giải thích AI: '+(on?'Bật':'Tắt');
+ try{localStorage.setItem('quizAiExplain',on?'1':'0');}catch(e){}
+}
+(function(){try{if(localStorage.getItem('quizAiExplain')==='1'){document.body.classList.add('gt-on');document.getElementById('gtToggleText').textContent='Giải thích AI: Bật';}}catch(e){}})();
 function openFortuneTab(){
  const shell=document.getElementById('fortuneTabShell');
  const frame=document.getElementById('fortuneTabFrame');
@@ -5078,6 +5098,9 @@ document.addEventListener('keydown',e=>{
 #fortuneTabFrame{width:100%;height:100%;border:0;display:block;background:#080512}
 #fortuneTabClose{position:absolute;right:16px;top:14px;z-index:3;width:42px;height:42px;border:1px solid #ffffff55;border-radius:50%;background:#171027eF;color:#fff;font-size:25px;cursor:pointer;box-shadow:0 4px 18px #0008}
 #fortuneTabClose:hover{background:#7c3aed}
+.q-gt{display:none;margin:12px 0 0;padding:11px 14px;border-radius:10px;background:var(--c1-soft);border:1px solid var(--c1-line);color:var(--txt-2);font-size:13.5px;line-height:1.55}
+.q-gt b{color:var(--c1)}
+body.gt-on .q-item.answered .q-gt,body.gt-on.gt-revealed .q-item .q-gt{display:block}
 </style>
 <div id="fortuneTabShell" aria-hidden="true">
  <button id="fortuneTabClose" type="button" onclick="closeFortuneTab()" aria-label="Đóng bói toán">×</button>
