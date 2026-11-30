@@ -85,7 +85,7 @@ A.Đúng
 *B.Sai
 
 Câu hỏi nhiều lựa chọn
-28.Khi nghiên cứu về nguồn gốc nhà nước theo quan điểm Mác thì khăng định nào sau đây là sai?
+28.Khi nghiên cứu về nguồn gốc nhà nước theo quan điểm Mác thì khẳng định nào sau đây là sai?
 A.Nhà nước ra đời, tồn tại trong xã hội có giai cấp
 B.Thời kỳ xã hội loài người có giai cấp thì nhà nước chưa xuất hiện
 *C.Nhà nước ra đời tồn tại cùng với lịch sử xã hội loài người
@@ -95,27 +95,27 @@ A.Công xã nguyên thủy
 *B.Chiếm hữu nô lệ
 C.Tư bản chủ nghĩa
 D.Xã hội chủ nghĩa.
-30.Hình thức tổ chức xã hội nào là hình thức tự quản đầu tiên có ý nghĩa như tiền đề để vật chất cho sự xuất hiện nhà nước?
+30.Hình thức tổ chức xã hội nào là hình thức tự quản đầu tiên có ý nghĩa như tiền đề vật chất cho sự xuất hiện nhà nước?
 *A.Thị tộc
-B.Bào lạc
+B.Bộ lạc
 C.Bào tộc
 D.Bộ tộc.
 31.Theo quan điểm của Chủ nghĩa Mác - Lênin thì tiền đề xã hội nào phát sinh sự xuất hiện nhà nước?
 A.Chế độ hôn nhân một vợ một chồng
-*B.Xã hội phân chia thành những giai cấp khác nhau,
+*B.Xã hội phân chia thành những giai cấp khác nhau.
 C.Biến tù binh chiến tranh thành nô lệ, bóc lột nô lệ
 D.Sự khác nhau về địa lý, sắc tộc, tôn giáo.
 32.Nhà nước là bộ máy đặc biệt nhằm duy trì sự thống trị về chính trị, kinh tế, tư tưởng của thiểu số đối với đông đảo quần chúng hoặc của đa số đối với thiểu số là nói đến bản chất nào của nhà nước?
-A.Bản chất giai cấp
+*A.Bản chất giai cấp
 B.Bản chất xã hội
 C.Bản chất bóc lột
 D.Bản chất quản lý
-33.Nhà nước ra đời sau khi xã hội trải qua ba lần phân công lao động xã hội trong đó lần phân công lao động xã hội lần thứ ba
+33.Nhà nước ra đời sau khi xã hội trải qua ba lần phân công lao động xã hội trong đó lần phân công lao động xã hội thứ ba là:
 A.Nghề chăn nuôi phát triển mạnh đã tách ra khỏi trồng trọt
 B.Thủ công nghiệp tách khỏi nông nghiệp
-*C.Buôn bán phát triển và thương nghiệp ra đời v
+*C.Buôn bán phát triển và thương nghiệp ra đời
 D.Buôn bán phát triển tách khỏi nông nghiệp
-34.Nhà nước ra kết quả của sự thỏa thuận được ký kết đời là giữa những người sống trong trạng thái tự nhiên không có nhà nước. Đây là kết quả chứng minh của những người theo học thuyết
+34.Nhà nước ra đời là kết quả của sự thỏa thuận được ký kết giữa những người sống trong trạng thái tự nhiên không có nhà nước. Đây là quan điểm của những người theo học thuyết
 A.Gia trưởng
 *B.Khế ước xã hội
 C.Thần học
@@ -165,9 +165,9 @@ D.Trấn áp giai cấp
 B.Thông qua một cuộc cách mạng tư sản
 C.Phải bằng cách mạng bạo lực
 D.Nhanh chóng
-44.“Nhà nước là một bộ máy dùng để duy trì sự thống trị của giai cấp ly đối với giai cấp khác" là định nghĩa của ai?
+44.“Nhà nước là một bộ máy dùng để duy trì sự thống trị của giai cấp này đối với giai cấp khác” là định nghĩa của ai?
 A.Các Mác
-B.Angghen
+B.Ăngghen
 *C.Lênin
 D.Hồ Chí Minh
 45.Hình thái kinh tế - xã hội nào chưa có nhà nước?
@@ -180,7 +180,7 @@ D.Hình thái kinh tế - xã hội tư bản chủ nghĩa
 B.Hình thái kinh tế - xã hội chiếm hữu nô lệ
 C.Hình thái kinh tế - xã hội phong kiến
 D.Hình thái kinh tế - xã hội tư bản chủ nghĩa
-47.Lịch sử xã hội cư giai cấp đã xuất hiện và tồn tại mấy kiểu nhà nước?
+47.Lịch sử xã hội có giai cấp đã xuất hiện và tồn tại mấy kiểu nhà nước?
 A.2
 B.3
 *C.4
@@ -225,8 +225,8 @@ A.Tính quy phạm phổ biến
 *B.Tính bắt buộc chung
 C.Tính xác định chặt chẽ về mặt hình thức
 D.Tất cả đều đúng
-57.Theo quan điểm của chủ nghĩa Mác – Lê nin về pháp luật thì:
-*A Nhà nước là một hiện tượng xã hội mang tính lịch sử
+57.Theo quan điểm của chủ nghĩa Mác – Lênin về pháp luật thì:
+*A.Nhà nước là một hiện tượng xã hội mang tính lịch sử
 B.Nhà nước là một hiện tượng xã hội
 C.Nhà nước là một hiện tượng tự nhiên
 D.Nhà nước là một hiện tượng tồn tại mãi mãi cùng với xã hội loài người.
@@ -239,7 +239,7 @@ C.Những quy định do cơ quan nhà nước ban hành theo trình tự, thủ
 A.Kinh tế giữ vai trò quyết định đối với pháp luật
 *B.Kinh tế và pháp luật không liên quan đến nhau
 C.Pháp luật luôn có sự tác động đến sự phát triển của nền kinh tế
-D.Khi kinh tế thay đổi thì pháp luật sẽ thay đổi theo,
+D.Khi kinh tế thay đổi thì pháp luật sẽ thay đổi theo.
 60.Khi nghiên cứu về sự ra đời của nhà nước và pháp luật, thì nhận định nào sau đây là đúng?
 A.Nhà nước ra đời trước pháp luật
 B.Pháp luật do nhà nước tạo thành
@@ -261,7 +261,7 @@ A.Đúng
 4.Nhà nước XHCN do giai cấp công nhân lãnh đạo.
 *A.Đúng
 B.Sai
-5.Bộ máy nhà nước CHXHCN Việt Nam được cấu tạo bởi các cơ quan xuyên lực, hành chính và tư pháp. 
+5.Bộ máy nhà nước CHXHCN Việt Nam được cấu tạo bởi các cơ quan quyền lực, hành chính và tư pháp. 
 *A.Đúng
 B.Sai
 6.Quốc hội vừa là cơ quan đại biểu cao nhất của nhân dân vừa là cơ quan quyền lực nhà nước cao nhất.
@@ -269,7 +269,7 @@ B.Sai
 B.Sai
 7.Chủ tịch Quốc hội do nhân dân bầu ra.
 A.Đúng
-B.Sai
+*B.Sai
 8.Đại biểu Quốc hội không có quyền chất vấn Chủ tịch Quốc hội.
 A.Đúng
 *B.Sai
@@ -280,9 +280,9 @@ A.Đúng
 *A.Đúng
 B.Sai
 11.Chủ tịch nước cộng hoà xã hội chủ nghĩa Việt Nam là người đứng đầu nhà nước, thay mặt nhà nước về đối nội và đối ngoại.
-*A Đúng
+*A.Đúng
 B.Sai
-12.Chính phủ là cơ quan đại biểu cao nhất của nhân dân Việt Nam, caan quyền lực cao nhất của nhà nước.
+12.Chính phủ là cơ quan đại biểu cao nhất của nhân dân Việt Nam, cơ quan quyền lực cao nhất của nhà nước.
 A.Đúng
 *B.Sai
 13.Thủ tướng Chính phủ do Chủ tịch nước bầu ra trong số đại biểu Quốc hội.
@@ -293,14 +293,14 @@ A.Đúng
 B.Sai
 15.Tất cả các thành viên của Chính phủ phải là đại biểu Quốc hội.
 A.Đúng
-*B Sai
+*B.Sai
 16.Tòa án nhân dân thực hành quyền công tố.
 A.Đúng
 *B.Sai
 17.Viện kiểm sát nhân dân kiểm sát hoạt động tư pháp.
 *A.Đúng
 B.Sai
-18.Nhà nước Cộng hòa xã hội chủ nghĩa Việt Nam là thiết chế trung tâm trung hệ thống chính trị nước ta.
+18.Nhà nước Cộng hòa xã hội chủ nghĩa Việt Nam là thiết chế trung tâm trong hệ thống chính trị nước ta.
 *A.Đúng
 B.Sai
 19.Quy phạm pháp luật tồn tại với tư cách như bộ phận độc lập trong hệ thống pháp luật.
@@ -312,10 +312,10 @@ B.Sai
 21.Cơ cấu của một quy phạm pháp luật bao gồm: giả định và quy định.
 A.Đúng
 *B.Sai
-22.Pháp luật xã hội chủ nghĩa được đảm bảo thực hiện chủ yếu trên cơ sở tào dục và thuyết phục.
+22.Pháp luật xã hội chủ nghĩa được đảm bảo thực hiện chủ yếu trên cơ sở giáo dục và thuyết phục.
 A.Đúng
 *B.Sai
-23.Pháp luật xã hội chủ nghĩa thể hiện ý chí của giai cấp công nhân và nhân tu lao động.
+23.Pháp luật xã hội chủ nghĩa thể hiện ý chí của giai cấp công nhân và nhân dân lao động.
 *A.Đúng
 B.Sai
 24.Sự thống trị của giai cấp công nhân là nhằm mục đích giải phóng giai cấp mình và tất cả mọi người lao động.
@@ -359,7 +359,7 @@ B.Tham gia Hội nghị APEC
 C.Tương trợ tư pháp giữa các quốc gia
 *D.Tăng cường sản xuất các mặt hàng xuất khẩu công nghệ cao
 32.Lập pháp là quyền của cơ quan nào trong bộ máy Nhà nước CHXHCN Việt Nam?
-*A Quốc hội
+*A.Quốc hội
 B.Chính phủ
 C.Tòa án
 D.Viện kiểm sát
@@ -389,20 +389,20 @@ B.Luật, Bộ Luật
 C.Nghị định, quyết định
 D.Hiến pháp, luật, bộ Luật
 38.Pháp luật điều chỉnh các quan hệ xã hội trên phạm vi lãnh thổ một quốc gia ở tất cả các lĩnh vực của đời sống xã hội là nói đến thuộc tính nào của pháp luật
-*A Phổ biến
+*A.Phổ biến
 B.Cưỡng chế
 C.Thống nhất
 D.Tất cả đều đúng
 39.Pháp luật có tính quy phạm được hiểu là:
 *A.Pháp luật bao gồm các quy tắc xử sự có tính bắt buộc
-B.Pháp luật được đảm bảo thực hiện bằng các biện pháp cưỡng chế có nhà nước
+B.Pháp luật được đảm bảo thực hiện bằng các biện pháp cưỡng chế của nhà nước
 C.Pháp luật phải điều chỉnh bao quát mọi mặt của đời sống
 D.Tất cả đều sai
-40.Văn bản quy phạm pháp luật là là văn bản dọc
+40.Văn bản quy phạm pháp luật là văn bản do:
 A.Cơ quan nhà nước ban hành
 B.Nhà nước ban hành
 C.Tổ chức ban hành
-*D.Do cơ quan nhà nước có thẩm quyền ban hành theo thủ tục trình tự tiết định tự luật
+*D.Do cơ quan nhà nước có thẩm quyền ban hành theo trình tự, thủ tục luật định
 41.Văn bản nào có hiệu lực cao nhất trong các văn bản sau của hệ thống văn bản quy phạm pháp luật Việt Nam?
 *A.Luật
 B.Pháp lệnh
@@ -433,19 +433,19 @@ C.Ngành luật
 B.Quy định
 C.Chế tài
 D.Chế định.
-47.Phần từ nhỏ nhất trong hệ thống pháp luật Việt Nam?
+47.Phần tử nhỏ nhất trong hệ thống pháp luật Việt Nam?
 A.Ngành luật
 *B.Quy phạm pháp luật
 C.Chế định
 D.Tất cả đều đúng.
-48.Tổng hợp các chế định pháp luật điều chỉnh các nhóm quan hệ xã hội ông tính chất là:
+48.Tổng hợp các chế định pháp luật điều chỉnh các nhóm quan hệ xã hội cùng tính chất là:
 A.Giả định
 B.Quy định
 C.Chế tài
 *D.Ngành luật
-49.Phần cốt lõi của quy phạm pháp luật, thể hiện ý chí và lợi ích của nhà tước, xã hội, cả nhân con người trong việc điều chỉnh quan hệ xã hội nhất định là:
+49.Phần cốt lõi của quy phạm pháp luật, thể hiện ý chí và lợi ích của nhà nước, xã hội, cá nhân con người trong việc điều chỉnh quan hệ xã hội nhất định là:
 A.Giả định
-*B Quy định
+*B.Quy định
 C.Chế tài
 D.Chế định.
 50.Văn bản luật gồm có:
@@ -460,7 +460,7 @@ Câu hỏi đúng/sai
 1.Luật Nhà nước đóng vai trò là cơ sở chỉ đạo các ngành luật khác hình thành và phát triển.
 *A.Đúng
 B.Sai
-2.Quyền và nghĩa vụ cơ bản của công dân được qui định trong Hiến phào là cơ sở chủ yếu để xác định địa vị pháp lý của công dân.
+2.Quyền và nghĩa vụ cơ bản của công dân được qui định trong Hiến pháp là cơ sở chủ yếu để xác định địa vị pháp lý của công dân.
 *A.Đúng
 B.Sai
 3.Trong hệ thống pháp luật Việt Nam, luật nhà nước đóng vai trò chủ đạo.
@@ -479,7 +479,7 @@ A.Đúng
 A.Đúng
 *B.Sai
 8.Theo qui định của Hiến pháp Việt Nam, mọi công dân đều bình đẳng trước pháp luật.
-*A Đúng
+*A.Đúng
 B.Sai
 9.Công dân có nghĩa vụ trung thành với Tổ quốc. Phản bội Tổ quốc là tội nặng nhất.
 *A.Đúng
@@ -527,7 +527,7 @@ A.Luật Hình sự
 B.Luật Dân sự
 C.Luật Lao động
 *D.Luật Hiến pháp
-23.Quyền bình đẳng, quyền tự do tín ngưỡng là :
+23.Quyền bình đẳng, quyền tự do tín ngưỡng là:
 A.Quyền chính trị
 B.Quyền tài sản
 *C.Quyền nhân thân
@@ -616,11 +616,11 @@ D.Bảo đảm tôn trọng
 A.Sống ở Việt Nam
 *B.Có quốc tịch Việt Nam
 C.Làm việc tại Việt Nam
-42.Cơ quan nào là cơ quan hành chính nhà nước cao nhất của nước CHXNCN Việt Nam?
+42.Cơ quan nào là cơ quan hành chính nhà nước cao nhất của nước CHXHCN Việt Nam?
 A.Chủ tịch nước
 *B.Chính phủ
 C.Quốc hội
-D.Tòa án nhân dân và Viện kiểm soát
+D.Tòa án nhân dân và Viện kiểm sát
 43.Ở nước ta, ai là người có quyền công bố Hiến pháp, Luật?
 *A.Chủ tịch nước
 B.Chủ tịch Quốc hội
@@ -640,25 +640,25 @@ D.Quyền văn hóa của công dân
 BÀI 4. LUẬT DẠY NGHỀ
 
 Đúng sai.
-Luật dạy nghề chỉ quy định về việc thành lập, hoạt động của cơ sở dạy nghề.
+1.Luật dạy nghề chỉ quy định về việc thành lập, hoạt động của cơ sở dạy nghề.
 A.Đúng
 *B.Sai
-2.Luật dạy nghề chỉ quy định về việc thành lập, hoạt động của cơ sở dạy nghề cũng như quyền và nghĩa vụ của các chủ thể tham gia quan hệ xã hội phát sinh trong lĩnh vực dạy nghề,
+2.Luật dạy nghề chỉ quy định về việc thành lập, hoạt động của cơ sở dạy nghề cũng như quyền và nghĩa vụ của các chủ thể tham gia quan hệ xã hội phát sinh trong lĩnh vực dạy nghề.
 *A.Đúng
 B.Sai
 3.Luật dạy nghề được Quốc hội thông qua ngày 29 tháng 11 năm 2006.
 *A.Đúng
 B.Sai
-4.Luật Dạy nghề quy định, người học nghề không được thực hiện liên thông giữa các trình độ đào tạo nghề,
+4.Luật Dạy nghề quy định, người học nghề không được thực hiện liên thông giữa các trình độ đào tạo nghề.
 A.Đúng
 *B.Sai
 5.Theo Luật Dạy nghề chỉ có đối tượng tốt nghiệp trung học phổ thông mới được vào học nghề.
 A.Đúng
 *B.Sai
-6.Trách nhiệm của Luật dạy nghề là phải tạo ra cơ sở pháp lý khuyến khích thu hút học sinh vào học nghề, tạo ra đội ngũ lao động có trình độ chuyên môn và kỹ năng tau nghề cao.
-*A.Đúng.
+6.Trách nhiệm của Luật dạy nghề là phải tạo ra cơ sở pháp lý khuyến khích thu hút học sinh vào học nghề, tạo ra đội ngũ lao động có trình độ chuyên môn và kỹ năng tay nghề cao.
+*A.Đúng
 B.Sai
-7.Người học nghề khi chuyển từ trình độ thấp lên trình độ cao hơn...g ngành nghề hoặc khi chuyển sang học ngành nghề, trình độ đào tạo khác thì phải học mới toàn bộ các nội dung.
+7.Người học nghề khi chuyển từ trình độ thấp lên trình độ cao hơn cùng ngành nghề hoặc khi chuyển sang học ngành nghề, trình độ đào tạo khác thì phải học mới toàn bộ các nội dung.
 A.Đúng
 *B.Sai
 8.Luật Dạy nghề góp phần đảm bảo công bằng xã hội trong dạy nghề và học nghề.
@@ -667,14 +667,14 @@ B.Sai
 9.Luật Dạy nghề quy định có 2 cấp trình độ dạy nghề: trung cấp nghề và cao đẳng nghề.
 A.Đúng
 *B.Sai
-10.Người học nghề được trả tiền thù lao nếu trực tiếp hoặc tham gia sản thẩm hàng hóa, dịch vụ khi thực tập nghề trong quá trình học nghề.
+10.Người học nghề được trả tiền thù lao nếu trực tiếp hoặc tham gia sản phẩm hàng hóa, dịch vụ khi thực tập nghề trong quá trình học nghề.
 *A.Đúng
 B.Sai
 11.Thời gian đào tạo trình độ cao đẳng là 2 năm.
 A.Đúng
 *B.Sai
 12.Người học nghề có quyền bảo lưu kết quả học tập.
-*A Đúng
+*A.Đúng
 B.Sai
 13.Người học nghề không được học rút ngắn thời gian thực hiện chương trình
 A.Đúng
@@ -687,7 +687,7 @@ A.Đúng
 B.Sai
 16.Theo qui định của Luật Dạy nghề, chỉ có trường trung cấp nghề là cơ sở dạy nghề trình độ trung cấp.
 A.Đúng
-*B Sai
+*B.Sai
 17.Luật Dạy nghề nhằm thực hiện liên thông giữa các trình độ dạy nghề và liên thông với các trình độ đào tạo khác trong hệ thống giáo dục quốc dân.
 *A.Đúng
 B.Sai
@@ -702,7 +702,7 @@ A.Đúng
 B.Sai
 
 CÂU HỎI ĐÚNG NHẤT
-21.Người học nghề khi chuyển từ trình độ thấp lên trình độ cao hơn cùng ngành nghề hoặc khi chuyển sang học ngành nghề trình độ đào tạo khác thì: 1
+21.Người học nghề khi chuyển từ trình độ thấp lên trình độ cao hơn cùng ngành nghề hoặc khi chuyển sang học ngành nghề trình độ đào tạo khác thì:
 A.Phải học mới toàn bộ các nội dung
 B.Được lựa chọn các môn học
 *C.Không phải học lại các nội dung đã học
@@ -720,7 +720,7 @@ C.Người đã tốt nghiệp trung cấp
 24.Cá nhân tham gia hoạt động dạy nghề gồm:
 A.Giáo viên dạy nghề, cán bộ quản lý dạy nghề
 B.Người học nghề
-C.Nhà khoa học, nghệ nhân, người có tay nghề cao tham gia dạy nghe
+C.Nhà khoa học, nghệ nhân, người có tay nghề cao tham gia dạy nghề
 *D.Tất cả đều đúng.
 25.Thời gian học nghề trình độ sơ cấp là:
 A.Từ 3 tháng đến 1 năm
@@ -749,30 +749,30 @@ D.Không được công nhận.
 A.Đa dạng hóa các loại hình cơ sở dạy nghề, phương thức dạy và học.
 B.Đẩy mạnh xã hội hóa dạy nghề theo hướng đa dạng hóa các phương thức dạy và học.
 C.Đẩy mạnh xã hội hóa dạy nghề theo hướng đa dạng hóa các loại hình cơ sở dạy nghề.
-*D.Đẩy mạnh xã hội hóa dạy nghề theo hướng đa dạng hóa các loại hình cơ sở dạy nghề, phương thức dạy và học,
+*D.Đẩy mạnh xã hội hóa dạy nghề theo hướng đa dạng hóa các loại hình cơ sở dạy nghề, phương thức dạy và học.
 
 BÀI 5. PHÁP LUẬT LAO ĐỘNG
 
 Câu hỏi đúng - sai
 1.Công đoàn là tổ chức do những người sử dụng lao động lập nên, là người đại diện hợp pháp cho những người sử dụng lao động.
 A.Đúng
-*B Sai
+*B.Sai
 2.Đối tượng điều chỉnh của Luật lao động là các quan hệ xã hội.
 A.Đúng
 *B.Sai
 3.Quan hệ pháp luật lao động được thiết lập trên cơ sở giao kết hợp đồng lao động.
-*A Đúng
+*A.Đúng
 B.Sai
 4.Các bên tham gia quan hệ pháp luật lao động hoàn toàn tự do, bình đẳng, tự nguyện, tự thỏa thuận về các vấn đề liên quan trong giao kết hợp đồng lao động.
 *A.Đúng
 B.Sai
-5.Quan hệ pháp luật lao động được hình thành thông qua hợp đồng lao động theo nguyên tắc bình đẳng, thoả thuận,
+5.Quan hệ pháp luật lao động được hình thành thông qua hợp đồng lao động theo nguyên tắc bình đẳng, thoả thuận.
 *A.Đúng
 B.Sai
 6.Pháp luật Lao động chỉ bảo vệ quyền lợi ích của người lao động.
 A.Đúng
 *B.Sai
-7.Pháp luật Lao động khuyến khích những thỏa thuận có lợi hơn cho nét vị sử dụng lao động.
+7.Pháp luật Lao động khuyến khích những thỏa thuận có lợi hơn cho người sử dụng lao động.
 A.Đúng
 *B.Sai
 8.Pháp luật Lao động tôn trọng sự thỏa thuận hợp pháp của các bên chủ thể quan hệ pháp luật Lao động.
@@ -781,13 +781,13 @@ B.Sai
 9.Người lao động được tự do lựa chọn việc làm và nghề nghiệp phù hợp với điều kiện và khả năng của mình.
 *A.Đúng
 B.Sai
-10.Người sử dụng lao động đơn phương quyết định mức lương phải tơ họ người lao động.
+10.Người sử dụng lao động đơn phương quyết định mức lương phải trả cho người lao động.
 A.Đúng
 *B.Sai
 11.Trong quan hệ pháp luật Lao động, các bên chủ thể không được đơn phương chấm dứt hợp đồng.
 A.Đúng
 *B.Sai
-12.Khi tham gia quan hệ pháp luật Lao động, người sử dụng lao động quyền được khen thưởng và xử lý vi phạm kỷ luật lao động theo quy định.
+12.Khi tham gia quan hệ pháp luật Lao động, người sử dụng lao động có quyền khen thưởng và xử lý vi phạm kỷ luật lao động theo quy định.
 *A.Đúng
 B.Sai
 13.Hợp đồng lao động là sự thỏa thuận giữa những người lao động với nhau về việc làm, điều kiện lao động.
@@ -800,49 +800,49 @@ B.Sai
 A.Đúng
 *B.Sai
 16.Công dân muốn trở thành một bên chủ thể là người lao động giao kết hợp đồng lao động phải là người ít nhất đủ 15 tuổi và có khả năng lao động.
-*A Đúng
+*A.Đúng
 B.Sai
 17.Công dân muốn trở thành một bên chủ thể là người sử dụng lao động giao kết hợp đồng lao động là người ít nhất phải đủ 18 tuổi và có khả năng thuê mướn, trả công lao động.
 *A.Đúng
 B.Sai
 18.Người sử dụng lao động giao kết trong hợp đồng lao động phải là cá nhân.
 A.Đúng
-*B Sai
+*B.Sai
 19.Hợp đồng lao động theo mùa, vụ là hợp đồng mà trong đó hai bên xác định thời hạn, thời điểm chấm dứt hiệu lực trong khoảng thời gian từ đủ 12 tháng đến 36 tháng.
 A.Đúng
 *B.Sai
-20.Hợp đồng lao động không xác định thời hạn là hợp đồng mà trong đà hai bên không xác định thời hạn, thời điểm chấm dứt hiệu lực của hợp đồng.
-A Đúng
+20.Hợp đồng lao động không xác định thời hạn là hợp đồng mà trong đó hai bên không xác định thời hạn, thời điểm chấm dứt hiệu lực của hợp đồng.
+*A.Đúng
 B.Sai
 21.Có hai hình thức giao kết hợp đồng lao động là giao kết bằng lời nói và ký kết bằng văn bản.
 *A.Đúng
 B.Sai
 22.Hợp đồng lao động hết hạn thì nó sẽ đương nhiên chấm dứt.
-*A Đúng
+*A.Đúng
 B.Sai
-23.Công việc đã hoàn thành theo hợp đồng thì người lao động có quy 1 đơn phương chấm dứt hợp đồng.
+23.Công việc đã hoàn thành theo hợp đồng thì người lao động có quyền đơn phương chấm dứt hợp đồng.
 A.Đúng
 *B.Sai
-24.Trong trường hợp người lao động không được trả công đầy đủ và đông thời hạn thì hợp đồng lao động đương nhiên chấm dứt.
+24.Trong trường hợp người lao động không được trả công đầy đủ và đúng thời hạn thì hợp đồng lao động đương nhiên chấm dứt.
 *A.Đúng
 B.Sai
 25.Người lao động là nữ có thai phải nghỉ việc theo chỉ định của thầy thuốc thì họ có quyền đơn phương chấm dứt hợp đồng.
 *A.Đúng
 B.Sai
-26.Người sử dụng lao động được quyền đơn phương chấm dứt hợp đồng ao động trong trường hợp người lao động thường xuyên không hoàn thành nhiệm vụ công việc theo hợp đồng lao động.
+26.Người sử dụng lao động được quyền đơn phương chấm dứt hợp đồng lao động trong trường hợp người lao động thường xuyên không hoàn thành nhiệm vụ công việc theo hợp đồng lao động.
 *A.Đúng
 B.Sai
-27.Người lao động đang trong thời gian nghỉ thai sản thì người sử dụng ao động được quyền đơn phương chấm dứt hợp đồng lao động.
+27.Người lao động đang trong thời gian nghỉ thai sản thì người sử dụng lao động được quyền đơn phương chấm dứt hợp đồng lao động.
 A.Đúng
 *B.Sai
 28.Tiền lương là số tiền tệ mà người sử dụng lao động trả cho người lao động khi họ hoàn thành một công việc đã giao kết trong hợp đồng.
-*A Đúng
+*A.Đúng
 B.Sai
 29.Tiền lương do hai bên thỏa thuận nhưng về nguyên tắc không thấp hơn mức lương tối thiểu do nhà nước quy định.
-*A Đúng
+*A.Đúng
 B.Sai
 30.Bảo hiểm bắt buộc là loại hình bảo hiểm xã hội mà người lao động và người sử dụng lao động đều phải tham gia theo quy định của pháp luật.
-*A Đúng
+*A.Đúng
 B.Sai
 31.Thời gian làm việc tiêu chuẩn trong điều kiện lao động bình thường là không quá 8 giờ trong 01 ngày và 56 giờ trong 01 tuần.
 A.Đúng
@@ -851,11 +851,11 @@ A.Đúng
 A.Đúng
 *B.Sai
 33.Quan hệ về bảo hiểm xã hội là một trong những đối tượng điều chỉnh của pháp luật Lao động.
-*A Đúng
+*A.Đúng
 B.Sai
 34.Pháp luật Lao động tôn trọng sự thỏa thuận hợp pháp của các bên chủ thể quan hệ pháp luật Lao động là nguyên tắc cơ bản mang tính chỉ đạo xuyên suốt các quy định của pháp luật Lao động.
 *A.Đúng
-B.Sai.
+B.Sai
 35.Pháp luật Lao động luôn nâng cao vị thế của người sử dụng lao động trong quan hệ pháp luật lao động.
 A.Đúng
 *B.Sai
@@ -866,7 +866,7 @@ A.Phương pháp thỏa thuận
 B.Phương pháp mệnh lệnh
 *C.Thông qua các hoạt động công đoàn
 D.Phương pháp quyền uy
-37.Trong quan hệ pháp luật lao động, ai là người có quyền tổ chức, lý, kiểm tra, giám sát quá trình lao động?
+37.Trong quan hệ pháp luật lao động, ai là người có quyền tổ chức, quản lý, kiểm tra, giám sát quá trình lao động?
 A.Người lao động
 *B.Người sử dụng lao động
 C.Công đoàn
@@ -885,8 +885,8 @@ C.Công đoàn
 A.Hợp đồng xác định thời hạn
 B.Hợp đồng bằng văn bản
 C.Hợp đồng miệng
-*D Hợp đồng miệng và bằng văn bản
-41.Trong quá trình thực hiện hợp đồng lao động, nếu một bên có yêu cầu thay đổi nội dung hợp đồng thì phải báo cho bên kia biết trước ( ít nhất mấy ngày?
+*D.Hợp đồng miệng và bằng văn bản
+41.Trong quá trình thực hiện hợp đồng lao động, nếu một bên có yêu cầu thay đổi nội dung hợp đồng thì phải báo cho bên kia biết trước ít nhất mấy ngày?
 A.1
 B.2
 *C.3
@@ -902,7 +902,7 @@ B.Cơ quan quản lý về lao động từ trung ương đến địa phương
 C.Những người lao động trong xã hội có nhu cầu nhờ pháp luật giải quyết
 *D.Quan hệ lao động và các quan hệ liên quan trực tiếp đến quan hệ lao động
 44.Phương pháp điều chỉnh của pháp luật lao động như thế nào
-*A Thoả thuận, mệnh lệnh và thông qua hoạt động công đoàn
+*A.Thoả thuận, mệnh lệnh và thông qua hoạt động công đoàn
 B.Mệnh lệnh và quyền uy
 C.Thông qua các tổ chức xã hội
 D.Mệnh lệnh và bình đẳng
@@ -911,7 +911,7 @@ A.Ốm đau, hưu trí, tử tuất
 B.Trợ cấp thất nghiệp, hỗ trợ học nghề, hỗ trợ tìm việc làm
 *C.Ốm đau, thai sản, tai nạn lao động, bệnh nghề nghiệp, hưu trí, tử tuất
 D.Ốm đau, tai nạn lao động, bệnh nghề nghiệp.
-47.Tổ chức công đoàn ra đời nhằm bảo vệ quyền và lợi ích hợp pháp cho ai?
+46.Tổ chức công đoàn ra đời nhằm bảo vệ quyền và lợi ích hợp pháp cho ai?
 A.Người sử dụng lao động
 *B.Người lao động
 C.Nhà nước
@@ -919,14 +919,14 @@ D.Công ty
 47.Nếu ngừng công việc do lỗi của người sử dụng lao động thì người lao động được trả lương như thế nào?
 *A.Được trả đủ lương theo thỏa thuận
 B.Được trả ½ lương theo thỏa thuận
-C.Được trả 2/3 hương theo thỏa thuận
+C.Được trả 2/3 lương theo thỏa thuận
 D.Được trả 3/4 lương theo thỏa thuận
 48.Bảo hiểm thất nghiệp có những chế độ nào?
 A.Trợ cấp thất nghiệp
 B.Hỗ trợ học nghề
 C.Hỗ trợ tìm việc làm
 *D.Tất cả đều đúng
-49.Thời gian làm việc tiêu chuẩn trong điều kiện lao động bình thường là thông quá:
+49.Thời gian làm việc tiêu chuẩn trong điều kiện lao động bình thường là không quá:
 A.6 giờ trong một ngày
 *B.8 giờ trong một ngày
 C.10 giờ trong một ngày
@@ -939,16 +939,16 @@ D.4 ngày
 
 BÀI 6. PHÁP LUẬT KINH DOANH
 
-1.Pháp luật kinh doanh điều chỉnh các quan hệ xã hội phát sinh trong phá trình thành lập, hoạt động, giải thể, phá sản doanh nghiệp và hoạt động kinh doanh
-* Đúng
+1.Pháp luật kinh doanh điều chỉnh các quan hệ xã hội phát sinh trong quá trình thành lập, hoạt động, giải thể, phá sản doanh nghiệp và hoạt động kinh doanh
+*A.Đúng
 B.Sai
-2.Pháp luật về các loại hình doanh nghiệp là một trong những bộ phận su thành pháp luật kinh doanh.
+2.Pháp luật về các loại hình doanh nghiệp là một trong những bộ phận cấu thành pháp luật kinh doanh.
 *A.Đúng
 B.Sai
 3.Doanh nghiệp tư nhân là doanh nghiệp do một tổ chức là chủ sở hữu
 A.Đúng
-*B Sai
-4.Công ty trách nhiệm hữu hạn một thành viên là doanh nghiệp chỉ đo 1 cá nhân là chủ sở hữu.
+*B.Sai
+4.Công ty trách nhiệm hữu hạn một thành viên là doanh nghiệp chỉ do 1 cá nhân là chủ sở hữu.
 *A.Đúng
 B.Sai
 5.Doanh nghiệp nhà nước là một tổ chức kinh tế do nhà nước thành lập.
@@ -964,13 +964,13 @@ A.Đúng
 A.Đúng
 *B.Sai
 9.Công ty trách nhiệm hữu hạn từ 2 thành viên trở lên không được phát hành cổ phiếu.
-*A Đúng
+*A.Đúng
 B.Sai
 10.Vốn điều lệ của công ty cổ phần được chia thành nhiều phần bằng nhau.
 *A.Đúng
 B.Sai
 11.Các cổ đông trong công ty cổ phần có quyền tự do chuyển nhượng cổ phần của mình cho người khác theo quy định của pháp luật.
-*A Đúng
+*A.Đúng
 B.Sai
 12.Công ty cổ phần không được phát hành cổ phiếu.
 A.Đúng
@@ -990,10 +990,10 @@ A.2 cổ đông
 C.4 cổ đông
 D.5 cổ đông
 17.Doanh nghiệp do một cá nhân là chủ sở hữu và chịu trách nhiệm bằng toàn bộ tài sản của mình về mọi hoạt động của doanh nghiệp là:
-*A Doanh nghiệp tư nhân
+*A.Doanh nghiệp tư nhân
 B.Doanh nghiệp nhà nước
 C.Công ty trách nhiệm hữu hạn 1 thành viên
-D.Công ty hợp doanh
+D.Công ty hợp danh
 18.Loại hình doanh nghiệp nào sau đây được phát hành cổ phiếu?
 A.Doanh nghiệp tư nhân
 B.Công ty trách nhiệm hữu hạn 1 thành viên
@@ -1032,7 +1032,7 @@ A.Đúng
 A.Đúng
 *B.Sai
 7.Quan hệ pháp luật dân sự phát sinh trên cơ sở lợi ích vật chất và lợi ích tinh thần.
-*A Đúng
+*A.Đúng
 B.Sai
 8.Người không có quốc tịch thì không thể trở thành chủ thể trong quan hệ pháp luật dân sự.
 A.Đúng
@@ -1040,7 +1040,7 @@ A.Đúng
 9.Một người, nếu bị tòa án tuyên bố mất tích hoặc tuyên bố đã chết thì năng lực pháp luật dân sự cũng bị chấm dứt như trường hợp người đó chết.
 *A.Đúng
 B.Sai
-10.Người có năng lực hành vi dân sự đầy đủ là người có tư cách chủ thể lực lập, tự chịu trách nhiệm về những hành vi của mình khi tham gia vào các quan hệ pháp luật dân sự.
+10.Người có năng lực hành vi dân sự đầy đủ là người có tư cách chủ thể độc lập, tự chịu trách nhiệm về những hành vi của mình khi tham gia vào các quan hệ pháp luật dân sự.
 *A.Đúng
 B.Sai
 11.Mỗi cá nhân khi tham gia vào quan hệ pháp luật dân sự chỉ cần có năng lực pháp luật dân sự.
@@ -1070,7 +1070,7 @@ A.Đúng
 19.Đối tượng điều chỉnh của ngành Luật Hôn nhân và gia đình là quan hệ tài sản và quan hệ nhân thân.
 A.Đúng
 *B.Sai
-20.Hôn nhân là quan hệ giữa vợ và chồng sau khi li hôn.
+20.Hôn nhân là quan hệ giữa vợ và chồng sau khi ly hôn.
 A.Đúng
 *B.Sai
 21.Chung sống như vợ chồng là việc nam, nữ tổ chức cuộc sống chung, coi nhau là vợ chồng và được pháp luật thừa nhận là vợ chồng.
@@ -1079,13 +1079,13 @@ A.Đúng
 22.Kết hôn là việc nam và nữ xác lập quan hệ vợ chồng với nhau theo quy định của Pháp luật về điều kiện kết hôn và đăng ký kết hôn.
 *A.Đúng
 B.Sai
-23.Ly hôn là việc chấm dứt quan hệ vợ chồng theo bản án, quyết định hiệu lực pháp luật của Tòa án.
+23.Ly hôn là việc chấm dứt quan hệ vợ chồng theo bản án, quyết định có hiệu lực pháp luật của Tòa án.
 *A.Đúng
 B.Sai
 24.Những người cùng dòng máu về trực hệ là những người có quan hệ huyết thống, trong đó, người này sinh ra người kia kế tiếp nhau.
-*A Đúng
+*A.Đúng
 B.Sai
-25.Theo qui định của Pháp luật: người bị bệnh tâm thần vẫn có thể kết hội
+25.Theo qui định của Pháp luật: người bị bệnh tâm thần vẫn có thể kết hôn
 A.Đúng
 *B.Sai
 26.Thẩm quyền đăng ký kết hôn giữa hai công dân Việt Nam tại Việt Nam thuộc về uỷ ban nhân dân xã, phường, thị trấn nơi cư trú của một trong hai bên kết hôn.
@@ -1112,8 +1112,7 @@ A.Đúng
 33.Con cái chỉ được phép mang họ của cha.
 A.Đúng
 *B.Sai
-#34:
-Kết hôn trái pháp luật là việc nam, nữ đã đăng ký kết hôn tại cơ quan nhà nước có thẩm quyền nhưng một bên hoặc cả hai bên vi phạm điều kiện kết hôn theo quy định của Luật Hôn nhân và gia đình.
+34.Kết hôn trái pháp luật là việc nam, nữ đã đăng ký kết hôn tại cơ quan nhà nước có thẩm quyền nhưng một bên hoặc cả hai bên vi phạm điều kiện kết hôn theo quy định của Luật Hôn nhân và gia đình.
 *A.Đúng
 B.Sai
 35.Tảo hôn là việc lấy vợ, lấy chồng khi một bên hoặc cả hai bên chưa đủ tuổi kết hôn.
@@ -1142,19 +1141,19 @@ A.Hợp đồng bằng miệng
 B.Hợp đồng bằng văn bản
 C.Hợp đồng hành vi cụ thể
 *D.Tất cả đều đúng
-41.Nội dung quyền sở hữu bao tìm:
+41.Nội dung quyền sở hữu bao gồm:
 A.Quyền chiếm hữu
 B.Quyền sử dụng
 C.Quyền định đoạt
 *D.Tất cả đều đúng
 42.Chủ sở hữu tự mình nắm giữ, quản lý tài sản thuộc sở hữu của mình là
-*A Quyền chiếm hữu
+*A.Quyền chiếm hữu
 B.Quyền sử dụng
 C.Quyền định đoạt
 D.Quyền sở hữu
 43.Chủ sở hữu khai thác công dụng, hưởng hoa lợi, lợi tức từ tài sản là:
 A.Quyền chiếm hữu
-*B.Quyền sử dụng;
+*B.Quyền sử dụng
 C.Quyền định đoạt
 D.Quyền sở hữu
 44.Chủ sở hữu chuyển giao quyền sở hữu của mình cho người khác hoặc từ bỏ quyền sở hữu đó là:
@@ -1162,7 +1161,7 @@ A.Quyền chiếm hữu
 B.Quyền sử dụng
 *C.Quyền định đoạt
 D.Quyền sở hữu
-46.Khi tài sản bị tiêu hủy thì quyền sở hữu
+45.Khi tài sản bị tiêu hủy thì quyền sở hữu
 *A.Chấm dứt
 B.Xác lập
 C.Tồn tại
@@ -1192,12 +1191,12 @@ A.Có thể kí hợp đồng dân sự nếu có sự đồng ý của người
 B.Không thể kí hợp đồng dân sự
 *C.Có thể kí hợp đồng dân sự không cần sự đồng ý của người đại diện
 D.Phải có sự đồng ý của bố mẹ mới được kí kết hợp đồng dân sự
-51.Phạt vi phạm là sự thỏa thuận giữa các bên trong hợp đồng, theo do bên vi phạm nghĩa vụ phải nộp một khoản tiền cho bên bị vi phạm. Mức phạt vi phạm do:
+51.Phạt vi phạm là sự thỏa thuận giữa các bên trong hợp đồng, theo đó bên vi phạm nghĩa vụ phải nộp một khoản tiền cho bên bị vi phạm. Mức phạt vi phạm do:
 A.Nhà nước quy định
 *B.Các bên thỏa thuận
 C.Theo yêu cầu của bên bị vi phạm
 D.Tùy theo bên vi phạm
-52.A kiện B đã tự ý đột nhập vào Email của A để đọc thư và xem hình ảnh cá nhân của A Hành vi của B đã xâm nhập đến vấn đề gì của A.
+52.A kiện B đã tự ý đột nhập vào Email của A để đọc thư và xem hình ảnh cá nhân của A. Hành vi của B đã xâm phạm đến vấn đề gì của A?
 A.Tài sản
 *B.Quyền nhân thân
 C.Quyền nhân thân liên quan đến tài sản
@@ -1223,7 +1222,7 @@ B.Tiền và giấy tờ trị giá được bằng tiền
 C.Các quyền về tài sản
 *D.Tất cả đều đúng
 57.Luật sư tham gia tố tụng dân sự gọi là:
-*A Người bảo vệ quyền và lợi ích hợp pháp cho đương sự.
+*A.Người bảo vệ quyền và lợi ích hợp pháp cho đương sự.
 B.Người bào chữa cho đương sự.
 C.Người có quyền lợi và nghĩa vụ liên quan
 D.Người làm chứng.
@@ -1237,13 +1236,13 @@ A.Trong thời kỳ hôn nhân, vợ chồng không có quyền yêu cầu chia 
 B.Mọi tài sản có trong thời kỳ hôn nhân đều là tài sản chung của vợ, chồng.
 *C.Trong thời kỳ hôn nhân vợ, chồng có quyền yêu cầu chia tài sản chung để tự kinh doanh riêng; thực hiện nghĩa vụ dân sự riêng hoặc khi có lý do chính đáng khác
 D.Mọi tài sản có trước thời kỳ hôn nhân đều là tài sản riêng của vợ hoặc chồng
-60.Quan hệ hôn nhân, là quan hệ gì sau đây?
+60.Quan hệ hôn nhân là quan hệ gì sau đây?
 A.Quan hệ giữa nam và nữ khi chung sống với nhau
 *B.Quan hệ giữa vợ và chồng sau khi kết hôn
 C.Quan hệ giữa vợ, chồng và các con trong một gia đình
 D.Quan hệ giữa vợ và chồng sau khi cưới nhau
 61.Quan hệ huyết thống là quan hệ nào sau đây?
-*A Cha, mẹ - con.
+*A.Cha, mẹ - con.
 B.Vợ - chồng.
 C.Cha mẹ với con nuôi
 D.Mẹ kế với con
@@ -1252,7 +1251,7 @@ A.Huyết thống, nuôi dưỡng, giáo dục
 B.Hôn nhân, huyết thống, phụng dưỡng
 *C.Huyết thống, hôn nhân, nuôi dưỡng
 D.Nuôi dưỡng, giáo dục, tình cảm
-63.Hôn nhân trái pháp luật là quan hệ giữa nam và nữ :
+63.Hôn nhân trái pháp luật là quan hệ giữa nam và nữ:
 A.Chung sống với nhau như vợ chồng nhưng không đăng ký kết hôn
 *B.Có đăng ký kết hôn nhưng vi phạm điều kiện kết hôn
 C.Không đáp ứng điều kiện kết hôn và không đăng ký kết hôn
@@ -1264,7 +1263,7 @@ C.Là việc nam và nữ xác lập quan hệ vợ chồng sau khi cưới nhau
 *D.Việc nam và nữ xác lập quan hệ vợ chồng theo quy định của pháp luật về điều kiện kết hôn và đăng ký kết hôn
 65.Cơ quan đăng ký kết hôn là cơ quan nào sau đây?
 A.Ủy ban nhân dân phường, xã nơi cư trú của bên nam
-*B: Ủy ban nhân dân phường, xã nơi cư trú của bên nam hoặc bên nữ.
+*B.Ủy ban nhân dân phường, xã nơi cư trú của bên nam hoặc bên nữ.
 C.Tòa án nhân dân cấp huyện nơi cư trú của một trong hai bên nam hoặc nữ
 D.Phòng tư pháp nơi cư trú của một bên nam hoặc nữ
 66.Quan hệ nam và nữ chung sống với nhau như vợ chồng gọi là quan hệ
@@ -1321,8 +1320,8 @@ D.Sở hữu
 A.Người bị hạn chế năng lực hành vi dân sự
 *B.Người bị mất năng lực hành vi dân sự
 C.Người đang chấp hành hình phạt tù
-D.Người đang sống chung như vợ chồng với người khác không đăng ký kết hôn 77.
-Theo quy định pháp luật Hôn nhân và gia đình thì nếu một người 6 tuổi được nhận làm con nuôi thì người nhận con nuôi trong trường hợp này về độ tuổi
+D.Người đang sống chung như vợ chồng với người khác không đăng ký kết hôn
+77.Theo quy định pháp luật Hôn nhân và gia đình thì nếu một người 6 tuổi được nhận làm con nuôi thì người nhận con nuôi trong trường hợp này về độ tuổi
 A.Từ 20 tuổi trở lên
 B.Từ đủ 18 tuổi trở lên
 C.Từ đủ 26 tuổi trở lên
@@ -1353,7 +1352,7 @@ A.Tòa án thụ lý đơn và giải quyết yêu cầu ly hôn
 C.Tòa án không thụ lý đơn
 D.Tất cả đều đúng
 83.Sau khi ly hôn, trong trường hợp nào con được giao cho người mẹ trực tiếp nuôi dưỡng?
-A Con dưới 36 tháng tuổi:
+*A.Con dưới 36 tháng tuổi
 B.Con dưới 37 tháng tuổi
 C.Con dưới 38 tháng tuổi
 D.Con dưới 39 tháng tuổi
@@ -1371,12 +1370,12 @@ D.24 tháng, kể từ ngày xác nhận
 A.Luật Dân sự
 B.Luật Hành chính
 C.Luật Hình sự
-*D.Luật Hôn nhân và gia đình v
+*D.Luật Hôn nhân và gia đình
 87.Quan hệ giữa vợ và chồng sau khi kết hôn được gọi là:
 *A.Hôn nhân
 B.Gia đình
 C.Huyết thống
-D.Li hôn
+D.Ly hôn
 88.Việc nam, nữ tổ chức cuộc sống chung và coi nhau là vợ chồng, được gọi là:
 A.Hôn nhân
 B.Kết hôn
@@ -1391,35 +1390,35 @@ D.Nam 20 tuổi kết hôn với nữ đủ 18 tuổi
 A.Hôn nhân
 B.Gia đình
 C.Huyết thống
-*D.Li hôn
+*D.Ly hôn
 
 BÀI 8. LUẬT HÀNH CHÍNH VÀ PHÁP LUẬT HÌNH SỰ
 
 Câu hỏi đúng/sai
 1.Bên vi phạm trong quan hệ pháp luật hành chính phải chịu trách nhiệm pháp lý trước nhà nước.
-*A.Đúng:
+*A.Đúng
 B.Sai
 2.Trong Luật Hành chính, phạt tiền và trục xuất vừa là hình phạt chính vừa là hình phạt bổ sung.
 A.Đúng
 *B.Sai
 3.Đối tượng điều chỉnh của luật hành chính là những quan hệ xã hội phát sinh trong lĩnh vực quản lý hành chính nhà nước.
-*A Đúng
-B.Sai.
-4.Trong quan hệ pháp luật hành chính, bao giờ cũng có ít nhất 1 chủ thể mang quyền lực nhà nước, nhân danh nhà nước và để thực hiện quyền lực nhà nước.
-*A Đúng
+*A.Đúng
 B.Sai
-5.Bên vi phạm trong quan hệ trong quan hệ pháp luật hành chính phải chịu trách nhiệm trước bên kia.
+4.Trong quan hệ pháp luật hành chính, bao giờ cũng có ít nhất 1 chủ thể mang quyền lực nhà nước, nhân danh nhà nước và để thực hiện quyền lực nhà nước.
+*A.Đúng
+B.Sai
+5.Bên vi phạm trong quan hệ pháp luật hành chính phải chịu trách nhiệm trước bên kia.
 A.Đúng
 *B.Sai
 6.Trục xuất là hình thức xử phạt buộc bất cứ người nào có hành vi vi phạm hành chính tại Việt Nam phải rời khỏi lãnh thổ nước Cộng hòa xã hội chủ nghĩa Việt Nam.
 A.Đúng
-*B Sai
+*B.Sai
 7.Mọi cá nhân đều có năng lực pháp luật hành chính như nhau.
 A.Đúng
 *B.Sai
 8.Tất cả mọi trường hợp bị phạt tiền đều được nộp tiền phạt nhiều lần
 A.Đúng
-*B Sai
+*B.Sai
 9.Mọi hành vi trái pháp luật hành chính đều là vi phạm pháp luật hành chính
 A.Đúng
 *B.Sai
@@ -1432,10 +1431,10 @@ B.Sai
 12.Chủ thể vi phạm hành chính có thể là người nước ngoài.
 *A.Đúng
 B.Sai
-13.Vi phạm hành chính là tội phạm và theo quy định của pháp luật phải bị xử phạt vi phạm hành chính,
+13.Vi phạm hành chính là tội phạm và theo quy định của pháp luật phải bị xử phạt vi phạm hành chính.
 A.Đúng
-*A.Sai
-14.Khi vi phạm pháp luật hành chính, chỉ có công dân Việt Nam mới bàn dụng trách nhiệm hành chính.
+*B.Sai
+14.Khi vi phạm pháp luật hành chính, chỉ có công dân Việt Nam mới áp dụng trách nhiệm hành chính.
 A.Đúng
 *B.Sai
 15.Đối với mỗi vi phạm hành chính, cá nhân, tổ chức vi phạm chỉ bị xử phạt một lần.
@@ -1455,12 +1454,12 @@ B.Sai
 B.Sai
 20.Những người thuộc lực lượng công an nhân dân vi phạm hành chính thì được miễn xử lý vi phạm hành chính.
 A.Đúng
-*B.Sai.
-Tổ chức bị xử phạt hành chính về mọi vi phạm hành chính do mình gây ra.
+*B.Sai
+21.Tổ chức bị xử phạt hành chính về mọi vi phạm hành chính do mình gây ra.
 *A.Đúng
 B.Sai
 22.Sự nguy hiểm của hành vi phạm tội được biểu hiện ở mức độ thiệt hại đáng kể về mặt vật chất và tinh thần.
-*A Đúng
+*A.Đúng
 B.Sai
 23.Chỉ người nào phạm một tội đã được Bộ luật Hình sự quy định mới phải chịu trách nhiệm hình sự.
 *A.Đúng
@@ -1504,7 +1503,7 @@ B.Sai
 36.Theo Bộ luật Hình sự 1999, người thực hiện hành vi nguy hiểm là tội phạm.
 A.Đúng
 *B.Sai
-37.Trong một số trường hợp, lỗi là yếu tố để xác định có phải là tội phạm hay không,
+37.Trong một số trường hợp, lỗi là yếu tố để xác định có phải là tội phạm hay không.
 *A.Đúng
 B.Sai
 38.Tội phạm là hành vi nguy hiểm cho xã hội.
@@ -1566,7 +1565,7 @@ D.Biện pháp ngăn chặn vi phạm hành chính
 A.Hình thức xử phạt bổ sung
 B.Hình thức xử phạt chính
 C.Biện pháp ngăn chặn vi phạm hành chính
-*D.Vừa là hình thức xửa phạt chính vừa là hình thức xử phạt bổ sung
+*D.Vừa là hình thức xử phạt chính vừa là hình thức xử phạt bổ sung
 52.Trong xử lý vi phạm hành chính, tịch thu tang vật, phương tiện vi phạm hành chính là
 *A.Hình thức xử phạt bổ sung
 B.Hình thức xử phạt chính
@@ -1591,7 +1590,7 @@ D.Pháp nhân Việt Nam
 *A.Cá nhân người phạm tội.
 B.Tổ chức thực hiện tội phạm.
 C.Xã hội.
-C.Tất cả đều sai
+D.Tất cả đều sai
 57.Theo điều 8, Bộ luật Hình sự Việt Nam 1999, tội phạm được chia làm các loại:
 *A.Tội ít nghiêm trọng; tội nghiêm trọng; tội rất nghiêm trọng và tội đặc biệt nghiêm trọng.
 B.Tội ít nghiêm trọng và tội nghiêm trọng
@@ -1603,7 +1602,7 @@ B.Dân sự
 C.Hành chính
 D.Kinh tế
 59.Cơ quan nào có thẩm quyền áp dụng hình phạt đối với người phạm tội?
-A.Công an,
+A.Công an.
 B.Cơ quan điều tra.
 *C.Tòa án.
 D.Viện kiểm sát.
@@ -1621,11 +1620,11 @@ D.Từ đủ 16 tuổi trở lên
 A.Rất nghiêm trọng
 B.Đặc biệt nghiêm trọng
 C.Ít nghiêm trọng
-D.Nghiêm trọng
+*D.Nghiêm trọng
 63.Hình phạt tử hình không được áp dụng cho đối tượng phạm tội nào:
 A.Công dân Việt Nam
 B.Người nước ngoài
-C.Người chưa thành niên, phụ nữ có thai và phụ nữ đang nuôi con nhỏ dưới 36 tháng tuổi
+*C.Người chưa thành niên, phụ nữ có thai và phụ nữ đang nuôi con nhỏ dưới 36 tháng tuổi
 D.Người thành niên
 64.Tội phạm ít nghiêm trọng có mức phạt cao nhất của khung hình phạt là đến:
 *A.3 năm
@@ -1648,8 +1647,8 @@ A.3 năm
 *B.7 năm
 C.15 năm
 D.Chung thân
-68.Mục đích của hình phạt trong luật hình việt nam hiện nay là?
-A Trừng trị người phạm tội và đấu tranh phòng chống tội phạm
+68.Mục đích của hình phạt trong Luật hình sự Việt Nam hiện nay là?
+A.Trừng trị người phạm tội và đấu tranh phòng chống tội phạm
 B.Bắt người phạm tội bồi thường thiệt hại đã gây ra
 *C.Trừng trị người phạm tội
 D.Giáo dục phòng ngừa chung
@@ -1735,7 +1734,7 @@ C.Sau 30 ngày kể từ ngày tòa tuyên án
 D.Sau một năm kể từ ngày tòa tuyên án
 85.Người khởi kiện gọi là:
 A.Bị đơn
-*C.Nguyên đơn
+*B.Nguyên đơn
 C.Bị cáo
 D.Nhân chứng
 
@@ -1746,7 +1745,7 @@ BÀI 9. LUẬT PHÒNG, CHỐNG THAM NHŨNG
 B.Sai
 2.Hành vi tham nhũng là hành vi vô ý.
 A.Đúng
-*B Sai
+*B.Sai
 3.Tham nhũng là hành vi cố ý.
 *A.Đúng
 B.Sai
@@ -1754,9 +1753,9 @@ B.Sai
 *A.Đúng
 B.Sai
 5.Một trong những nguyên nhân và điều kiện khách quan của tham nhũng là do phẩm chất đạo đức của một bộ phận cán bộ, đảng viên bị suy thoái, công tác quản lý, giáo dục yếu kém.
-A.Đúng.
+A.Đúng
 *B.Sai
-6.Tác hại về chính trị của tham nhũng là trở lực lớn đối với quá trình đời mới đất nước làm xói mòn lòng tin của nhân dân đối với đảng, đối với sự nghiệp xây dựng đất nước, tiến lên chủ nghĩa xã hội.
+6.Tác hại về chính trị của tham nhũng là trở lực lớn đối với quá trình đổi mới đất nước làm xói mòn lòng tin của nhân dân đối với đảng, đối với sự nghiệp xây dựng đất nước, tiến lên chủ nghĩa xã hội.
 *A.Đúng
 B.Sai
 7.Một trong những nguyên nhân và điều kiện khách quan của tham nhũng là do ảnh hưởng của mặt trái kinh tế thị trường.
@@ -1780,10 +1779,10 @@ B.Sai
 13.Sửa chữa, làm sai lệch nội dung giấy tờ, tài liệu là một trong những hành vi tham nhũng.
 *A.Đúng
 B.Sai
-14.Nhận hối lộ là lợi dụng, chức vụ, quyền hạn để chiếm đoạt tài sản mà mình có trách nhiệm quản lí.
+14.Nhận hối lộ là lợi dụng chức vụ, quyền hạn để chiếm đoạt tài sản mà mình có trách nhiệm quản lí.
 A.Đúng
 *B.Sai
-15.Tham nhũng là một hiện tượng tự nhiên,
+15.Tham nhũng là một hiện tượng tự nhiên.
 A.Đúng
 *B.Sai
 16.Tham nhũng xuất hiện từ khi có sự phân chia quyền lực và hình thành nhà nước.
@@ -1831,26 +1830,26 @@ B.Sai
 30.Phòng, chống tham nhũng là quyền lợi của mọi công dân.
 A.Đúng
 *B.Sai
-31.Phát hiện tham nhũng là việc tìm ra vụ việc tham nhũng và có biến pháp kịp thời để hạn chế thiệt hại xảy ra, đồng thời xác định mức độ
-*A Đúng
+31.Phát hiện tham nhũng là việc tìm ra vụ việc tham nhũng và có biện pháp kịp thời để hạn chế thiệt hại xảy ra, đồng thời xác định mức độ
+*A.Đúng
 B.Sai
 32.Người có nghĩa vụ kê khai tài sản sẽ không phải chịu trách nhiệm kỷ luật nếu kê khai không trung thực.
 A.Đúng
 *B.Sai
-33.Tố cáo là việc làm của công dân báo cho cơ quan tổ chức cá nhân có thẩm quyền biết về hành vi vi phạm pháp luật của bất kỳ cơ quan, tổ chức, cá nhân nào gây thiệt hại hoặc đe doạ gây ra thiệt hại lợi ích của nhà nước, quyền lợi ích hợp pháp của công dân cơ quan tổ chức.
+33.Tố cáo là việc làm của công dân báo cho cơ quan tổ chức cá nhân có thẩm quyền biết về hành vi vi phạm pháp luật của bất kỳ cơ quan, tổ chức, cá nhân nào gây thiệt hại hoặc đe doạ gây ra thiệt hại lợi ích của nhà nước, quyền, lợi ích hợp pháp của công dân cơ quan tổ chức.
 *A.Đúng
-B.Sai.
+B.Sai
 34.Hình thức tố cáo hành vi tham nhũng:
 A.Tố cáo trực tiếp
 B.Gửi đơn tố cáo
 C.Tố cáo qua điện thoại
-*D.. Tất cả đều đúng
+*D.Tất cả đều đúng
 35.Giả mạo trong công tác là hành vi:
 A.Sửa chữa, làm sai lệch nội dung giấy tờ, tài liệu
 B.Làm, cấp giấy tờ giả
 C.Giả mạo chữ ký của người có chức vụ quyền hạn
 *D.Tất cả đều đúng
-36.Lợi dụng, chức vụ, quyền hạn để chiếm đoạt tài sản mà mình có trách nhiệm quản lí là hành vi:
+36.Lợi dụng chức vụ, quyền hạn để chiếm đoạt tài sản mà mình có trách nhiệm quản lí là hành vi:
 *A.Tham ô tài sản.
 B.Nhận hối lộ
 C.Đưa hối lộ
@@ -1882,7 +1881,7 @@ B.Xâm phạm thậm chí thay đổi, đảo lộn những chuẩn mực đạo
 D.Tất cả đều đúng.
 42.Tác hại về xã hội của tham nhũng:
 A.Gây ra thiệt hại lớn về tài sản của nhà nước, tập thể và của cá nhân.
-*B.Xâm phạm thậm chí thay đổi, đảo lộn những chuẩn mực đạo đức xã hội, tha hóa đội ngũ cán bộ công chức nhà nước. :
+*B.Xâm phạm thậm chí thay đổi, đảo lộn những chuẩn mực đạo đức xã hội, tha hóa đội ngũ cán bộ công chức nhà nước.
 C.Trở lực lớn đối với quá trình đổi mới của đất nước và làm xói mòn lòng tin của nhân dân đối với đảng, nhà nước, đối với sự nghiệp xây dựng đất nước, tiến lên chủ nghĩa xã hội.
 D.Tất cả đều đúng.
 43.Tác hại về kinh tế của tham nhũng:
@@ -1899,17 +1898,17 @@ A.Chính trị
 *B.Kinh tế
 C.Xã hội
 D.Tất cả đều sai
-47.Trở lực lớn đối với quá trình đổi mới của đất nước và làm xói mòn lòng tin của nhân dân đối với đảng, nhà nước. Đối với sự nghiệp xây dựng đất nước, khi lên chủ nghĩa xã hội là tác hại của tham nhũng trên lĩnh vực nào?
+47.Trở lực lớn đối với quá trình đổi mới của đất nước và làm xói mòn lòng tin của nhân dân đối với đảng, nhà nước. Đối với sự nghiệp xây dựng đất nước, tiến lên chủ nghĩa xã hội là tác hại của tham nhũng trên lĩnh vực nào?
 *A.Chính trị
 B.Kinh tế
 C.Xã hội
 D.Tất cả đều sai
-48.Xâm phạm thậm chí thay đổi, đảo lộn những chuẩn mực đạo đức của xã hội. Tha hoá đội ngũ cán bộ công chức nhà nước tác hại của tham nhũng trên lĩnh nào?
+48.Xâm phạm thậm chí thay đổi, đảo lộn những chuẩn mực đạo đức của xã hội. Tha hoá đội ngũ cán bộ công chức nhà nước là tác hại của tham nhũng trên lĩnh vực nào?
 A.Chính trị
 B.Kinh tế
 *C.Xã hội
 D.Tất cả đều sai
-49.Lợi dụng chức vụ, quyền hạn trực tiếp hoặc qua trung gian đã nhận sẽ nhận tiền, tài sản hoặc lợi ích vật chất khác dưới bất kỳ hình thức nào để làm hoặc không làm một việc vì lợi ích hoặc theo yêu cầu của người đưa hối lộ là hành vi
+49.Lợi dụng chức vụ, quyền hạn trực tiếp hoặc qua trung gian đã nhận hoặc sẽ nhận tiền, tài sản hoặc lợi ích vật chất khác dưới bất kỳ hình thức nào để làm hoặc không làm một việc vì lợi ích hoặc theo yêu cầu của người đưa hối lộ là hành vi
 A.Tham ô tài sản
 *B.Nhận hối lộ
 C.Lợi dụng chức vụ, quyền hạn gây ảnh hưởng với người khác để trục lợi.
@@ -1918,5 +1917,5 @@ D.Lạm dụng chức vụ, quyền hạn để chiếm đoạt tài sản.
 A.Nhận hối lộ
 B.Lợi dụng chức vụ, quyền hạn gây ảnh hưởng với người khác để trục lợi
 C.Lạm dụng chức vụ, quyền hạn để chiếm đoạt tài sản
-*D.Đưa hối lộ, môi giới hối lộ được thực hiện bởi người có chức vụ nền hạn để giải quyết công việc của cơ quan, tổ chức, đơn vị hoặc địa phương vì vụ lợi
+*D.Đưa hối lộ, môi giới hối lộ được thực hiện bởi người có chức vụ quyền hạn để giải quyết công việc của cơ quan, tổ chức, đơn vị hoặc địa phương vì vụ lợi
 
