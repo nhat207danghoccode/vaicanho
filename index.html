@@ -3758,6 +3758,10 @@ function reloadQuiz(){
     localStorage.removeItem("answers");
     localStorage.removeItem("progress");
     correctCount = 0;
+    correctStreakCount = 0;
+    if(streakAnimationTimer){ clearTimeout(streakAnimationTimer); streakAnimationTimer = null; }
+    const _streakEl = document.getElementById("streakOverlay");
+    if(_streakEl) _streakEl.classList.remove("show");
     shuffleMode = false;
     customShuffle = false;
     answersRevealed = false;
