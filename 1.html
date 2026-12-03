@@ -2,2350 +2,745 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Phòng Học 3D — Đọc Sách & Lập Trình</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Nexus — Đang học cùng nhau</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { overflow: hidden; background: #080b13; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: #f1f5f9; }
-  canvas { display: block; }
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&family=JetBrains+Mono:wght@500&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#0a0a0c;--surface:#111114;--surface-2:#17171b;--surface-3:#1e1e24;
+    --border:#26262e;--border-soft:#1d1d24;
+    --text:#f4f4f6;--text-2:#a8a8b3;--text-3:#6b6b78;
+    --accent:#8b7cff;--accent-2:#6d5dfc;--green:#3ddc97;--red:#ff6b8a;--amber:#ffc94d;--blue:#4dabf7;
+  }
+  html,body{height:100%}
+  body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;overflow:hidden;display:flex;align-items:center;justify-content:center}
+  body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:radial-gradient(700px 450px at 15% 0%,rgba(139,124,255,.09),transparent 70%),radial-gradient(600px 450px at 95% 100%,rgba(61,220,151,.05),transparent 70%)}
+  button{font-family:inherit}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
-  /* ===== MODAL NHẬP TÊN ===== */
-  .name-modal {
-    position: fixed; inset: 0; z-index: 100;
-    background: rgba(8, 11, 19, 0.88); backdrop-filter: blur(16px);
-    display: flex; align-items: center; justify-content: center;
-    transition: opacity .35s, visibility .35s;
-  }
-  .name-modal.hide { opacity: 0; visibility: hidden; pointer-events: none; }
-  .modal-card {
-    background: #121826; border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 20px; padding: 36px 32px; width: 390px; max-width: 92vw;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
-  }
-  .modal-icon {
-    width: 56px; height: 56px; margin: 0 auto 18px;
-    background: linear-gradient(135deg, #10b981, #f59e0b); border-radius: 16px;
-    display: flex; align-items: center; justify-content: center; font-size: 28px;
-  }
-  .modal-title { font-size: 21px; font-weight: 700; text-align: center; margin-bottom: 6px; }
-  .modal-subtitle { color: #94a3b8; font-size: 13px; text-align: center; margin-bottom: 24px; }
-  .name-input {
-    width: 100%; padding: 13px 16px; background: #090d16;
-    border: 1.5px solid rgba(255, 255, 255, 0.14); border-radius: 12px;
-    color: #fff; font-size: 15px; outline: none; margin-bottom: 16px; transition: border-color .2s;
-  }
-  .name-input:focus { border-color: #10b981; }
-  .name-input.invalid { border-color: #ef4444; animation: shake .35s; }
-  @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
-  .name-btn {
-    width: 100%; padding: 13px; background: #10b981; border: none;
-    border-radius: 12px; color: #042f2e; font-size: 15px; font-weight: 700;
-    cursor: pointer; transition: background .2s, transform .15s;
-  }
-  .name-btn:hover { background: #34d399; transform: translateY(-1px); }
-  .modal-hint { text-align: center; margin-top: 14px; color: #64748b; font-size: 11.5px; }
+  .shell{position:relative;z-index:1;width:1260px;max-width:98vw;height:92vh;max-height:900px;background:var(--surface);border:1px solid var(--border);border-radius:18px;display:flex;overflow:hidden;box-shadow:0 1px 0 rgba(255,255,255,.03) inset,0 40px 100px -20px rgba(0,0,0,.7)}
 
-  /* ===== THANH TRẠNG THÁI & CÔNG CỤ TRÊN CÙNG ===== */
-  .top-bar {
-    position: fixed; top: 16px; left: 16px; right: 16px; z-index: 20;
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    pointer-events: none;
-  }
-  .hud {
-    pointer-events: auto;
-    display: flex; align-items: center; gap: 10px;
-    padding: 9px 16px; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 999px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-  }
-  .pulse { width: 10px; height: 10px; border-radius: 50%; background: #10b981; box-shadow: 0 0 10px #10b981; }
-  .hud-sub { font-size: 13px; font-weight: 600; white-space: nowrap; }
-  .hud-sub .star { color: #fbbf24; margin-left: 4px; }
+  /* ===== SIDEBAR ===== */
+  .side{width:320px;flex-shrink:0;border-right:1px solid var(--border-soft);display:flex;flex-direction:column;background:linear-gradient(180deg,var(--surface),var(--surface-2))}
+  .side-top{padding:20px 18px 14px}
+  .brand{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+  .brand-mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#8b7cff,#6d5dfc);display:grid;place-items:center;box-shadow:0 4px 14px -2px rgba(109,93,252,.5)}
+  .brand-mark svg{width:16px;height:16px}
+  .brand-name{font-size:15px;font-weight:600;letter-spacing:-.2px;flex:1}
+  .brand-name span{color:var(--text-3);font-weight:450}
+  .conn{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-3);padding:4px 9px;border:1px solid var(--border-soft);border-radius:20px;background:var(--surface-2)}
+  .conn i{width:6px;height:6px;border-radius:50%;background:var(--red)}
+  .conn.on i{background:var(--green);box-shadow:0 0 0 3px rgba(61,220,151,.15)}
+  .conn.on{color:var(--text-2)}
 
-  .top-actions {
-    pointer-events: auto;
-    display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end;
-  }
-  .tool-btn {
-    height: 38px; padding: 0 13px; border-radius: 999px;
-    background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.12); color: #f8fafc;
-    font-size: 12.5px; font-weight: 600; cursor: pointer;
-    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4); transition: all .2s;
-  }
-  .tool-btn:hover { background: rgba(30, 41, 59, 0.95); border-color: rgba(52, 211, 153, 0.55); transform: translateY(-1px); }
-  .tool-btn.icon-only { width: 38px; padding: 0; font-size: 16px; }
-  .tool-btn.gold { border-color: rgba(250, 204, 21, 0.35); color: #fde047; }
-  .tool-btn.gold:hover { background: rgba(250, 204, 21, 0.15); border-color: #facc15; }
-  .rename-label { max-width: 96px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .presence{display:grid;grid-template-columns:1.25fr 1fr;gap:1px;background:var(--border-soft);border:1px solid var(--border-soft);border-radius:12px;overflow:hidden}
+  .presence-cell{background:var(--surface-2);padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+  .presence-label{font-size:11px;font-weight:600;color:var(--text-3);display:flex;align-items:center;gap:6px}
+  .presence-dot{width:6px;height:6px;border-radius:50%}
+  .presence-value{font-size:24px;font-weight:650;letter-spacing:-.6px;font-variant-numeric:tabular-nums;line-height:1.1}
+  .presence-value.online{color:var(--green)}
+  .presence-value.offline{color:var(--text-2)}
+  .ghost-btn{height:34px;padding:0 12px;border-radius:9px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-2);font-size:12.5px;font-weight:500;cursor:pointer;transition:.15s;display:flex;align-items:center;gap:6px}
+  .ghost-btn:hover{background:var(--surface-3);color:var(--text);border-color:#33333d}
+  .ghost-btn svg{width:14px;height:14px}
+  .side-rename{width:100%;justify-content:center;margin-top:12px;min-height:38px}
 
-  @media (max-width: 640px) {
-    .top-bar { top: 10px; left: 10px; right: 10px; gap: 6px; }
-    .hud { padding: 7px 12px; }
-    .hud-sub { font-size: 12px; }
-    .tool-btn { height: 34px; padding: 0 10px; font-size: 11.5px; }
-    .tool-btn.icon-only { width: 34px; font-size: 14px; }
-    .rename-label { max-width: 60px; }
-  }
+  .search{margin:2px 14px 4px;position:relative}
+  .search input{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:9px 12px 9px 34px;color:var(--text);font-family:inherit;font-size:12.5px;outline:none;transition:.15s}
+  .search input:focus{border-color:var(--accent-2);box-shadow:0 0 0 3px rgba(109,93,252,.12)}
+  .search input::placeholder{color:var(--text-3)}
+  .search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--text-3)}
 
-  /* ===== DANH SÁCH THÀNH VIÊN ===== */
-  .student-panel {
-    position: fixed; top: 66px; right: 16px; width: 245px; max-height: calc(100vh - 140px);
-    background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(14px);
-    border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px;
-    z-index: 18; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
-    display: flex; flex-direction: column; overflow: hidden;
-    transition: transform .3s ease, opacity .25s ease; font-size: 12px;
-  }
-  .student-panel.closed { transform: translateX(calc(100% + 24px)); opacity: 0; pointer-events: none; }
-  .panel-header {
-    padding: 11px 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    font-weight: 700; display: flex; justify-content: space-between; align-items: center;
-  }
-  .panel-header .total { font-size: 11px; color: #94a3b8; font-weight: 500; display: block; }
-  .panel-close {
-    width: 24px; height: 24px; border-radius: 50%; border: none;
-    background: rgba(255, 255, 255, 0.08); color: #fff; cursor: pointer; font-size: 12px;
-  }
-  .panel-close:hover { background: rgba(239, 68, 68, 0.35); }
-  .panel-body { overflow-y: auto; padding: 6px 8px 10px; flex: 1; scrollbar-width: thin; }
-  .panel-section-title {
-    font-size: 10px; text-transform: uppercase; letter-spacing: .5px;
-    padding: 6px; font-weight: 700; display: flex; justify-content: space-between;
-  }
-  .section-online .panel-section-title { color: #34d399; }
-  .section-offline .panel-section-title { color: #f87171; }
-  .student-item {
-    display: flex; align-items: center; gap: 8px; padding: 6px 8px; margin: 2px 0;
-    border-radius: 8px; cursor: pointer; transition: background .15s;
-  }
-  .student-item:hover { background: rgba(255, 255, 255, 0.08); }
-  .student-item.active { background: rgba(16, 185, 129, 0.18); outline: 1px solid rgba(16, 185, 129, 0.45); }
-  .student-item.you { background: rgba(251, 191, 36, 0.12); outline: 1px solid rgba(251, 191, 36, 0.4); }
-  .student-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
-  .student-item.online .student-dot { background: #10b981; }
-  .student-item.offline .student-dot { background: #ef4444; }
-  .student-item.you .student-dot { background: #fbbf24; }
-  .student-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .student-name.you-label { color: #fbbf24; font-weight: 700; }
-  .mode-tag { font-size: 11px; opacity: 0.85; }
-  .admin-badge {
-    background: #ef4444; color: #fff; font-size: 9px; font-weight: 800;
-    padding: 1px 6px; border-radius: 999px; margin-left: 4px;
-  }
+  .side-scroll{flex:1;overflow-y:auto;padding:8px 10px 12px}
+  .side-scroll::-webkit-scrollbar{width:0}
+  .list-label{font-size:11px;font-weight:600;color:var(--text-3);padding:12px 10px 6px;display:flex;justify-content:space-between}
+  .room,.person{display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:10px;cursor:pointer;transition:.15s;border:1px solid transparent;user-select:none;touch-action:manipulation}
+  .room:hover,.person:hover{background:var(--surface-3)}
+  .room.active,.person.active{background:var(--surface-3);border-color:var(--border)}
+  .room-avatar{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;flex-shrink:0}
+  .room-avatar svg{width:17px;height:17px}
+  .room-avatar.stats{background:linear-gradient(135deg,#8b7cff,#6d5dfc)}
+  .room-avatar.global{background:linear-gradient(135deg,#3ddc97,#2bb77d)}
+  .room-body,.person-body{flex:1;min-width:0}
+  .room-name{font-size:13.5px;font-weight:550;letter-spacing:-.1px}
+  .room-sub{font-size:11.5px;color:var(--text-3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .avatar{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:600;color:#fff;flex-shrink:0;position:relative}
+  .avatar .dot{position:absolute;bottom:-1px;right:-1px;width:10px;height:10px;border-radius:50%;border:2px solid var(--surface-2);transition:background .3s}
+  .person.active .avatar .dot,.person:hover .avatar .dot{border-color:var(--surface-3)}
+  .person-name{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:6px}
+  .you{font-size:9.5px;font-weight:600;color:var(--accent);background:rgba(139,124,255,.12);padding:1px 5px;border-radius:4px}
+  .person-sub{font-size:11px;color:var(--text-3);margin-top:1px;font-variant-numeric:tabular-nums}
+  .person-sub.online{color:var(--green)}
+  .person-time{font-size:10.5px;color:var(--text-3);font-variant-numeric:tabular-nums;flex-shrink:0}
+  .badge{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#ff3b5c;color:#fff;font-size:11.5px;font-weight:700;display:grid;place-items:center;flex-shrink:0;font-variant-numeric:tabular-nums;box-shadow:0 0 0 3px rgba(255,59,92,.18);animation:pop .22s cubic-bezier(.2,.8,.2,1)}
+  .room-sub.notice{color:var(--accent);font-weight:550}
+  .none{padding:18px 12px;font-size:12px;color:var(--text-3);text-align:center}
 
-  /* ===== FOCUS BANNER & HINT ===== */
-  .focus-banner {
-    position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(20px);
-    padding: 12px 22px; background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(14px);
-    border: 1px solid rgba(52, 211, 153, 0.45); border-radius: 999px; z-index: 15;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6); display: flex; align-items: center; gap: 14px;
-    opacity: 0; pointer-events: none; transition: all .3s ease;
-  }
-  .focus-banner.visible { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
-  .focus-banner.you { border-color: rgba(251, 191, 36, 0.75); }
-  .focus-name { font-size: 14.5px; font-weight: 700; }
-  .focus-name.you-label { color: #fbbf24; }
-  .focus-status { font-size: 11px; color: #94a3b8; margin-top: 2px; }
-  .focus-close {
-    width: 28px; height: 28px; border-radius: 50%; border: none;
-    background: rgba(255, 255, 255, 0.1); color: #fff; cursor: pointer; font-size: 14px;
-  }
-  .focus-close:hover { background: rgba(239, 68, 68, 0.35); }
-  .hint {
-    position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%);
-    color: rgba(255, 255, 255, 0.38); font-size: 11px; z-index: 10; pointer-events: none;
-    white-space: nowrap;
-  }
+  /* ===== MAIN ===== */
+  .main{flex:1;display:flex;flex-direction:column;min-width:0;background:var(--surface)}
+  .topbar{height:62px;padding:0 22px;border-bottom:1px solid var(--border-soft);display:flex;align-items:center;gap:12px;flex-shrink:0}
+  .mobile-back{display:none}
+  .topbar-avatar{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;flex-shrink:0;color:#fff;font-size:13px;font-weight:600}
+  .topbar-avatar svg{width:18px;height:18px}
+  .topbar-title{font-size:14.5px;font-weight:600;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .topbar-sub{font-size:12px;color:var(--text-3);margin-top:1px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+  .sep{width:3px;height:3px;border-radius:50%;background:var(--text-3)}
+  .st-online{color:var(--green);display:flex;align-items:center;gap:5px}
+  .st-online::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(61,220,151,.15)}
 
-  /* ===== ADMIN PANEL & FAB ===== */
-  #adminFab {
-    position: fixed; right: 18px; bottom: 22px; z-index: 60; width: 48px; height: 48px;
-    border-radius: 50%; border: 1px solid rgba(251, 191, 36, 0.5);
-    background: linear-gradient(135deg, #f59e0b, #dc2626); color: #fff;
-    font-size: 20px; cursor: pointer; display: none; align-items: center; justify-content: center;
-    box-shadow: 0 8px 24px rgba(239, 68, 68, 0.5);
-  }
-  #adminFab.on { display: flex; }
-  #adminPanel {
-    position: fixed; inset: 0; z-index: 70; background: rgba(6, 9, 18, 0.8);
-    backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 16px;
-  }
-  #adminPanel.on { display: flex; }
-  .admin-card {
-    position: relative; width: min(650px, 100%); max-height: 86vh; overflow: auto;
-    background: #121826; border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 20px; padding: 22px; box-shadow: 0 28px 70px rgba(0, 0, 0, 0.8);
-  }
-  .admin-card h3 { font-size: 18px; color: #fbbf24; margin-bottom: 4px; }
-  .admin-card .sub { font-size: 12px; color: #94a3b8; margin-bottom: 14px; }
-  .admin-toolbar {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-    padding: 10px 12px; margin-bottom: 14px; border-radius: 12px;
-    background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.25);
-  }
-  .admin-toolbar span { font-size: 12px; color: #fca5a5; flex: 1; min-width: 200px; }
-  .admin-toolbar-btns { display: flex; gap: 8px; flex-wrap: wrap; }
-  .btn-reset-all {
-    background: #dc2626; color: #fff; border: none; border-radius: 9px;
-    padding: 8px 12px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
-    transition: background .2s;
-  }
-  .btn-reset-all:hover { background: #ef4444; }
-  .btn-unban-all {
-    background: #059669; color: #fff; border: none; border-radius: 9px;
-    padding: 8px 12px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
-    transition: background .2s;
-  }
-  .btn-unban-all:hover { background: #10b981; }
-  .admin-tabs { display: flex; gap: 8px; margin-bottom: 14px; }
-  .admin-tabs button {
-    flex: 1; padding: 9px; border: 1px solid rgba(255, 255, 255, 0.12);
-    background: #1e293b; color: #cbd5e1; border-radius: 10px; font-weight: 700; font-size: 12px; cursor: pointer;
-  }
-  .admin-tabs button.on { background: #f59e0b; color: #0f172a; border-color: transparent; }
-  .admin-list { display: flex; flex-direction: column; gap: 8px; }
-  .admin-row {
-    display: flex; align-items: center; gap: 10px; padding: 10px 12px;
-    border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; background: #0b1120;
-  }
-  .admin-row .an { font-size: 13px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .admin-row .as { font-size: 11px; color: #94a3b8; margin-top: 2px; }
-  .admin-row button { border: 0; border-radius: 8px; padding: 7px 11px; font-weight: 700; font-size: 11.5px; cursor: pointer; color: #fff; white-space: nowrap; }
-  .admin-row button.unban { background: #10b981; }
-  .admin-row button.unban:hover { background: #059669; }
-  .admin-row button.ban { background: #ef4444; }
-  .admin-row button.ban:hover { background: #dc2626; }
-  .admin-row button.hide { background: #475569; }
-  .admin-row button.show { background: #0284c7; }
-  .admin-empty { color: #94a3b8; text-align: center; padding: 20px; font-size: 12.5px; }
-  .admin-close, .wardrobe-close, .leaderboard-close {
-    position: absolute; top: 14px; right: 16px; width: 32px; height: 32px; border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.15); background: #1e293b; color: #fff; font-size: 17px; cursor: pointer;
-  }
-  .admin-uid { font-size: 10px; color: #64748b; font-family: monospace; margin-top: 2px; }
+  .view{flex:1;min-height:0;display:none;flex-direction:column}
+  .view.show{display:flex}
 
-  /* ===== TỦ ĐỒ & BẢNG XẾP HẠNG ===== */
-  #wardrobePanel, #leaderboardPanel {
-    position: fixed; inset: 0; z-index: 80; background: rgba(6, 9, 18, 0.8);
-    backdrop-filter: blur(12px); display: none; align-items: center; justify-content: center; padding: 16px;
-  }
-  #wardrobePanel.on, #leaderboardPanel.on { display: flex; }
-  .wardrobe-card {
-    position: relative; width: min(520px, 100%); background: #121826;
-    border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 20px; padding: 24px; text-align: center;
-  }
-  .wardrobe-card h3 { margin-bottom: 16px; font-size: 18px; }
-  .skin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; }
-  .skin-item {
-    padding: 13px 8px; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 12px;
-    background: #1e293b; color: #e2e8f0; cursor: pointer; font-weight: 700; font-size: 12.5px;
-  }
-  .skin-item:hover { border-color: #10b981; }
-  .skin-item.on { background: #10b981; color: #042f2e; border-color: transparent; }
+  /* ===== DASHBOARD ===== */
+  .dash{flex:1;overflow-y:auto;padding:22px 24px 28px;display:flex;flex-direction:column;gap:16px}
+  .dash::-webkit-scrollbar{width:8px}
+  .dash::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px;border:2px solid var(--surface)}
+  .hero{position:relative;overflow:hidden;border:1px solid var(--border);border-radius:16px;background:linear-gradient(160deg,var(--surface-2),var(--surface) 70%);padding:22px 24px 0;display:grid;grid-template-columns:auto 1fr;gap:8px 32px;align-items:start}
+  .hero::after{content:'';position:absolute;right:-80px;top:-100px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(61,220,151,.10),transparent 65%);pointer-events:none}
+  .hero-main{padding-bottom:20px}
+  .hero-label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-2);font-weight:500}
+  .live-dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 1.6s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(61,220,151,.5)}70%{box-shadow:0 0 0 9px rgba(61,220,151,0)}100%{box-shadow:0 0 0 0 rgba(61,220,151,0)}}
+  .hero-num{font-size:84px;font-weight:700;letter-spacing:-4px;line-height:1;margin:10px 0 6px;font-variant-numeric:tabular-nums;color:var(--text)}
+  .hero-note{font-size:13px;color:var(--text-3)}
+  .stack{display:flex;margin-top:16px;min-height:30px}
+  .stack .avatar{width:30px;height:30px;font-size:10.5px;border:2px solid var(--surface-2);margin-left:-8px}
+  .stack .avatar:first-child{margin-left:0}
+  .stack .more{background:var(--surface-3);color:var(--text-2)}
+  .spark-wrap{align-self:stretch;display:flex;flex-direction:column;min-width:0;padding-bottom:0}
+  .spark-head{display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-3);padding-bottom:6px}
+  .spark{flex:1;min-height:120px;width:100%;display:block}
 
-  .leaderboard-card {
-    position: relative; width: min(860px, 100%); max-height: 88vh; overflow: auto;
-    background: #121826; border: 1px solid rgba(250, 204, 21, 0.25);
-    border-radius: 20px; padding: 24px;
-  }
-  .leaderboard-title { font-size: 20px; font-weight: 800; color: #fde047; }
-  .leaderboard-sub { font-size: 12px; color: #94a3b8; margin: 4px 0 16px; }
-  .leaderboard-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
-  .leaderboard-stat { padding: 12px; border-radius: 12px; background: #1e293b; border: 1px solid rgba(255, 255, 255, 0.08); }
-  .leaderboard-stat-label { font-size: 10.5px; color: #94a3b8; }
-  .leaderboard-stat-value { font-size: 18px; font-weight: 800; margin-top: 2px; }
-  .leaderboard-podium { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; align-items: end; margin-bottom: 18px; }
-  .leaderboard-podium-item {
-    text-align: center; padding: 14px 8px; border-radius: 14px;
-    background: #1e293b; border: 1px solid rgba(255, 255, 255, 0.08);
-  }
-  .leaderboard-podium-item.first { border-color: rgba(250, 204, 21, 0.5); background: rgba(250, 204, 21, 0.08); }
-  .leaderboard-medal { font-size: 26px; margin-bottom: 4px; }
-  .leaderboard-podium-name { font-size: 12.5px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .leaderboard-podium-rate { font-size: 18px; font-weight: 800; color: #fde047; margin-top: 4px; }
-  .leaderboard-podium-meta { font-size: 10.5px; color: #94a3b8; margin-top: 2px; }
-  .leaderboard-table-wrap { overflow-x: auto; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; }
-  .leaderboard-table { width: 100%; border-collapse: collapse; min-width: 600px; font-size: 12.5px; }
-  .leaderboard-table th { padding: 10px 12px; text-align: left; color: #94a3b8; font-size: 10.5px; background: #1e293b; }
-  .leaderboard-table td { padding: 11px 12px; border-top: 1px solid rgba(255, 255, 255, 0.06); }
-  .leaderboard-table tr.me { background: rgba(250, 204, 21, 0.08); }
-  .leaderboard-rank { font-weight: 800; color: #fde047; }
-  .leaderboard-rate { font-weight: 800; color: #34d399; }
-  .leaderboard-empty { text-align: center; color: #94a3b8; padding: 24px; }
-  .leaderboard-foot { font-size: 11px; color: #64748b; margin-top: 12px; }
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .card{background:var(--surface-2);border:1px solid var(--border-soft);border-radius:14px;padding:15px 16px;min-width:0}
+  .card-label{font-size:12px;color:var(--text-3);font-weight:500;display:flex;align-items:center;gap:7px}
+  .card-label svg{width:14px;height:14px}
+  .card-value{font-size:26px;font-weight:650;letter-spacing:-.8px;margin-top:8px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .card-value small{font-size:13px;font-weight:500;color:var(--text-3);letter-spacing:0;margin-left:3px}
+  .card-hint{font-size:11.5px;color:var(--text-3);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .c-green .card-label svg,.c-green .card-value{color:var(--green)}
+  .c-amber .card-label svg{color:var(--amber)}
+  .c-blue .card-label svg{color:var(--blue)}
+  .c-accent .card-label svg{color:var(--accent)}
+  .c-red .card-label svg{color:var(--red)}
 
-  /* ===== BAN OVERLAY ===== */
-  .banned-overlay {
-    position: fixed; inset: 0; z-index: 99999; background: #090d16;
-    display: flex; align-items: center; justify-content: center; padding: 20px;
+  .board{background:var(--surface-2);border:1px solid var(--border-soft);border-radius:14px;padding:16px 18px}
+  .board-title{font-size:13.5px;font-weight:600;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  .board-title span{font-size:11.5px;color:var(--text-3);font-weight:450}
+  .rank{display:grid;grid-template-columns:22px 32px 1fr auto;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--border-soft)}
+  .rank:first-of-type{border-top:0}
+  .rank-n{font-size:12px;color:var(--text-3);font-weight:600;font-variant-numeric:tabular-nums;text-align:center}
+  .rank-name{font-size:13px;font-weight:500;display:flex;align-items:center;gap:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rank-name i{width:6px;height:6px;border-radius:50%;background:var(--green);flex-shrink:0}
+  .rank-bar{height:4px;border-radius:4px;background:var(--surface-3);margin-top:6px;overflow:hidden}
+  .rank-bar b{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--accent-2),var(--accent));transition:width .6s}
+  .rank-time{font-size:12px;color:var(--text-2);font-variant-numeric:tabular-nums}
+
+  /* ===== CHAT ===== */
+  .feed{flex:1;overflow-y:auto;padding:22px 26px;display:flex;flex-direction:column;gap:2px}
+  .feed::-webkit-scrollbar{width:8px}
+  .feed::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px;border:2px solid var(--surface)}
+  .day-sep{text-align:center;font-size:11.5px;color:var(--text-3);padding:16px 0 10px}
+  .bubble-row{display:flex;gap:10px;padding:5px 0;animation:rowIn .25s cubic-bezier(.2,.8,.2,1);max-width:78%}
+  @keyframes rowIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .bubble-row.me{align-self:flex-end;flex-direction:row-reverse}
+  .bubble-avatar{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:10.5px;font-weight:600;color:#fff;flex-shrink:0;margin-top:2px}
+  .bubble-stack{display:flex;flex-direction:column;gap:4px;min-width:0}
+  .bubble-row.me .bubble-stack{align-items:flex-end}
+  .bubble-name{font-size:11.5px;font-weight:600;color:var(--text-2);padding-left:2px}
+  .bubble{padding:9px 13px;border-radius:14px;font-size:13.5px;line-height:1.5;letter-spacing:-.1px;word-wrap:break-word;overflow-wrap:anywhere;white-space:pre-wrap;border:1px solid var(--border-soft);background:var(--surface-2);width:fit-content;max-width:100%}
+  .bubble-row.me .bubble{background:linear-gradient(135deg,#6d5dfc,#8b7cff);border-color:transparent;color:#fff;box-shadow:0 4px 16px -4px rgba(109,93,252,.4)}
+  .bubble-time{font-size:10.5px;color:var(--text-3);padding:0 3px;font-variant-numeric:tabular-nums}
+  .composer-wrap{padding:12px 22px 18px;flex-shrink:0}
+  .composer{display:flex;align-items:flex-end;gap:8px;background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:6px 6px 6px 16px;transition:.2s}
+  .composer:focus-within{border-color:var(--accent-2);box-shadow:0 0 0 3px rgba(109,93,252,.1)}
+  .composer textarea{flex:1;background:none;border:none;outline:none;resize:none;color:var(--text);font-family:inherit;font-size:13.5px;line-height:1.5;padding:9px 0;max-height:120px;min-height:22px}
+  .composer textarea::placeholder{color:var(--text-3)}
+  .send{width:34px;height:34px;border-radius:9px;border:none;background:linear-gradient(135deg,#6d5dfc,#8b7cff);color:#fff;cursor:pointer;display:grid;place-items:center;flex-shrink:0;transition:.15s;box-shadow:0 3px 10px -2px rgba(109,93,252,.5)}
+  .send:hover{transform:translateY(-1px)}
+  .send:active{transform:scale(.94)}
+  .send:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none;background:var(--surface-3)}
+  .send svg{width:16px;height:16px}
+
+  /* ===== DIALOG / BAN ===== */
+  .overlay{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:20px}
+  .overlay.show{display:flex;animation:fade .18s}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .dialog{width:400px;max-width:100%;background:var(--surface-2);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:0 30px 80px -10px rgba(0,0,0,.8);animation:pop .22s cubic-bezier(.2,.8,.2,1)}
+  @keyframes pop{from{transform:scale(.95);opacity:0}to{transform:none;opacity:1}}
+  .dialog-title{font-size:15px;font-weight:600;letter-spacing:-.2px}
+  .dialog-desc{font-size:12px;color:var(--text-3);margin:3px 0 16px}
+  .input-label{font-size:12px;font-weight:500;color:var(--text-2);margin-bottom:7px;display:block}
+  .text-input{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 13px;color:var(--text);font-family:inherit;font-size:13.5px;outline:none;transition:.15s}
+  .text-input:focus{border-color:var(--accent-2);box-shadow:0 0 0 3px rgba(109,93,252,.12)}
+  .dialog-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:20px}
+  .btn{height:36px;padding:0 16px;border-radius:9px;border:none;font-size:13px;font-weight:550;cursor:pointer;transition:.15s}
+  .btn-secondary{background:var(--surface-3);color:var(--text-2);border:1px solid var(--border)}
+  .btn-secondary:hover{color:var(--text)}
+  .btn-primary{background:linear-gradient(135deg,#6d5dfc,#8b7cff);color:#fff;box-shadow:0 3px 12px -3px rgba(109,93,252,.5)}
+  .btn-primary:hover{transform:translateY(-1px)}
+  .ban{position:fixed;inset:0;z-index:200;background:rgba(10,10,12,.96);display:none;align-items:center;justify-content:center;padding:24px;text-align:center}
+  .ban.show{display:flex}
+  .ban-card{max-width:380px}
+  .ban-card h1{font-size:20px;margin:10px 0 8px}
+  .ban-card p{font-size:13.5px;color:var(--text-2);line-height:1.6}
+  .ban-reason{margin-top:14px;padding:10px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2);font-size:13px;color:var(--text-2);display:none}
+
+  @media(max-width:980px){
+    .hero{grid-template-columns:1fr}
+    .hero-main{padding-bottom:4px}
+    .spark{min-height:100px}
   }
-  .banned-card {
-    max-width: 420px; width: 100%; background: #121826;
-    border: 1px solid rgba(239, 68, 68, 0.35); border-radius: 20px; padding: 36px 28px; text-align: center;
+  @media(max-width:760px){
+    body{display:block}
+    .shell{width:100%;max-width:none;height:100vh;height:100dvh;max-height:none;border-radius:0;border:0;box-shadow:none}
+    .side{width:100%;border-right:0;flex:1}
+    .main{display:none;width:100%}
+    .shell.mobile-chat .side{display:none}
+    .shell.mobile-chat .main{display:flex}
+    .topbar{height:58px;padding:0 12px}
+    .mobile-back{display:grid;place-items:center;width:34px;height:34px;flex-shrink:0;border:1px solid var(--border);border-radius:9px;background:var(--surface-2);color:var(--text-2);cursor:pointer}
+    .mobile-back svg{width:17px;height:17px}
+    .dash{padding:14px 12px 22px}
+    .hero{padding:18px 16px 0}
+    .hero-num{font-size:68px}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .feed{padding:16px 12px}
+    .bubble-row{max-width:92%}
+    .composer-wrap{padding:8px 10px max(10px,env(safe-area-inset-bottom))}
+    .composer textarea{font-size:16px}
+    .send{width:38px;height:38px}
   }
-  .banned-icon-core {
-    width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 16px;
-    background: #dc2626; display: flex; align-items: center; justify-content: center; font-size: 30px;
-  }
-  .banned-card h1 { font-size: 22px; margin-bottom: 8px; }
-  .banned-card p { font-size: 13.5px; color: #94a3b8; }
-  .banned-reason {
-    background: #090d16; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px;
-    padding: 12px; margin-top: 16px; font-size: 13px; text-align: left;
-  }
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
-<div class="name-modal" id="nameModal">
-  <div class="modal-card">
-    <div class="modal-icon">📚💻</div>
-    <div class="modal-title" id="modalTitle">Chào mừng đến lớp!</div>
-    <div class="modal-subtitle" id="modalSubtitle">Nhập tên của bạn để chọn bàn đọc sách hoặc lập trình</div>
-    <input type="text" class="name-input" id="nameInput" placeholder="Tên của bạn..." maxlength="20" autocomplete="off">
-    <button class="name-btn" id="nameBtn">Vào phòng học →</button>
-    <div class="modal-hint">Tên sẽ hiển thị phía trên nhân vật của bạn</div>
-  </div>
-</div>
-
-<!-- THANH TRÊN CÙNG THỐNG NHẤT -->
-<div class="top-bar" id="topBar">
-  <div class="hud">
-    <div class="pulse" id="pulse"></div>
-    <div class="hud-sub" id="hudSub">Đang kết nối...</div>
-  </div>
-  <div class="top-actions">
-    <button class="tool-btn" id="switchDeskBtn" title="Đổi bàn của bạn giữa Đọc sách & Bấm máy">🔄 <span id="switchDeskLabel">Đổi bàn</span></button>
-    <button class="tool-btn gold" id="leaderboardBtn" title="Bảng xếp hạng học tập">🏆 <span>Xếp hạng</span></button>
-    <button class="tool-btn" id="renameBtn" title="Đổi tên nhân vật">✏️ <span class="rename-label" id="renameNameLabel">Đặt tên</span></button>
-    <button class="tool-btn icon-only" id="wardrobeBtn" title="Tủ đồ chọn trang phục">👕</button>
-    <button class="tool-btn icon-only" id="panelOpen" title="Mở danh sách lớp">☰</button>
-  </div>
-</div>
-
-<div class="student-panel closed" id="studentPanel">
-  <div class="panel-header">
-    <div><span>👥 Danh sách lớp</span><span class="total" id="panelTotal">0 người</span></div>
-    <button class="panel-close" id="panelClose" title="Đóng">✕</button>
-  </div>
-  <div class="panel-body">
-    <div class="panel-section section-online">
-      <div class="panel-section-title"><span>🌞 Đang học</span><span id="countOnline">0</span></div>
-      <div id="listOnline"></div>
-    </div>
-    <div class="panel-section section-offline">
-      <div class="panel-section-title"><span>🌙 Đang ngủ</span><span id="countOffline">0</span></div>
-      <div id="listOffline"></div>
-    </div>
-  </div>
-</div>
-
-<div id="leaderboardPanel" aria-hidden="true">
-  <div class="leaderboard-card">
-    <button class="leaderboard-close" id="leaderboardClose" aria-label="Đóng">×</button>
-    <div class="leaderboard-title">🏆 BẢNG XẾP HẠNG HỌC TẬP</div>
-    <div class="leaderboard-sub">Đồng bộ kết quả trực tiếp từ hệ thống Trắc Nghiệm</div>
-    <div class="leaderboard-summary" id="leaderboardSummary"></div>
-    <div class="leaderboard-podium" id="leaderboardPodium"></div>
-    <div class="leaderboard-table-wrap">
-      <table class="leaderboard-table">
-        <thead><tr><th>Hạng</th><th>Thành viên</th><th>KDA (Đ/S/B)</th><th>Lượt làm</th><th>Câu trả lời</th><th>Tỷ lệ đúng</th></tr></thead>
-        <tbody id="leaderboardRows"></tbody>
-      </table>
-    </div>
-    <div class="leaderboard-foot">KDA = Đúng / Sai / Bỏ trống. Thành viên chưa làm bài hiển thị số liệu 0.</div>
-  </div>
-</div>
-
-<div class="focus-banner" id="focusBanner">
-  <div><div class="focus-name" id="focusName">—</div><div class="focus-status" id="focusStatus">—</div></div>
-  <button class="focus-close" id="focusClose" title="Thoát góc nhìn (ESC)">✕</button>
-</div>
-
-<div class="hint">Click nhân vật để xem cận cảnh · Kéo chuột xoay · Lăn chuột zoom · Phím R đặt lại góc nhìn</div>
-
-<button id="adminFab" title="Bảng quản trị">👑</button>
-<div id="adminPanel">
-  <div class="admin-card">
-    <button class="admin-close" onclick="document.getElementById('adminPanel').classList.remove('on')">×</button>
-    <h3>👑 Quản trị phòng học</h3>
-    <div class="sub">Quản lý thành viên, mở chặn (Unban) hoặc Reset toàn bộ dữ liệu về 0</div>
-
-    <div class="admin-toolbar">
-      <span>⚠️ Thao tác nhanh cho quản trị viên:</span>
-      <div class="admin-toolbar-btns">
-        <button class="btn-unban-all" onclick="adminUnbanAll()">🔓 Mở chặn tất cả</button>
-        <button class="btn-reset-all" id="adminResetAllBtn" onclick="adminResetAllMembers()">🔄 Reset thành viên</button>
+<div class="shell" id="shell">
+  <aside class="side">
+    <div class="side-top">
+      <div class="brand">
+        <div class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L3 7l9 5 9-5-9-5z"/><path d="M3 17l9 5 9-5"/><path d="M3 12l9 5 9-5"/></svg></div>
+        <div class="brand-name">Nexus <span>/ live</span></div>
+        <div class="conn" id="conn"><i></i><span id="connText">Đang kết nối</span></div>
       </div>
+      <div class="presence">
+        <div class="presence-cell">
+          <div class="presence-label"><span class="presence-dot" style="background:var(--green);box-shadow:0 0 0 3px rgba(61,220,151,.15)"></span>Đang học</div>
+          <div class="presence-value online" id="onlineCount">0</div>
+        </div>
+        <div class="presence-cell">
+          <div class="presence-label"><span class="presence-dot" style="background:var(--text-3)"></span>Offline</div>
+          <div class="presence-value offline" id="offlineCount">0</div>
+        </div>
+      </div>
+      <button class="ghost-btn side-rename" id="renameBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>
+        Đổi tên hiển thị
+      </button>
     </div>
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="search" placeholder="Tìm thành viên" autocomplete="off">
+    </div>
+    <div class="side-scroll" id="sideScroll"></div>
+  </aside>
 
-    <div class="admin-tabs">
-      <button id="tabMembers" class="on" onclick="adminSwitchTab('members')">👥 Thành viên</button>
-      <button id="tabBanned" onclick="adminSwitchTab('banned')">🚫 Bị chặn (<span id="bannedCountBadge">0</span>)</button>
+  <main class="main">
+    <header class="topbar">
+      <button class="mobile-back" id="mobileBack" type="button" aria-label="Quay lại danh sách"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div class="topbar-avatar" id="tbAvatar"></div>
+      <div style="min-width:0">
+        <div class="topbar-title" id="tbTitle">—</div>
+        <div class="topbar-sub" id="tbSub"></div>
+      </div>
+    </header>
+
+    <!-- THỐNG KÊ -->
+    <section class="view show" id="viewStats">
+      <div class="dash">
+        <div class="hero">
+          <div class="hero-main">
+            <div class="hero-label"><span class="live-dot"></span>Người đang học ngay lúc này</div>
+            <div class="hero-num" id="heroNum">0</div>
+            <div class="hero-note" id="heroNote">Cập nhật từng giây qua Firebase</div>
+            <div class="stack" id="heroStack"></div>
+          </div>
+          <div class="spark-wrap">
+            <div class="spark-head"><span>90 giây gần nhất</span><span id="sparkMax"></span></div>
+            <svg class="spark" id="spark" viewBox="0 0 600 140" preserveAspectRatio="none">
+              <defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3ddc97" stop-opacity=".35"/><stop offset="1" stop-color="#3ddc97" stop-opacity="0"/></linearGradient></defs>
+              <path id="sparkArea" fill="url(#sg)" d=""/>
+              <path id="sparkLine" fill="none" stroke="#3ddc97" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" d=""/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card c-blue"><div class="card-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/></svg>Đang tập trung</div><div class="card-value" id="stFocus">0</div><div class="card-hint">Đang mở tab Nexus</div></div>
+          <div class="card c-red"><div class="card-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Đang offline</div><div class="card-value" id="stOff">0</div><div class="card-hint" id="stOffHint">—</div></div>
+          <div class="card c-accent"><div class="card-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Tổng thành viên</div><div class="card-value" id="stTotal">0</div><div class="card-hint" id="stRate">—</div></div>
+          <div class="card c-amber"><div class="card-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>Đỉnh cao nhất</div><div class="card-value" id="stPeak">0</div><div class="card-hint" id="stPeakHint">—</div></div>
+          <div class="card c-green"><div class="card-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Tin nhắn nhóm</div><div class="card-value" id="stMsg">0</div><div class="card-hint" id="stVisits">—</div></div>
+          <div class="card c-accent"><div class="card-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="9"/></svg>Bạn đã học</div><div class="card-value" id="stMine">0m</div><div class="card-hint" id="stSession">—</div></div>
+        </div>
+
+        <div class="board">
+          <div class="board-title">Học nhiều nhất<span>Tính theo thời gian mở Nexus</span></div>
+          <div id="board"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAT -->
+    <section class="view" id="viewChat">
+      <div class="feed" id="feed"></div>
+      <div class="composer-wrap">
+        <div class="composer">
+          <textarea id="msgInput" rows="1" maxlength="500" placeholder="Nhắn tin"></textarea>
+          <button class="send" id="sendBtn" type="button" aria-label="Gửi" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg></button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="dialog">
+    <div class="dialog-title">Đổi tên hiển thị</div>
+    <div class="dialog-desc">Mọi người sẽ thấy tên này ngay lập tức.</div>
+    <label class="input-label" for="nameInput">Tên của bạn</label>
+    <input type="text" class="text-input" id="nameInput" maxlength="30" placeholder="Nhập tên">
+    <div class="dialog-actions">
+      <button class="btn btn-secondary" id="cancelRename" type="button">Hủy</button>
+      <button class="btn btn-primary" id="confirmRename" type="button">Lưu tên</button>
     </div>
-    <div id="adminMembers" class="admin-list"></div>
-    <div id="adminBanned" class="admin-list" style="display:none"></div>
   </div>
 </div>
 
-<div id="wardrobePanel">
-  <div class="wardrobe-card">
-    <button class="wardrobe-close" onclick="document.getElementById('wardrobePanel').classList.remove('on')">×</button>
-    <h3>👕 Tủ đồ — Chọn trang phục</h3>
-    <div class="skin-grid" id="skinGrid"></div>
-  </div>
-</div>
-
-<div id="banOverlay" class="banned-overlay" style="display:none">
-  <div class="banned-card">
-    <div class="banned-icon-core">🚫</div>
+<div class="ban" id="ban">
+  <div class="ban-card">
+    <div style="font-size:42px">🚫</div>
     <h1>Truy cập bị chặn</h1>
-    <p>Thiết bị hoặc tài khoản của bạn đã bị quản trị viên chặn khỏi phòng học.</p>
-    <div class="banned-reason" id="banOverlayReasonBox" style="display:none"><b>Lý do:</b> <span id="banOverlayReasonText"></span></div>
+    <p>Thiết bị hoặc tài khoản của bạn đã bị quản trị viên chặn khỏi Nexus.</p>
+    <div class="ban-reason" id="banReason"></div>
   </div>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
-
 <script>
 (function(){
-  const cfg = {
-    apiKey: "AIzaSyDmCYQi3ue4kPYUhd3AXRF98NwEO7NtYww",
-    authDomain: "anime-f57e6.firebaseapp.com",
-    databaseURL: "https://anime-f57e6-default-rtdb.asia-southeast1.firebasedatabase.app",
-    projectId: "anime-f57e6",
-    storageBucket: "anime-f57e6.firebasestorage.app",
-    messagingSenderId: "546284227871",
-    appId: "1:546284227871:web:68e939a098af2211ad342a"
-  };
-  let db = null;
-  let uid = localStorage.getItem('classroom_uid') || localStorage.getItem('chat_device_id') || ('u_' + Math.random().toString(36).slice(2) + Date.now().toString(36));
-  localStorage.setItem('classroom_uid', uid);
-  localStorage.setItem('chat_device_id', uid);
+'use strict';
 
-  try {
-    let app;
-    try { app = firebase.app('classroomPresence'); } catch(e) { app = firebase.initializeApp(cfg, 'classroomPresence'); }
-    db = app.database();
-  } catch(e) {}
-
-  const ROOM = 'rooms/nhom1';
-  const presenceRef = db ? db.ref(ROOM + '/presence/' + uid) : null;
-
-  window.__isBanned = false;
-  window.__banWatchStarted = false;
-
-  function renderBanOverlay(mod) {
-    const ov = document.getElementById('banOverlay');
-    const box = document.getElementById('banOverlayReasonBox');
-    const txt = document.getElementById('banOverlayReasonText');
-    if (mod && mod.reason) { box.style.display = 'block'; txt.textContent = mod.reason; }
-    else { box.style.display = 'none'; }
-    ov.style.display = 'flex';
-  }
-  function hideBanOverlay() {
-    const ov = document.getElementById('banOverlay');
-    if (ov) ov.style.display = 'none';
-  }
-  window.__renderBanOverlay = renderBanOverlay;
-  window.__hideBanOverlay = hideBanOverlay;
-
-  function applyBanState(mod) {
-    if (mod && (mod.ban === true || mod.kick === true)) {
-      window.__isBanned = true;
-      renderBanOverlay(mod);
-      if (window.__presenceHeartbeat) clearInterval(window.__presenceHeartbeat);
-      if (presenceRef) presenceRef.remove().catch(() => {});
-      const nm = (localStorage.getItem('chat_name') || '').trim();
-      if (nm && db) db.ref(ROOM + '/members/' + nm).remove().catch(() => {});
-      ['nameModal', 'studentPanel', 'topBar', 'adminFab', 'focusBanner'].forEach(id => {
-        const el = document.getElementById(id); if (el) el.style.display = 'none';
-      });
-    } else {
-      window.__isBanned = false;
-      hideBanOverlay();
-      ['topBar'].forEach(id => {
-        const el = document.getElementById(id); if (el) el.style.display = '';
-      });
-    }
-  }
-  window.__applyBanState = applyBanState;
-
-  window.startBanWatcher = function() {
-    if (!db || window.__banWatchStarted) return;
-    window.__banWatchStarted = true;
-    db.ref(ROOM + '/moderations/' + uid).on('value', s => applyBanState(s.val()));
-    function watchByName() {
-      const nm = (localStorage.getItem('chat_name') || '').trim();
-      if (!nm) return;
-      if (window.__nameBanRef) window.__nameBanRef.off();
-      window.__nameBanRef = db.ref(ROOM + '/moderations/' + nm);
-      window.__nameBanRef.on('value', s => {
-        const mod = s.val();
-        if (mod && (mod.ban || mod.kick)) applyBanState(mod);
-        else if (!window.__isBanned) hideBanOverlay();
-      });
-    }
-    watchByName();
-    window.__watchBanByName = watchByName;
-  };
-
-  window.startClassroomPresence = function() {
-    if (window.__isBanned) return;
-    const name = (localStorage.getItem('chat_name') || '').trim();
-    if (!name || !presenceRef) return;
-    const write = () => {
-      if (window.__isBanned) return;
-      presenceRef.set({
-        name, uid, online: true,
-        lastSeen: firebase.database.ServerValue.TIMESTAMP,
-        device: navigator.userAgent.slice(0, 100)
-      });
-    };
-    presenceRef.onDisconnect().set({ name, uid, online: false, lastSeen: firebase.database.ServerValue.TIMESTAMP });
-    write();
-    if (window.__presenceHeartbeat) clearInterval(window.__presenceHeartbeat);
-    window.__presenceHeartbeat = setInterval(write, 25000);
-    if (db) {
-      db.ref(ROOM + '/members/' + name).update({ uid, name, online: true, lastSeen: firebase.database.ServerValue.TIMESTAMP }).catch(() => {});
-    }
-  };
-
-  window.addEventListener('beforeunload', () => {
-    if (presenceRef) {
-      const name = (localStorage.getItem('chat_name') || '').trim() || 'Người dùng';
-      presenceRef.set({ name, uid, online: false, lastSeen: firebase.database.ServerValue.TIMESTAMP });
-    }
-  });
-
-  window.__classroomDb = db;
-  window.__classroomUid = uid;
-
-  if (db) window.startBanWatcher();
-  if (presenceRef && (localStorage.getItem('chat_name') || '').trim()) window.startClassroomPresence();
-
-  if (db) {
-    db.ref(ROOM + '/presence').on('value', snap => {
-      if (window.__isBanned) return;
-      const data = snap.val() || {};
-      const users = Object.entries(data).map(([id, u]) => ({ ...u, uid: id })).filter(u => u && u.name);
-      window.syncAdminPresence && window.syncAdminPresence(users);
-      window.syncClassroomUsers && window.syncClassroomUsers(users);
-    });
-  }
-})();
-</script>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-
-<script>
-const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-renderer.outputEncoding = THREE.sRGBEncoding;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.14;
-document.body.appendChild(renderer.domElement);
-
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x090e1a);
-scene.fog = new THREE.FogExp2(0x090e1a, 0.011);
-
-const camera = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 0.1, 220);
-
-const CAM_DEFAULTS = { angle: Math.PI * 0.16, pitch: 0.34, dist: 13.5, target: new THREE.Vector3(0, 1.8, -3.5) };
-let camAngle = CAM_DEFAULTS.angle, camPitch = CAM_DEFAULTS.pitch, camDist = CAM_DEFAULTS.dist;
-const camTarget = CAM_DEFAULTS.target.clone();
-let targetAngle = CAM_DEFAULTS.angle, targetPitch = CAM_DEFAULTS.pitch, targetDist = CAM_DEFAULTS.dist;
-const targetLookAt = CAM_DEFAULTS.target.clone();
-
-let camMode = 'free', focusedStudent = null;
-const PITCH_MIN = 0.04, PITCH_MAX = Math.PI / 2 - 0.04;
-const DIST_MIN = 1.6, DIST_MAX = 22;
-const ROOM_HALF_W = 12.2, ROOM_HALF_D = 14.2, ROOM_MAX_Y = 8.4, ROOM_MIN_Y = 0.55;
-
-function clampCameraInsideRoom(pos) {
-  pos.x = Math.max(-ROOM_HALF_W, Math.min(ROOM_HALF_W, pos.x));
-  pos.y = Math.max(ROOM_MIN_Y, Math.min(ROOM_MAX_Y, pos.y));
-  pos.z = Math.max(-ROOM_HALF_D, Math.min(ROOM_HALF_D, pos.z));
-}
-
-let isDragging = false, lastX = 0, lastY = 0, dragStartX = 0, dragStartY = 0, hasDragged = false;
-const DRAG_THRESHOLD = 5;
-
-renderer.domElement.addEventListener('mousedown', e => {
-  isDragging = true; hasDragged = false;
-  lastX = dragStartX = e.clientX; lastY = dragStartY = e.clientY;
-});
-window.addEventListener('mousemove', e => {
-  if (!isDragging) return;
-  const dx = e.clientX - lastX, dy = e.clientY - lastY;
-  if (Math.abs(e.clientX - dragStartX) > DRAG_THRESHOLD || Math.abs(e.clientY - dragStartY) > DRAG_THRESHOLD) hasDragged = true;
-  if (hasDragged) {
-    targetAngle += dx * 0.0075;
-    targetPitch = Math.max(PITCH_MIN, Math.min(PITCH_MAX, targetPitch + dy * 0.0055));
-  }
-  lastX = e.clientX; lastY = e.clientY;
-});
-window.addEventListener('mouseup', e => {
-  if (isDragging && !hasDragged) handleClick(e.clientX, e.clientY);
-  isDragging = false;
-});
-renderer.domElement.addEventListener('wheel', e => {
-  e.preventDefault();
-  targetDist = Math.max(DIST_MIN, Math.min(DIST_MAX, targetDist + e.deltaY * 0.014));
-}, { passive: false });
-renderer.domElement.addEventListener('touchstart', e => {
-  if (e.touches.length === 1) {
-    isDragging = true; hasDragged = false;
-    lastX = dragStartX = e.touches[0].clientX; lastY = dragStartY = e.touches[0].clientY;
-  }
-}, { passive: true });
-renderer.domElement.addEventListener('touchmove', e => {
-  if (!isDragging || e.touches.length !== 1) return;
-  const dx = e.touches[0].clientX - lastX, dy = e.touches[0].clientY - lastY;
-  if (Math.abs(e.touches[0].clientX - dragStartX) > DRAG_THRESHOLD || Math.abs(e.touches[0].clientY - dragStartY) > DRAG_THRESHOLD) hasDragged = true;
-  if (hasDragged) {
-    targetAngle += dx * 0.0075;
-    targetPitch = Math.max(PITCH_MIN, Math.min(PITCH_MAX, targetPitch + dy * 0.0055));
-  }
-  lastX = e.touches[0].clientX; lastY = e.touches[0].clientY;
-}, { passive: true });
-renderer.domElement.addEventListener('touchend', e => {
-  if (isDragging && !hasDragged && e.changedTouches.length === 1) handleClick(e.changedTouches[0].clientX, e.changedTouches[0].clientY);
-  isDragging = false;
-});
-window.addEventListener('keydown', e => {
-  if (document.activeElement === nameInput) return;
-  if (e.key === 'Escape') { if (camMode === 'focus') exitFocus(); }
-  else if (e.key === '+' || e.key === '=') targetDist = Math.max(DIST_MIN, targetDist - 1.5);
-  else if (e.key === '-' || e.key === '_') targetDist = Math.min(DIST_MAX, targetDist + 1.5);
-  else if (e.key === 'r' || e.key === 'R') resetCamera();
-});
-
-function resetCamera() {
-  camMode = 'free'; focusedStudent = null;
-  targetAngle = CAM_DEFAULTS.angle; targetPitch = CAM_DEFAULTS.pitch; targetDist = CAM_DEFAULTS.dist;
-  targetLookAt.copy(CAM_DEFAULTS.target);
-  students.forEach(s => s.npc.userData.highlightRing && (s.npc.userData.highlightRing.visible = false));
-  document.querySelectorAll('.student-item.active').forEach(el => el.classList.remove('active'));
-  const fb = document.getElementById('focusBanner');
-  fb.classList.remove('visible', 'you');
-}
-
-/* ===== TEXTURE & MATERIAL CHO NHÂN VẬT ===== */
-function createNoiseTexture(width, height, drawFunc) {
-  const canvas = document.createElement('canvas');
-  canvas.width = width; canvas.height = height;
-  const ctx = canvas.getContext('2d');
-  ctx.imageSmoothingEnabled = false;
-  drawFunc(ctx, width, height);
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.magFilter = THREE.NearestFilter;
-  texture.minFilter = THREE.NearestFilter;
-  return texture;
-}
-
-function generateFaceTexture(style, skinColor) {
-  return createNoiseTexture(16, 16, (ctx) => {
-    ctx.fillStyle = skinColor; ctx.fillRect(0, 0, 16, 16);
-    if (style === 'scholar') {
-      ctx.fillStyle = '#292524'; ctx.fillRect(0, 0, 16, 4); ctx.fillRect(0, 4, 2, 2); ctx.fillRect(14, 4, 2, 2);
-      ctx.fillStyle = '#ffffff'; ctx.fillRect(2, 8, 4, 2); ctx.fillRect(10, 8, 4, 2);
-      ctx.fillStyle = '#1e293b'; ctx.fillRect(4, 8, 2, 2); ctx.fillRect(10, 8, 2, 2);
-      ctx.fillStyle = '#d97706';
-      ctx.fillRect(1, 7, 6, 1); ctx.fillRect(1, 10, 6, 1);
-      ctx.fillRect(9, 7, 6, 1); ctx.fillRect(9, 10, 6, 1);
-      ctx.fillRect(7, 8, 2, 1);
-      ctx.fillStyle = '#78350f'; ctx.fillRect(6, 12, 4, 1);
-    } else if (style === 'cyber') {
-      ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, 16, 5);
-      ctx.fillStyle = '#ec4899'; ctx.fillRect(1, 6, 14, 4);
-      ctx.fillStyle = '#38bdf8'; ctx.fillRect(3, 7, 10, 2);
-      ctx.fillStyle = '#94a3b8'; ctx.fillRect(6, 12, 4, 1);
-    } else if (style === 'long') {
-      ctx.fillStyle = '#b45309'; ctx.fillRect(0, 0, 16, 6);
-      ctx.fillStyle = '#92400e'; ctx.fillRect(0, 0, 3, 8); ctx.fillRect(13, 0, 3, 8);
-      ctx.fillStyle = '#ffffff'; ctx.fillRect(2, 9, 4, 2); ctx.fillRect(10, 9, 4, 2);
-      ctx.fillStyle = '#15803d'; ctx.fillRect(4, 9, 2, 2); ctx.fillRect(10, 9, 2, 2);
-      ctx.fillStyle = '#e19f7e'; ctx.fillRect(7, 11, 2, 1);
-      ctx.fillStyle = '#be185d'; ctx.fillRect(6, 13, 4, 1);
-    } else if (style === 'ninja') {
-      ctx.fillStyle = '#18181b'; ctx.fillRect(0, 0, 16, 16);
-      ctx.fillStyle = skinColor; ctx.fillRect(2, 7, 12, 4);
-      ctx.fillStyle = '#ffffff'; ctx.fillRect(3, 8, 3, 2); ctx.fillRect(10, 8, 3, 2);
-      ctx.fillStyle = '#dc2626'; ctx.fillRect(4, 8, 1, 2); ctx.fillRect(11, 8, 1, 2);
-    } else if (style === 'ender') {
-      ctx.fillStyle = '#09090b'; ctx.fillRect(0, 0, 16, 16);
-      ctx.fillStyle = '#a855f7'; ctx.fillRect(2, 8, 4, 2); ctx.fillRect(10, 8, 4, 2);
-      ctx.fillStyle = '#f3e8ff'; ctx.fillRect(3, 8, 2, 2); ctx.fillRect(11, 8, 2, 2);
-    } else {
-      ctx.fillStyle = '#3e2723'; ctx.fillRect(0, 0, 16, 4); ctx.fillRect(0, 4, 2, 2); ctx.fillRect(14, 4, 2, 2);
-      ctx.fillStyle = '#ffffff'; ctx.fillRect(2, 8, 4, 2); ctx.fillRect(10, 8, 4, 2);
-      ctx.fillStyle = '#1d4ed8'; ctx.fillRect(4, 8, 2, 2); ctx.fillRect(10, 8, 2, 2);
-      ctx.fillStyle = '#a16207'; ctx.fillRect(6, 10, 4, 1);
-      ctx.fillStyle = '#78350f'; ctx.fillRect(5, 12, 6, 1);
-    }
-  });
-}
-
-function generateShirtTexture(style, skinColor) {
-  return createNoiseTexture(16, 16, (ctx) => {
-    if (style === 'green') {
-      ctx.fillStyle = '#4d7c0f'; ctx.fillRect(0, 0, 16, 16);
-      ctx.fillStyle = '#365314'; ctx.fillRect(0, 12, 16, 4);
-      ctx.fillStyle = '#84cc16'; ctx.fillRect(4, 2, 8, 2);
-    } else if (style === 'cardigan') {
-      ctx.fillStyle = '#78350f'; ctx.fillRect(0, 0, 16, 16);
-      ctx.fillStyle = '#f8fafc'; ctx.fillRect(5, 0, 6, 7);
-      ctx.fillStyle = '#b91c1c'; ctx.fillRect(7, 2, 2, 6);
-      ctx.fillStyle = '#92400e'; ctx.fillRect(0, 13, 16, 3);
-    } else if (style === 'cyberpunk') {
-      ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, 16, 16);
-      ctx.fillStyle = '#ec4899'; ctx.fillRect(1, 0, 2, 16); ctx.fillRect(13, 0, 2, 16);
-      ctx.fillStyle = '#06b6d4'; ctx.fillRect(7, 2, 2, 12);
-    } else if (style === 'ninja') {
-      ctx.fillStyle = '#18181b'; ctx.fillRect(0, 0, 16, 16);
-      ctx.fillStyle = '#dc2626'; ctx.fillRect(0, 10, 16, 3);
-    } else if (style === 'ender') {
-      ctx.fillStyle = '#3b0764'; ctx.fillRect(0, 0, 16, 16);
-      ctx.fillStyle = '#a855f7'; ctx.fillRect(7, 0, 2, 16); ctx.fillRect(2, 4, 12, 2);
-    } else {
-      ctx.fillStyle = '#0284c7'; ctx.fillRect(0, 0, 16, 16);
-      ctx.fillStyle = '#0369a1'; ctx.fillRect(0, 13, 16, 3);
-      ctx.fillStyle = skinColor; ctx.fillRect(5, 0, 6, 4);
-    }
-  });
-}
-
-function generatePantsTexture(style) {
-  return createNoiseTexture(16, 16, (ctx) => {
-    if (style === 'brown') {
-      ctx.fillStyle = '#44403c'; ctx.fillRect(0, 0, 16, 16);
-      ctx.fillStyle = '#292524'; ctx.fillRect(0, 12, 16, 4);
-    } else if (style === 'khaki') {
-      ctx.fillStyle = '#a8a29e'; ctx.fillRect(0, 0, 16, 16);
-      ctx.fillStyle = '#78716c'; ctx.fillRect(0, 12, 16, 4);
-    } else if (style === 'neon') {
-      ctx.fillStyle = '#09090b'; ctx.fillRect(0, 0, 16, 16);
-      ctx.fillStyle = '#06b6d4'; ctx.fillRect(1, 0, 2, 12); ctx.fillRect(13, 0, 2, 12);
-    } else if (style === 'ninja') {
-      ctx.fillStyle = '#09090b'; ctx.fillRect(0, 0, 16, 16);
-      ctx.fillStyle = '#71717a'; ctx.fillRect(2, 10, 12, 2);
-    } else {
-      ctx.fillStyle = '#1e3a8a'; ctx.fillRect(0, 0, 16, 16);
-      ctx.fillStyle = '#172554'; ctx.fillRect(0, 12, 16, 4);
-    }
-  });
-}
-
-function generateHairTexture(style) {
-  return createNoiseTexture(16, 16, (ctx) => {
-    let color = '#3e2723';
-    if (style === 'long') color = '#b45309';
-    else if (style === 'scholar') color = '#1c1917';
-    else if (style === 'cyber') color = '#06b6d4';
-    else if (style === 'ninja') color = '#09090b';
-    else if (style === 'ender') color = '#2e1065';
-    ctx.fillStyle = color; ctx.fillRect(0, 0, 16, 16);
-  });
-}
-
-function generateSkinTexture(skinColor) {
-  return createNoiseTexture(16, 16, (ctx) => { ctx.fillStyle = skinColor; ctx.fillRect(0, 0, 16, 16); });
-}
-
-const CHARACTER_PRESETS = {
-  steve:   { skin: '#d49a6a', head: 'classic', top: 'teal',      bottom: 'blue',  name: 'Học Viên Nam' },
-  scholar: { skin: '#f1c29b', head: 'scholar', top: 'cardigan',  bottom: 'khaki', name: 'Thư Sinh' },
-  alex:    { skin: '#f3bfa0', head: 'long',    top: 'green',     bottom: 'brown', name: 'Học Viên Nữ' },
-  cyber:   { skin: '#cbd5e1', head: 'cyber',   top: 'cyberpunk', bottom: 'neon',  name: 'Cyber Dev' },
-  ninja:   { skin: '#9a6b4c', head: 'ninja',   top: 'ninja',     bottom: 'ninja', name: 'Ninja Code' },
-  mage:    { skin: '#cbd5e1', head: 'ender',   top: 'ender',     bottom: 'brown', name: 'Học Giả AI' },
+/* ============ CẤU HÌNH ============ */
+const cfg = {
+  apiKey: "AIzaSyDmCYQi3ue4kPYUhd3AXRF98NwEO7NtYww",
+  authDomain: "anime-f57e6.firebaseapp.com",
+  databaseURL: "https://anime-f57e6-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "anime-f57e6",
+  storageBucket: "anime-f57e6.firebasestorage.app",
+  messagingSenderId: "546284227871",
+  appId: "1:546284227871:web:68e939a098af2211ad342a"
 };
-const PRESET_KEYS = Object.keys(CHARACTER_PRESETS);
+const ROOM = 'rooms/nhom1';
+const BEAT_MS = 1000;        // gửi nhịp "còn sống" mỗi giây
+const ON_MS = 3500;          // quá 3.5s không có nhịp => offline
+const STUDY_STEP = 15;       // cộng thời gian học mỗi 15s
+const HIST_LEN = 90;
 
-const GEO_CACHE = {};
-function getBoxGeo(w, h, d) {
-  const key = `${w}_${h}_${d}`;
-  if (!GEO_CACHE[key]) GEO_CACHE[key] = new THREE.BoxGeometry(w, h, d);
-  return GEO_CACHE[key];
+/* ============ TIỆN ÍCH ============ */
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COLORS = ['#8b7cff','#3ddc97','#ff6b8a','#ffc94d','#4dabf7','#fd79a8','#00cec9','#e17055','#a29bfe'];
+const hashColor = k => { let h = 0; for (const ch of String(k)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return COLORS[h % COLORS.length]; };
+const initials = n => { const p = String(n || '?').trim().split(/\s+/); return (p.length > 1 ? p[0][0] + p[1][0] : (p[0] || '?').slice(0, 2)).toUpperCase(); };
+const autoName = () => ['Guest','User','Member','Visitor'][Math.floor(Math.random() * 4)] + '-' + Math.floor(1000 + Math.random() * 9000);
+const pad = n => String(n).padStart(2, '0');
+const fmtClock = ts => { const d = new Date(ts); return pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+function fmtDur(sec){
+  sec = Math.max(0, Math.floor(sec));
+  const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60;
+  if (h) return h + 'g ' + m + 'p';
+  if (m) return m + 'p ' + pad(s) + 's';
+  return s + 's';
+}
+const fmtNum = n => Number(n || 0).toLocaleString('vi-VN');
+
+/* ============ DANH TÍNH (tự sinh, lưu máy) ============ */
+let uid = localStorage.getItem('classroom_uid') || localStorage.getItem('chat_device_id') || ('u_' + Math.random().toString(36).slice(2) + Date.now().toString(36));
+localStorage.setItem('classroom_uid', uid);
+localStorage.setItem('chat_device_id', uid);
+const fallbackName = () => 'Khách-' + uid.slice(-6);
+let myName = (localStorage.getItem('chat_name') || '').trim() || fallbackName();
+const myColor = hashColor(uid);
+const sessionStart = Date.now();
+
+/* ============ FIREBASE ============ */
+let db = null, TS = null;
+try {
+  let app;
+  try { app = firebase.app('nexus'); } catch (e) { app = firebase.initializeApp(cfg, 'nexus'); }
+  db = app.database();
+  TS = firebase.database.ServerValue.TIMESTAMP;
+} catch (e) { console.error('Firebase lỗi:', e); }
+
+let offset = 0, connected = false, banned = false;
+let presence = {}, members = {}, stats = {};
+const hist = [];
+const now = () => Date.now() + offset;
+
+const presenceRef = db ? db.ref(ROOM + '/presence/' + uid) : null;
+const memberRef = db ? db.ref(ROOM + '/nexusMembers/' + uid) : null;
+
+/* ============ NHỊP ONLINE MỖI GIÂY ============ */
+function beat(){
+  if (!presenceRef || banned || !connected) return;
+  presenceRef.update({ uid, name: myName, color: myColor, online: true, focus: !document.hidden, lastSeen: TS }).catch(() => {});
 }
 
-function buildMinecraftCharacter(presetKey) {
-  const preset = CHARACTER_PRESETS[presetKey] || CHARACTER_PRESETS.steve;
-  const torsoHeight = 0.8, torsoWidth = 0.56, torsoDepth = 0.30;
-  const limbWidth = 0.25, limbLength = 0.74, headSize = 0.54;
-
-  const group = new THREE.Group();
-  const skinMat  = new THREE.MeshStandardMaterial({ map: generateSkinTexture(preset.skin), roughness: 0.8 });
-  const hairMat  = new THREE.MeshStandardMaterial({ map: generateHairTexture(preset.head), roughness: 0.85 });
-  const faceMat  = new THREE.MeshStandardMaterial({ map: generateFaceTexture(preset.head, preset.skin), roughness: 0.8 });
-  const shirtMat = new THREE.MeshStandardMaterial({ map: generateShirtTexture(preset.top, preset.skin), roughness: 0.8 });
-  const pantsMat = new THREE.MeshStandardMaterial({ map: generatePantsTexture(preset.bottom), roughness: 0.8 });
-  const shoeMat  = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.6 });
-
-  const SEAT_Y = 0.78;
-  const TORSO_CENTER_Y = SEAT_Y + torsoHeight / 2;
-
-  const torsoGroup = new THREE.Group();
-  torsoGroup.position.set(0, TORSO_CENTER_Y, 0);
-  const torsoMesh = new THREE.Mesh(getBoxGeo(torsoWidth, torsoHeight, torsoDepth), shirtMat);
-  torsoMesh.castShadow = torsoMesh.receiveShadow = true;
-  torsoGroup.add(torsoMesh);
-  group.add(torsoGroup);
-
-  const headGroup = new THREE.Group();
-  headGroup.position.set(0, torsoHeight / 2 + headSize / 2, 0);
-  const headMesh = new THREE.Mesh(getBoxGeo(headSize, headSize, headSize), [skinMat, skinMat, hairMat, skinMat, faceMat, hairMat]);
-  headMesh.castShadow = true;
-  headGroup.add(headMesh);
-
-  const hairTop = new THREE.Mesh(getBoxGeo(headSize + 0.04, 0.1, headSize + 0.04), hairMat);
-  hairTop.position.set(0, headSize / 2 + 0.02, -0.01);
-  headGroup.add(hairTop);
-
-  torsoGroup.add(headGroup);
-
-  function makeArm(side) {
-    const armRoot = new THREE.Group();
-    armRoot.position.set(side * (torsoWidth / 2 + limbWidth / 2), torsoHeight / 2 - 0.02, 0);
-    const upperArm = new THREE.Mesh(getBoxGeo(limbWidth, limbLength * 0.5, limbWidth), [skinMat, skinMat, shirtMat, skinMat, skinMat, skinMat]);
-    upperArm.position.y = -limbLength * 0.25;
-    upperArm.castShadow = true;
-    armRoot.add(upperArm);
-
-    const elbowGroup = new THREE.Group();
-    elbowGroup.position.y = -limbLength * 0.5;
-    armRoot.add(elbowGroup);
-
-    const forearm = new THREE.Mesh(getBoxGeo(limbWidth * 0.9, limbLength * 0.5, limbWidth * 0.9), skinMat);
-    forearm.position.set(0, -limbLength * 0.25, limbLength * 0.25);
-    forearm.castShadow = true;
-    elbowGroup.add(forearm);
-    elbowGroup.rotation.x = -Math.PI / 2;
-    return { armRoot, elbowGroup };
-  }
-
-  const leftArm = makeArm(-1), rightArm = makeArm(1);
-  torsoGroup.add(leftArm.armRoot);
-  torsoGroup.add(rightArm.armRoot);
-
-  function makeLeg(side) {
-    const legRoot = new THREE.Group();
-    legRoot.position.set(side * (limbWidth / 2 + 0.02), -torsoHeight / 2, 0);
-    const thigh = new THREE.Mesh(getBoxGeo(limbWidth, limbLength, limbWidth), pantsMat);
-    thigh.position.y = -limbLength / 2;
-    thigh.castShadow = true;
-    legRoot.add(thigh);
-
-    const kneeGroup = new THREE.Group();
-    kneeGroup.position.y = -limbLength;
-    legRoot.add(kneeGroup);
-
-    const calf = new THREE.Mesh(getBoxGeo(limbWidth, limbLength * 0.85, limbWidth), pantsMat);
-    calf.position.y = -limbLength * 0.425;
-    calf.castShadow = true;
-    kneeGroup.add(calf);
-
-    const shoe = new THREE.Mesh(getBoxGeo(limbWidth + 0.02, limbLength * 0.18, limbWidth + 0.08), shoeMat);
-    shoe.position.set(0, -limbLength * 0.92, 0.03);
-    kneeGroup.add(shoe);
-
-    legRoot.rotation.x = -Math.PI / 2;
-    kneeGroup.rotation.x = Math.PI / 2;
-    return { legRoot, kneeGroup };
-  }
-
-  const leftLeg = makeLeg(-1), rightLeg = makeLeg(1);
-  group.add(leftLeg.legRoot);
-  group.add(rightLeg.legRoot);
-
-  return {
-    group, torsoGroup, headGroup,
-    leftArmGroup: leftArm.armRoot, rightArmGroup: rightArm.armRoot,
-    leftElbowGroup: leftArm.elbowGroup, rightElbowGroup: rightArm.elbowGroup,
-    leftLegGroup: leftLeg.legRoot, rightLegGroup: rightLeg.legRoot,
-    leftKneeGroup: leftLeg.kneeGroup, rightKneeGroup: rightLeg.kneeGroup,
-    torsoHeight, limbLength
-  };
+function registerMember(){
+  if (!memberRef) return;
+  memberRef.update({ uid, name: myName, color: myColor }).catch(() => {});
+  memberRef.child('firstSeen').once('value').then(s => { if (!s.exists()) memberRef.child('firstSeen').set(TS); }).catch(() => {});
 }
 
-/* ===== MÀN HÌNH CODE & TRANG SÁCH ===== */
-const CODE_SNIPPETS = [
-  { lang: 'JavaScript', lines: [
-    '<span style="color:#c586c0">async function</span> <span style="color:#dcdcaa">loadClass</span>() {',
-    '  <span style="color:#c586c0">const</span> <span style="color:#9cdcfe">students</span> = <span style="color:#c586c0">await</span> <span style="color:#dcdcaa">fetchRoom</span>();',
-    '  <span style="color:#9cdcfe">students</span>.<span style="color:#dcdcaa">forEach</span>(<span style="color:#9cdcfe">s</span> => <span style="color:#dcdcaa">render</span>(<span style="color:#9cdcfe">s</span>));',
-    '}'
-  ]},
-  { lang: 'Python', lines: [
-    '<span style="color:#c586c0">def</span> <span style="color:#dcdcaa">solve_quiz</span>(<span style="color:#9cdcfe">questions</span>):',
-    '    <span style="color:#9cdcfe">score</span> = <span style="color:#b5cea8">0</span>',
-    '    <span style="color:#c586c0">for</span> <span style="color:#9cdcfe">q</span> <span style="color:#c586c0">in</span> <span style="color:#9cdcfe">questions</span>:',
-    '        <span style="color:#c586c0">if</span> <span style="color:#9cdcfe">q</span>.<span style="color:#dcdcaa">check</span>(): <span style="color:#9cdcfe">score</span> += <span style="color:#b5cea8">1</span>',
-    '    <span style="color:#c586c0">return</span> <span style="color:#9cdcfe">score</span>'
-  ]},
-  { lang: 'HTML/CSS', lines: [
-    '<span style="color:#569cd6">&lt;section</span> <span style="color:#9cdcfe">class</span>=<span style="color:#ce9178">"studio-3d"</span><span style="color:#569cd6">&gt;</span>',
-    '  <span style="color:#569cd6">&lt;canvas</span> <span style="color:#9cdcfe">id</span>=<span style="color:#ce9178">"scene"</span><span style="color:#569cd6">&gt;&lt;/canvas&gt;</span>',
-    '<span style="color:#569cd6">&lt;/section&gt;</span>'
-  ]}
-];
-
-const BOOK_TOPICS = [
-  { title: 'Chương 1: Tư Duy', cover: 0x991b1b, lines: ['Đọc sách mở ra chân trời', 'kiến thức mới mỗi ngày.', 'Tập trung và ghi nhớ', 'những ý chính quan trọng.'] },
-  { title: 'Thuật Toán & Logic', cover: 0x1e3a8a, lines: ['Thuật toán là nền tảng', 'của mọi phần mềm hiện đại.', 'Phân tích bài toán rõ ràng', 'trước khi viết mã lệnh.'] },
-  { title: 'Văn Học & Nghệ Thuật', cover: 0x065f46, lines: ['Ngôn từ nuôi dưỡng tâm hồn', 'và khơi nguồn sáng tạo.', 'Mỗi trang sách là một', 'hành trình khám phá.'] },
-  { title: 'Khoa Học Vũ Trụ', cover: 0x581c87, lines: ['Hàng tỷ ngôi sao tỏa sáng', 'trong dải ngân hà rộng lớn.', 'Khám phá quy luật tự nhiên', 'của không gian & thời gian.'] },
-];
-
-function createMonitorCanvas() {
-  const canvas = document.createElement('canvas');
-  canvas.width = 512; canvas.height = 288;
-  const ctx = canvas.getContext('2d');
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.minFilter = THREE.LinearFilter; texture.magFilter = THREE.LinearFilter;
-  return { canvas, ctx, texture };
-}
-
-function drawCodeScreen(mon, snippet, scrollY, isOnline) {
-  const { ctx, canvas } = mon;
-  const w = canvas.width, h = canvas.height;
-  if (!isOnline) {
-    ctx.fillStyle = '#030712'; ctx.fillRect(0, 0, w, h);
-    const t = Date.now() / 1000;
-    ctx.fillStyle = `rgba(148, 163, 184, ${0.35 + Math.sin(t * 2) * 0.25})`;
-    ctx.font = 'bold 110px monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText('Zzz', w / 2, h / 2);
-    return;
-  }
-  ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, w, h);
-  ctx.fillStyle = '#1e293b'; ctx.fillRect(0, 0, w, 30);
-  ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(14, 15, 5, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.arc(30, 15, 5, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#10b981'; ctx.beginPath(); ctx.arc(46, 15, 5, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 13px monospace'; ctx.textAlign = 'left';
-  ctx.fillText(snippet.lang, 68, 20);
-
-  const lineHeight = 24, startY = 58;
-  const offset = Math.floor(scrollY) % (snippet.lines.length * lineHeight + 120);
-  snippet.lines.forEach((line, i) => {
-    const y = startY + i * lineHeight - offset;
-    if (y < 32 || y > h) return;
-    ctx.fillStyle = '#475569'; ctx.font = '13px monospace'; ctx.textAlign = 'right';
-    ctx.fillText(String(i + 1), 28, y);
-    ctx.textAlign = 'left';
-    const parts = line.split(/(<[^>]+>)/);
-    let curX = 40, color = '#e2e8f0';
-    for (const part of parts) {
-      if (!part) continue;
-      if (part.startsWith('<span')) { const m = part.match(/color:\s*([^;"]+)/); if (m) color = m[1].trim(); continue; }
-      if (part.startsWith('</span')) { color = '#e2e8f0'; continue; }
-      ctx.fillStyle = color; ctx.fillText(part, curX, y);
-      curX += ctx.measureText(part).width;
+if (db) {
+  db.ref('.info/serverTimeOffset').on('value', s => { offset = s.val() || 0; });
+  db.ref('.info/connected').on('value', s => {
+    connected = s.val() === true;
+    $('conn').classList.toggle('on', connected);
+    $('connText').textContent = connected ? 'Trực tiếp' : 'Mất kết nối';
+    if (connected && !banned) {
+      // đặt lại onDisconnect sau mỗi lần nối lại: tắt máy/đóng tab => offline ngay
+      presenceRef.onDisconnect().update({ online: false, lastSeen: TS });
+      registerMember();
+      beat();
     }
-  });
-}
-
-function createBookPageTexture(titleText, lines) {
-  const c = document.createElement('canvas'); c.width = 256; c.height = 320;
-  const ctx = c.getContext('2d');
-  ctx.fillStyle = '#fef3c7'; ctx.fillRect(0, 0, 256, 320);
-  ctx.strokeStyle = '#d97706'; ctx.lineWidth = 4; ctx.strokeRect(8, 8, 240, 304);
-  ctx.fillStyle = '#78350f'; ctx.font = 'bold 18px serif';
-  ctx.fillText(titleText, 22, 38);
-  ctx.fillStyle = '#451a03'; ctx.font = '13px serif';
-  lines.forEach((ln, i) => ctx.fillText(ln, 22, 68 + i * 24));
-  return new THREE.CanvasTexture(c);
-}
-
-/* ===== VẬT LIỆU PHÒNG HỌC ===== */
-function createWoodFloorTexture() {
-  const c = document.createElement('canvas'); c.width = 256; c.height = 256;
-  const ctx = c.getContext('2d');
-  ctx.fillStyle = '#261c17'; ctx.fillRect(0, 0, 256, 256);
-  ctx.strokeStyle = '#140f0c'; ctx.lineWidth = 3;
-  for (let y = 0; y < 256; y += 32) {
-    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(256, y); ctx.stroke();
-    const shift = (y / 32) % 2 === 0 ? 0 : 64;
-    for (let x = shift; x < 256; x += 128) {
-      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + 32); ctx.stroke();
-    }
-  }
-  const tex = new THREE.CanvasTexture(c);
-  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(14, 16);
-  return tex;
-}
-
-const M = {
-  floor: new THREE.MeshStandardMaterial({ map: createWoodFloorTexture(), roughness: 0.58, metalness: 0.1 }),
-  wall: new THREE.MeshStandardMaterial({ color: 0x1e2536, roughness: 0.85, side: THREE.DoubleSide }),
-  wallTrim: new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.6 }),
-  windowFrame: new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.35, metalness: 0.7 }),
-  windowSill: new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.4 }),
-  ceiling: new THREE.MeshStandardMaterial({ color: 0x131826, roughness: 0.9 }),
-  ledPanel: new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xe0f2fe, emissiveIntensity: 1.3 }),
-  deskTopPc: new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.45, metalness: 0.1 }),
-  deskTopBook: new THREE.MeshStandardMaterial({ color: 0x92400e, roughness: 0.48, metalness: 0.05 }),
-  deskFrame: new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.4, metalness: 0.7 }),
-  chairPc: new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.5 }),
-  chairBook: new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.55 }),
-  monitor: new THREE.MeshStandardMaterial({ color: 0x090d16, roughness: 0.3, metalness: 0.5 }),
-  pcCase: new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.35, metalness: 0.6 }),
-  pcRgb: new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x10b981, emissiveIntensity: 1.2 }),
-  mousePad: new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.9 }),
-  lampMetal: new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.35, metalness: 0.75 }),
-  lampShade: new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.4 }),
-  lampBulbOn: new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xfbbf24, emissiveIntensity: 1.8 }),
-  lampBulbOff: new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.5 }),
-  mug: new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.3 }),
-  coffee: new THREE.MeshStandardMaterial({ color: 0x451a03, roughness: 0.2 }),
-  pot: new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.75 }),
-  leaf: new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.55 }),
-  windowGlass: new THREE.MeshPhysicalMaterial({
-    color: 0xbae6fd, transparent: true, opacity: 0.14, roughness: 0.08, metalness: 0.1, side: THREE.DoubleSide
-  })
-};
-
-const screenMatBase = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 1.15, roughness: 0.2 });
-
-/* ===== HỆ THỐNG ÁNH SÁNG ===== */
-scene.add(new THREE.HemisphereLight(0xbae6fd, 0x1e293b, 0.65));
-const ambient = new THREE.AmbientLight(0x64748b, 0.46); scene.add(ambient);
-
-const moonWindowLight = new THREE.DirectionalLight(0x7dd3fc, 0.65);
-moonWindowLight.position.set(-28, 12, 0);
-scene.add(moonWindowLight);
-
-[[-6, 8.2, -7], [6, 8.2, -7], [-6, 8.2, 2], [6, 8.2, 2]].forEach((pos, i) => {
-  const l = new THREE.PointLight(0xf8fafc, 0.92, 26, 1.8);
-  l.position.set(pos[0], pos[1], pos[2]);
-  if (i === 0) {
-    l.castShadow = true;
-    l.shadow.mapSize.set(1024, 1024);
-    l.shadow.bias = -0.0008;
-  }
-  scene.add(l);
-  const ledMesh = new THREE.Mesh(getBoxGeo(2.8, 0.08, 0.9), M.ledPanel);
-  ledMesh.position.set(pos[0], 8.95, pos[2]);
-  scene.add(ledMesh);
-});
-
-/* ===== KIẾN TRÚC PHÒNG HỌC & CỬA SỔ PHONG CẢNH ===== */
-const ROOM = { w: 26, d: 30, h: 9 };
-const HALF_W = ROOM.w / 2, HALF_D = ROOM.d / 2;
-
-const floor = new THREE.Mesh(getBoxGeo(ROOM.w, 0.3, ROOM.d), M.floor);
-floor.position.y = -0.15; floor.receiveShadow = true; scene.add(floor);
-
-const ceiling = new THREE.Mesh(getBoxGeo(ROOM.w, 0.3, ROOM.d), M.ceiling);
-ceiling.position.y = ROOM.h + 0.15; scene.add(ceiling);
-
-const wb = new THREE.Mesh(getBoxGeo(ROOM.w, ROOM.h, 0.4), M.wall);
-wb.position.set(0, ROOM.h / 2, -HALF_D); wb.receiveShadow = true; scene.add(wb);
-
-const wf = new THREE.Mesh(getBoxGeo(ROOM.w, ROOM.h, 0.4), M.wall);
-wf.position.set(0, ROOM.h / 2, HALF_D); scene.add(wf);
-
-const wr = new THREE.Mesh(getBoxGeo(0.4, ROOM.h, ROOM.d), M.wall);
-wr.position.set(HALF_W, ROOM.h / 2, 0); scene.add(wr);
-
-// Cửa sổ phong cảnh bên tường trái
-const wlBottom = new THREE.Mesh(getBoxGeo(0.4, 2.3, ROOM.d), M.wall);
-wlBottom.position.set(-HALF_W, 1.15, 0); scene.add(wlBottom);
-
-const wlTop = new THREE.Mesh(getBoxGeo(0.4, 2.1, ROOM.d), M.wall);
-wlTop.position.set(-HALF_W, ROOM.h - 1.05, 0); scene.add(wlTop);
-
-const windowSill = new THREE.Mesh(getBoxGeo(0.65, 0.14, 25), M.windowSill);
-windowSill.position.set(-HALF_W + 0.08, 2.32, 0); scene.add(windowSill);
-
-[-8, 0, 8].forEach(zCenter => {
-  const topBar = new THREE.Mesh(getBoxGeo(0.24, 0.14, 6.2), M.windowFrame);
-  topBar.position.set(-HALF_W, 6.85, zCenter); scene.add(topBar);
-  const botBar = new THREE.Mesh(getBoxGeo(0.24, 0.14, 6.2), M.windowFrame);
-  botBar.position.set(-HALF_W, 2.42, zCenter); scene.add(botBar);
-
-  [-3.0, 0, 3.0].forEach(dz => {
-    const vBar = new THREE.Mesh(getBoxGeo(0.24, 4.5, 0.14), M.windowFrame);
-    vBar.position.set(-HALF_W, 4.63, zCenter + dz); scene.add(vBar);
+    schedule();
   });
 
-  const pane = new THREE.Mesh(new THREE.PlaneGeometry(6.0, 4.4), M.windowGlass);
-  pane.rotation.y = Math.PI / 2;
-  pane.position.set(-HALF_W, 4.63, zCenter);
-  scene.add(pane);
+  db.ref(ROOM + '/presence').on('value', s => { presence = s.val() || {}; schedule(); }, err => console.error(err));
+  db.ref(ROOM + '/nexusMembers').on('value', s => { members = s.val() || {}; schedule(); }, err => console.error(err));
+  db.ref(ROOM + '/nexusStats').on('value', s => { stats = s.val() || {}; schedule(); }, err => console.error(err));
 
-  const miniPot = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.12, 0.22, 12), M.pot);
-  miniPot.position.set(-HALF_W + 0.2, 2.5, zCenter + 2.2); scene.add(miniPot);
-  const miniBush = new THREE.Mesh(new THREE.SphereGeometry(0.2, 10, 8), M.leaf);
-  miniBush.position.set(-HALF_W + 0.2, 2.68, zCenter + 2.2); scene.add(miniBush);
-  const flower = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 8), new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xf43f5e, emissiveIntensity: 0.4 }));
-  flower.position.set(-HALF_W + 0.22, 2.84, zCenter + 2.18); scene.add(flower);
-});
-
-[-13, -4.5, 4.5, 13].forEach(zPillar => {
-  const pillar = new THREE.Mesh(getBoxGeo(0.45, 4.6, 2.8), M.wallTrim);
-  pillar.position.set(-HALF_W, 4.6, zPillar); scene.add(pillar);
-});
-
-/* ===== PHONG CẢNH THIÊN NHIÊN NGOÀI CỬA SỔ ===== */
-const landscapeGroup = new THREE.Group();
-scene.add(landscapeGroup);
-
-function createScenicSkyTexture() {
-  const c = document.createElement('canvas'); c.width = 1024; c.height = 512;
-  const ctx = c.getContext('2d');
-  const grad = ctx.createLinearGradient(0, 0, 0, 512);
-  grad.addColorStop(0.0, '#040814');
-  grad.addColorStop(0.35, '#0c1938');
-  grad.addColorStop(0.68, '#1e3a6e');
-  grad.addColorStop(0.88, '#3b5998');
-  grad.addColorStop(1.0, '#f59e0b');
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, 1024, 512);
-
-  for (let i = 0; i < 260; i++) {
-    const sx = Math.random() * 1024;
-    const sy = Math.random() * 340;
-    const r = Math.random() * 1.8 + 0.4;
-    ctx.fillStyle = `rgba(255, 255, 255, ${0.4 + Math.random() * 0.6})`;
-    ctx.beginPath(); ctx.arc(sx, sy, r, 0, Math.PI * 2); ctx.fill();
-  }
-
-  const mx = 680, my = 140;
-  const moonGlow = ctx.createRadialGradient(mx, my, 10, mx, my, 110);
-  moonGlow.addColorStop(0, 'rgba(254, 249, 195, 0.95)');
-  moonGlow.addColorStop(0.25, 'rgba(186, 230, 253, 0.35)');
-  moonGlow.addColorStop(1, 'rgba(186, 230, 253, 0)');
-  ctx.fillStyle = moonGlow;
-  ctx.beginPath(); ctx.arc(mx, my, 110, 0, Math.PI * 2); ctx.fill();
-
-  ctx.fillStyle = '#fef9c3';
-  ctx.beginPath(); ctx.arc(mx, my, 26, 0, Math.PI * 2); ctx.fill();
-  return new THREE.CanvasTexture(c);
+  // đếm lượt vào, mỗi phiên 1 lần
+  db.ref(ROOM + '/nexusStats/visits').transaction(v => (v || 0) + 1);
+} else {
+  $('connText').textContent = 'Lỗi Firebase';
 }
 
-const skyBackdrop = new THREE.Mesh(
-  new THREE.PlaneGeometry(110, 52),
-  new THREE.MeshBasicMaterial({ map: createScenicSkyTexture(), fog: false })
-);
-skyBackdrop.rotation.y = Math.PI / 2;
-skyBackdrop.position.set(-58, 14, 0);
-landscapeGroup.add(skyBackdrop);
+/* thời gian học: cộng dồn lên Firebase khi tab đang mở */
+setInterval(() => {
+  if (!memberRef || banned || !connected || document.hidden) return;
+  memberRef.update({ studySec: firebase.database.ServerValue.increment(STUDY_STEP) }).catch(() => {});
+}, STUDY_STEP * 1000);
 
-const lakeMesh = new THREE.Mesh(
-  new THREE.PlaneGeometry(46, 110),
-  new THREE.MeshStandardMaterial({ color: 0x0c2442, emissive: 0x0a1d36, emissiveIntensity: 0.6, roughness: 0.15, metalness: 0.85 })
-);
-lakeMesh.rotation.x = -Math.PI / 2;
-lakeMesh.position.set(-36, -0.4, 0);
-landscapeGroup.add(lakeMesh);
+document.addEventListener('visibilitychange', beat);
+window.addEventListener('pagehide', () => { if (presenceRef && !banned) presenceRef.update({ online: false, lastSeen: TS }); });
 
-const moonReflection = new THREE.Mesh(
-  new THREE.PlaneGeometry(34, 4.2),
-  new THREE.MeshBasicMaterial({ color: 0xfef08a, transparent: true, opacity: 0.28 })
-);
-moonReflection.rotation.x = -Math.PI / 2;
-moonReflection.position.set(-35, -0.35, -14);
-landscapeGroup.add(moonReflection);
-
-function addMountainRange(xPos, colorHex, heights, zSpread) {
-  const mat = new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.9, flatShading: true });
-  heights.forEach((h, idx) => {
-    const zPos = -zSpread / 2 + (idx / (heights.length - 1)) * zSpread;
-    const radius = h * 0.95;
-    const cone = new THREE.Mesh(new THREE.ConeGeometry(radius, h, 7), mat);
-    cone.position.set(xPos, h / 2 - 1.5, zPos);
-    landscapeGroup.add(cone);
-
-    if (h > 16) {
-      const snow = new THREE.Mesh(
-        new THREE.ConeGeometry(radius * 0.34, h * 0.34, 7),
-        new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.6 })
-      );
-      snow.position.set(xPos, h - h * 0.17 - 1.5, zPos);
-      landscapeGroup.add(snow);
-    }
-  });
-}
-addMountainRange(-52, 0x1e293b, [18, 24, 15, 22, 19, 25, 17], 84);
-addMountainRange(-44, 0x0f292e, [10, 14, 9, 13, 11, 15, 10, 12], 76);
-
-const grassBank = new THREE.Mesh(
-  new THREE.BoxGeometry(10, 1.4, 70),
-  new THREE.MeshStandardMaterial({ color: 0x14532d, roughness: 0.85 })
-);
-grassBank.position.set(-18.5, 0.2, 0);
-landscapeGroup.add(grassBank);
-
-const pineTrunkMat = new THREE.MeshStandardMaterial({ color: 0x451a03, roughness: 0.9 });
-const pineLeafMat1 = new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.75 });
-const pineLeafMat2 = new THREE.MeshStandardMaterial({ color: 0x166534, roughness: 0.75 });
-const pineTrees = [];
-
-function createPineTree(x, z, scale) {
-  const tree = new THREE.Group();
-  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.16 * scale, 0.24 * scale, 1.6 * scale, 7), pineTrunkMat);
-  trunk.position.y = 0.8 * scale; tree.add(trunk);
-  for (let layer = 0; layer < 3; layer++) {
-    const r = (1.35 - layer * 0.32) * scale;
-    const h = (1.8 - layer * 0.2) * scale;
-    const crown = new THREE.Mesh(new THREE.ConeGeometry(r, h, 8), layer % 2 === 0 ? pineLeafMat1 : pineLeafMat2);
-    crown.position.y = (2.0 + layer * 1.05) * scale; tree.add(crown);
-  }
-  tree.position.set(x, 0.8, z);
-  landscapeGroup.add(tree);
-  pineTrees.push({ tree, phase: Math.random() * Math.PI * 2 });
-}
-for (let i = 0; i < 18; i++) {
-  createPineTree(-16.5 - Math.random() * 4.2, -26 + i * 3.1 + (Math.random() - 0.5) * 1.2, 0.85 + Math.random() * 0.65);
-}
-
-const fireflyCount = 45;
-const fireflyPos = new Float32Array(fireflyCount * 3);
-for (let i = 0; i < fireflyCount; i++) {
-  fireflyPos[i * 3]     = -15.5 - Math.random() * 8;
-  fireflyPos[i * 3 + 1] = 1.8 + Math.random() * 5.2;
-  fireflyPos[i * 3 + 2] = (Math.random() - 0.5) * 32;
-}
-const fireflyGeo = new THREE.BufferGeometry();
-fireflyGeo.setAttribute('position', new THREE.BufferAttribute(fireflyPos, 3));
-const fireflies = new THREE.Points(
-  fireflyGeo,
-  new THREE.PointsMaterial({ color: 0xfef08a, size: 0.16, transparent: true, opacity: 0.85 })
-);
-landscapeGroup.add(fireflies);
-
-/* ===== BẢNG LỚP HỌC, ĐỒNG HỒ & GIÁ SÁCH ===== */
-const baseFront = new THREE.Mesh(getBoxGeo(ROOM.w, 0.35, 0.08), M.wallTrim);
-baseFront.position.set(0, 0.18, -HALF_D + 0.22); scene.add(baseFront);
-
-function createWhiteboardTexture() {
-  const c = document.createElement('canvas'); c.width = 1024; c.height = 512;
-  const ctx = c.getContext('2d');
-  ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, 1024, 512);
-  ctx.fillStyle = '#0f172a'; ctx.font = 'bold 40px sans-serif';
-  ctx.fillText('KHÔNG GIAN HỌC TẬP: ĐỌC SÁCH & LẬP TRÌNH', 62, 86);
-  ctx.fillStyle = '#0284c7'; ctx.fillRect(62, 106, 900, 4);
-  ctx.fillStyle = '#334155'; ctx.font = '27px sans-serif';
-  ctx.fillText('• Khu vực kết hợp tự do: Bàn đọc sách & Bàn máy tính code', 64, 175);
-  ctx.fillText('• Nhấn nút "🔄 Đổi bàn" trên góc để tự chọn góc học yêu thích', 64, 235);
-  ctx.fillText('• Click vào từng thành viên để xem cận cảnh hoạt động', 64, 295);
-  ctx.fillStyle = '#059669'; ctx.font = 'bold 26px sans-serif';
-  ctx.fillText('Hoàn thành bài trắc nghiệm để lên top Bảng Xếp Hạng 🏆', 64, 375);
-  return new THREE.CanvasTexture(c);
-}
-const board = new THREE.Mesh(getBoxGeo(10.5, 4.4, 0.1), new THREE.MeshStandardMaterial({ map: createWhiteboardTexture(), roughness: 0.35 }));
-board.position.set(0, 5.2, -HALF_D + 0.28); scene.add(board);
-const boardFrame = new THREE.Mesh(getBoxGeo(10.8, 4.7, 0.08), M.deskFrame);
-boardFrame.position.set(0, 5.2, -HALF_D + 0.22); scene.add(boardFrame);
-
-const clockGroup = new THREE.Group();
-clockGroup.add(new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.95, 0.06, 32).rotateX(Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0xf8fafc })));
-const hourHand = new THREE.Mesh(getBoxGeo(0.06, 0.45, 0.03), M.deskFrame); hourHand.position.z = 0.05; clockGroup.add(hourHand);
-const minHand = new THREE.Mesh(getBoxGeo(0.04, 0.68, 0.03), M.deskFrame); minHand.position.z = 0.06; clockGroup.add(minHand);
-const secHand = new THREE.Mesh(getBoxGeo(0.02, 0.76, 0.03), new THREE.MeshStandardMaterial({ color: 0xef4444 })); secHand.position.z = 0.07; clockGroup.add(secHand);
-clockGroup.position.set(HALF_W - 0.25, 6.2, 4); clockGroup.rotation.y = -Math.PI / 2;
-scene.add(clockGroup);
-
-function makeBookshelf(zPos) {
-  const g = new THREE.Group();
-  const frame = new THREE.Mesh(getBoxGeo(0.55, 4.2, 2.4), M.chairBook);
-  frame.position.y = 2.1; g.add(frame);
-  const colors = [0x991b1b, 0x1e3a8a, 0x065f46, 0xb45309, 0x581c87, 0x374151];
-  for (let row = 0; row < 5; row++) {
-    const shelf = new THREE.Mesh(getBoxGeo(0.58, 0.06, 2.3), M.deskTopBook);
-    shelf.position.y = 0.55 + row * 0.82; g.add(shelf);
-    for (let b = 0; b < 8; b++) {
-      const hBook = 0.45 + ((row + b) % 3) * 0.06;
-      const book = new THREE.Mesh(getBoxGeo(0.34, hBook, 0.16), new THREE.MeshStandardMaterial({ color: colors[(row * 2 + b) % colors.length] }));
-      book.position.set(0.06, 0.58 + row * 0.82 + hBook / 2, -0.88 + b * 0.25);
-      g.add(book);
-    }
-  }
-  g.position.set(HALF_W - 0.5, 0, zPos);
-  return g;
-}
-scene.add(makeBookshelf(-7.5));
-scene.add(makeBookshelf(-3.5));
-scene.add(makeBookshelf(0.5));
-
-/* ===== BÀN KẾT HỢP NGẪU NHIÊN: 50% BẤM MÁY CODE — 50% ĐỌC SÁCH ===== */
-const COLS = 10, ROWS = 5;
-const colSpacing = 2.2, rowSpacing = 2.8;
-const startX = -(COLS - 1) * colSpacing / 2, startZ = -10;
-const students = [], npcs = [], monitors = [], studyDesks = [];
-
-function makeNameSprite(name, isYou = false, isAdmin = false) {
-  const canvas = document.createElement('canvas');
-  canvas.width = 320; canvas.height = 64;
-  const ctx = canvas.getContext('2d');
-  ctx.fillStyle = isAdmin ? 'rgba(220, 38, 38, 0.92)' : (isYou ? 'rgba(180, 83, 9, 0.92)' : 'rgba(15, 23, 42, 0.88)');
-  const r = 18;
-  ctx.beginPath();
-  ctx.roundRect ? ctx.roundRect(4, 4, 312, 56, r) : ctx.rect(4, 4, 312, 56);
-  ctx.fill();
-  ctx.strokeStyle = isAdmin ? '#fde047' : (isYou ? '#fbbf24' : '#34d399');
-  ctx.lineWidth = 3; ctx.stroke();
-  ctx.fillStyle = '#ffffff';
-  ctx.font = 'bold 30px system-ui, sans-serif';
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText(isAdmin ? '👑 ' + name : name, 160, 33);
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.minFilter = THREE.LinearFilter;
-  const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture, transparent: true }));
-  sprite.scale.set(1.9, 0.38, 1);
-  return sprite;
-}
-
-// Bàn 1: Dàn máy tính lập trình RGB
-function makePCDesk(snippet, studentIdx) {
-  const g = new THREE.Group();
-  const top = new THREE.Mesh(getBoxGeo(2.0, 0.08, 0.95), M.deskTopPc);
-  top.position.set(0, 1.0, 0); top.castShadow = top.receiveShadow = true; g.add(top);
-
-  [[-0.9, -0.4], [0.9, -0.4], [-0.9, 0.4], [0.9, 0.4]].forEach(([lx, lz]) => {
-    const leg = new THREE.Mesh(getBoxGeo(0.06, 1.0, 0.06), M.deskFrame);
-    leg.position.set(lx, 0.5, lz); leg.castShadow = true; g.add(leg);
-  });
-
-  const pcTower = new THREE.Mesh(getBoxGeo(0.24, 0.52, 0.52), M.pcCase);
-  pcTower.position.set(0.72, 0.28, 0.05); pcTower.castShadow = true; g.add(pcTower);
-  const pcStrip = new THREE.Mesh(getBoxGeo(0.02, 0.44, 0.03), M.pcRgb);
-  pcStrip.position.set(0.6, 0.28, 0.3); g.add(pcStrip);
-
-  const monBase = new THREE.Mesh(getBoxGeo(0.36, 0.03, 0.24), M.monitor);
-  monBase.position.set(0, 1.055, -0.18); g.add(monBase);
-  const monNeck = new THREE.Mesh(getBoxGeo(0.07, 0.3, 0.06), M.monitor);
-  monNeck.position.set(0, 1.2, -0.22); g.add(monNeck);
-  const monBody = new THREE.Mesh(getBoxGeo(1.02, 0.62, 0.05), M.monitor);
-  monBody.position.set(0, 1.62, -0.18); monBody.castShadow = true; g.add(monBody);
-
-  const mon = createMonitorCanvas();
-  const screenMat = screenMatBase.clone();
-  screenMat.map = mon.texture; screenMat.emissiveMap = mon.texture;
-  const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.96, 0.56), screenMat);
-  screen.position.set(0, 1.62, -0.152); g.add(screen);
-  monitors.push({ mon, snippet, screen, studentIdx });
-
-  const pad = new THREE.Mesh(getBoxGeo(1.1, 0.01, 0.36), M.mousePad);
-  pad.position.set(0.05, 1.045, 0.24); g.add(pad);
-  const kb = new THREE.Mesh(getBoxGeo(0.72, 0.03, 0.24), M.deskFrame);
-  kb.position.set(-0.08, 1.06, 0.24); g.add(kb);
-  const mouse = new THREE.Mesh(getBoxGeo(0.11, 0.035, 0.17), M.deskFrame);
-  mouse.position.set(0.45, 1.06, 0.24); g.add(mouse);
-
-  const seat = new THREE.Mesh(getBoxGeo(0.84, 0.11, 0.82), M.chairPc);
-  seat.position.set(0, 0.72, 0.85); seat.castShadow = true; g.add(seat);
-  const back = new THREE.Mesh(getBoxGeo(0.8, 0.9, 0.11), M.chairPc);
-  back.position.set(0, 1.18, 1.22); back.castShadow = true; g.add(back);
-  const stem = new THREE.Mesh(getBoxGeo(0.09, 0.7, 0.09), M.deskFrame);
-  stem.position.set(0, 0.36, 0.85); g.add(stem);
-
-  return g;
-}
-
-// Bàn 2: Bàn đọc sách đèn vàng & chồng sách thư viện
-function makeReadingDesk(topic, idx) {
-  const g = new THREE.Group();
-  const top = new THREE.Mesh(getBoxGeo(2.0, 0.08, 0.95), M.deskTopBook);
-  top.position.set(0, 1.0, 0); top.castShadow = top.receiveShadow = true; g.add(top);
-
-  [[-0.9, -0.4], [0.9, -0.4], [-0.9, 0.4], [0.9, 0.4]].forEach(([lx, lz]) => {
-    const leg = new THREE.Mesh(getBoxGeo(0.07, 1.0, 0.07), M.deskFrame);
-    leg.position.set(lx, 0.5, lz); leg.castShadow = true; g.add(leg);
-  });
-
-  // Đèn bàn thư viện
-  const lampGroup = new THREE.Group();
-  lampGroup.position.set(-0.68, 1.04, -0.22);
-  const lampBase = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 0.04, 16), M.lampMetal);
-  lampBase.position.y = 0.02; lampGroup.add(lampBase);
-  const lampArm1 = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.32, 8), M.lampMetal);
-  lampArm1.position.set(0, 0.18, 0); lampArm1.rotation.z = -0.2; lampGroup.add(lampArm1);
-  const lampArm2 = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.26, 8), M.lampMetal);
-  lampArm2.position.set(0.08, 0.38, 0.06); lampArm2.rotation.z = 0.45; lampArm2.rotation.x = 0.3; lampGroup.add(lampArm2);
-  const lampShade = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.14, 16, 1, true), M.lampShade);
-  lampShade.position.set(0.16, 0.44, 0.12); lampShade.rotation.x = 0.25; lampGroup.add(lampShade);
-  const bulbMesh = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 10), M.lampBulbOn);
-  bulbMesh.position.set(0.16, 0.4, 0.12); lampGroup.add(bulbMesh);
-  g.add(lampGroup);
-
-  // Sách đang mở
-  const openBook = new THREE.Group();
-  openBook.position.set(0, 1.045, 0.18);
-  const coverMat = new THREE.MeshStandardMaterial({ color: topic.cover, roughness: 0.6 });
-  const pageTex = createBookPageTexture(topic.title, topic.lines);
-  const pageMat = new THREE.MeshStandardMaterial({ map: pageTex, roughness: 0.85 });
-
-  const backCover = new THREE.Mesh(getBoxGeo(0.62, 0.015, 0.42), coverMat);
-  backCover.position.y = 0.008; openBook.add(backCover);
-  const leftPage = new THREE.Mesh(getBoxGeo(0.28, 0.025, 0.38), pageMat);
-  leftPage.position.set(-0.145, 0.026, 0); leftPage.rotation.z = -0.07; openBook.add(leftPage);
-  const rightPage = new THREE.Mesh(getBoxGeo(0.28, 0.025, 0.38), pageMat);
-  rightPage.position.set(0.145, 0.026, 0); rightPage.rotation.z = 0.07; openBook.add(rightPage);
-
-  const flipPage = new THREE.Mesh(getBoxGeo(0.27, 0.004, 0.37), pageMat);
-  flipPage.position.set(0, 0.04, 0); openBook.add(flipPage);
-  g.add(openBook);
-
-  // Chồng 3 cuốn sách tham khảo & cốc cà phê
-  [0x1e40af, 0x991b1b, 0x065f46].forEach((col, si) => {
-    const sb = new THREE.Mesh(getBoxGeo(0.32, 0.055, 0.24), new THREE.MeshStandardMaterial({ color: col, roughness: 0.65 }));
-    sb.position.set(0.66, 1.068 + si * 0.056, -0.14);
-    sb.rotation.y = (si - 1) * 0.12; sb.castShadow = true; g.add(sb);
-  });
-
-  const mug = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.048, 0.11, 14), M.mug);
-  mug.position.set(0.55, 1.095, 0.22); mug.castShadow = true; g.add(mug);
-  const coffeeTop = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.048, 0.01, 14), M.coffee);
-  coffeeTop.position.set(0.55, 1.145, 0.22); g.add(coffeeTop);
-
-  // Ghế gỗ
-  const seat = new THREE.Mesh(getBoxGeo(0.84, 0.1, 0.82), M.chairBook);
-  seat.position.set(0, 0.72, 0.85); seat.castShadow = true; g.add(seat);
-  const back = new THREE.Mesh(getBoxGeo(0.8, 0.88, 0.1), M.chairBook);
-  back.position.set(0, 1.18, 1.22); back.castShadow = true; g.add(back);
-  [[-0.35, 0.5], [0.35, 0.5], [-0.35, 1.2], [0.35, 1.2]].forEach(([cx, cz]) => {
-    const cLeg = new THREE.Mesh(getBoxGeo(0.06, 0.72, 0.06), M.chairBook);
-    cLeg.position.set(cx, 0.36, cz); g.add(cLeg);
-  });
-
-  studyDesks.push({ idx, bulbMesh, flipPage, phase: Math.random() * 10 });
-  return g;
-}
-
-// Tạo danh sách 50 bàn trộn ngẫu nhiên 50% đọc sách - 50% bấm máy
-const deskModes = Array.from({ length: ROWS * COLS }, (_, i) => i % 2 === 0 ? 'book' : 'pc');
-for (let i = deskModes.length - 1; i > 0; i--) {
-  const j = Math.floor(Math.random() * (i + 1));
-  [deskModes[i], deskModes[j]] = [deskModes[j], deskModes[i]];
-}
-
-for (let row = 0; row < ROWS; row++) {
-  for (let col = 0; col < COLS; col++) {
-    const x = startX + col * colSpacing;
-    const z = startZ + row * rowSpacing;
-    const idx = row * COLS + col;
-    const isYou = (row === 2 && col === 4);
-    const savedYouMode = localStorage.getItem('my_desk_mode');
-    const mode = (isYou && (savedYouMode === 'book' || savedYouMode === 'pc')) ? savedYouMode : deskModes[idx];
-
-    const snippet = CODE_SNIPPETS[idx % CODE_SNIPPETS.length];
-    const topic = BOOK_TOPICS[idx % BOOK_TOPICS.length];
-    const deskObj = mode === 'book' ? makeReadingDesk(topic, idx) : makePCDesk(snippet, idx);
-    deskObj.position.set(x, 0, z);
-    scene.add(deskObj);
-
-    const presetKey = isYou ? (mode === 'book' ? 'scholar' : 'steve') : PRESET_KEYS[idx % PRESET_KEYS.length];
-    const built = buildMinecraftCharacter(presetKey);
-
-    const npc = new THREE.Group();
-    npc.add(built.group);
-
-    const name = isYou ? 'Bạn' : `Học viên ${idx + 1}`;
-    const seatLabel = `H${row + 1}-C${col + 1}`;
-    const nameSprite = makeNameSprite(name, isYou);
-    nameSprite.position.set(0, 2.55, 0);
-    npc.add(nameSprite);
-
-    let youRing = null;
-    if (isYou) {
-      const ringMat = new THREE.MeshBasicMaterial({ color: 0xfbbf24, side: THREE.DoubleSide, transparent: true, opacity: 0.75 });
-      youRing = new THREE.Mesh(new THREE.RingGeometry(0.42, 0.5, 32), ringMat);
-      youRing.rotation.x = -Math.PI / 2;
-      youRing.position.y = 0.02;
-      npc.add(youRing);
-    }
-
-    const zzzSprites = [];
-    for (let i = 0; i < 3; i++) {
-      const c = document.createElement('canvas'); c.width = 64; c.height = 64;
-      const cx = c.getContext('2d');
-      cx.fillStyle = '#93c5fd'; cx.font = 'bold 52px monospace';
-      cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('Z', 32, 34);
-      const tex = new THREE.CanvasTexture(c);
-      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, opacity: 0.9, depthWrite: false }));
-      sp.scale.set(0.28, 0.28, 1); sp.visible = false;
-      scene.add(sp); zzzSprites.push(sp);
-    }
-
-    npc.position.set(x, 0, z + 0.85);
-    npc.rotation.y = Math.PI;
-
-    const onlineHeadRot = mode === 'book' ? 0.26 : 0;
-    npc.userData = {
-      ...built, characterGroup: built.group, nameSprite, seatLabel, isYou, youRing, zzzSprites,
-      presetKey, presetName: CHARACTER_PRESETS[presetKey].name,
-      target: { headRotX: onlineHeadRot, zzzVisible: !isYou }, current: { headRotX: onlineHeadRot },
-      phase: Math.random() * 10, tapSpeed: 7 + Math.random() * 3
-    };
-
-    scene.add(npc);
-    npcs.push(npc);
-    students.push({
-      idx, name, seat: seatLabel, npc, deskPC: deskObj, mode,
-      isOnline: isYou, isYou, presetKey, active: isYou,
-      uid: isYou ? (localStorage.getItem('classroom_uid') || 'self') : null
-    });
-    if (!isYou) { npc.visible = false; deskObj.visible = false; }
+/* ============ CHẶN / KICK (tương thích trang quản trị cũ) ============ */
+let nameBanRef = null;
+function applyBan(mod){
+  const isBan = !!(mod && (mod.ban === true || mod.kick === true));
+  if (isBan) {
+    banned = true;
+    $('ban').classList.add('show');
+    const r = $('banReason');
+    if (mod.reason) { r.style.display = 'block'; r.textContent = 'Lý do: ' + mod.reason; } else r.style.display = 'none';
+    if (presenceRef) presenceRef.remove().catch(() => {});
+  } else if (banned) {
+    banned = false; $('ban').classList.remove('show'); beat();
   }
 }
-
-// Nút cho phép người dùng tự chuyển đổi bàn của mình giữa Đọc sách & Bấm máy
-function refreshSwitchDeskBtn() {
-  const me = students.find(s => s.isYou);
-  const lbl = document.getElementById('switchDeskLabel');
-  if (me && lbl) lbl.textContent = me.mode === 'book' ? 'Sang bấm máy' : 'Sang đọc sách';
+function watchBan(){
+  if (!db) return;
+  db.ref(ROOM + '/moderations/' + uid).on('value', s => applyBan(s.val()));
+  if (nameBanRef) nameBanRef.off();
+  nameBanRef = db.ref(ROOM + '/moderations/' + myName.replace(/[.#$\[\]\/]/g, '_'));
+  nameBanRef.on('value', s => { const m = s.val(); if (m && (m.ban || m.kick)) applyBan(m); });
 }
-refreshSwitchDeskBtn();
+watchBan();
 
-document.getElementById('switchDeskBtn').addEventListener('click', () => {
-  const me = students.find(s => s.isYou);
-  if (!me) return;
-  const newMode = me.mode === 'book' ? 'pc' : 'book';
-  localStorage.setItem('my_desk_mode', newMode);
-
-  // Xóa bàn cũ & dọn mảng theo dõi
-  const oldDesk = me.deskPC;
-  const posX = oldDesk.position.x, posZ = oldDesk.position.z;
-  scene.remove(oldDesk);
-
-  for (let i = monitors.length - 1; i >= 0; i--) if (monitors[i].studentIdx === me.idx) monitors.splice(i, 1);
-  for (let i = studyDesks.length - 1; i >= 0; i--) if (studyDesks[i].idx === me.idx) studyDesks.splice(i, 1);
-
-  const snippet = CODE_SNIPPETS[me.idx % CODE_SNIPPETS.length];
-  const topic = BOOK_TOPICS[me.idx % BOOK_TOPICS.length];
-  const newDesk = newMode === 'book' ? makeReadingDesk(topic, me.idx) : makePCDesk(snippet, me.idx);
-  newDesk.position.set(posX, 0, posZ);
-  scene.add(newDesk);
-
-  me.deskPC = newDesk;
-  me.mode = newMode;
-  me.npc.userData.target.headRotX = me.isOnline ? (newMode === 'book' ? 0.26 : 0) : 0.68;
-
-  refreshSwitchDeskBtn();
-  renderStudentList();
-  updateHud();
-  if (focusedStudent === me) focusOnStudent(me);
-});
-
-const SEAT_POSITIONS = students.map(s => ({
-  x: s.npc.position.x, z: s.npc.position.z,
-  deskX: s.deskPC.position.x, deskZ: s.deskPC.position.z
-}));
-
-function makePlant(x, z) {
-  const g = new THREE.Group();
-  const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.3, 0.55, 16), M.pot);
-  pot.position.y = 0.28; pot.castShadow = true; g.add(pot);
-  const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.06, 1.3, 8), new THREE.MeshStandardMaterial({ color: 0x365314 }));
-  stem.position.y = 1.1; g.add(stem);
-  for (let i = 0; i < 6; i++) {
-    const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.32, 10, 8), M.leaf);
-    const a = (i / 6) * Math.PI * 2;
-    leaf.position.set(Math.cos(a) * 0.32, 1.45 + (i % 2) * 0.22, Math.sin(a) * 0.32);
-    leaf.scale.set(1, 0.45, 1); g.add(leaf);
-  }
-  g.position.set(x, 0, z);
-  return g;
-}
-scene.add(makePlant(-11.2, -13.2));
-scene.add(makePlant(11.2, -13.2));
-scene.add(makePlant(-11.2, 13.2));
-scene.add(makePlant(11.2, 13.2));
-
-/* ===== ĐỒNG BỘ FIREBASE & QUẢN TRỊ ===== */
-let hiddenUids = {};
-let skinByUid = {};
-let _lastVisibleKey = '';
-
-window.syncClassroomUsers = function(users) {
-  if (window.__isBanned) return;
-  const selfUid = localStorage.getItem('classroom_uid');
-  const uniq = new Map();
-  users.forEach(u => { if (u && u.uid && !uniq.has(u.uid)) uniq.set(u.uid, u); });
-
-  const youSlot = students.find(s => s.isYou);
-  if (youSlot) {
-    youSlot.uid = selfUid;
-    const me = uniq.get(selfUid);
-    if (me) {
-      youSlot.name = String(me.name || youSlot.name || 'Bạn').slice(0, 20);
-      youSlot.isOnline = !!me.online;
-      youSlot.active = true;
-      uniq.delete(selfUid);
-    } else {
-      youSlot.isOnline = false;
-      youSlot.active = true;
-    }
-  }
-
-  students.forEach(st => {
-    if (st.isYou) return;
-    if (st.uid && !uniq.has(st.uid)) {
-      st.active = false; st.uid = null; st.name = '';
-      st.npc.visible = false;
-      if (st.deskPC) st.deskPC.visible = false;
-    }
-  });
-
-  const freeSlots = students.filter(st => !st.isYou && !st.active);
-  uniq.forEach(u => {
-    let st = students.find(s => !s.isYou && s.uid === u.uid);
-    if (!st && freeSlots.length) st = freeSlots.shift();
-    if (!st) return;
-
-    st.active = true; st.uid = u.uid; st.isYou = false;
-    st.isOnline = !!u.online;
-    st.name = String(u.name || 'Người dùng').slice(0, 20);
-
-    const hide = !!hiddenUids[u.uid];
-    st.npc.visible = !hide;
-    if (st.deskPC) st.deskPC.visible = !hide;
-
-    const old = st.npc.userData.nameSprite;
-    if (old) st.npc.remove(old);
-    const sp = makeNameSprite(st.name, false, isAdminIdentity(st.name));
-    sp.position.set(0, 2.55, 0);
-    st.npc.add(sp);
-    st.npc.userData.nameSprite = sp;
-    if (st.npc.userData.youRing) st.npc.userData.youRing.visible = false;
-
-    st.npc.userData.target.headRotX = st.isOnline ? (st.mode === 'book' ? 0.26 : 0) : 0.68;
-    st.npc.userData.target.zzzVisible = !st.isOnline;
-
-    if (skinByUid[u.uid] && skinByUid[u.uid] !== st.presetKey && CHARACTER_PRESETS[skinByUid[u.uid]]) {
-      rebuildStudentSkin(st, skinByUid[u.uid]);
-    }
-  });
-
-  if (youSlot) {
-    const old = youSlot.npc.userData.nameSprite;
-    if (old) youSlot.npc.remove(old);
-    const sp = makeNameSprite(youSlot.name, true, isAdminIdentity(youSlot.name));
-    sp.position.set(0, 2.55, 0);
-    youSlot.npc.add(sp);
-    youSlot.npc.userData.nameSprite = sp;
-    youSlot.npc.visible = true;
-    if (youSlot.deskPC) youSlot.deskPC.visible = true;
-    youSlot.npc.userData.target.headRotX = youSlot.isOnline ? (youSlot.mode === 'book' ? 0.26 : 0) : 0.68;
-    youSlot.npc.userData.target.zzzVisible = !youSlot.isOnline;
-  }
-
-  renderStudentList(); updateHud(); applyHiddenNpcs();
-};
-
-function applyHiddenNpcs() {
-  if (window.__isBanned) return;
-  const selfUid = localStorage.getItem('classroom_uid');
-  const visibleSlots = [];
-  students.forEach(s => {
-    if (!s.active) { s.npc.visible = false; if (s.deskPC) s.deskPC.visible = false; return; }
-    if (s.isYou || s.uid === selfUid || !s.uid || !hiddenUids[s.uid]) visibleSlots.push(s);
-    else { s.npc.visible = false; if (s.deskPC) s.deskPC.visible = false; }
-  });
-
-  const key = visibleSlots.map(s => s.uid || s.seat).join('|');
-  if (key !== _lastVisibleKey) {
-    _lastVisibleKey = key;
-    visibleSlots.forEach((s, i) => {
-      const pos = SEAT_POSITIONS[i];
-      if (!pos) return;
-      s.npc.position.x = pos.x; s.npc.position.z = pos.z;
-      if (s.deskPC) { s.deskPC.position.x = pos.deskX; s.deskPC.position.z = pos.deskZ; }
-      s.seat = `H${Math.floor(i / COLS) + 1}-C${(i % COLS) + 1}`;
-      s.npc.visible = true; if (s.deskPC) s.deskPC.visible = true;
-    });
-  }
-}
-
-function rebuildStudentSkin(student, presetKey) {
-  if (!CHARACTER_PRESETS[presetKey]) return;
-  if (student.presetKey === presetKey && student.npc.userData.characterGroup) return;
-  const npc = student.npc;
-  const oldGroup = npc.userData.characterGroup;
-  if (oldGroup && oldGroup.parent === npc) npc.remove(oldGroup);
-
-  const built = buildMinecraftCharacter(presetKey);
-  npc.add(built.group);
-  const onlineHeadRot = student.mode === 'book' ? 0.26 : 0;
-  npc.userData = {
-    ...npc.userData, ...built, characterGroup: built.group,
-    presetKey, presetName: CHARACTER_PRESETS[presetKey].name,
-    target: { headRotX: student.isOnline ? onlineHeadRot : 0.68, zzzVisible: !student.isOnline },
-    current: { headRotX: onlineHeadRot }
-  };
-  student.presetKey = presetKey;
-}
-
-const ADMIN_NAME = 'ADM Nhật';
-const adminDB = window.__classroomDb;
-let isAdmin = false, allMembers = {}, allMods = {}, allPresence = {};
-
-function myName() { return (localStorage.getItem('chat_name') || '').trim(); }
-function myDevice() { return localStorage.getItem('classroom_uid') || ''; }
-function isAdminIdentity(name) {
-  const n = String(name || '').trim();
-  return n === ADMIN_NAME || !!(allMembers[n] && allMembers[n].isAdmin);
-}
-
-async function checkAdmin() {
-  if (!adminDB) return false;
-  const name = myName();
-  if (!name) return false;
-  try {
-    if (name === ADMIN_NAME) {
-      const snap = await adminDB.ref('rooms/nhom1/adminDevice').once('value');
-      const bound = snap.val();
-      if (!bound || bound.device === myDevice()) {
-        if (!bound) await adminDB.ref('rooms/nhom1/adminDevice').set({ device: myDevice(), time: Date.now() });
-        isAdmin = true; return true;
-      }
-      return false;
-    }
-    const memberSnap = await adminDB.ref('rooms/nhom1/members/' + name + '/isAdmin').once('value');
-    isAdmin = memberSnap.val() === true;
-    return isAdmin;
-  } catch (e) { return false; }
-}
-
-async function checkBanned() {
-  if (!adminDB) return false;
-  const uid = myDevice(), nm = myName();
-  if (!uid && !nm) return false;
-  try {
-    let mod = null;
-    if (uid) { const s = await adminDB.ref('rooms/nhom1/moderations/' + uid).once('value'); mod = s.val(); }
-    if ((!mod || (!mod.ban && !mod.kick)) && nm) {
-      const s2 = await adminDB.ref('rooms/nhom1/moderations/' + nm).once('value');
-      if (s2.val() && (s2.val().ban || s2.val().kick)) mod = s2.val();
-    }
-    if (mod && (mod.ban || mod.kick)) {
-      window.__applyBanState(mod);
-      return true;
-    }
-  } catch (e) {}
-  return false;
-}
-
-/* ===== RESET TOÀN BỘ THÀNH VIÊN & XÓA LUÔN DANH SÁCH BỊ CHẶN ===== */
-window.adminResetAllMembers = async function() {
-  if (!isAdmin || !adminDB) return;
-  const ok = confirm('Xác nhận RESET toàn bộ danh sách thành viên?\n\n- Xóa sạch toàn bộ thành viên cũ, điểm xếp hạng, trang phục đã lưu, danh sách ẩn VÀ danh sách bị chặn.\n- Hệ thống sẽ tự động ghi nhận lại từ đầu.');
-  if (!ok) return;
-
-  const btn = document.getElementById('adminResetAllBtn');
-  if (btn) { btn.disabled = true; btn.textContent = 'Đang reset...'; }
-
-  try {
-    await Promise.all([
-      adminDB.ref('rooms/nhom1/presence').remove(),
-      adminDB.ref('rooms/nhom1/members').remove(),
-      adminDB.ref('rooms/nhom1/learningStats').remove(),
-      adminDB.ref('rooms/nhom1/skins').remove(),
-      adminDB.ref('rooms/nhom1/hidden').remove(),
-      adminDB.ref('rooms/nhom1/moderations').remove()
-    ]);
-
-    students.forEach(st => {
-      if (!st.isYou) {
-        st.active = false; st.uid = null; st.name = '';
-        st.npc.visible = false;
-        if (st.deskPC) st.deskPC.visible = false;
-      }
-    });
-    allMembers = {}; allPresence = {}; hiddenUids = {}; skinByUid = {}; allMods = {};
-    window.__learningStats = {}; _lastVisibleKey = '';
-
-    const admName = myName();
-    if (admName) {
-      window.startClassroomPresence?.();
-      await adminDB.ref('rooms/nhom1/members/' + admName).set({
-        uid: myDevice(), name: admName, isAdmin: true, online: true,
-        lastSeen: firebase.database.ServerValue.TIMESTAMP
-      });
-    }
-
-    renderStudentList(); updateHud(); renderAdminMembers(); renderAdminBanned();
-    if (window.renderLearningLeaderboard) window.renderLearningLeaderboard();
-    alert('✅ Đã reset toàn bộ thành viên & xóa sạch danh sách chặn!');
-  } catch (e) {
-    alert('❌ Lỗi khi reset: ' + e.message);
-  } finally {
-    if (btn) { btn.disabled = false; btn.textContent = '🔄 Reset thành viên'; }
-  }
-};
-
-/* ===== MỞ CHẶN TẤT CẢ (UNBAN ALL) ===== */
-window.adminUnbanAll = async function() {
-  if (!isAdmin || !adminDB) return;
-  const keys = Object.keys(allMods).filter(k => allMods[k] && (allMods[k].ban || allMods[k].kick));
-  if (!keys.length) {
-    alert('Hiện không có thành viên hay thiết bị nào đang bị chặn.');
-    return;
-  }
-  if (!confirm(`Mở chặn cho toàn bộ ${keys.length} mục đang bị chặn?`)) return;
-  try {
-    await adminDB.ref('rooms/nhom1/moderations').remove();
-    await adminDB.ref('rooms/nhom1/hidden').remove();
-    allMods = {}; hiddenUids = {};
-    renderAdminMembers(); renderAdminBanned(); applyHiddenNpcs();
-    alert('✅ Đã mở chặn toàn bộ thành viên!');
-  } catch (e) {
-    alert('❌ Lỗi mở chặn: ' + e.message);
-  }
-};
-
-function getPresenceList() {
-  const selfUid = myDevice(), selfName = myName(), now = Date.now();
-  const map = new Map();
-  Object.values(allPresence).forEach(p => { if (p && p.uid && p.uid !== selfUid) map.set(p.uid, { ...p }); });
-  Object.entries(allMembers).forEach(([n, m]) => {
-    if (!m || n === selfName) return;
-    const uid = m.uid || ('name:' + n);
-    if (uid === selfUid || map.has(uid)) return;
-    const lastSeen = Number(m.lastSeen) || 0;
-    map.set(uid, { uid, name: n, online: m.online === true && (now - lastSeen) < 60000, device: String(m.device || ''), lastSeen });
-  });
-  return Array.from(map.values()).sort((a, b) => (a.online !== b.online ? (a.online ? -1 : 1) : a.name.localeCompare(b.name, 'vi')));
-}
-
-function renderAdminMembers() {
-  if (!isAdmin) return;
-  const box = document.getElementById('adminMembers');
-  if (!box) return;
-  const list = getPresenceList();
-  if (!list.length) { box.innerHTML = '<div class="admin-empty">Hiện chưa có thành viên nào khác</div>'; return; }
-  box.innerHTML = list.map(p => {
-    const modByUid = allMods[p.uid] || {};
-    const modByName = allMods[p.name] || {};
-    const isHidden = !!hiddenUids[p.uid];
-    const banned = !!(modByUid.ban || modByUid.kick || modByName.ban || modByName.kick);
-    const shortUid = p.uid.length > 12 ? p.uid.slice(0, 6) + '…' + p.uid.slice(-4) : p.uid;
-    const safeUid = p.uid.replace(/'/g, "\\'");
-    const safeName = p.name.replace(/'/g, "\\'");
-    return `<div class="admin-row">
-      <div style="flex:1;min-width:0">
-        <div class="an">${escHtml(p.name)}${p.online ? '' : ' 💤'}</div>
-        <div class="as">${p.online ? '🌞 Đang học' : '🌙 Đang ngủ'}${banned ? ' · 🚫 đang bị chặn' : ''}${isHidden ? ' · đang ẩn' : ''}</div>
-        <div class="admin-uid">UID: ${shortUid}</div>
-      </div>
-      <button class="${isHidden ? 'show' : 'hide'}" onclick="adminToggleNpc('${safeUid}')">${isHidden ? 'Hiện' : 'Ẩn'}</button>
-      ${banned
-        ? `<button class="unban" onclick="adminUnban('${safeUid}','${safeName}')">🔓 Bỏ chặn</button>`
-        : `<button class="ban" onclick="adminBan('${safeUid}','${safeName}')">🚫 Chặn</button>`}
-    </div>`;
-  }).join('');
-}
-
-function renderAdminBanned() {
-  const badge = document.getElementById('bannedCountBadge');
-  const bannedKeys = Object.keys(allMods).filter(k => allMods[k] && (allMods[k].ban || allMods[k].kick));
-  if (badge) badge.textContent = bannedKeys.length;
-
-  if (!isAdmin) return;
-  const box = document.getElementById('adminBanned');
-  if (!box) return;
-  if (!bannedKeys.length) { box.innerHTML = '<div class="admin-empty">Chưa có thành viên hay thiết bị nào bị chặn</div>'; return; }
-  box.innerHTML = bannedKeys.map(key => {
-    const mod = allMods[key] || {};
-    const name = (allPresence[key] && allPresence[key].name) || mod.name || key;
-    const safeKey = key.replace(/'/g, "\\'");
-    const safeName = String(name).replace(/'/g, "\\'");
-    return `<div class="admin-row">
-      <div style="flex:1;min-width:0">
-        <div class="an">🚫 ${escHtml(name)}</div>
-        <div class="as">${mod.reason ? 'Lý do: ' + escHtml(mod.reason) : 'Không có lý do'}</div>
-        <div class="admin-uid">Mã khóa: ${escHtml(key)}</div>
-      </div>
-      <button class="unban" onclick="adminUnban('${safeKey}','${safeName}')">🔓 Bỏ chặn</button>
-    </div>`;
-  }).join('');
-}
-
-window.adminSwitchTab = function(tab) {
-  document.getElementById('tabMembers').classList.toggle('on', tab === 'members');
-  document.getElementById('tabBanned').classList.toggle('on', tab === 'banned');
-  document.getElementById('adminMembers').style.display = tab === 'members' ? 'flex' : 'none';
-  document.getElementById('adminBanned').style.display = tab === 'banned' ? 'flex' : 'none';
-  if (tab === 'members') renderAdminMembers();
-  else renderAdminBanned();
-};
-
-window.adminToggleNpc = async function(uid) {
-  if (!isAdmin || !adminDB || !uid) return;
-  const ref = adminDB.ref('rooms/nhom1/hidden/' + uid);
-  const snap = await ref.once('value');
-  if (snap.exists()) await ref.remove(); else await ref.set(true);
-};
-
-window.adminBan = async function(uid, name) {
-  if (!isAdmin || !adminDB || !uid) return;
-  const reason = prompt('Lý do chặn ' + (name || uid) + '? (có thể bỏ trống)', '') || '';
-  const payload = { ban: true, kick: true, mute: true, reason, name: name || '', time: Date.now(), by: myName() };
-  await adminDB.ref('rooms/nhom1/moderations/' + uid).set(payload);
-  if (name) await adminDB.ref('rooms/nhom1/moderations/' + name).set(payload).catch(() => {});
-  await adminDB.ref('rooms/nhom1/hidden/' + uid).set(true);
-  await adminDB.ref('rooms/nhom1/presence/' + uid).remove().catch(() => {});
-};
-
-window.adminUnban = async function(key, name) {
-  if (!isAdmin || !adminDB || !key) return;
-  const snap = await adminDB.ref('rooms/nhom1/moderations/' + key).once('value');
-  const mod = snap.val() || {};
-
-  // Xóa triệt để nút chặn theo cả UID lẫn Tên
-  await adminDB.ref('rooms/nhom1/moderations/' + key).remove().catch(() => {});
-  if (mod.name) await adminDB.ref('rooms/nhom1/moderations/' + mod.name).remove().catch(() => {});
-  if (name && name !== key) await adminDB.ref('rooms/nhom1/moderations/' + name).remove().catch(() => {});
-
-  // Tìm và xóa mọi bản ghi trùng tên hoặc trùng UID trong moderations
-  Object.entries(allMods).forEach(([k, v]) => {
-    if (v && (k === key || k === name || v.name === name || v.name === mod.name)) {
-      adminDB.ref('rooms/nhom1/moderations/' + k).remove().catch(() => {});
-    }
-  });
-
-  await adminDB.ref('rooms/nhom1/hidden/' + key).remove().catch(() => {});
-  renderAdminMembers();
-  renderAdminBanned();
-};
-
-window.syncAdminPresence = function(users) {
-  allPresence = {};
-  const now = Date.now();
-  users.forEach(u => {
-    if (!u || !u.uid) return;
-    const lastSeen = Number(u.lastSeen) || 0;
-    allPresence[u.uid] = { uid: u.uid, name: String(u.name || 'Người dùng'), online: u.online === true && (now - lastSeen) < 60000, device: String(u.device || ''), lastSeen };
-  });
-  if (isAdmin) renderAdminMembers();
-  if (window.renderLearningLeaderboard) window.renderLearningLeaderboard();
-};
-
-if (adminDB) {
-  adminDB.ref('rooms/nhom1/members').on('value', s => { allMembers = s.val() || {}; renderAdminMembers(); if (window.renderLearningLeaderboard) window.renderLearningLeaderboard(); });
-  adminDB.ref('rooms/nhom1/learningStats').on('value', s => { window.__learningStats = s.val() || {}; if (window.renderLearningLeaderboard) window.renderLearningLeaderboard(); });
-  adminDB.ref('rooms/nhom1/moderations').on('value', s => {
-    allMods = s.val() || {};
-    renderAdminMembers();
-    renderAdminBanned();
-    const me = myDevice(), nm = myName();
-    const modMe = (me && allMods[me]) || (nm && allMods[nm]);
-    if (modMe && (modMe.ban || modMe.kick)) checkBanned();
-  });
-  adminDB.ref('rooms/nhom1/hidden').on('value', s => { hiddenUids = s.val() || {}; applyHiddenNpcs(); if (isAdmin) renderAdminMembers(); });
-  adminDB.ref('rooms/nhom1/skins').on('value', s => {
-    skinByUid = s.val() || {};
-    students.forEach(st => {
-      if (st.uid && skinByUid[st.uid] && skinByUid[st.uid] !== st.presetKey && CHARACTER_PRESETS[skinByUid[st.uid]]) {
-        rebuildStudentSkin(st, skinByUid[st.uid]);
-      }
-    });
-  });
-}
-
-document.getElementById('adminFab').addEventListener('click', () => {
-  document.getElementById('adminPanel').classList.add('on');
-  renderAdminMembers(); renderAdminBanned();
-});
-
-/* ===== GIAO DIỆN DANH SÁCH & BẢNG XẾP HẠNG ===== */
-const studentPanel = document.getElementById('studentPanel');
-const panelOpenBtn = document.getElementById('panelOpen');
-document.getElementById('panelClose').addEventListener('click', () => studentPanel.classList.add('closed'));
-panelOpenBtn.addEventListener('click', () => studentPanel.classList.toggle('closed'));
-
-function renderStudentList() {
-  const active = students.filter(s => s.active);
-  const onList = active.filter(s => s.isOnline).sort((a, b) => (a.isYou ? -1 : b.isYou ? 1 : 0));
-  const offList = active.filter(s => !s.isOnline);
-  document.getElementById('countOnline').textContent = onList.length;
-  document.getElementById('countOffline').textContent = offList.length;
-  document.getElementById('panelTotal').textContent = `${active.length} thành viên`;
-
-  const listOnline = document.getElementById('listOnline');
-  const listOffline = document.getElementById('listOffline');
-  listOnline.innerHTML = ''; listOffline.innerHTML = '';
-
-  onList.forEach(s => {
-    const item = document.createElement('div');
-    item.className = 'student-item online' + (s.isYou ? ' you' : '') + (focusedStudent === s ? ' active' : '');
-    const modeIcon = s.mode === 'book' ? '📖' : '💻';
-    item.innerHTML = `<span class="student-dot"></span><span class="student-name ${s.isYou ? 'you-label' : ''}">${s.isYou ? '⭐ ' + escHtml(s.name) : escHtml(s.name)}${isAdminIdentity(s.name) ? '<span class="admin-badge">ADM</span>' : ''}</span><span class="mode-tag">${modeIcon}</span>`;
-    item.addEventListener('click', () => focusOnStudent(s));
-    listOnline.appendChild(item);
-  });
-
-  offList.forEach(s => {
-    const item = document.createElement('div');
-    item.className = 'student-item offline' + (focusedStudent === s ? ' active' : '');
-    const modeIcon = s.mode === 'book' ? '📖' : '💻';
-    item.innerHTML = `<span class="student-dot"></span><span class="student-name">${escHtml(s.name)}</span><span class="mode-tag">${modeIcon}</span>`;
-    item.addEventListener('click', () => focusOnStudent(s));
-    listOffline.appendChild(item);
-  });
-}
-
-function updateHud() {
-  const active = students.filter(s => s.active);
-  const nOn = active.filter(s => s.isOnline).length;
-  const nOff = active.length - nOn;
-  const nBook = active.filter(s => s.isOnline && s.mode === 'book').length;
-  const nPc = nOn - nBook;
-  const star = isAdminIdentity(myName()) ? '<span class="star">👑</span>' : '';
-  document.getElementById('hudSub').innerHTML = `${nOn} học (${nBook} 📖 · ${nPc} 💻) · ${nOff} ngủ ${star}`;
-}
-
-const leaderboardPanel = document.getElementById('leaderboardPanel');
-function escHtml(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
-
-window.renderLearningLeaderboard = function() {
-  const statData = window.__learningStats || {};
-  const members = new Map();
-  Object.entries(allMembers || {}).forEach(([name, m]) => {
+/* ============ DỮ LIỆU THÀNH VIÊN ============ */
+function allUsers(){
+  const t = now(), map = {};
+  Object.entries(members).forEach(([id, m]) => {
     if (!m) return;
-    const id = String(m.uid || ('name_' + name));
-    members.set(id, { uid: id, name: String(m.name || name), online: m.online === true });
+    map[id] = { uid: id, name: m.name || 'Ẩn danh', color: m.color || hashColor(id), studySec: m.studySec || 0, lastSeen: 0, online: false, focus: false };
   });
-  Object.entries(allPresence || {}).forEach(([id, p]) => {
-    if (!p) return;
-    const old = members.get(id) || {};
-    members.set(id, { ...old, uid: id, name: String(p.name || old.name || 'Người dùng'), online: p.online === true });
+  Object.entries(presence).forEach(([id, p]) => {
+    if (!p || !p.name) return;
+    const u = map[id] || (map[id] = { uid: id, name: p.name, color: p.color || hashColor(id), studySec: 0 });
+    u.name = p.name; u.lastSeen = p.lastSeen || 0;
+    u.online = p.online === true && (t - u.lastSeen) < ON_MS;
+    u.focus = u.online && p.focus !== false;
   });
+  const me = map[uid] || (map[uid] = { uid, studySec: 0 });
+  Object.assign(me, { name: myName, color: myColor, lastSeen: t, online: connected && !banned, focus: !document.hidden, isMe: true });
+  return Object.values(map);
+}
+const sortUsers = a => a.sort((x, y) => (y.online - x.online) || (x.isMe ? -1 : y.isMe ? 1 : 0) || x.name.localeCompare(y.name, 'vi'));
+function lastSeenText(u){
+  if (!u.lastSeen) return 'Offline';
+  const d = Math.floor((now() - u.lastSeen) / 1000);
+  if (d < 60) return d + ' giây trước';
+  if (d < 3600) return Math.floor(d / 60) + ' phút trước';
+  if (d < 86400) return Math.floor(d / 3600) + ' giờ trước';
+  return Math.floor(d / 86400) + ' ngày trước';
+}
 
-  const rows = Array.from(members.values()).map(m => {
-    const st = statData[m.uid] || {};
-    const correct = Math.max(0, Number(st.correct) || 0);
-    const wrong = Math.max(0, Number(st.wrong) || 0);
-    const unanswered = Math.max(0, Number(st.unanswered) || 0);
-    const attempts = Math.max(0, Number(st.attempts) || 0);
-    const answered = correct + wrong;
-    return { ...m, correct, wrong, unanswered, attempts, answered, accuracy: answered ? Math.round(correct / answered * 100) : 0 };
-  }).sort((a, b) => (a.attempts > 0) !== (b.attempts > 0) ? (a.attempts > 0 ? -1 : 1) : (b.accuracy - a.accuracy || b.correct - a.correct || b.attempts - a.attempts || a.name.localeCompare(b.name, 'vi')));
+/* ============ GIAO DIỆN: ĐIỀU HƯỚNG ============ */
+let view = 'stats';          // 'stats' | 'global' | <uid>
+let filter = '';
+const mqMobile = () => window.matchMedia('(max-width:760px)').matches;
+const ICON_STATS = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>';
+const ICON_GROUP = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>';
 
-  const totalCorrect = rows.reduce((a, x) => a + x.correct, 0);
-  const activeLearners = rows.filter(x => x.attempts > 0).length;
-  document.getElementById('leaderboardSummary').innerHTML =
-    `<div class="leaderboard-stat"><div class="leaderboard-stat-label">THÀNH VIÊN</div><div class="leaderboard-stat-value">${rows.length}</div></div>` +
-    `<div class="leaderboard-stat"><div class="leaderboard-stat-label">ĐÃ LÀM BÀI</div><div class="leaderboard-stat-value">${activeLearners}</div></div>` +
-    `<div class="leaderboard-stat"><div class="leaderboard-stat-label">TỔNG CÂU ĐÚNG</div><div class="leaderboard-stat-value">${totalCorrect.toLocaleString('vi-VN')}</div></div>`;
+let lastSideSig = '';
+function renderSidebar(users, onN){
+  $('onlineCount').textContent = onN;
+  $('offlineCount').textContent = users.length - onN;
 
-  const ranked = rows.filter(x => x.attempts > 0);
-  const podiumOrder = [ranked[1], ranked[0], ranked[2]];
-  const medals = ['🥈', '👑', '🥉'];
-  document.getElementById('leaderboardPodium').innerHTML = podiumOrder.map((m, i) => m
-    ? `<div class="leaderboard-podium-item ${i === 1 ? 'first' : ''}"><div class="leaderboard-medal">${medals[i]}</div><div class="leaderboard-podium-name">${escHtml(m.name)}</div><div class="leaderboard-podium-rate">${m.accuracy}%</div><div class="leaderboard-podium-meta">${m.attempts} lượt · ${m.correct} đúng</div></div>`
-    : `<div class="leaderboard-podium-item"><div class="leaderboard-medal">—</div><div class="leaderboard-podium-name">Trống</div><div class="leaderboard-podium-rate">—</div><div class="leaderboard-podium-meta">Chưa có dữ liệu</div></div>`
-  ).join('');
+  const q = filter.trim().toLowerCase();
+  const list = sortUsers(users.slice()).filter(u => !u.isMe && (!q || u.name.toLowerCase().includes(q)));
+  const me = users.find(u => u.isMe);
 
-  const body = document.getElementById('leaderboardRows');
-  if (!rows.length) { body.innerHTML = '<tr><td colspan="6" class="leaderboard-empty">Chưa có thành viên nào trong phòng học.</td></tr>'; return; }
-  const myUid = myDevice();
-  body.innerHTML = rows.map((m, i) => `<tr class="${m.uid === myUid ? 'me' : ''}"><td class="leaderboard-rank">${i < 3 ? ['🥇', '🥈', '🥉'][i] : '#' + (i + 1)}</td><td><b>${escHtml(m.name)}</b>${m.uid === myUid ? ' (Bạn)' : ''}</td><td>${m.correct} / ${m.wrong} / ${m.unanswered}</td><td>${m.attempts}</td><td>${m.answered}</td><td class="leaderboard-rate">${m.attempts ? m.accuracy + '%' : 'Chưa làm'}</td></tr>`).join('');
-};
-
-document.getElementById('leaderboardBtn').addEventListener('click', () => { leaderboardPanel.classList.add('on'); window.renderLearningLeaderboard(); });
-document.getElementById('leaderboardClose').addEventListener('click', () => leaderboardPanel.classList.remove('on'));
-leaderboardPanel.addEventListener('click', e => { if (e.target === leaderboardPanel) leaderboardPanel.classList.remove('on'); });
-
-/* ===== TƯƠNG TÁC CLICK CHỌN NHÂN VẬT ===== */
-const raycaster = new THREE.Raycaster();
-const mouse = new THREE.Vector2();
-
-function handleClick(clientX, clientY) {
-  if (window.__isBanned) return;
-  mouse.x = (clientX / window.innerWidth) * 2 - 1;
-  mouse.y = -(clientY / window.innerHeight) * 2 + 1;
-  raycaster.setFromCamera(mouse, camera);
-  const meshes = [];
-  students.forEach(s => {
-    if (!s.npc.visible) return;
-    s.npc.traverse(c => { if (c.isMesh) { c.userData.ownerNpc = s.npc; meshes.push(c); } });
+  let h = '';
+  h += '<div class="list-label">Tổng quan</div>';
+  const totalUnread = Object.values(unread).reduce((a, b) => a + b, 0);
+  const noticeOn = notice && Date.now() < notice.until;
+  h += `<div class="room ${view === 'stats' ? 'active' : ''}" data-open="stats"><div class="room-avatar stats">${ICON_STATS}</div><div class="room-body"><div class="room-name">Xem số người học</div>${noticeOn ? `<div class="room-sub notice">💬 ${esc(notice.name)}: ${esc(notice.text)}</div>` : `<div class="room-sub">${onN} người đang học</div>`}</div>${!noticeOn && totalUnread ? `<div class="badge">${totalUnread > 99 ? '99+' : totalUnread}</div>` : ''}</div>`;
+  h += '<div class="list-label">Trò chuyện</div>';
+  h += `<div class="room ${view === 'global' ? 'active' : ''}" data-open="global"><div class="room-avatar global">${ICON_GROUP}</div><div class="room-body"><div class="room-name">Nhóm chung</div><div class="room-sub">Tất cả ${users.length} thành viên</div></div>${unread.global ? `<div class="badge">${unread.global}</div>` : ''}</div>`;
+  h += '<div class="list-label">Bản thân</div>';
+  h += `<div class="person" data-rename="1"><div class="avatar" style="background:${me.color}">${esc(initials(me.name))}<span class="dot" style="background:var(--green)"></span></div><div class="person-body"><div class="person-name">${esc(me.name)} <span class="you">BẠN</span></div><div class="person-sub online">Đang học</div></div></div>`;
+  h += `<div class="list-label"><span>Thành viên</span><span>${list.length}</span></div>`;
+  if (!list.length) h += `<div class="none">${q ? 'Không tìm thấy ai' : 'Chưa có thành viên khác'}</div>`;
+  list.forEach(u => {
+    h += `<div class="person ${view === u.uid ? 'active' : ''}" data-open="${esc(u.uid)}"><div class="avatar" style="background:${u.color}">${esc(initials(u.name))}<span class="dot" style="background:${u.online ? 'var(--green)' : 'var(--text-3)'}"></span></div><div class="person-body"><div class="person-name">${esc(u.name)}</div><div class="person-sub ${u.online ? 'online' : ''}">${u.online ? (u.focus ? 'Đang học' : 'Đang online · chuyển tab') : esc(lastSeenText(u))}</div></div>${unread[u.uid] ? `<div class="badge">${unread[u.uid]}</div>` : ''}</div>`;
   });
-  const hits = raycaster.intersectObjects(meshes, false);
-  if (hits.length > 0) {
-    const st = students.find(s => s.npc === hits[0].object.userData.ownerNpc);
-    if (st) focusOnStudent(st);
-  } else if (camMode === 'focus') exitFocus();
+  if (h !== lastSideSig) { lastSideSig = h; $('sideScroll').innerHTML = h; }
 }
 
-function focusOnStudent(student) {
-  camMode = 'focus'; focusedStudent = student;
-  students.forEach(s => s.npc.userData.highlightRing && (s.npc.userData.highlightRing.visible = false));
-  if (!student.npc.userData.highlightRing) {
-    const ring = new THREE.Mesh(new THREE.RingGeometry(0.42, 0.5, 32), new THREE.MeshBasicMaterial({ color: student.isYou ? 0xfbbf24 : 0x10b981, side: THREE.DoubleSide }));
-    ring.rotation.x = -Math.PI / 2; ring.position.y = 0.02;
-    student.npc.add(ring); student.npc.userData.highlightRing = ring;
-  }
-  student.npc.userData.highlightRing.visible = true;
+function renderDash(users, onN){
+  const total = users.length, focusN = users.filter(u => u.focus).length, offN = total - onN;
+  $('heroNum').textContent = onN;
+  $('heroNote').textContent = onN <= 1 ? 'Chỉ có bạn đang học. Rủ thêm bạn bè vào nhé.' : `Bạn và ${onN - 1} người khác đang học cùng nhau`;
+  const live = sortUsers(users.filter(u => u.online));
+  $('heroStack').innerHTML = live.slice(0, 9).map(u => `<div class="avatar" style="background:${u.color}" title="${esc(u.name)}">${esc(initials(u.name))}</div>`).join('') + (live.length > 9 ? `<div class="avatar more">+${live.length - 9}</div>` : '');
 
-  targetLookAt.set(student.npc.position.x, 1.48, student.npc.position.z);
-  targetAngle = Math.PI / 2.2; targetPitch = 0.2; targetDist = 2.35;
+  $('stFocus').textContent = focusN;
+  $('stOff').textContent = offN;
+  const recent = users.filter(u => !u.online && u.lastSeen && now() - u.lastSeen < 3600000).length;
+  $('stOffHint').textContent = offN ? `${recent} người rời trong 1 giờ qua` : 'Mọi người đều đang online';
+  $('stTotal').textContent = fmtNum(total);
+  $('stRate').textContent = total ? Math.round(onN / total * 100) + '% đang online' : '—';
+  const pk = stats.peak || {};
+  $('stPeak').innerHTML = fmtNum(Math.max(pk.count || 0, onN)) + '<small>người</small>';
+  $('stPeakHint').textContent = pk.time ? 'Lúc ' + fmtClock(pk.time) + ' ' + new Date(pk.time).toLocaleDateString('vi-VN') : 'Chưa ghi nhận';
+  $('stMsg').textContent = fmtNum(stats.messages);
+  $('stVisits').textContent = fmtNum(stats.visits) + ' lượt truy cập';
+  const mine = (members[uid] && members[uid].studySec) || 0;
+  $('stMine').textContent = fmtDur(mine + Math.floor((Date.now() - sessionStart) % (STUDY_STEP * 1000) / 1000));
+  $('stSession').textContent = 'Phiên này: ' + fmtDur((Date.now() - sessionStart) / 1000);
 
-  const banner = document.getElementById('focusBanner');
-  const focusName = document.getElementById('focusName');
-  focusName.textContent = (student.isYou ? '⭐ ' : '') + student.name;
-  focusName.classList.toggle('you-label', student.isYou);
-  banner.classList.toggle('you', student.isYou);
-  const activityText = student.isOnline ? (student.mode === 'book' ? '📖 Đang đọc sách' : '💻 Đang lập trình') : '🌙 Đang ngủ';
-  document.getElementById('focusStatus').textContent = `${student.seat} · ${activityText} · ${CHARACTER_PRESETS[student.presetKey].name}`;
-  banner.classList.add('visible');
-  renderStudentList();
-}
+  // bảng xếp hạng
+  const top = users.filter(u => u.studySec > 0).sort((a, b) => b.studySec - a.studySec).slice(0, 5);
+  const max = top.length ? top[0].studySec : 1;
+  $('board').innerHTML = top.length ? top.map((u, i) => `<div class="rank"><div class="rank-n">${i + 1}</div><div class="avatar" style="background:${u.color}">${esc(initials(u.name))}</div><div style="min-width:0"><div class="rank-name">${esc(u.name)}${u.isMe ? ' <span class="you">BẠN</span>' : ''}${u.online ? '<i></i>' : ''}</div><div class="rank-bar"><b style="width:${Math.max(4, u.studySec / max * 100)}%"></b></div></div><div class="rank-time">${fmtDur(u.studySec)}</div></div>`).join('') : '<div class="none">Chưa có dữ liệu. Thời gian học được ghi khi bạn mở Nexus.</div>';
 
-function exitFocus() { resetCamera(); }
-document.getElementById('focusClose').addEventListener('click', exitFocus);
-
-/* ===== NHẬP TÊN & ĐỔI TÊN & TỦ ĐỒ ===== */
-const nameModal = document.getElementById('nameModal');
-const nameInput = document.getElementById('nameInput');
-const renameNameLabel = document.getElementById('renameNameLabel');
-let playerName = '';
-
-function getSavedName() { return localStorage.getItem('chat_name_user_set') === '1' ? (localStorage.getItem('chat_name') || '').trim() : ''; }
-function refreshRenameLabel() { renameNameLabel.textContent = getSavedName() || 'Đặt tên'; }
-
-async function handleNameSubmit() {
-  if (window.__isBanned) return;
-  const val = nameInput.value.trim();
-  if (!val || val.length > 20) {
-    nameInput.classList.add('invalid');
-    setTimeout(() => nameInput.classList.remove('invalid'), 400);
-    return;
-  }
-  const oldName = getSavedName();
-  playerName = val;
-  localStorage.setItem('chat_name', playerName);
-  localStorage.setItem('chat_name_user_set', '1');
-
-  if (adminDB) {
-    if (await checkBanned()) { nameModal.classList.add('hide'); return; }
-    if (oldName && oldName !== val) await adminDB.ref('rooms/nhom1/members/' + oldName).remove().catch(() => {});
-    if (window.__watchBanByName) window.__watchBanByName();
-  }
-
-  applyPlayerName();
-  nameModal.classList.add('hide');
-  window.startClassroomPresence?.();
-
-  if (adminDB) {
-    await adminDB.ref('rooms/nhom1/members/' + val).update({ uid: myDevice(), name: val, online: true, lastSeen: firebase.database.ServerValue.TIMESTAMP }).catch(() => {});
-    if (val === ADMIN_NAME) {
-      const snap = await adminDB.ref('rooms/nhom1/adminDevice').once('value');
-      const bound = snap.val();
-      if (!bound || bound.device === myDevice()) {
-        await adminDB.ref('rooms/nhom1/adminDevice').set({ device: myDevice(), time: Date.now() });
-        await adminDB.ref('rooms/nhom1/members/' + val + '/isAdmin').set(true);
-        isAdmin = true;
-        document.getElementById('adminFab').classList.add('on');
-        updateHud();
-      }
-    } else if (await checkAdmin()) {
-      document.getElementById('adminFab').classList.add('on');
-      updateHud();
-    }
+  // biểu đồ 90 giây
+  const w = 600, hgt = 140, n = hist.length;
+  const maxV = Math.max(2, ...hist);
+  $('sparkMax').textContent = 'Cao nhất ' + Math.max(0, ...hist);
+  if (n > 1) {
+    const pts = hist.map((v, i) => [(i / (HIST_LEN - 1)) * w + (w - (n - 1) / (HIST_LEN - 1) * w), hgt - 8 - (v / maxV) * (hgt - 24)]);
+    const line = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+    $('sparkLine').setAttribute('d', line);
+    $('sparkArea').setAttribute('d', line + ` L${pts[n - 1][0].toFixed(1)} ${hgt} L${pts[0][0].toFixed(1)} ${hgt} Z`);
   }
 }
 
-document.getElementById('nameBtn').addEventListener('click', handleNameSubmit);
-nameInput.addEventListener('keydown', e => { if (e.key === 'Enter') handleNameSubmit(); });
-
-function applyPlayerName() {
-  const me = students.find(s => s.isYou);
-  if (!me) return;
-  me.name = playerName || 'Bạn';
-  const old = me.npc.userData.nameSprite;
-  if (old) me.npc.remove(old);
-  const sp = makeNameSprite(me.name, true, isAdminIdentity(me.name));
-  sp.position.set(0, 2.55, 0);
-  me.npc.add(sp); me.npc.userData.nameSprite = sp;
-  renderStudentList(); updateHud(); refreshRenameLabel();
+function renderTopbar(users, onN){
+  const av = $('tbAvatar');
+  if (view === 'stats') {
+    av.style.background = 'linear-gradient(135deg,#8b7cff,#6d5dfc)'; av.innerHTML = ICON_STATS;
+    $('tbTitle').textContent = 'Số người đang học';
+    $('tbSub').innerHTML = `<span class="st-online">${onN} đang học</span><span class="sep"></span><span>Cập nhật mỗi giây</span>`;
+  } else if (view === 'global') {
+    av.style.background = 'linear-gradient(135deg,#3ddc97,#2bb77d)'; av.innerHTML = ICON_GROUP;
+    $('tbTitle').textContent = 'Nhóm chung';
+    $('tbSub').innerHTML = `<span>${users.length} thành viên</span><span class="sep"></span><span class="st-online">${onN} đang học</span>`;
+  } else {
+    const u = users.find(x => x.uid === view);
+    if (!u) return;
+    av.style.background = u.color; av.textContent = initials(u.name);
+    $('tbTitle').textContent = u.name;
+    $('tbSub').innerHTML = u.online ? '<span class="st-online">Đang học</span>' : `<span>Offline · ${esc(lastSeenText(u))}</span>`;
+  }
 }
 
-document.getElementById('renameBtn').addEventListener('click', () => {
-  if (window.__isBanned) return;
-  const cur = getSavedName();
-  document.getElementById('modalTitle').textContent = cur ? 'Đổi tên hiển thị' : 'Chào mừng đến lớp!';
-  document.getElementById('modalSubtitle').textContent = cur ? 'Nhập tên mới của bạn (tối đa 20 ký tự)' : 'Nhập tên của bạn để chọn bàn đọc sách hoặc lập trình';
-  nameInput.value = cur;
-  nameModal.classList.remove('hide');
-  setTimeout(() => { nameInput.focus(); nameInput.select(); }, 80);
-});
+let rafPending = false;
+function schedule(){ if (!rafPending) { rafPending = true; requestAnimationFrame(renderAll); } }
+function renderAll(){
+  rafPending = false;
+  const users = allUsers();
+  const onN = users.filter(u => u.online).length;
+  renderSidebar(users, onN);
+  renderTopbar(users, onN);
+  if (view === 'stats') renderDash(users, onN);
+}
 
-const wardrobePanel = document.getElementById('wardrobePanel');
-const skinGrid = document.getElementById('skinGrid');
-PRESET_KEYS.forEach(k => {
-  const btn = document.createElement('button');
-  btn.className = 'skin-item';
-  btn.textContent = CHARACTER_PRESETS[k].name;
-  btn.addEventListener('click', async () => {
-    const me = students.find(s => s.isYou);
-    if (!me || !me.uid || !adminDB) return;
-    await adminDB.ref('rooms/nhom1/skins/' + me.uid).set(k);
-    rebuildStudentSkin(me, k);
-    updateSkinSelection();
-    wardrobePanel.classList.remove('on');
+/* ============ NHỊP CHÍNH MỖI GIÂY ============ */
+let peakBusy = false;
+setInterval(() => {
+  beat();
+  const users = allUsers();
+  const onN = users.filter(u => u.online).length;
+  hist.push(onN); if (hist.length > HIST_LEN) hist.shift();
+  // ghi nhận đỉnh cao
+  const pkc = (stats.peak && stats.peak.count) || 0;
+  if (db && connected && !banned && onN > pkc && !peakBusy) {
+    peakBusy = true;
+    db.ref(ROOM + '/nexusStats/peak').transaction(cur => (!cur || onN > (cur.count || 0)) ? { count: onN, time: TS } : undefined)
+      .catch(() => {}).then(() => { peakBusy = false; });
+  }
+  renderAll();
+}, BEAT_MS);
+
+/* ============ TIN NHẮN ĐẾN: hiện 3 giây rồi thành số đỏ ============ */
+const unread = {};            // { global: n, [uid]: n }
+const inboxKeys = {};         // { fromUid: [key, ...] }
+let notice = null, noticeTimer = null;
+const sessionServerStart = now();
+
+function incoming(key, m){
+  const short = String(m.text || '').replace(/\s+/g, ' ').slice(0, 40);
+  unread[key] = (unread[key] || 0) + 1;
+  notice = { name: m.name || 'Ẩn danh', text: short, until: Date.now() + 3000 };
+  clearTimeout(noticeTimer);
+  noticeTimer = setTimeout(() => { lastSideSig = ''; schedule(); }, 3050);
+  lastSideSig = ''; schedule();
+}
+
+if (db) {
+  // nhóm chung: chỉ báo tin mới của người khác
+  db.ref(ROOM + '/nexusChat/global').limitToLast(1).on('child_added', s => {
+    const m = s.val();
+    if (!m || m.uid === uid || (m.time || 0) <= sessionServerStart || view === 'global') return;
+    incoming('global', m);
   });
-  skinGrid.appendChild(btn);
-});
-function updateSkinSelection() {
-  const me = students.find(s => s.isYou);
-  Array.from(skinGrid.children).forEach((btn, i) => btn.classList.toggle('on', PRESET_KEYS[i] === (me && me.presetKey)));
+  // tin nhắn riêng gửi tới mình (cả lúc mình offline)
+  db.ref(ROOM + '/nexusInbox/' + uid).on('child_added', s => {
+    const m = s.val(); if (!m || !m.from) return;
+    if (view === m.from) { s.ref.remove(); return; }   // đang mở đúng cuộc trò chuyện
+    (inboxKeys[m.from] = inboxKeys[m.from] || []).push(s.key);
+    if ((m.time || 0) > sessionServerStart) incoming(m.from, m);
+    else { unread[m.from] = (unread[m.from] || 0) + 1; lastSideSig = ''; schedule(); }
+  });
 }
-document.getElementById('wardrobeBtn').addEventListener('click', () => { updateSkinSelection(); wardrobePanel.classList.add('on'); });
+function markRead(id){
+  unread[id] = 0; delete unread[id];
+  (inboxKeys[id] || []).forEach(k => db && db.ref(ROOM + '/nexusInbox/' + uid + '/' + k).remove().catch(() => {}));
+  inboxKeys[id] = [];
+}
 
-(async function boot() {
-  const saved = getSavedName();
-  refreshRenameLabel();
-  if (saved) {
-    playerName = saved; nameInput.value = saved;
-    if (await checkBanned()) { nameModal.classList.add('hide'); return; }
-    applyPlayerName(); nameModal.classList.add('hide');
-    window.startClassroomPresence?.();
-  }
-  if (await checkAdmin()) document.getElementById('adminFab').classList.add('on');
-  updateHud();
-  if (adminDB) {
-    adminDB.ref('rooms/nhom1/skins/' + myDevice()).once('value').then(s => {
-      const k = s.val(), me = students.find(st => st.isYou);
-      if (k && me && CHARACTER_PRESETS[k]) rebuildStudentSkin(me, k);
+/* ============ CHAT QUA FIREBASE ============ */
+let chatRef = null;
+const dmKey = (a, b) => [a, b].sort().join('__');
+function detachChat(){ if (chatRef) { chatRef.off(); chatRef = null; } }
+
+function openView(id){
+  view = id;
+  if (id !== 'stats') markRead(id);
+  $('viewStats').classList.toggle('show', id === 'stats');
+  $('viewChat').classList.toggle('show', id !== 'stats');
+  if (mqMobile()) $('shell').classList.add('mobile-chat');
+  detachChat();
+  if (id !== 'stats' && db) {
+    const feed = $('feed');
+    feed.innerHTML = '<div class="day-sep">Đang tải tin nhắn…</div>';
+    let first = true;
+    chatRef = id === 'global' ? db.ref(ROOM + '/nexusChat/global') : db.ref(ROOM + '/nexusChat/dm/' + dmKey(uid, id));
+    const q = chatRef.limitToLast(100);
+    chatRef.limitToLast(1).once('value').then(s => { if (!s.exists() && first) { feed.innerHTML = '<div class="day-sep">Chưa có tin nhắn. Hãy mở đầu cuộc trò chuyện.</div>'; } });
+    q.on('child_added', snap => {
+      if (first) { feed.innerHTML = ''; first = false; }
+      appendBubble(snap.val());
     });
+    $('msgInput').focus();
   }
+  lastSideSig = '';
+  renderAll();
+}
+
+function appendBubble(m){
+  const feed = $('feed');
+  const mine = m.uid === uid;
+  const near = feed.scrollHeight - feed.scrollTop - feed.clientHeight < 140;
+  const row = document.createElement('div');
+  row.className = 'bubble-row' + (mine ? ' me' : '');
+  row.innerHTML = `<div class="bubble-avatar" style="background:${esc(m.color || hashColor(m.uid))}">${esc(initials(m.name))}</div><div class="bubble-stack">${mine ? '' : `<div class="bubble-name">${esc(m.name)}</div>`}<div class="bubble">${esc(m.text)}</div><div class="bubble-time">${m.time ? fmtClock(m.time) : ''}</div></div>`;
+  feed.appendChild(row);
+  if (mine || near) feed.scrollTop = feed.scrollHeight;
+}
+
+const input = $('msgInput'), sendBtn = $('sendBtn');
+let lastSend = 0;
+input.addEventListener('input', () => {
+  sendBtn.disabled = !input.value.trim();
+  input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 120) + 'px';
+});
+input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } });
+sendBtn.addEventListener('click', send);
+
+function send(){
+  const text = input.value.trim().slice(0, 500);
+  if (!text || !chatRef || banned || Date.now() - lastSend < 500) return;
+  lastSend = Date.now();
+  chatRef.push({ uid, name: myName, color: myColor, text, time: TS })
+    .then(() => {
+      if (view === 'global') db.ref(ROOM + '/nexusStats/messages').transaction(v => (v || 0) + 1);
+      else db.ref(ROOM + '/nexusInbox/' + view).push({ from: uid, name: myName, color: myColor, text, time: TS });
+    })
+    .catch(() => { $('feed').insertAdjacentHTML('beforeend', '<div class="day-sep" style="color:var(--red)">Không gửi được. Kiểm tra kết nối hoặc quyền ghi Firebase.</div>'); });
+  input.value = ''; input.style.height = 'auto'; sendBtn.disabled = true;
+}
+
+/* ============ ĐỔI TÊN ============ */
+function openRename(){ $('nameInput').value = myName; $('overlay').classList.add('show'); setTimeout(() => { $('nameInput').focus(); $('nameInput').select(); }, 80); }
+function closeRename(){ $('overlay').classList.remove('show'); }
+function saveRename(){
+  const name = $('nameInput').value.trim().slice(0, 30);
+  if (!name) { $('nameInput').focus(); return; }
+  myName = name; localStorage.setItem('chat_name', name); localStorage.setItem('chat_name_user_set', '1');
+  registerMember(); beat(); watchBan(); closeRename(); lastSideSig = ''; renderAll();
+}
+$('renameBtn').addEventListener('click', openRename);
+$('cancelRename').addEventListener('click', closeRename);
+$('confirmRename').addEventListener('click', saveRename);
+$('nameInput').addEventListener('keydown', e => { if (e.key === 'Enter') saveRename(); if (e.key === 'Escape') closeRename(); });
+$('overlay').addEventListener('click', e => { if (e.target === $('overlay')) closeRename(); });
+
+/* ============ SỰ KIỆN KHÁC ============ */
+$('sideScroll').addEventListener('click', e => {
+  if (e.target.closest('[data-rename]')) return openRename();
+  const el = e.target.closest('[data-open]');
+  if (el) openView(el.dataset.open);
+});
+$('search').addEventListener('input', e => { filter = e.target.value; lastSideSig = ''; renderAll(); });
+$('mobileBack').addEventListener('click', () => $('shell').classList.remove('mobile-chat'));
+
+window.addEventListener('storage', e => {
+  if (e.key !== 'chat_name') return;
+  myName = (localStorage.getItem('chat_name') || '').trim() || fallbackName();
+  registerMember(); beat(); watchBan(); lastSideSig = ''; renderAll();
+});
+renderAll();
 })();
-
-/* ===== VÒNG LẶP RENDER 3D ===== */
-const clock = new THREE.Clock();
-let uiTimer = 0;
-
-function animate() {
-  requestAnimationFrame(animate);
-  const t = clock.getElapsedTime();
-  const dt = clock.getDelta();
-  const now = performance.now();
-
-  uiTimer += dt;
-  if (uiTimer > 2.5) { uiTimer = 0; if (!window.__isBanned) { renderStudentList(); updateHud(); } }
-
-  // Chuyển động thiên nhiên ngoài cửa sổ
-  pineTrees.forEach(item => {
-    item.tree.rotation.z = Math.sin(t * 1.1 + item.phase) * 0.025;
-  });
-  moonReflection.material.opacity = 0.22 + Math.sin(t * 2.2) * 0.07;
-
-  const ffArr = fireflies.geometry.attributes.position.array;
-  for (let i = 0; i < fireflyCount; i++) {
-    ffArr[i * 3 + 1] += Math.sin(t * 1.8 + i) * 0.003;
-  }
-  fireflies.geometry.attributes.position.needsUpdate = true;
-
-  // Hiệu ứng đèn bàn & lật trang cho các bàn đọc sách
-  studyDesks.forEach(d => {
-    const st = students[d.idx];
-    const activeOnline = st && st.active && st.isOnline;
-    d.bulbMesh.material = activeOnline ? M.lampBulbOn : M.lampBulbOff;
-
-    if (activeOnline) {
-      const cycle = (t * 0.45 + d.phase) % 4;
-      if (cycle < 1.0) {
-        const angle = cycle * Math.PI;
-        d.flipPage.visible = true;
-        d.flipPage.rotation.z = angle;
-        d.flipPage.position.x = Math.cos(angle) * 0.135;
-        d.flipPage.position.y = 0.04 + Math.sin(angle) * 0.12;
-      } else {
-        d.flipPage.visible = false;
-      }
-    } else {
-      d.flipPage.visible = false;
-    }
-  });
-
-  // Hoạt ảnh phân tách rõ ràng: Bàn đọc sách (cúi đọc & lật trang) vs Bàn PC (gõ phím nhanh)
-  npcs.forEach((npc, i) => {
-    const u = npc.userData, s = students[i];
-    if (!s || !s.active) { u.zzzSprites.forEach(sp => sp.visible = false); return; }
-    u.current.headRotX += (u.target.headRotX - u.current.headRotX) * 0.1;
-    u.headGroup.rotation.x = u.current.headRotX;
-
-    if (s.isOnline) {
-      if (s.mode === 'book') {
-        u.headGroup.rotation.y = Math.sin(t * 1.2 + u.phase) * 0.14;
-        u.leftElbowGroup.rotation.x = -Math.PI / 2.15 + Math.sin(t * 1.5 + u.phase) * 0.03;
-        const pageTurn = Math.max(0, Math.sin(t * 1.4 + u.phase));
-        u.rightElbowGroup.rotation.x = -Math.PI / 2.15 - pageTurn * 0.22;
-      } else {
-        u.leftElbowGroup.rotation.x = -Math.PI / 2 + Math.sin(t * u.tapSpeed + u.phase) * 0.09;
-        u.rightElbowGroup.rotation.x = -Math.PI / 2 + Math.sin(t * u.tapSpeed + u.phase + 1.6) * 0.09;
-        u.headGroup.rotation.y = Math.sin(t * 0.9 + u.phase) * 0.08;
-      }
-    } else {
-      u.headGroup.rotation.y = 0;
-    }
-
-    const headPos = new THREE.Vector3();
-    u.headGroup.getWorldPosition(headPos);
-    u.zzzSprites.forEach((sp, zi) => {
-      if (s.isOnline) { sp.visible = false; return; }
-      sp.visible = true;
-      const cyc = (t * 0.5 + zi * 0.33) % 1;
-      sp.position.set(headPos.x + 0.45 + Math.sin(cyc * 4 + zi) * 0.08, headPos.y + 0.3 + cyc * 0.85, headPos.z + 0.15);
-      sp.material.opacity = (1 - cyc) * 0.85;
-    });
-
-    if (u.youRing) u.youRing.scale.setScalar(1 + Math.sin(t * 2.5) * 0.04);
-  });
-
-  if (!animate._lastMon || now - animate._lastMon > 200) {
-    animate._lastMon = now;
-    monitors.forEach(m => {
-      const st = students[m.studentIdx];
-      drawCodeScreen(m.mon, m.snippet, t * 14, st ? (st.active && st.isOnline) : false);
-      m.mon.texture.needsUpdate = true;
-    });
-  }
-
-  const d = new Date();
-  const sec = d.getSeconds() + d.getMilliseconds() / 1000;
-  const min = d.getMinutes() + sec / 60;
-  const hr = (d.getHours() % 12) + min / 60;
-  secHand.rotation.z = -(sec / 60) * Math.PI * 2;
-  minHand.rotation.z = -(min / 60) * Math.PI * 2;
-  hourHand.rotation.z = -(hr / 12) * Math.PI * 2;
-
-  camAngle += (targetAngle - camAngle) * 0.09;
-  camPitch += (targetPitch - camPitch) * 0.09;
-  camDist += (targetDist - camDist) * 0.09;
-  camTarget.lerp(targetLookAt, 0.09);
-
-  const eye = new THREE.Vector3(
-    camTarget.x + Math.cos(camAngle) * camDist * Math.cos(camPitch),
-    camTarget.y + Math.sin(camPitch) * camDist,
-    camTarget.z + Math.sin(camAngle) * camDist * Math.cos(camPitch)
-  );
-  clampCameraInsideRoom(eye);
-  camera.position.copy(eye);
-  camera.lookAt(camTarget);
-
-  renderer.render(scene, camera);
-}
-
-window.addEventListener('resize', () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight);
-});
-
-animate();
 </script>
 </body>
 </html>

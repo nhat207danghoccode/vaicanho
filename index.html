@@ -2289,7 +2289,7 @@
 <div id="profileNameModal" aria-hidden="true">
   <div class="profile-name-card" role="dialog" aria-modal="true" aria-labelledby="profileNameTitle">
     <h3 id="profileNameTitle">Đặt tên của bạn</h3>
-    <p>Tên này sẽ được dùng chung ở Index và phòng học.</p>
+    <p>Tên này sẽ được dùng chung ở Index và Nexus.</p>
     <input id="profileNameInput" type="text" maxlength="20" autocomplete="off" placeholder="Nhập tên hiển thị...">
     <div class="profile-name-actions"><button type="button" id="profileNameCancel">Hủy</button><button type="button" class="save" id="profileNameSave">Lưu tên</button></div>
   </div>
@@ -2442,9 +2442,11 @@ B. Đúng"></textarea>
           <button class="qbtn subject-switch" onclick="changeSubject()" aria-label="Đổi môn học">
             <i class="fas fa-book-open"></i> Đổi môn
           </button>
-<button class="qbtn" type="button" onclick="openClassroom3D()" style="background:linear-gradient(135deg,#0ea5e9,#2563eb);color:#fff;border-color:transparent;font-weight:800">
-  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 9h.01M15 9h.01"/></svg>
-  Phòng học
+<button id="nxBtn" class="qbtn" type="button" onclick="openClassroom3D()" style="position:relative;background:linear-gradient(135deg,#0ea5e9,#2563eb);color:#fff;border-color:transparent;font-weight:800;max-width:100%">
+  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+  <span id="nxLabel" style="display:inline-block;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom">Xem số người học</span>
+  <span id="nxCount" title="Đang học" style="display:inline-flex;align-items:center;gap:4px;margin-left:6px;padding:1px 8px;border-radius:99px;background:rgba(255,255,255,.2);font-size:12px;font-variant-numeric:tabular-nums"><i style="width:6px;height:6px;border-radius:50%;background:#4ade80;display:inline-block"></i><b id="nxCountNum" style="font-weight:800">0</b></span>
+  <span id="nxBadge" style="display:none;position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#ff3b5c;color:#fff;font-size:11.5px;font-weight:800;line-height:20px;text-align:center;box-shadow:0 0 0 3px rgba(255,59,92,.25)">0</span>
 </button>
 <button id="gtToggleBtn" class="qbtn" type="button" onclick="toggleAiExplain()" style="background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;border-color:transparent;font-weight:800">
   <i class="fas fa-robot"></i> <span id="gtToggleText">Giải thích AI: Tắt</span>
@@ -4804,7 +4806,7 @@ html.bg-white body{background:#fff!important;color:#202338!important}
 #classroom3DFrame{width:100%;height:100%;border:0;display:block;background:#080b16}
 #classroom3DClose{position:absolute;right:16px;top:14px;z-index:2;width:42px;height:42px;border:1px solid #ffffff55;border-radius:50%;background:#111827dd;color:#fff;font-size:25px;cursor:pointer}
 </style>
-<div id="classroom3DShell" aria-hidden="true"><button id="classroom3DClose" type="button" onclick="closeClassroom3D()">×</button><iframe id="classroom3DFrame" title="Phòng học 3D" allow="autoplay; fullscreen; gamepad; gyroscope; accelerometer"></iframe></div>
+<div id="classroom3DShell" aria-hidden="true"><button id="classroom3DClose" type="button" onclick="closeClassroom3D()">×</button><iframe id="classroom3DFrame" title="Nexus" allow="autoplay; fullscreen; gamepad; gyroscope; accelerometer"></iframe></div>
 <script>
 function openClassroom3D(){
  const shell=document.getElementById('classroom3DShell');
@@ -5147,6 +5149,103 @@ document.addEventListener('keydown',e=>{
 
 
 <script src="./device-tracker.js" data-site="vaicanho" defer></script>
+
+<script>
+/* ===== NÚT "XEM SỐ NGƯỜI HỌC": đếm online từng giây + báo tin nhắn Nexus ===== */
+(function(){
+  var cfg={apiKey:"AIzaSyDmCYQi3ue4kPYUhd3AXRF98NwEO7NtYww",authDomain:"anime-f57e6.firebaseapp.com",databaseURL:"https://anime-f57e6-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"anime-f57e6",storageBucket:"anime-f57e6.firebasestorage.app",messagingSenderId:"546284227871",appId:"1:546284227871:web:68e939a098af2211ad342a"};
+  var ROOM='rooms/nhom1', ON_MS=3500, STUDY_STEP=15;
+  var COLORS=['#8b7cff','#3ddc97','#ff6b8a','#ffc94d','#4dabf7','#fd79a8','#00cec9','#e17055','#a29bfe'];
+  var db=null, TS=null, offset=0, connected=false, banned=false, ready=false;
+  var presence={}, unreadGlobal=0, inboxN=0, notice=null, noticeTimer=null, startServer=0;
+  var uid=localStorage.getItem('classroom_uid')||localStorage.getItem('chat_device_id')||('u_'+Math.random().toString(36).slice(2)+Date.now().toString(36));
+  localStorage.setItem('classroom_uid',uid);
+  function myName(){return (localStorage.getItem('chat_name')||'').trim()||('Khách-'+uid.slice(-6));}
+  function hashColor(k){var h=0;for(var i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))>>>0;return COLORS[h%COLORS.length];}
+  var color=hashColor(uid);
+  function now(){return Date.now()+offset;}
+  function el(id){return document.getElementById(id);}
+  function overlayOpen(){var s=el('classroom3DShell');return !!(s&&s.classList.contains('on'));}
+
+  function beat(){
+    if(!ready||banned||!connected) return;
+    db.ref(ROOM+'/presence/'+uid).update({uid:uid,name:myName(),color:color,online:true,focus:!document.hidden,lastSeen:TS}).catch(function(){});
+  }
+  function register(){
+    var r=db.ref(ROOM+'/nexusMembers/'+uid);
+    r.update({uid:uid,name:myName(),color:color}).catch(function(){});
+    r.child('firstSeen').once('value').then(function(s){if(!s.exists())r.child('firstSeen').set(TS);}).catch(function(){});
+  }
+  function showNotice(name,text){
+    notice={name:name||'Ẩn danh',text:String(text||'').replace(/\s+/g,' ').slice(0,40),until:Date.now()+3000};
+    clearTimeout(noticeTimer); noticeTimer=setTimeout(render,3050); render();
+  }
+  function onlineCount(){
+    var t=now(),n=0;
+    Object.keys(presence).forEach(function(id){
+      var p=presence[id]; if(!p||id===uid) return;
+      if(p.online===true&&(t-(p.lastSeen||0))<ON_MS) n++;
+    });
+    return n+(connected&&!banned?1:0);
+  }
+  var lastSig='';
+  function render(){
+    var lab=el('nxLabel'),num=el('nxCountNum'),bd=el('nxBadge'); if(!lab) return;
+    var noticeOn=notice&&Date.now()<notice.until, total=unreadGlobal+inboxN;
+    var sig=[onlineCount(),noticeOn?notice.name+notice.text:'',total].join('|');
+    if(sig===lastSig) return; lastSig=sig;
+    num.textContent=onlineCount();
+    lab.textContent=noticeOn?('💬 '+notice.name+': '+notice.text):'Xem số người học';
+    if(!noticeOn&&total>0){bd.style.display='block';bd.textContent=total>99?'99+':total;}
+    else bd.style.display='none';
+  }
+
+  function attach(){
+    // tin nhắn nhóm chung của người khác
+    db.ref(ROOM+'/nexusChat/global').limitToLast(1).on('child_added',function(s){
+      var m=s.val(); if(!m||m.uid===uid||(m.time||0)<=startServer||overlayOpen()) return;
+      unreadGlobal++; showNotice(m.name,m.text);
+    });
+    // tin nhắn riêng gửi tới mình (cả lúc offline)
+    var inbox=db.ref(ROOM+'/nexusInbox/'+uid);
+    inbox.on('child_added',function(s){
+      var m=s.val(); if(!m) return; inboxN++;
+      if((m.time||0)>startServer) showNotice(m.name,m.text); else render();
+    });
+    inbox.on('child_removed',function(){inboxN=Math.max(0,inboxN-1);render();});
+    db.ref(ROOM+'/presence').on('value',function(s){presence=s.val()||{};render();});
+    db.ref(ROOM+'/moderations/'+uid).on('value',function(s){
+      var m=s.val(); banned=!!(m&&(m.ban===true||m.kick===true));
+      if(banned) db.ref(ROOM+'/presence/'+uid).remove().catch(function(){});
+    });
+  }
+
+  function init(){
+    if(!window.firebase||!firebase.apps||!firebase.database) return false;
+    var app; try{app=firebase.app('classroomPresence');}catch(e){app=firebase.initializeApp(cfg,'classroomPresence');}
+    db=app.database(); TS=firebase.database.ServerValue.TIMESTAMP; ready=true;
+    db.ref('.info/serverTimeOffset').on('value',function(s){offset=s.val()||0;});
+    db.ref('.info/serverTimeOffset').once('value').then(function(s){offset=s.val()||0;startServer=now();attach();});
+    db.ref('.info/connected').on('value',function(s){
+      connected=s.val()===true;
+      if(connected&&!banned){db.ref(ROOM+'/presence/'+uid).onDisconnect().update({online:false,lastSeen:TS});register();beat();}
+      render();
+    });
+    return true;
+  }
+  var tries=0,poll=setInterval(function(){if(init()||++tries>80)clearInterval(poll);},400);
+
+  setInterval(function(){beat();render();},1000);
+  setInterval(function(){
+    if(!ready||banned||!connected||document.hidden) return;
+    db.ref(ROOM+'/nexusMembers/'+uid).update({studySec:firebase.database.ServerValue.increment(STUDY_STEP),name:myName()}).catch(function(){});
+  },STUDY_STEP*1000);
+  document.addEventListener('visibilitychange',beat);
+  window.addEventListener('storage',function(e){if(e.key==='chat_name'&&ready){register();beat();}});
+  document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#nxBtn')){unreadGlobal=0;notice=null;lastSig='';render();}});
+  render();
+})();
+</script>
 </body>
 </html>
 
