@@ -2,7 +2,13 @@
   "use strict";
   const script = document.currentScript;
   const site = "vaicanho";
-  const API = "https://nhatdnsloket.nhatnguyenphi2k7.workers.dev";
+  // Quản lý thiết bị chạy hoàn toàn trên Firebase Realtime Database "anime-f57e6" (databaseURL lấy từ tn.html).
+  // Worker chỉ còn dùng cho đăng nhập admin, không còn được tracker gọi.
+  // Cấu trúc dữ liệu dùng chung với trang admin (locketgold/index.html):
+  //   deviceControl/devices/{id}/sites/{site}     = { lastSeen, browser, os, device }  <- tracker ghi mỗi 30 giây
+  //   deviceControl/commands/{id}/kicks/{site}    = { until, at }                      <- admin ghi, tracker đọc
+  //   deviceControl/commands/{id}/bans/{all|site} = { until, at }   (until = 0: chặn vĩnh viễn)
+  const FB_ROOT = "https://anime-f57e6-default-rtdb.asia-southeast1.firebasedatabase.app/deviceControl";
   if (!["vaicanho","tkbtest"].includes(site)) return;
   const KEY = "nhat_device_control_id";
   let id = localStorage.getItem(KEY);
@@ -51,13 +57,38 @@
       const t=setInterval(()=>{left--;countdown.textContent=left>0?"Thử lại sau "+left+" giây":"Đang tải lại…";if(left<=0){clearInterval(t);location.reload();}},1000);
     }
   }
+  let fbWarned=false;
+  function fbWarn(status) { if (!fbWarned) { fbWarned=true; console.warn("Firebase bị từ chối (HTTP "+status+"). Kiểm tra rules của nhánh deviceControl."); } }
+  async function fbWriteActivity() {
+    const r=await fetch(FB_ROOT+"/devices/"+id+"/sites/"+site+".json",{method:"PATCH",body:JSON.stringify({lastSeen:{".sv":"timestamp"},browser:browserName(),os:osName(),device:/Mobile|Android|iPhone/i.test(navigator.userAgent)?"Mobile":"Desktop"}),cache:"no-store"});
+    if (!r.ok) fbWarn(r.status);
+  }
+  // undefined: đọc lỗi | null: chưa có lệnh | object: {bans:{...},kicks:{...}}
+  async function fbReadCommands() {
+    const r=await fetch(FB_ROOT+"/commands/"+id+".json",{cache:"no-store"});
+    if (!r.ok) { fbWarn(r.status); return undefined; }
+    return await r.json();
+  }
+  function commandState(c) {
+    const now=Date.now();
+    if (c && c.bans) for (const ban of [c.bans.all,c.bans[site]]) {
+      if (ban && typeof ban==="object") { const u=Number(ban.until); if (u===0 || u>now) return {blocked:true,reason:"banned",until:u}; }
+    }
+    const kick=c && c.kicks && c.kicks[site];
+    if (kick && Number(kick.until)>now) return {blocked:true,reason:"kicked",until:Number(kick.until)};
+    return {blocked:false};
+  }
+  let running=false;
   async function check() {
+    if (running) return;
+    running=true;
     try {
-      const r=await fetch(API+"/api/device/check",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({site,id,browser:browserName(),os:osName(),device:/Mobile|Android|iPhone/i.test(navigator.userAgent)?"Mobile":"Desktop"}),cache:"no-store"});
-      if (!r.ok) return;
-      const d=await r.json();
-      if (!d.allowed) showBlock(d.reason,d.until||0);
-    } catch {}
+      await fbWriteActivity().catch(()=>{});
+      const c=await fbReadCommands();
+      if (c===undefined) return;
+      const s=commandState(c);
+      if (s.blocked) showBlock(s.reason,s.until||0);
+    } catch {} finally { running=false; }
   }
   function start() { check(); timer=setInterval(check,30000); }
   if (document.readyState==="loading") document.addEventListener("DOMContentLoaded",start,{once:true}); else start();
