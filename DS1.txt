@@ -385,12 +385,12 @@ C. Đau tại dẫn lưu là đáp ứng mong đợi khi nằm nghiêng.
 D. Có thể chờ ca sau vì tư thế đã được chỉ định.
 GT: Dây dẫn lưu bị kéo căng và băng xê dịch sau xoay nghiêng cho thấy nguy cơ tuột ống, nên kiểm tra dây và chỉnh tư thế ngay, không chờ ca sau.
 
-16. Người bệnh sau mổ có y lệnh bơm tiêm điện. Bơm thuốc đã được kiểm tra chạy trong tổng 30 mL (thời gian 2 giờ). Với chế độ mL/h, điều dưỡng cần cài tốc độ bao nhiêu?
-A. 60 mL/h.
-*B. 15 mL/h.
-C. 1 mL/h.
-D. 2 mL/h.
-GT: Tốc độ = thể tích / thời gian = 30 mL / 2 giờ = 15 mL/h.
+16. Người bệnh sau mổ có y lệnh morphine 2 mg/h. Bơm thuốc đã được kiểm tra chứa 30 mg trong tổng 30 mL. Với chế độ mL/h, điều dưỡng cần cài tốc độ bao nhiêu?
+A. 1 mL/h.
+*B. 2 mL/h.
+C. 60 mL/h.
+D. 15 mL/h.
+GT: Nồng độ thuốc = 30 mg / 30 mL = 1 mg/mL. Với y lệnh 2 mg/h, tốc độ bơm = 2 mg/h ÷ 1 mg/mL = 2 mL/h.
 
 17. Nạn nhân chấn thương kín sau va đập mạnh, quần áo không thấm máu nhưng mạch nhanh, huyết áp giảm và đau bụng tăng. Cách giải thích nào liên kết các dữ kiện tốt nhất?
 *A. Có thể đang có tình trạng mất máu trong (nội tạng) gây sốc mất máu.
@@ -415,7 +415,7 @@ GT: Gãy hở chảy máu: kiểm soát chảy máu, che phủ vết thương v�
 
 20. Người bệnh 31 tuổi có mảnh kính lớn cắm sâu cẳng tay; máu chảy quanh chân dị vật. Lựa chọn sơ cứu phù hợp nhất?
 A. Rút kính nhanh rồi ép trực tiếp vào lỗ.
-B. Rửa sâu dưới dị vật trước bằng cố định.
+B. Rửa sâu dưới dị vật trước băng cố định.
 C. Ép mạnh ngay trên kính để bịt nguồn máu.
 *D. Giữ dị vật, ép quanh và kê đỡ cố định tránh di động.
 GT: Dị vật cắm sâu có thể đang chèn bịt mạch máu; giữ nguyên dị vật, ép quanh chân dị vật và cố định để không di động, tuyệt đối không rút ra.
@@ -502,7 +502,7 @@ A. Liên sườn II cạnh ức.
 *B. Khoảng liên sườn VIII–IX đường nách sau.
 C. Khoảng liên sườn VIII–IX đường nách trước.
 D. Khoảng liên sườn VIII–IX đường nách giữa.
-GT: Chọc dò dịch màng phổi thường ở khoảng liên sườn VIII–IX đường nách sau (nơi dịch ứ đọng thấp nhất khi ngồi) để tránh tổn thương mạch và thần kinh dưới bờ dưới xương sườn.
+GT: Chọc dò dịch màng phổi thường ở khoảng liên sườn VIII–IX đường nách sau (nơi dịch ứ đọng thấp nhất khi ngồi); kim chọc sát bờ trên xương sườn dưới để tránh bó mạch thần kinh liên sườn chạy ở bờ dưới xương sườn.
 
 33. Là điều dưỡng trực tổng đài cấp cứu, khi tiếp nhận tin thảm họa, thông tin nào cần hỏi rõ?
 *A. Vị trí, nguyên nhân, quy mô và ước tính số nạn nhân.
@@ -532,7 +532,7 @@ C. Tiếp tục ép tim và thổi ngạt 30:2 đến khi nhịp thở đạt b�
 *D. Ngừng ép ngực, hỗ trợ hô hấp và tiếp tục theo dõi.
 GT: Có mạch 90 lần/phút nhưng chỉ thở 4 lần/phút là thở không hiệu quả; ngừng ép ngực (vì có mạch), hỗ trợ hô hấp và tiếp tục theo dõi.
 
-37. Người bệnh thường nằm nghiêng, hai gối hay chạm sát nhau. Vùng da hông chưa đỏ nhưng giữa hai gối có dấu ấn tỳ sau mỗi lần đổi tư thế. Điều chỉnh nào trực tiếp kiểm soát nguy cơ tại vị trí này?
+37. Người bệnh thường nằm nghiêng, hai gối chạm sát nhau. Da vùng hông chưa đỏ nhưng mặt trong hai gối có dấu ấn tỳ sau mỗi lần đổi tư thế. Điều chỉnh nào trực tiếp kiểm soát nguy cơ tại vị trí này?
 *A. Tách và kê đỡ giữa hai gối, đồng thời kiểm tra da mặt trong khớp gối.
 B. Chỉ lót vùng cùng cụt vì mọi loét ép khi nằm nghiêng đều bắt đầu ở cùng cụt.
 C. Kê cao hai gót nhưng tiếp tục để hai đầu gối tì trực tiếp vào nhau.
@@ -547,11 +547,11 @@ D. Hướng dẫn tự kéo ống mỗi khi cảm thấy vướng.
 GT: Người bệnh tỉnh, nuốt được thì hướng dẫn nuốt phối hợp khi đưa ống nhẹ nhàng qua họng giúp ống vào thực quản dễ hơn; ho mạnh, ngửa cổ tối đa hay tự kéo ống đều không phù hợp.
 
 39. Trong ca trực tại khoa Nội, điều dưỡng nhận y lệnh chuẩn bị người bệnh và phụ giúp bác sĩ thực hiện thủ thuật chọc dò dịch màng bụng cho người bệnh xơ gan. Điều dưỡng xác định vị trí chọc dò dịch là:
-*A. Vị trí chọc là giao điểm 2/3 ngoài và 1/3 trong của đường kẻ từ rốn tới gai chậu trước trên bên trái.
-B. Vị trí chọc là giao điểm 1/3 ngoài và 2/3 trong của đường kẻ từ rốn tới gai chậu trước trên bên trái.
+A. Vị trí chọc là giao điểm 2/3 ngoài và 1/3 trong của đường kẻ từ rốn tới gai chậu trước trên bên trái.
+*B. Vị trí chọc là giao điểm 1/3 ngoài và 2/3 trong của đường kẻ từ rốn tới gai chậu trước trên bên trái.
 C. Vị trí chọc là giao điểm 2/3 ngoài và 1/3 trong của đường kẻ từ rốn tới gai chậu trước trên bên phải.
 D. Vị trí chọc là giao điểm 1/3 ngoài và 2/3 trong của đường kẻ từ rốn tới gai chậu trước trên bên phải.
-GT: Vị trí chọc dò dịch màng bụng là điểm giao 2/3 ngoài và 1/3 trong đường nối rốn với gai chậu trước trên bên trái, vị trí này tránh được động mạch thượng vị dưới.
+GT: Vị trí chọc dò dịch màng bụng là giao điểm 1/3 ngoài và 2/3 trong đường nối rốn với gai chậu trước trên bên trái (điểm Monro-Richter); điểm này nằm ngoài bờ cơ thẳng bụng nên tránh được động mạch thượng vị dưới, và bên trái tránh được manh tràng.
 
 40. Người phụ nữ 69 tuổi nằm sau băng chân, đau khu trú ngay nút cố định đặt trên mắt cá; các ngón ấm, không tê, gạc ổn định. Cách sửa phù hợp nhất với dữ kiện hiện tại là gì?
 *A. Chuyển điểm cố định khỏi chỗ xương nhô và tỳ đè, kiểm tra lại băng.
@@ -665,7 +665,7 @@ C. Giữ tốc độ tháo dịch không đổi nên không cần theo dõi ngư
 *D. Hạn chế không khí lọt vào khoang màng phổi khi hệ thống bị mở.
 GT: Khóa hệ thống trước khi ngắt nối nhằm ngăn không khí lọt vào khoang màng phổi khi hệ thống bị mở, tránh tràn khí màng phổi.
 
-56. Trong ca trực tại khoa Nội, điều dưỡng nhận y lệnh chuẩn bị người bệnh và phụ giúp bác sĩ thực hiện thủ thuật chọc dò tủy sống cho người bệnh. Điều dưỡng xác định vị trí chọc dò là:
+56. Trong ca trực tại khoa Nội, điều dưỡng nhận y lệnh chuẩn bị người bệnh và phụ giúp bác sĩ thực hiện thủ thuật não tủy cho người bệnh. Điều dưỡng xác định vị trí chọc dịch là:
 A. Vị trí chọc là vùng thắt lưng V và VI.
 B. Vị trí chọc là vùng thắt lưng I và II.
 *C. Vị trí chọc là vùng thắt lưng III và IV.
