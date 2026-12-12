@@ -125,18 +125,55 @@
 /* Lumi polished permission + delete dialogs */
 .lumi-dialog-back{position:fixed;inset:0;z-index:120;background:rgba(18,22,36,.48);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:18px}.lumi-dialog-back.show{display:flex}.lumi-dialog{width:min(390px,100%);background:linear-gradient(180deg,#fff 0%,#fbfcff 100%);border:1px solid #ffffffc9;border-radius:28px;padding:25px 23px 20px;box-shadow:0 28px 90px #111a3540;animation:lumiPop .22s ease both;text-align:center}.lumi-dialog-icon{width:68px;height:68px;border-radius:23px;margin:0 auto 15px;display:grid;place-items:center;font-size:30px;background:linear-gradient(145deg,#e8f0ff,#f4eaff);box-shadow:inset 0 1px 0 #fff}.lumi-dialog h3{font:800 20px Manrope;margin:0;color:#202437;letter-spacing:-.4px}.lumi-dialog p{font-size:13px;line-height:1.65;color:#7b8192;margin:9px 0 20px}.lumi-dialog-actions{display:flex;gap:9px}.lumi-dialog-actions button{flex:1;padding:12px 10px;border-radius:13px;font-size:12px;font-weight:800}.lumi-dialog-cancel{background:#f0f2f7;color:#73798a}.lumi-dialog-primary{background:linear-gradient(135deg,#4787ff,#7768ed);color:#fff;box-shadow:0 8px 18px #587df43b}.lumi-dialog-danger{background:linear-gradient(135deg,#ff6687,#ed4770);color:#fff;box-shadow:0 8px 18px #ed477033}.dots[data-act="del"]{width:36px;height:36px;border-radius:12px;background:#fff1f3;color:#ed5577;display:grid;place-items:center;font-size:15px;transition:.18s}.dots[data-act="del"]:hover{background:#ffe3e9;transform:translateY(-1px)}@keyframes lumiPop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
 
+
+/* TikTok-style Shorts experience */
+body.shorts-mode{overflow:hidden}
+body.shorts-mode #genericView{margin:0;padding:0}
+.shorts-heading{position:relative;z-index:3;margin:0 0 8px;padding:5px 2px;min-height:42px}
+.shorts-heading h2{font-size:18px!important;color:var(--text,#202331)}
+.shorts-heading p{display:none}
+.shorts-feed{height:calc(100dvh - 178px);min-height:300px;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:none;display:flex;flex-direction:column;gap:12px;padding:0 0 8px}
+.shorts-feed::-webkit-scrollbar{display:none}
+.shorts-feed .post{position:relative;isolation:isolate;flex:0 0 100%;width:min(100%,430px);height:100%;max-width:430px;margin:0 auto;padding:0;overflow:hidden;border:0;border-radius:18px;background:#050505;color:#fff;scroll-snap-align:start;scroll-snap-stop:always;box-shadow:0 8px 28px #10182820}
+.shorts-feed .post-head{position:absolute;z-index:2;left:14px;right:66px;bottom:18px;display:flex;align-items:center;gap:9px;color:#fff}
+.shorts-feed .post-head img{width:38px;height:38px;border:1.5px solid #fff;border-radius:50%;object-fit:cover}
+.shorts-feed .post-user{color:#fff;font-size:13px;text-shadow:0 1px 4px #000}
+.shorts-feed .post-time{color:#eee;font-size:10px;text-shadow:0 1px 4px #000}
+.shorts-feed .post-head .dots{display:none}
+.shorts-feed .post-text{position:absolute;z-index:2;left:14px;right:68px;bottom:65px;margin:0;padding:0;color:#fff;font-size:12px;line-height:1.45;text-shadow:0 1px 5px #000;max-height:4.3em;overflow:hidden}
+.shorts-feed .post-video{position:absolute;inset:0;width:100%;height:100%;max-height:none;aspect-ratio:auto;object-fit:cover;border-radius:0;background:#000;cursor:pointer}
+.shorts-feed .post-actions{position:absolute;z-index:3;right:10px;bottom:18px;display:flex;flex-direction:column;align-items:center;gap:15px;margin:0;padding:0;border:0;background:transparent}
+.shorts-feed .post-actions .action{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:40px;padding:5px 2px;color:#fff;background:#10101055;border-radius:22px;font-size:10px;text-shadow:0 1px 3px #000}
+.shorts-feed .post-actions .action svg{width:23px;height:23px;stroke:#fff;fill:none}
+.shorts-feed .post-actions .action.liked svg{stroke:#ff477e;fill:#ff477e}
+.shorts-feed .comments{position:absolute;z-index:5;left:0;right:0;bottom:0;max-height:48%;overflow:auto;margin:0;padding:14px 14px calc(14px + env(safe-area-inset-bottom));border:0;border-radius:18px 18px 0 0;background:#fff;color:#202331}
+.shorts-feed .comments .comment{color:#444}
+.shorts-feed .shorts-mute{position:absolute;z-index:4;right:14px;top:14px;width:38px;height:38px;border:0;border-radius:50%;background:#0008;color:#fff;display:grid;place-items:center}
+.shorts-feed .shorts-mute svg{width:19px;height:19px;stroke:currentColor;fill:none}
+.shorts-empty{margin:20px auto;max-width:430px}
+@media(max-width:700px){
+ body.shorts-mode .main{padding-left:0!important;padding-right:0!important}
+ body.shorts-mode .topbar{margin-bottom:8px}
+ body.shorts-mode .shorts-heading{padding:4px 14px}
+ .shorts-feed{height:calc(100dvh - 145px);gap:8px;padding:0 0 5px}
+ .shorts-feed .post{width:100%;max-width:none;border-radius:0}
+ .shorts-feed .post-head{bottom:15px;left:13px}
+ .shorts-feed .post-text{bottom:62px;left:13px}
+ .shorts-feed .post-actions{right:9px;bottom:14px}
+}
+
 </style>
 
 <style id="nexus-integration-style">
 #nexusPage{display:block;position:fixed;inset:0;z-index:9999;background:#0a0a0c;isolation:isolate}
 #nexusFrame{display:block;position:relative;z-index:1;width:100%;height:100%;border:0;background:#0a0a0c}
-#nexusExit{position:fixed;right:22px;bottom:22px;top:auto;z-index:2147483647;display:flex;align-items:center;gap:9px;
- border:1px solid #ffffff35;background:rgba(30,30,39,.94);color:#fff;border-radius:15px;padding:12px 17px;
+#nexusExit{position:fixed;left:22px;right:auto;bottom:22px;top:auto;z-index:2147483647;display:flex;align-items:center;gap:9px;
+ border:1px solid #ffffff45;background:linear-gradient(135deg,rgba(37,99,235,.96),rgba(91,70,190,.96));color:#fff;border-radius:999px;padding:12px 19px;
  font:700 13px 'DM Sans',sans-serif;cursor:pointer;box-shadow:0 8px 28px #0008;backdrop-filter:blur(14px);
  pointer-events:auto;touch-action:manipulation}
 #nexusExit svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#nexusExit:hover{background:#393747;transform:translateY(-2px)}
-@media(max-width:700px){#nexusExit{right:16px;bottom:max(18px,env(safe-area-inset-bottom));padding:12px 15px}}
+#nexusExit:hover{filter:brightness(1.12);transform:translateY(-2px)}
+@media(max-width:700px){#nexusExit{left:16px;right:auto;bottom:max(18px,env(safe-area-inset-bottom));padding:12px 15px}}
 </style>
 </head>
 <body>
@@ -731,7 +768,7 @@ async function initBackend(){const c=LUMI_CFG.firebase;if(!c.apiKey||!c.projectI
 async function ensureAuth(){await fauth.authStateReady();if(!fauth.currentUser)await AU.signInAnonymously(fauth);UID=fauth.currentUser.uid}
 function listen(){const q=fs.query,c=fs.collection,on=fs.onSnapshot;
  on(c(fdb,'users'),sn=>{USERS={};sn.forEach(d=>USERS[d.id]={...d.data(),key:d.id});applyMe();renderAll();renderStories()});
- on(q(c(fdb,'posts'),fs.orderBy('created','desc'),fs.limit(100)),sn=>{POSTS=sn.docs.map(d=>({id:d.id,...d.data(),saved:SAVED.has(d.id)}));posts=POSTS;renderAll()});
+ on(q(c(fdb,'posts'),fs.orderBy('created','desc'),fs.limit(100)),sn=>{POSTS=sn.docs.map(d=>({id:d.id,...d.data(),saved:SAVED.has(d.id)}));posts=POSTS;renderAll();if(page==='shorts'&&typeof renderShorts==='function')renderShorts()});
  on(q(c(fdb,'stories'),fs.where('created','>',Date.now()-864e5)),sn=>{STORIES=sn.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.created-b.created);renderStories()});
  on(c(fdb,'follows'),sn=>{FOLLOWS=sn.docs.map(d=>d.data());renderAll()},e=>console.warn(e))}
 
@@ -765,7 +802,7 @@ function viewUser(k){VIEW=k===S.key?null:k;navigate('profile',true)}
 const _nav=navigate;navigate=function(p,keep){if(p==='profile'&&S.guest&&!keep){needName();return}if(!keep)VIEW=null;_nav(p);if(p==='profile')fillProfile();
  if(p==='explore'){const ks=Object.keys(USERS).filter(k=>k!==S.key);$('#genericView').insertAdjacentHTML('afterbegin','<div class="right-card"><div class="right-title">Mọi người trên Lumi</div>'+(ks.length?peopleRows(ks):'<div class="friend-sub">Chưa có ai khác.</div>')+'</div>')}};
 function renderShorts(){
- const vids=POSTS.filter(p=>p.isShort&&p.video);
+ const vids=POSTS.filter(p=>!!(p.video||p.videoURL||p.videoUrl||p.video_url)).map(p=>({...p,video:p.video||p.videoURL||p.videoUrl||p.video_url}));
  $('#genericView').innerHTML='<div class="shorts-heading"><div><h2>Shorts</h2><p>Video ngắn từ cộng đồng Lumi</p></div><button class="post-btn" id="createShortBtn">＋ Đăng Shorts</button></div><div class="shorts-feed">'+(vids.length?vids.map(postHTML).join(''):'<div class="shorts-empty"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 8 6 4-6 4z"/></svg><br>Chưa có Shorts nào.<br>Hãy đăng video ngắn đầu tiên nhé!</div>')+'</div>';
  const b=$('#createShortBtn');if(b)b.onclick=()=>{if(S.guest)return needName();publishAsShort=true;openComposer();$('#postText').placeholder='Mô tả video ngắn của bạn…';$('#imageFile').accept='video/*';};
 }
@@ -880,7 +917,7 @@ applyMe();
 </script>
 
 <div id="nexusPage" aria-label="Nexus học tập">
-  <button id="nexusExit" type="button" aria-label="Quay lại Lumi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span>Quay lại Lumi</span></button>
+  <button id="nexusExit" type="button" aria-label="Sống siêu Ảo test"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span>Quay lại</span></button>
   <iframe id="nexusFrame" title="Nexus — Đang học cùng nhau" allow="camera; microphone; fullscreen; clipboard-read; clipboard-write"></iframe>
 </div>
 <script id="lumiNexusIntegration">
@@ -900,6 +937,38 @@ applyMe();
   const exitButton=document.getElementById('nexusExit');
   exitButton.addEventListener('click',exitNexus,true);
   exitButton.addEventListener('pointerup',function(ev){if(ev.pointerType==='touch')exitNexus(ev)},true);
+})();
+</script>
+
+
+<script>
+// Shorts full-screen vertical feed with viewport-based autoplay.
+(function(){
+ const oldRenderShorts=window.renderShorts;
+ window.renderShorts=function(){
+  const vids=POSTS.filter(p=>!!(p.video||p.videoURL||p.videoUrl||p.video_url)).map(p=>({...p,video:p.video||p.videoURL||p.videoUrl||p.video_url}));
+  const root=document.querySelector('#genericView');
+  if(!root)return;
+  document.body.classList.add('shorts-mode');
+  root.innerHTML='<div class="shorts-heading"><div><h2>Shorts</h2><p>Video ngắn</p></div><button class="post-btn" id="createShortBtn">＋ Đăng Shorts</button></div><div class="shorts-feed">'+(vids.length?vids.map(p=>postHTML(p)).join(''):'<div class="shorts-empty"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 8 6 4-6 4z"/></svg><br>Chưa có Shorts nào.<br>Hãy đăng video ngắn đầu tiên nhé!</div>')+'</div>';
+  const create=root.querySelector('#createShortBtn');
+  if(create)create.onclick=()=>{if(S.guest)return needName();publishAsShort=true;openComposer();const t=document.querySelector('#postText'),f=document.querySelector('#imageFile');if(t)t.placeholder='Mô tả video ngắn của bạn…';if(f)f.accept='video/*';};
+  const feed=root.querySelector('.shorts-feed');
+  if(!feed)return;
+  const videos=[...feed.querySelectorAll('video.post-video')];
+  videos.forEach(v=>{v.removeAttribute('controls');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.loop=true;v.muted=false;v.autoplay=false;v.preload='auto';
+   const mute=document.createElement('button');mute.className='shorts-mute';mute.type='button';mute.setAttribute('aria-label','Bật/tắt âm thanh');
+   const draw=()=>{mute.innerHTML=v.muted?'<svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4H4zM17 9l5 6m0-6-5 6"/></svg>':'<svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4H4zM16 9a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12"/></svg>';};
+   draw();mute.onclick=e=>{e.stopPropagation();v.muted=!v.muted;draw();if(v.paused)v.play().catch(()=>{});};
+   const art=v.closest('.post');art.appendChild(mute);
+   v.addEventListener('click',()=>{if(v.paused)v.play().catch(()=>{});else v.pause();});
+  });
+  if(window.__lumiShortObserver)window.__lumiShortObserver.disconnect();
+  window.__lumiShortObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{const v=entry.target;if(entry.isIntersecting&&entry.intersectionRatio>=.68){videos.forEach(other=>{if(other!==v){other.pause();other.muted=true;const b=other.closest('.post')?.querySelector('.shorts-mute');if(b)b.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4H4zM17 9l5 6m0-6-5 6"/></svg>'; }});v.play().catch(()=>{});}else v.pause();}),{root:feed,threshold:[0,.25,.5,.68,.85,1]});
+  videos.forEach(v=>window.__lumiShortObserver.observe(v));
+ };
+ const originalNavigate=window.navigate;
+ if(typeof originalNavigate==='function')window.navigate=function(p,...args){if(p!=='shorts')document.body.classList.remove('shorts-mode');return originalNavigate.call(this,p,...args);};
 })();
 </script>
 
