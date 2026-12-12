@@ -1038,4 +1038,24 @@ applyMe();
 
 </script>
 
+<script id="shortsFit">
+(function(){
+  // chiều cao Shorts = phần màn hình còn lại phía trên thanh menu dưới
+  function fit(){
+    const feed=document.querySelector('.shorts-feed');
+    if(!feed||!document.body.classList.contains('shorts-mode'))return;
+    if(!matchMedia('(max-width:700px)').matches){feed.style.height='';return}
+    window.scrollTo(0,0);
+    const nav=document.querySelector('.mobile-nav');
+    const h=innerHeight-feed.getBoundingClientRect().top-(nav?nav.offsetHeight:0);
+    feed.style.minHeight='0';feed.style.height=Math.max(200,h)+'px';
+  }
+  const later=()=>requestAnimationFrame(fit);
+  new MutationObserver(later).observe(document.getElementById('genericView'),{childList:true});
+  new MutationObserver(later).observe(document.body,{attributes:true,attributeFilter:['class']});
+  addEventListener('resize',later);
+  if(window.visualViewport)visualViewport.addEventListener('resize',later);
+  later();
+})();
+</script>
 </body></html>
