@@ -74,7 +74,12 @@
 
 
 .post-video{display:block;width:100%;max-height:620px;object-fit:contain;background:#10131b;border-radius:0 0 12px 12px}
-#composerModal .modal-preview{width:100%;max-height:460px;object-fit:contain;border-radius:12px;background:#10131b;margin:10px 0}
+#composerModal{align-items:center;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#composerModal .modal{max-height:calc(100dvh - 28px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;display:flex;flex-direction:column;gap:0}
+#composerModal .modal-preview{width:100%;max-height:min(34dvh,300px);object-fit:contain;border-radius:12px;background:#10131b;margin:8px 0;flex:0 1 auto}
+#composerModal #postText{height:92px;min-height:72px;max-height:150px;resize:vertical;flex:0 0 auto}
+#composerModal .modal-bottom{position:sticky;bottom:-22px;background:#fff;padding:10px 0 2px;margin-top:8px;z-index:2}
+@media(max-width:600px){#composerModal{padding:10px;align-items:center}#composerModal .modal{width:100%;max-height:calc(100dvh - 20px);padding:16px;border-radius:18px}#composerModal .modal-preview{max-height:30dvh}#composerModal .modal-bottom{bottom:-16px}}
 
 
 /* Photo Booth: hide final layout overlay during live camera capture.
@@ -707,18 +712,17 @@ function nameKey(r){return r.normalize('NFD').replace(/[\u0300-\u036f]/g,'').rep
 function needName(){toast('Hãy nhập tên để tham gia nhé ✨');openLogin()}
 function shrink(src,max,q){return new Promise(res=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',q))};im.onerror=()=>res('');im.src=src})}
 async function mediaURL(file,kind){
- const C=LUMI_CFG.cloudinary;
+ const C=LUMI_CFG.cloudinary||{};
  if(C.cloud&&C.preset){
-   const resource=kind==='video'?'video':'image';
-   const fd=new FormData();fd.append('file',file);fd.append('upload_preset',C.preset);
-   let r;
-   try{r=await fetch(`https://api.cloudinary.com/v1_1/${C.cloud}/${resource}/upload`,{method:'POST',body:fd})}
-   catch(err){throw new Error('Không kết nối được Cloudinary. Kiểm tra mạng hoặc CORS.')}
-   let data={};try{data=await r.json()}catch(err){}
-   if(!r.ok||!data.secure_url){const detail=data?.error?.message||`Cloudinary trả lỗi HTTP ${r.status}`;throw new Error((kind==='video'?'Lỗi tải video: ':'Lỗi tải ảnh: ')+detail)}
-   return data.secure_url;
+  const resource=kind==='video'?'video':'image';
+  const fd=new FormData();fd.append('file',file);fd.append('upload_preset',C.preset);
+  let r;try{r=await fetch(`https://api.cloudinary.com/v1_1/${C.cloud}/${resource}/upload`,{method:'POST',body:fd})}
+  catch(err){throw new Error('Không kết nối được Cloudinary (mạng/CORS): '+(err?.message||''))}
+  let data={};try{data=await r.json()}catch(err){}
+  if(!r.ok||!data.secure_url)throw new Error('Cloudinary '+(kind==='video'?'video: ':'ảnh: ')+(data?.error?.message||('HTTP '+r.status)));
+  return data.secure_url;
  }
- if(kind==='video')throw new Error('novideo');
+ if(kind==='video')throw new Error('Chưa cấu hình Cloudinary để tải video lên.');
  let d=await shrink(file,1000,.72);if(d.length>880000)d=await shrink(file,700,.6);return d
 }
 
@@ -827,7 +831,7 @@ async function publish(){if(S.guest)return needName();const text=$('#postText').
  try{let image='',video='';if(selectedVideoFile)video=await mediaURL(selectedVideoFile,'video');if(selectedImage)image=await mediaURL(selectedImage,'image');
   await fs.addDoc(fs.collection(fdb,'posts'),{uid:UID,userKey:S.key,text,image,video,isShort:!!(publishAsShort&&video),created:Date.now(),likes:[],comments:[]});
   $('#composerModal').classList.remove('show');$('#quickText').value='';toast(publishAsShort?'Đã đăng Shorts ✨':'Đã đăng bài viết ✨');publishAsShort=false;if(page==='shorts')navigate('shorts');else if(page!=='home')navigate('home')}
- catch(e){console.error('Lumi publish error:',e);toast(e.message==='novideo'?'Cần cấu hình Cloudinary để đăng video.':(e.message||'Không đăng được, thử lại nhé.').slice(0,110))}
+ catch(e){console.error('Lumi publish error:',e);toast(('Đăng thất bại: '+(e?.message||e?.code||'Lỗi không xác định')+(e?.code?' ['+e.code+']':'')).slice(0,150))}
  btn.disabled=false;btn.textContent='Đăng bài'}
 const _oc=openComposer;openComposer=function(){if(S.guest)return needName();_oc()};
 $('#openComposer').onclick=$('#mobileCreate').onclick=$('#quickPhoto').onclick=()=>{publishAsShort=false;$('#imageFile').accept='image/*,video/*';openComposer()};$('#publish').onclick=publish;
