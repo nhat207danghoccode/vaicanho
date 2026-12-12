@@ -706,10 +706,21 @@ function isFol(k){return !!S.key&&FOLLOWS.some(f=>f.from===S.key&&f.to===k)}
 function nameKey(r){return r.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').replace(/\s+/g,' ').trim().toLowerCase()}
 function needName(){toast('Hãy nhập tên để tham gia nhé ✨');openLogin()}
 function shrink(src,max,q){return new Promise(res=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',q))};im.onerror=()=>res('');im.src=src})}
-async function mediaURL(file,kind){const C=LUMI_CFG.cloudinary;
- if(C.cloud&&C.preset){const fd=new FormData();fd.append('file',file);fd.append('upload_preset',C.preset);const r=await fetch(`https://api.cloudinary.com/v1_1/${C.cloud}/auto/upload`,{method:'POST',body:fd});if(!r.ok)throw new Error('upload');return (await r.json()).secure_url}
+async function mediaURL(file,kind){
+ const C=LUMI_CFG.cloudinary;
+ if(C.cloud&&C.preset){
+   const resource=kind==='video'?'video':'image';
+   const fd=new FormData();fd.append('file',file);fd.append('upload_preset',C.preset);
+   let r;
+   try{r=await fetch(`https://api.cloudinary.com/v1_1/${C.cloud}/${resource}/upload`,{method:'POST',body:fd})}
+   catch(err){throw new Error('Không kết nối được Cloudinary. Kiểm tra mạng hoặc CORS.')}
+   let data={};try{data=await r.json()}catch(err){}
+   if(!r.ok||!data.secure_url){const detail=data?.error?.message||`Cloudinary trả lỗi HTTP ${r.status}`;throw new Error((kind==='video'?'Lỗi tải video: ':'Lỗi tải ảnh: ')+detail)}
+   return data.secure_url;
+ }
  if(kind==='video')throw new Error('novideo');
- let d=await shrink(file,1000,.72);if(d.length>880000)d=await shrink(file,700,.6);return d}
+ let d=await shrink(file,1000,.72);if(d.length>880000)d=await shrink(file,700,.6);return d
+}
 
 /* backend */
 async function initBackend(){const c=LUMI_CFG.firebase;if(!c.apiKey||!c.projectId)return false;const B='https://www.gstatic.com/firebasejs/10.12.2/',[A,F,Au]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-firestore.js'),import(B+'firebase-auth.js')]);const app=A.initializeApp(c);fs=F;AU=Au;fdb=F.getFirestore(app);fauth=Au.getAuth(app);return true}
@@ -816,7 +827,7 @@ async function publish(){if(S.guest)return needName();const text=$('#postText').
  try{let image='',video='';if(selectedVideoFile)video=await mediaURL(selectedVideoFile,'video');if(selectedImage)image=await mediaURL(selectedImage,'image');
   await fs.addDoc(fs.collection(fdb,'posts'),{uid:UID,userKey:S.key,text,image,video,isShort:!!(publishAsShort&&video),created:Date.now(),likes:[],comments:[]});
   $('#composerModal').classList.remove('show');$('#quickText').value='';toast(publishAsShort?'Đã đăng Shorts ✨':'Đã đăng bài viết ✨');publishAsShort=false;if(page==='shorts')navigate('shorts');else if(page!=='home')navigate('home')}
- catch(e){toast(e.message==='novideo'?'Cần cấu hình Cloudinary để đăng video.':'Không đăng được, thử lại nhé.')}
+ catch(e){console.error('Lumi publish error:',e);toast(e.message==='novideo'?'Cần cấu hình Cloudinary để đăng video.':(e.message||'Không đăng được, thử lại nhé.').slice(0,110))}
  btn.disabled=false;btn.textContent='Đăng bài'}
 const _oc=openComposer;openComposer=function(){if(S.guest)return needName();_oc()};
 $('#openComposer').onclick=$('#mobileCreate').onclick=$('#quickPhoto').onclick=()=>{publishAsShort=false;$('#imageFile').accept='image/*,video/*';openComposer()};$('#publish').onclick=publish;
@@ -865,7 +876,7 @@ applyMe();
 </script>
 
 <div id="nexusPage" aria-label="Nexus học tập">
-  <button id="nexusExit" type="button" aria-label="Quay lại Lumi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span>Sống Ảo TEST</span></button>
+  <button id="nexusExit" type="button" aria-label="Quay lại Lumi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span>Quay lại Lumi</span></button>
   <iframe id="nexusFrame" title="Nexus — Đang học cùng nhau" allow="camera; microphone; fullscreen; clipboard-read; clipboard-write"></iframe>
 </div>
 <script id="lumiNexusIntegration">
