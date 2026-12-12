@@ -4801,14 +4801,16 @@ html.bg-white body{background:#fff!important;color:#202338!important}
 
 
 <style>
-#classroom3DShell{display:none;position:fixed;inset:0;z-index:2147483000;background:#080b16}
-#classroom3DShell.on{display:block}
-#classroom3DFrame{width:100%;height:100%;border:0;display:block;background:#080b16}
-#classroom3DClose{position:absolute;left:18px;right:auto;top:16px;z-index:2;display:flex;align-items:center;gap:9px;height:44px;padding:0 17px;border:1px solid #ffffff45;border-radius:999px;background:linear-gradient(135deg,#2563ebed,#6d55c9ed);color:#fff;font:700 13px 'Be Vietnam Pro',sans-serif;cursor:pointer;box-shadow:0 8px 24px #0006;backdrop-filter:blur(12px);transition:transform .18s,filter .18s}
-#classroom3DClose:hover{transform:translateY(-2px);filter:brightness(1.12)}
-#classroom3DClose svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#classroom3DShell{display:none;position:fixed;inset:0;z-index:2147483000;background:#fff;flex-direction:column}
+#classroom3DShell.on{display:flex}
+#classroom3DBar{flex:0 0 auto;display:flex;align-items:center;height:48px;box-sizing:content-box;padding:env(safe-area-inset-top,0px) 10px 0;background:#fff;border-bottom:1px solid #e8eaf3}
+#classroom3DClose{display:inline-flex;align-items:center;gap:4px;height:36px;margin:0;padding:0 14px 0 8px;border:0;border-radius:10px;background:transparent;color:#1d2142;font:700 14px 'Be Vietnam Pro',system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s}
+#classroom3DClose:hover,#classroom3DClose:active{background:#eef0fb}
+#classroom3DClose:focus-visible{outline:2px solid #4b5bff;outline-offset:1px}
+#classroom3DClose svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#classroom3DFrame{flex:1 1 auto;width:100%;min-height:0;border:0;display:block;background:#080b16}
 </style>
-<div id="classroom3DShell" aria-hidden="true"><button id="classroom3DClose" type="button" onclick="closeClassroom3D()" aria-label="Quay lại"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span>Quay lại</span></button><iframe id="classroom3DFrame" title="Nexus" allow="autoplay; fullscreen; gamepad; gyroscope; accelerometer"></iframe></div>
+<div id="classroom3DShell" aria-hidden="true"><div id="classroom3DBar"><button id="classroom3DClose" type="button" onclick="closeClassroom3D()" aria-label="Quay lại"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Quay lại</span></button></div><iframe id="classroom3DFrame" title="Nexus" allow="autoplay; fullscreen; gamepad; gyroscope; accelerometer"></iframe></div>
 <script>
 function openClassroom3D(){
  const shell=document.getElementById('classroom3DShell');
