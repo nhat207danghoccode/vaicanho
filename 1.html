@@ -167,13 +167,13 @@ body.shorts-mode #genericView{margin:0;padding:0}
 <style id="nexus-integration-style">
 #nexusPage{display:block;position:fixed;inset:0;z-index:9999;background:#0a0a0c;isolation:isolate}
 #nexusFrame{display:block;position:relative;z-index:1;width:100%;height:100%;border:0;background:#0a0a0c}
-#nexusExit{position:fixed;left:22px;right:auto;bottom:22px;top:auto;z-index:2147483647;display:flex;align-items:center;gap:9px;
- border:1px solid #ffffff45;background:linear-gradient(135deg,rgba(37,99,235,.96),rgba(91,70,190,.96));color:#fff;border-radius:999px;padding:12px 19px;
+#nexusExit{position:fixed;right:22px;bottom:22px;top:auto;z-index:2147483647;display:flex;align-items:center;gap:9px;
+ border:1px solid #ffffff35;background:rgba(30,30,39,.94);color:#fff;border-radius:15px;padding:12px 17px;
  font:700 13px 'DM Sans',sans-serif;cursor:pointer;box-shadow:0 8px 28px #0008;backdrop-filter:blur(14px);
  pointer-events:auto;touch-action:manipulation}
 #nexusExit svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#nexusExit:hover{filter:brightness(1.12);transform:translateY(-2px)}
-@media(max-width:700px){#nexusExit{left:16px;right:auto;bottom:max(18px,env(safe-area-inset-bottom));padding:12px 15px}}
+#nexusExit:hover{background:#393747;transform:translateY(-2px)}
+@media(max-width:700px){#nexusExit{right:16px;bottom:max(18px,env(safe-area-inset-bottom));padding:12px 15px}}
 </style>
 </head>
 <body>
@@ -768,7 +768,7 @@ async function initBackend(){const c=LUMI_CFG.firebase;if(!c.apiKey||!c.projectI
 async function ensureAuth(){await fauth.authStateReady();if(!fauth.currentUser)await AU.signInAnonymously(fauth);UID=fauth.currentUser.uid}
 function listen(){const q=fs.query,c=fs.collection,on=fs.onSnapshot;
  on(c(fdb,'users'),sn=>{USERS={};sn.forEach(d=>USERS[d.id]={...d.data(),key:d.id});applyMe();renderAll();renderStories()});
- on(q(c(fdb,'posts'),fs.orderBy('created','desc'),fs.limit(100)),sn=>{POSTS=sn.docs.map(d=>({id:d.id,...d.data(),saved:SAVED.has(d.id)}));posts=POSTS;renderAll();if(page==='shorts'&&typeof renderShorts==='function')renderShorts()});
+ on(q(c(fdb,'posts'),fs.orderBy('created','desc'),fs.limit(100)),sn=>{POSTS=sn.docs.map(d=>({id:d.id,...d.data(),saved:SAVED.has(d.id)}));posts=POSTS;renderAll();if(page==='shorts'&&typeof window.renderShorts==='function')window.renderShorts()});
  on(q(c(fdb,'stories'),fs.where('created','>',Date.now()-864e5)),sn=>{STORIES=sn.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.created-b.created);renderStories()});
  on(c(fdb,'follows'),sn=>{FOLLOWS=sn.docs.map(d=>d.data());renderAll()},e=>console.warn(e))}
 
@@ -802,7 +802,7 @@ function viewUser(k){VIEW=k===S.key?null:k;navigate('profile',true)}
 const _nav=navigate;navigate=function(p,keep){if(p==='profile'&&S.guest&&!keep){needName();return}if(!keep)VIEW=null;_nav(p);if(p==='profile')fillProfile();
  if(p==='explore'){const ks=Object.keys(USERS).filter(k=>k!==S.key);$('#genericView').insertAdjacentHTML('afterbegin','<div class="right-card"><div class="right-title">Mọi người trên Lumi</div>'+(ks.length?peopleRows(ks):'<div class="friend-sub">Chưa có ai khác.</div>')+'</div>')}};
 function renderShorts(){
- const vids=POSTS.filter(p=>!!(p.video||p.videoURL||p.videoUrl||p.video_url)).map(p=>({...p,video:p.video||p.videoURL||p.videoUrl||p.video_url}));
+ const vids=POSTS.filter(p=>p.isShort&&p.video);
  $('#genericView').innerHTML='<div class="shorts-heading"><div><h2>Shorts</h2><p>Video ngắn từ cộng đồng Lumi</p></div><button class="post-btn" id="createShortBtn">＋ Đăng Shorts</button></div><div class="shorts-feed">'+(vids.length?vids.map(postHTML).join(''):'<div class="shorts-empty"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 8 6 4-6 4z"/></svg><br>Chưa có Shorts nào.<br>Hãy đăng video ngắn đầu tiên nhé!</div>')+'</div>';
  const b=$('#createShortBtn');if(b)b.onclick=()=>{if(S.guest)return needName();publishAsShort=true;openComposer();$('#postText').placeholder='Mô tả video ngắn của bạn…';$('#imageFile').accept='video/*';};
 }
@@ -917,7 +917,7 @@ applyMe();
 </script>
 
 <div id="nexusPage" aria-label="Nexus học tập">
-  <button id="nexusExit" type="button" aria-label="Sống siêu Ảo test"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span>Quay lại</span></button>
+  <button id="nexusExit" type="button" aria-label="Quay lại Lumi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span>Quay lại Lumi</span></button>
   <iframe id="nexusFrame" title="Nexus — Đang học cùng nhau" allow="camera; microphone; fullscreen; clipboard-read; clipboard-write"></iframe>
 </div>
 <script id="lumiNexusIntegration">
@@ -946,7 +946,7 @@ applyMe();
 (function(){
  const oldRenderShorts=window.renderShorts;
  window.renderShorts=function(){
-  const vids=POSTS.filter(p=>!!(p.video||p.videoURL||p.videoUrl||p.video_url)).map(p=>({...p,video:p.video||p.videoURL||p.videoUrl||p.video_url}));
+  const vids=POSTS.filter(p=>p.isShort&&p.video);
   const root=document.querySelector('#genericView');
   if(!root)return;
   document.body.classList.add('shorts-mode');
@@ -970,6 +970,45 @@ applyMe();
  const originalNavigate=window.navigate;
  if(typeof originalNavigate==='function')window.navigate=function(p,...args){if(p!=='shorts')document.body.classList.remove('shorts-mode');return originalNavigate.call(this,p,...args);};
 })();
+
+/* Fix Shorts like: handle the tap before the generic post click handler. */
+(function(){
+ const pending=new Set();
+ document.addEventListener('click',async function(e){
+  const btn=e.target.closest('.shorts-feed [data-act="like"]');
+  if(!btn)return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  const article=btn.closest('.post');
+  if(!article)return;
+  const post=POSTS.find(x=>String(x.id)===String(article.dataset.id));
+  if(!post)return;
+  if(S.guest){needName();return;}
+  if(pending.has(post.id))return;
+  pending.add(post.id);
+  const oldLikes=Array.isArray(post.likes)?[...post.likes]:[];
+  const hadLiked=oldLikes.includes(S.key);
+  post.likes=hadLiked?oldLikes.filter(k=>k!==S.key):[...oldLikes,S.key];
+  btn.classList.toggle('liked',!hadLiked);
+  btn.innerHTML=IH+adminLikesLabel(post);
+  btn.disabled=true;
+  try{
+   await fs.updateDoc(fs.doc(fdb,'posts',post.id),{
+    likes:hadLiked?fs.arrayRemove(S.key):fs.arrayUnion(S.key)
+   });
+  }catch(err){
+   post.likes=oldLikes;
+   btn.classList.toggle('liked',hadLiked);
+   btn.innerHTML=IH+adminLikesLabel(post);
+   console.error('Lumi Shorts like failed:',err);
+   toast('Chưa thả tim được. '+(err?.code||err?.message||'Kiểm tra quyền Firestore.'));
+  }finally{
+   btn.disabled=false;
+   pending.delete(post.id);
+  }
+ },true);
+})();
+
 </script>
 
 </body></html>
