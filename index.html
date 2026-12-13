@@ -4817,6 +4817,7 @@ function openClassroom3D(){
  const frame=document.getElementById('classroom3DFrame');
  shell.classList.add('on');shell.setAttribute('aria-hidden','false');
  if(!frame.dataset.loaded){frame.src='1.html';frame.dataset.loaded='1';}
+ setTimeout(function(){flushPhysicalCheer();try{frame.contentWindow.postMessage({type:'nexus-visible'},'*');}catch(e){}},180);
 }
 function closeClassroom3D(){const shell=document.getElementById('classroom3DShell');shell.classList.remove('on');shell.setAttribute('aria-hidden','true');}
 function toggleAiExplain(){
@@ -5204,7 +5205,58 @@ document.addEventListener('keydown',e=>{
     else bd.style.display='none';
   }
 
+
+  // Thông báo cú đấm: giữ lại vô thời hạn khi trang đang bị ẩn.
+  var physicalToastTimer = null;
+  function physicalToast(from) {
+    var old = document.getElementById('nxPhysicalToast');
+    if (old) old.remove();
+    var box = document.createElement('div');
+    box.id = 'nxPhysicalToast';
+    box.setAttribute('role','status');
+    box.style.cssText = 'position:fixed;z-index:2147483647;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translate(-50%,-24px);opacity:0;pointer-events:none;max-width:min(92vw,440px);width:max-content;padding:11px 16px;border-radius:16px;background:linear-gradient(110deg,#25184f,#6738a8 58%,#e34f91);color:#fff;font:700 13px/1.45 system-ui,-apple-system,sans-serif;box-shadow:0 12px 34px #28104b55;border:1px solid #ffffff35;display:flex;align-items:center;gap:10px;transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .28s ease';
+    var icon = document.createElement('span');
+    icon.textContent = '👊';
+    icon.style.cssText = 'font-size:21px;filter:drop-shadow(0 2px 5px #0005)';
+    var label = document.createElement('span');
+    label.textContent = 'Bạn đã bị ' + (from || 'Một bạn') + ' tương tác vật lý';
+    box.append(icon,label);
+    document.body.appendChild(box);
+    requestAnimationFrame(function(){box.style.transform='translate(-50%,0)';box.style.opacity='1';});
+    clearTimeout(physicalToastTimer);
+    physicalToastTimer = setTimeout(function(){
+      box.style.transform='translate(-50%,-18px)';
+      box.style.opacity='0';
+      setTimeout(function(){box.remove();},320);
+    },2600);
+  }
+  function physicalToastSeenKey(){return 'nxCheerToast:'+uid;}
+  function physicalToastPendingKey(){return 'nxCheerToastPending:'+uid;}
+  function physicalShellOpen(){var el=document.getElementById('classroom3DShell');return !!(el&&el.classList.contains('on'));}
+  function receivePhysicalCheer(c){
+    if(!c||!c.at||Number(c.at)<=Number(localStorage.getItem(physicalToastSeenKey())||0)) return;
+    if(!physicalShellOpen()){
+      try{localStorage.setItem(physicalToastPendingKey(),JSON.stringify(c));}catch(e){}
+      return;
+    }
+    try{
+      localStorage.setItem(physicalToastSeenKey(),String(c.at));
+      localStorage.removeItem(physicalToastPendingKey());
+    }catch(e){}
+    physicalToast(c.from||'Một bạn');
+  }
+  function flushPhysicalCheer(){
+    if(document.hidden||!physicalShellOpen()) return;
+    var c=null;
+    try{c=JSON.parse(localStorage.getItem(physicalToastPendingKey())||'null');}catch(e){}
+    if(c&&c.at) receivePhysicalCheer(c);
+  }
+
   function attach(){
+    // Theo dõi cú đấm gửi đến tài khoản hiện tại.
+    db.ref(ROOM+'/nexusMembers/'+uid+'/cheer').on('value',function(s){
+      receivePhysicalCheer(s.val());
+    });
     // tin nhắn nhóm chung của người khác
     db.ref(ROOM+'/nexusChat/global').limitToLast(1).on('child_added',function(s){
       var m=s.val(); if(!m||m.uid===uid||(m.time||0)<=startServer||overlayOpen()) return;
@@ -5244,7 +5296,12 @@ document.addEventListener('keydown',e=>{
     if(!ready||banned||!connected||document.hidden) return;
     db.ref(ROOM+'/nexusMembers/'+uid).update({studySec:firebase.database.ServerValue.increment(STUDY_STEP),name:myName()}).catch(function(){});
   },STUDY_STEP*1000);
-  document.addEventListener('visibilitychange',beat);
+  document.addEventListener('visibilitychange',function(){
+    beat();
+    if(!document.hidden) flushPhysicalCheer();
+  });
+  window.addEventListener('pageshow',flushPhysicalCheer);
+  window.addEventListener('focus',flushPhysicalCheer);
   window.addEventListener('storage',function(e){if(e.key==='chat_name'&&ready){register();beat();}});
   document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#nxBtn')){unreadGlobal=0;notice=null;lastSig='';render();}});
   render();
