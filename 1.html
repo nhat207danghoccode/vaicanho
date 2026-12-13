@@ -1345,6 +1345,12 @@ window.lumiStreakGuide=function(replay){
 };
 </script>
 <style id="streakBragCss">
+/* iPhone iOS < 16.2 không hiểu color-mix nên mất nền: dùng màu thường thay thế */
+@supports not (background:color-mix(in srgb,red 50%,blue)){
+ #streakParty{background:radial-gradient(120% 70% at 50% 34%,#3b1c52 0%,#14101b 48%,#0b0a12 100%)}
+ #streakParty .sp-glow{background:radial-gradient(circle,rgba(255,80,160,.28) 0,rgba(130,60,240,.12) 42%,transparent 68%)}
+ #streakParty button{box-shadow:0 10px 30px rgba(0,0,0,.35)}
+}
 /* màn hình thấp: không bóp ô số chuỗi, thiếu chỗ thì cuộn */
 #streakParty{justify-content:flex-start;overflow-x:hidden;overflow-y:auto}
 #streakParty>*{flex-shrink:0}
