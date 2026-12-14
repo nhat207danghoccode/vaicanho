@@ -5179,7 +5179,7 @@ document.addEventListener('keydown',e=>{
     if(on) r.update({online:false}).catch(function(){});
   }
   function dayKey(back){return new Date(now()+7*36e5-(back||0)*864e5).toISOString().slice(0,10);}
-  /* chuỗi ngày: học đủ 2 phút trên trang trắc nghiệm là thắp lửa */
+  /* chuỗi ngày: học 1 giây trên trang trắc nghiệm là thắp lửa */
   function countStreak(){
     if(!ready||!meLoaded||banned||!connected||document.hidden||overlayOpen()||isAdm()){lastTick=0;return;}
     var t=Date.now(), gap=lastTick?Math.min(10,(t-lastTick)/1000):0; lastTick=t;
@@ -5189,7 +5189,7 @@ document.addEventListener('keydown',e=>{
     localStorage.setItem('nx_day_sec',JSON.stringify({day:today,sec:sec}));
     var ref=db.ref(ROOM+'/nexusMembers/'+uid);
     ref.update({day:today,daySec:Math.round(sec)}).catch(function(){});
-    if(sec<120||lighting) return;
+    if(sec<0.9||lighting) return;
     lighting=true;
     db.ref(ROOM+'/nexusMembers').once('value').then(function(s){
       var all=s.val()||{}, mine=all[uid]||{};
@@ -5200,7 +5200,7 @@ document.addEventListener('keydown',e=>{
       return ref.update(up).then(function(){showNotice('🔥 Chuỗi',up.streak+' ngày, đã thắp hôm nay');});
     }).catch(function(){}).then(function(){lighting=false;});
   }
-  setInterval(countStreak,5000);
+  setInterval(countStreak,1000);
   var presence={}, unreadGlobal=0, inboxN=0, notice=null, noticeTimer=null, startServer=0;
   var uid=localStorage.getItem('classroom_uid')||localStorage.getItem('chat_device_id')||('u_'+Math.random().toString(36).slice(2)+Date.now().toString(36));
   localStorage.setItem('classroom_uid',uid);
