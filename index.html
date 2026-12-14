@@ -4856,7 +4856,7 @@ document.addEventListener('keydown',e=>{
  document.getElementById('profileNameCancel').addEventListener('click',close);
  modal.addEventListener('click',e=>{if(e.target===modal)close();});
  document.getElementById('profileNameSave').addEventListener('click',()=>{const name=input.value.trim();if(!name||name.length>20){input.focus();return;}const old=getName();localStorage.setItem('chat_name',name);localStorage.setItem('chat_name_user_set','1');refresh();close();
-   try{const app=firebase.app('classroomPresence'),db=app.database(),uid=localStorage.getItem('classroom_uid');if(uid){db.ref('rooms/nhom1/presence/'+uid).update({name,uid,online:true,lastSeen:firebase.database.ServerValue.TIMESTAMP});db.ref('rooms/nhom1/learningStats/'+uid+'/name').set(name);if(old&&old!==name)db.ref('rooms/nhom1/members/'+old).remove();db.ref('rooms/nhom1/members/'+name).update({uid,name,online:true,lastSeen:firebase.database.ServerValue.TIMESTAMP});}}catch(e){}
+   try{const app=firebase.app('classroomPresence'),db=app.database(),uid=localStorage.getItem('classroom_uid');if(uid){db.ref('rooms/nhom1/presence/'+uid).update({name,uid,online:localStorage.getItem('nx_adm_stealth')!=='1',lastSeen:firebase.database.ServerValue.TIMESTAMP});db.ref('rooms/nhom1/learningStats/'+uid+'/name').set(name);if(old&&old!==name)db.ref('rooms/nhom1/members/'+old).remove();db.ref('rooms/nhom1/members/'+name).update({uid,name,online:true,lastSeen:firebase.database.ServerValue.TIMESTAMP});}}catch(e){}
  });
  input.addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('profileNameSave').click();if(e.key==='Escape')close();});
  window.addEventListener('storage',e=>{if(e.key==='chat_name')refresh();});refresh();
@@ -4895,7 +4895,8 @@ document.addEventListener('keydown',e=>{
 
     const ref = db.ref('rooms/nhom1/presence/' + uid);
     ref.onDisconnect().set({ name, uid, online:false, lastSeen: firebase.database.ServerValue.TIMESTAMP });
-    ref.set({ name, uid, online:true, lastSeen: firebase.database.ServerValue.TIMESTAMP, device: navigator.userAgent.slice(0,100) });
+    if (localStorage.getItem('nx_adm_stealth')==='1') ref.update({ name, uid, online:false });
+    else ref.set({ name, uid, online:true, lastSeen: firebase.database.ServerValue.TIMESTAMP, device: navigator.userAgent.slice(0,100) });
 
     function publishClassroomStats(){
       if(!db || !uid) return Promise.resolve(false);
@@ -4921,12 +4922,13 @@ document.addEventListener('keydown',e=>{
     window.addEventListener('storage', e=>{
       if(e.key!=='chat_name') return;
       const updated=(localStorage.getItem('chat_name')||'').trim()||tempNameFromUid();
-      ref.update({name:updated,uid,online:true,lastSeen:firebase.database.ServerValue.TIMESTAMP});
+      ref.update({name:updated,uid,online:localStorage.getItem('nx_adm_stealth')!=='1',lastSeen:firebase.database.ServerValue.TIMESTAMP});
       db.ref('rooms/nhom1/learningStats/'+uid+'/name').set(updated);
     });
     publishClassroomStats();
 
     window.addEventListener('beforeunload', () => {
+      if (localStorage.getItem('nx_adm_stealth')==='1') return;
       ref.set({ name, uid, online:false, lastSeen: firebase.database.ServerValue.TIMESTAMP });
     });
   }
@@ -5162,6 +5164,43 @@ document.addEventListener('keydown',e=>{
   var ROOM='rooms/nhom1', ON_MS=3500, STUDY_STEP=15;
   var COLORS=['#8b7cff','#3ddc97','#ff6b8a','#ffc94d','#4dabf7','#fd79a8','#00cec9','#e17055','#a29bfe'];
   var db=null, TS=null, offset=0, connected=false, banned=false, ready=false;
+  var admHidden=false, me={}, meLoaded=false, lastTick=0, lighting=false, lastStealth=null;
+  function session(){try{var x=JSON.parse(localStorage.getItem('lumi_session')||'null');return x&&!x.guest?x:null;}catch(e){return null;}}
+  function isAdm(){var x=session();return me.adm===true||!!(x&&(x.admin===true||x.key==='admin'));}
+  function stealth(){return admHidden&&isAdm();}
+  /* giữ cờ cho các đoạn ghi trạng thái khác trên trang, và không để lộ "lần cuối online" */
+  function applyStealth(){
+    var on=stealth();
+    if(meLoaded||on) localStorage.setItem('nx_adm_stealth',on?'1':'0');
+    if(!db||!connected||on===lastStealth) return;
+    lastStealth=on;
+    var r=db.ref(ROOM+'/presence/'+uid);
+    r.onDisconnect().cancel().then(function(){r.onDisconnect().update(on?{online:false}:{online:false,lastSeen:TS});});
+    if(on) r.update({online:false}).catch(function(){});
+  }
+  function dayKey(back){return new Date(now()+7*36e5-(back||0)*864e5).toISOString().slice(0,10);}
+  /* chuỗi ngày: học đủ 2 phút trên trang trắc nghiệm là thắp lửa */
+  function countStreak(){
+    if(!ready||!meLoaded||banned||!connected||document.hidden||overlayOpen()||isAdm()){lastTick=0;return;}
+    var t=Date.now(), gap=lastTick?Math.min(10,(t-lastTick)/1000):0; lastTick=t;
+    var today=dayKey(); if(me.lastDay===today||!gap) return;
+    var saved={}; try{saved=JSON.parse(localStorage.getItem('nx_day_sec')||'{}')}catch(e){}
+    var sec=Math.max(saved.day===today?Number(saved.sec)||0:0, me.day===today?Number(me.daySec)||0:0)+gap;
+    localStorage.setItem('nx_day_sec',JSON.stringify({day:today,sec:sec}));
+    var ref=db.ref(ROOM+'/nexusMembers/'+uid);
+    ref.update({day:today,daySec:Math.round(sec)}).catch(function(){});
+    if(sec<120||lighting) return;
+    lighting=true;
+    db.ref(ROOM+'/nexusMembers').once('value').then(function(s){
+      var all=s.val()||{}, mine=all[uid]||{};
+      var rows=mine.lk?Object.keys(all).map(function(k){return all[k]}).filter(function(r){return r&&!r.adm&&r.lk===mine.lk}):[mine];
+      if(rows.some(function(r){return r.lastDay===today})) return;
+      var prev=Math.max.apply(null,[0].concat(rows.map(function(r){return r.lastDay===dayKey(1)?Number(r.streak)||0:0})));
+      var up={streak:prev+1,lastDay:today}; if(up.streak>=3) up.gift=true;
+      return ref.update(up).then(function(){showNotice('🔥 Chuỗi',up.streak+' ngày, đã thắp hôm nay');});
+    }).catch(function(){}).then(function(){lighting=false;});
+  }
+  setInterval(countStreak,5000);
   var presence={}, unreadGlobal=0, inboxN=0, notice=null, noticeTimer=null, startServer=0;
   var uid=localStorage.getItem('classroom_uid')||localStorage.getItem('chat_device_id')||('u_'+Math.random().toString(36).slice(2)+Date.now().toString(36));
   localStorage.setItem('classroom_uid',uid);
@@ -5174,11 +5213,15 @@ document.addEventListener('keydown',e=>{
 
   function beat(){
     if(!ready||banned||!connected) return;
+    applyStealth();
+    if(stealth()) return;
     db.ref(ROOM+'/presence/'+uid).update({uid:uid,name:myName(),color:color,online:true,focus:!document.hidden,lastSeen:TS}).catch(function(){});
   }
   function register(){
     var r=db.ref(ROOM+'/nexusMembers/'+uid);
-    r.update({uid:uid,name:myName(),color:color}).catch(function(){});
+    var x=session(), info={uid:uid,name:myName(),color:color};
+    if(x&&!x.admin&&x.key&&x.key!=='admin') info.lk=x.key;
+    r.update(info).catch(function(){});
     r.child('firstSeen').once('value').then(function(s){if(!s.exists())r.child('firstSeen').set(TS);}).catch(function(){});
   }
   function showNotice(name,text){
@@ -5191,7 +5234,7 @@ document.addEventListener('keydown',e=>{
       var p=presence[id]; if(!p||id===uid) return;
       if(p.online===true&&(t-(p.lastSeen||0))<ON_MS) n++;
     });
-    return n+(connected&&!banned?1:0);
+    return n+(connected&&!banned&&!stealth()?1:0);
   }
   var lastSig='';
   function render(){
@@ -5255,6 +5298,8 @@ document.addEventListener('keydown',e=>{
   }
 
   function attach(){
+    db.ref(ROOM+'/nexusStats/admHidden').on('value',function(s){admHidden=s.val()===true;applyStealth();beat();render();});
+    db.ref(ROOM+'/nexusMembers/'+uid).on('value',function(s){me=s.val()||{};meLoaded=true;applyStealth();});
     // Theo dõi cú đấm gửi đến tài khoản hiện tại.
     db.ref(ROOM+'/nexusMembers/'+uid+'/cheer').on('value',function(s){
       receivePhysicalCheer(s.val());
@@ -5289,7 +5334,8 @@ document.addEventListener('keydown',e=>{
     db.ref('.info/serverTimeOffset').once('value').then(function(s){offset=s.val()||0;startServer=now();});
     db.ref('.info/connected').on('value',function(s){
       connected=s.val()===true;
-      if(connected&&!banned){db.ref(ROOM+'/presence/'+uid).onDisconnect().update({online:false,lastSeen:TS});register();beat();}
+      lastStealth=null;
+      if(connected&&!banned){applyStealth();register();beat();}
       render();
     });
     return true;
@@ -5298,7 +5344,7 @@ document.addEventListener('keydown',e=>{
 
   setInterval(function(){beat();render();},1000);
   setInterval(function(){
-    if(!ready||banned||!connected||document.hidden) return;
+    if(!ready||banned||!connected||document.hidden||stealth()) return;
     db.ref(ROOM+'/nexusMembers/'+uid).update({studySec:firebase.database.ServerValue.increment(STUDY_STEP),name:myName()}).catch(function(){});
   },STUDY_STEP*1000);
   document.addEventListener('visibilitychange',function(){
