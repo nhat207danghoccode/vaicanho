@@ -5283,7 +5283,10 @@ document.addEventListener('keydown',e=>{
     var app; try{app=firebase.app('classroomPresence');}catch(e){app=firebase.initializeApp(cfg,'classroomPresence');}
     db=app.database(); TS=firebase.database.ServerValue.TIMESTAMP; ready=true;
     db.ref('.info/serverTimeOffset').on('value',function(s){offset=s.val()||0;});
-    db.ref('.info/serverTimeOffset').once('value').then(function(s){offset=s.val()||0;startServer=now();attach();});
+    // Gắn listener cú đấm ngay khi Firebase khởi tạo; không chờ serverTimeOffset
+    // vì nếu lần đọc offset bị treo thì trang ngoài sẽ không nhận thông báo.
+    attach();
+    db.ref('.info/serverTimeOffset').once('value').then(function(s){offset=s.val()||0;startServer=now();});
     db.ref('.info/connected').on('value',function(s){
       connected=s.val()===true;
       if(connected&&!banned){db.ref(ROOM+'/presence/'+uid).onDisconnect().update({online:false,lastSeen:TS});register();beat();}
