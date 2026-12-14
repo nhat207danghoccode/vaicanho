@@ -5341,7 +5341,7 @@ document.addEventListener('keydown',e=>{
     db.ref('.info/connected').on('value',function(s){
       connected=s.val()===true;
       lastStealth=null;
-      if(connected&&!banned){applyStealth();register();beat();}
+      if(connected&&!banned){applyStealth();register();beat();try{db.ref(ROOM+'/nexusMembers/'+uid).onDisconnect().update({topic:null,q:null});}catch(e){}}
       render();
     });
     return true;
@@ -5353,6 +5353,7 @@ document.addEventListener('keydown',e=>{
     if(!ready||banned||!connected||document.hidden||stealth()) return;
     db.ref(ROOM+'/nexusMembers/'+uid).update({studySec:firebase.database.ServerValue.increment(STUDY_STEP),name:myName()}).catch(function(){});
   },STUDY_STEP*1000);
+  window.addEventListener('pagehide',function(){try{if(ready&&connected)db.ref(ROOM+'/nexusMembers/'+uid).update({topic:null,q:null});}catch(e){}});
   document.addEventListener('visibilitychange',function(){
     beat();
     if(!document.hidden) flushPhysicalCheer();
@@ -5367,7 +5368,7 @@ document.addEventListener('keydown',e=>{
 <script>
 /* Báo môn + số câu đang làm sang Nexus theo thời gian thực: khi bấm và khi cuộn */
 (function(){
-  var clickedAt=0, timer=null, sent='';
+  var clickedAt=0, timer=null, sent='', sentAt=0, LOCK=1500, RESEND=10000;
   function numberOf(block){
     var idx=block.querySelector('.q-idx');
     var n=idx?parseInt(idx.textContent,10):0;
@@ -5376,9 +5377,11 @@ document.addEventListener('keydown',e=>{
     var m=title&&title.textContent.match(/^\s*Câu\s*(\d+)/);
     return m?+m[1]:Array.prototype.indexOf.call(block.parentElement.querySelectorAll(':scope > .q-item'),block)+1;
   }
-  function send(){
+  /* force=true: gửi lại dù không đổi. Ngoài ra tự gửi lại mỗi ~10s để nếu Firebase rớt mạng / bị xóa q thì tự phục hồi, không đứng im ở 1 câu. */
+  function send(force){
     var t=localStorage.getItem('nexus_topic')||'', q=+localStorage.getItem('nexus_q')||0, key=t+'|'+q;
-    if(q&&key!==sent&&window.nxSendStudy&&window.nxSendStudy(t,q)) sent=key;
+    if(!q||!window.nxSendStudy) return;
+    if((force||key!==sent||Date.now()-sentAt>RESEND)&&window.nxSendStudy(t,q)){sent=key;sentAt=Date.now();}
   }
   function report(block){
     try{
@@ -5394,23 +5397,39 @@ document.addEventListener('keydown',e=>{
     var block=e.target.closest&&e.target.closest('.q-item');
     if(block){clickedAt=Date.now();report(block);}
   }
-  function onScroll(){
-    if(timer) return;
-    timer=setTimeout(function(){
-      timer=null;
-      var shell=document.getElementById('classroom3DShell');
-      if(document.hidden||(shell&&shell.classList.contains('on'))||Date.now()-clickedAt<1500) return;
-      var line=innerHeight*0.35, list=document.querySelectorAll('.q-item');
-      for(var i=0;i<list.length;i++){
-        var r=list[i].getBoundingClientRect();
-        if(r.height&&r.bottom>line&&r.top<innerHeight){report(list[i]);return;}
-      }
-    },400);
+  /* câu đang nằm ở khoảng 35% chiều cao màn hình; nếu đã cuộn qua hết thì lấy câu cuối đã đi qua */
+  function current(){
+    var line=innerHeight*0.35, list=document.querySelectorAll('.q-item'), last=null;
+    for(var i=0;i<list.length;i++){
+      var r=list[i].getBoundingClientRect();
+      if(!r.height) continue;
+      if(r.bottom>line){ if(r.top<innerHeight) return list[i]; break; }
+      last=list[i];
+    }
+    return last;
   }
+  function check(){
+    timer=null;
+    var shell=document.getElementById('classroom3DShell');
+    if(document.hidden||(shell&&shell.classList.contains('on'))) return;
+    var wait=LOCK-(Date.now()-clickedAt);
+    /* vừa bấm xong thì chờ hết khóa rồi kiểm tra lại, thay vì bỏ qua rồi đứng im */
+    if(wait>0){timer=setTimeout(check,wait+50);return;}
+    var b=current(); if(b) report(b);
+  }
+  function onScroll(){ if(!timer) timer=setTimeout(check,400); }
+  function resume(){ if(!document.hidden){ sent=''; send(true); onScroll(); } }
   document.addEventListener('click',onTap,true);
   document.addEventListener('input',onTap,true);
   document.addEventListener('scroll',onScroll,true);
-  setInterval(send,3000);
+  document.addEventListener('visibilitychange',resume);
+  window.addEventListener('pageshow',resume);
+  window.addEventListener('focus',resume);
+  /* mỗi 1 giây tự đo câu đang nằm trên màn hình và gửi lên, không cần bấm hay cuộn */
+  setInterval(function(){
+    try{ var b=current(); if(b) report(b); }catch(e){}
+    send(true);
+  },1000);
 })();
 </script>
 </body>
