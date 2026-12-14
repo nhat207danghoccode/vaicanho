@@ -5219,7 +5219,7 @@ document.addEventListener('keydown',e=>{
     icon.textContent = '👊';
     icon.style.cssText = 'font-size:21px;filter:drop-shadow(0 2px 5px #0005)';
     var label = document.createElement('span');
-    label.textContent = 'Bạn đã bị ' + (from || 'Một bạn') + ' tương tác vật lý';
+    label.textContent = 'Bạn vừa nhận được 1 cú đấm từ ' + (from || 'Một bạn');
     box.append(icon,label);
     document.body.appendChild(box);
     requestAnimationFrame(function(){box.style.transform='translate(-50%,0)';box.style.opacity='1';});
@@ -5235,7 +5235,9 @@ document.addEventListener('keydown',e=>{
   function physicalShellOpen(){var el=document.getElementById('classroom3DShell');return !!(el&&el.classList.contains('on'));}
   function receivePhysicalCheer(c){
     if(!c||!c.at||Number(c.at)<=Number(localStorage.getItem(physicalToastSeenKey())||0)) return;
-    if(!physicalShellOpen()){
+    // Trang đang ẩn thì giữ thông báo; trang đang hiện thì chạy toast ngay,
+    // không phụ thuộc cửa sổ Nexus có đang mở hay không.
+    if(document.hidden){
       try{localStorage.setItem(physicalToastPendingKey(),JSON.stringify(c));}catch(e){}
       return;
     }
@@ -5246,7 +5248,7 @@ document.addEventListener('keydown',e=>{
     physicalToast(c.from||'Một bạn');
   }
   function flushPhysicalCheer(){
-    if(document.hidden||!physicalShellOpen()) return;
+    if(document.hidden) return;
     var c=null;
     try{c=JSON.parse(localStorage.getItem(physicalToastPendingKey())||'null');}catch(e){}
     if(c&&c.at) receivePhysicalCheer(c);
