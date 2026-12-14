@@ -5251,27 +5251,50 @@ document.addEventListener('keydown',e=>{
 
   // Thông báo cú đấm: giữ lại vô thời hạn khi trang đang bị ẩn.
   // Hiệu ứng cú đấm toàn màn hình (giống trong Nexus).
-  function physicalPunch(from) {
-    var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var old = document.getElementById('nxPhysicalPunch');
-    if (old) old.remove();
-    var box = document.createElement('div');
-    box.id = 'nxPhysicalPunch';
-    box.style.cssText = 'position:fixed;inset:0;z-index:2147483647;pointer-events:none;display:grid;place-items:center;overflow:hidden';
-    box.innerHTML = '<div style="grid-area:1/1;font-size:min(75vw,60vh);line-height:1">👊</div>'
-      + '<div style="grid-area:1/1;font:900 min(20vw,110px)/1 sans-serif;color:#ffdd33;-webkit-text-stroke:4px #b3001b;transform:rotate(-12deg)">BỐP!</div>'
-      + '<div role="status" style="position:absolute;bottom:18%;max-width:90vw;padding:10px 16px;border-radius:14px;background:#221a4d;color:#fff;font:800 15px/1.45 system-ui,sans-serif;text-align:center"></div>';
-    box.lastChild.textContent = 'Bạn đã bị ' + from + ' tương tác vật lý';
-    document.documentElement.appendChild(box);
-    var fist = box.children[0], boom = box.children[1];
-    if (!calm && box.animate) {
-      fist.animate([{transform:'translateX(120vw) scale(.3) rotate(-40deg)'},{transform:'scale(1.35)',offset:.3},{transform:'scale(1)',offset:.45},{transform:'scale(1)',offset:.75,opacity:1},{transform:'translateX(40vw) scale(.6)',opacity:0}],{duration:1700,easing:'ease-in',fill:'forwards'});
-      boom.animate([{opacity:0,transform:'scale(0)'},{opacity:0,transform:'scale(0)',offset:.28},{opacity:1,transform:'scale(1.5) rotate(-12deg)',offset:.4},{opacity:1,transform:'rotate(-12deg)'}],{duration:1700,fill:'forwards'});
-      setTimeout(function(){box.animate([0,-22,20,-16,12,-7,0].map(function(x){return {transform:'translate('+x+'px,'+(-x/2)+'px)'};}),{duration:450});},500);
-      if (navigator.vibrate) navigator.vibrate(200);
-    }
-    setTimeout(function(){box.remove();},2400);
+function nxImpact(o) {
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var old = document.getElementById('nxImpactFx'); if (old) old.remove();
+  var box = document.createElement('div'); box.id = 'nxImpactFx';
+  box.style.cssText = 'position:fixed;inset:0;z-index:2147483647;pointer-events:none;overflow:hidden';
+  var W = innerWidth, H = innerHeight, x = W / 2, y = H * .44, big = !!o.big, size = Math.min(W, H) * (big ? .46 : .24);
+  function add(css, text) {
+    var d = document.createElement('div');
+    d.style.cssText = 'position:absolute;left:' + x + 'px;top:' + y + 'px;translate:-50% -50%;line-height:1;white-space:nowrap;' + css;
+    if (text) d.textContent = text; box.appendChild(d); return d;
   }
+  var flash = add('width:200vmax;height:200vmax;background:radial-gradient(circle,rgba(255,244,190,.95),rgba(255,92,60,.45) 18%,rgba(124,77,255,.22) 38%,transparent 60%);opacity:0');
+  var burst = add('width:' + size * 1.7 + 'px;height:' + size * 1.7 + 'px;background:#ffd93b;opacity:0;clip-path:polygon(50% 0,59% 29%,85% 12%,73% 40%,100% 50%,72% 60%,88% 88%,59% 72%,50% 100%,40% 72%,13% 87%,28% 60%,0 50%,27% 40%,15% 13%,41% 29%)');
+  var ring = add('width:' + size + 'px;height:' + size + 'px;border:8px solid #fff;border-radius:50%;box-shadow:0 0 30px #ff5c3c,inset 0 0 30px #7c4dff;opacity:0');
+  var fist = add('font-size:' + size + 'px;filter:drop-shadow(0 14px 22px rgba(60,0,90,.45))', '👊');
+  var boom = add('margin-top:' + size * .55 + 'px;font:900 ' + size * .4 + 'px/1 system-ui,sans-serif;color:#fff;-webkit-text-stroke:3px #a5002a;text-shadow:0 6px 0 #a5002a;rotate:-10deg', 'BỐP!');
+  var msg = add('top:auto;bottom:12%;translate:-50% 0;white-space:normal;width:max-content;max-width:88vw;padding:11px 18px;border-radius:99px;background:#221a4d;color:#fff;font:800 14px/1.4 system-ui,sans-serif;text-align:center;box-shadow:0 10px 28px rgba(0,0,0,.3)', o.text);
+  msg.setAttribute('role', 'status');
+  document.body.appendChild(box);
+  setTimeout(function () { box.remove(); }, big ? 2200 : 1300);
+  if (!box.animate) return;
+  if (calm) { box.animate([{ opacity: 0 }, { opacity: 1, offset: .15 }, { opacity: 1, offset: .8 }, { opacity: 0 }], { duration: big ? 2200 : 1300 }); return; }
+  var hit = 260, dur = big ? 2100 : 1200;
+  var dx = o.from ? o.from.x - x : W * .7, dy = o.from ? o.from.y - y : H * .2;
+  fist.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.2) rotate(-60deg)' }, { transform: 'scale(1.4) rotate(8deg)', offset: hit / dur }, { transform: 'scale(.9)', offset: (hit + 110) / dur }, { transform: 'scale(1.05)', offset: .75, opacity: 1 }, { transform: 'scale(1.5)', opacity: 0 }], { duration: dur, easing: 'ease-in', fill: 'both' });
+  var after = { delay: hit, fill: 'both', easing: 'cubic-bezier(.15,.8,.3,1)' };
+  function go(el, frames, ms) { el.animate(frames, Object.assign({ duration: ms }, after)); }
+  go(flash, [{ opacity: 1 }, { opacity: 0 }], 450);
+  go(ring, [{ opacity: 1, transform: 'scale(.3)' }, { opacity: 0, transform: 'scale(3.4)' }], 650);
+  go(burst, [{ opacity: 1, transform: 'scale(.1) rotate(0)' }, { opacity: 1, transform: 'scale(1.15) rotate(18deg)', offset: .4 }, { opacity: 0, transform: 'scale(1.4) rotate(30deg)' }], 800);
+  go(boom, [{ opacity: 0, transform: 'scale(0)' }, { opacity: 1, transform: 'scale(1.35)', offset: .2 }, { opacity: 1, transform: 'scale(1)', offset: .8 }, { opacity: 0, transform: 'translateY(-30px)' }], dur - hit);
+  msg.animate([{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }], { duration: 250, delay: hit, fill: 'both' });
+  var bits = ['⭐', '💥', '✨', '💫'], n = big ? 22 : 12;
+  for (var i = 0; i < n; i++) {
+    var s = add('font-size:' + (14 + Math.random() * (big ? 26 : 16)) + 'px;opacity:0', bits[i % bits.length]);
+    var a = i / n * Math.PI * 2 + Math.random() * .4, r = size * (.9 + Math.random() * .9);
+    go(s, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translate(' + Math.cos(a) * r + 'px,' + (Math.sin(a) * r + 60) + 'px) rotate(' + (Math.random() * 540 - 270) + 'deg)' }], 700 + Math.random() * 300);
+  }
+  setTimeout(function () {
+    if (document.body.animate) document.body.animate([0, -20, 18, -13, 9, -4, 0].map(function (v) { return { transform: 'translate(' + v + 'px,' + (-v / 2) + 'px)' }; }), { duration: 420 });
+    if (big && navigator.vibrate) navigator.vibrate([120, 40, 180]);
+  }, hit);
+}
+  function physicalPunch(from) { nxImpact({ big: true, text: 'Bạn đã bị ' + from + ' tương tác vật lý' }); }
   function physicalToastSeenKey(){return 'nxCheer:'+uid;}
   function physicalToastPendingKey(){return 'nxCheerToastPending:'+uid;}
   function physicalShellOpen(){var el=document.getElementById('classroom3DShell');return !!(el&&el.classList.contains('on'));}
