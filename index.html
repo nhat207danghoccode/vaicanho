@@ -5250,34 +5250,33 @@ document.addEventListener('keydown',e=>{
 
 
   // Thông báo cú đấm: giữ lại vô thời hạn khi trang đang bị ẩn.
-  var physicalToastTimer = null;
-  function physicalToast(from) {
-    var old = document.getElementById('nxPhysicalToast');
+  // Hiệu ứng cú đấm toàn màn hình (giống trong Nexus).
+  function physicalPunch(from) {
+    var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var old = document.getElementById('nxPhysicalPunch');
     if (old) old.remove();
     var box = document.createElement('div');
-    box.id = 'nxPhysicalToast';
-    box.setAttribute('role','status');
-    box.style.cssText = 'position:fixed;z-index:2147483647;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translate(-50%,-24px);opacity:0;pointer-events:none;max-width:min(92vw,440px);width:max-content;padding:11px 16px;border-radius:16px;background:linear-gradient(110deg,#25184f,#6738a8 58%,#e34f91);color:#fff;font:700 13px/1.45 system-ui,-apple-system,sans-serif;box-shadow:0 12px 34px #28104b55;border:1px solid #ffffff35;display:flex;align-items:center;gap:10px;transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .28s ease';
-    var icon = document.createElement('span');
-    icon.textContent = '👊';
-    icon.style.cssText = 'font-size:21px;filter:drop-shadow(0 2px 5px #0005)';
-    var label = document.createElement('span');
-    label.textContent = 'Bạn vừa nhận được 1 cú đấm từ ' + (from || 'Một bạn');
-    box.append(icon,label);
-    document.body.appendChild(box);
-    requestAnimationFrame(function(){box.style.transform='translate(-50%,0)';box.style.opacity='1';});
-    clearTimeout(physicalToastTimer);
-    physicalToastTimer = setTimeout(function(){
-      box.style.transform='translate(-50%,-18px)';
-      box.style.opacity='0';
-      setTimeout(function(){box.remove();},320);
-    },2600);
+    box.id = 'nxPhysicalPunch';
+    box.style.cssText = 'position:fixed;inset:0;z-index:2147483647;pointer-events:none;display:grid;place-items:center;overflow:hidden';
+    box.innerHTML = '<div style="grid-area:1/1;font-size:min(75vw,60vh);line-height:1">👊</div>'
+      + '<div style="grid-area:1/1;font:900 min(20vw,110px)/1 sans-serif;color:#ffdd33;-webkit-text-stroke:4px #b3001b;transform:rotate(-12deg)">BỐP!</div>'
+      + '<div role="status" style="position:absolute;bottom:18%;max-width:90vw;padding:10px 16px;border-radius:14px;background:#221a4d;color:#fff;font:800 15px/1.45 system-ui,sans-serif;text-align:center"></div>';
+    box.lastChild.textContent = 'Bạn đã bị ' + from + ' tương tác vật lý';
+    document.documentElement.appendChild(box);
+    var fist = box.children[0], boom = box.children[1];
+    if (!calm && box.animate) {
+      fist.animate([{transform:'translateX(120vw) scale(.3) rotate(-40deg)'},{transform:'scale(1.35)',offset:.3},{transform:'scale(1)',offset:.45},{transform:'scale(1)',offset:.75,opacity:1},{transform:'translateX(40vw) scale(.6)',opacity:0}],{duration:1700,easing:'ease-in',fill:'forwards'});
+      boom.animate([{opacity:0,transform:'scale(0)'},{opacity:0,transform:'scale(0)',offset:.28},{opacity:1,transform:'scale(1.5) rotate(-12deg)',offset:.4},{opacity:1,transform:'rotate(-12deg)'}],{duration:1700,fill:'forwards'});
+      setTimeout(function(){box.animate([0,-22,20,-16,12,-7,0].map(function(x){return {transform:'translate('+x+'px,'+(-x/2)+'px)'};}),{duration:450});},500);
+      if (navigator.vibrate) navigator.vibrate(200);
+    }
+    setTimeout(function(){box.remove();},2400);
   }
-  function physicalToastSeenKey(){return 'nxCheerToast:'+uid;}
+  function physicalToastSeenKey(){return 'nxCheer:'+uid;}
   function physicalToastPendingKey(){return 'nxCheerToastPending:'+uid;}
   function physicalShellOpen(){var el=document.getElementById('classroom3DShell');return !!(el&&el.classList.contains('on'));}
   function receivePhysicalCheer(c){
-    if(!c||!c.at||Number(c.at)<=Number(localStorage.getItem(physicalToastSeenKey())||0)) return;
+    if(!c||!c.at||Number(c.at)<=Math.max(Number(localStorage.getItem(physicalToastSeenKey())||0),Number(localStorage.getItem('nxCheerToast:'+uid)||0))) return;
     // Trang đang ẩn thì giữ thông báo; trang đang hiện thì chạy toast ngay,
     // không phụ thuộc cửa sổ Nexus có đang mở hay không.
     if(document.hidden){
@@ -5288,7 +5287,8 @@ document.addEventListener('keydown',e=>{
       localStorage.setItem(physicalToastSeenKey(),String(c.at));
       localStorage.removeItem(physicalToastPendingKey());
     }catch(e){}
-    physicalToast(c.from||'Một bạn');
+    var punch=function(){physicalPunch(c.from||'Một bạn');};
+    db.ref(ROOM+'/nexusStats/cheerLocked').once('value').then(function(v){if(v.val()!==true) punch();}).catch(punch);
   }
   function flushPhysicalCheer(){
     if(document.hidden) return;
