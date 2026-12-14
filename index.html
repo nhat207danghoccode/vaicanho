@@ -5297,6 +5297,12 @@ document.addEventListener('keydown',e=>{
     if(c&&c.at) receivePhysicalCheer(c);
   }
 
+  window.nxSendStudy=function(t,q){
+    if(!ready||banned||!connected||stealth()) return false;
+    db.ref(ROOM+'/nexusMembers/'+uid).update({topic:t||null,q:q}).catch(function(){});
+    return true;
+  };
+
   function attach(){
     db.ref(ROOM+'/nexusStats/admHidden').on('value',function(s){admHidden=s.val()===true;applyStealth();beat();render();});
     db.ref(ROOM+'/nexusMembers/'+uid).on('value',function(s){me=s.val()||{};meLoaded=true;applyStealth();});
@@ -5359,19 +5365,53 @@ document.addEventListener('keydown',e=>{
 })();
 </script>
 <script>
-/* Báo môn + số câu đang làm sang Nexus (cùng tên miền) */
-document.addEventListener('click', function(e){
-  try{
-    var block = e.target.closest && e.target.closest('.q-item');
-    if(!block) return;
-    var title = block.querySelector('.q-question');
-    var m = title && title.textContent.match(/Câu\s*(\d+)/);
-    var q = m ? +m[1] : Array.prototype.indexOf.call(block.parentElement.querySelectorAll(':scope > .q-item'), block) + 1;
-    var s = SUBJECTS[window.currentSubject];
-    if(s) localStorage.setItem('nexus_topic', s.name);
-    if(q > 0) localStorage.setItem('nexus_q', String(q));
-  }catch(err){}
-}, true);
+/* Báo môn + số câu đang làm sang Nexus theo thời gian thực: khi bấm và khi cuộn */
+(function(){
+  var clickedAt=0, timer=null, sent='';
+  function numberOf(block){
+    var idx=block.querySelector('.q-idx');
+    var n=idx?parseInt(idx.textContent,10):0;
+    if(n>0) return n;
+    var title=block.querySelector('.q-question');
+    var m=title&&title.textContent.match(/^\s*Câu\s*(\d+)/);
+    return m?+m[1]:Array.prototype.indexOf.call(block.parentElement.querySelectorAll(':scope > .q-item'),block)+1;
+  }
+  function send(){
+    var t=localStorage.getItem('nexus_topic')||'', q=+localStorage.getItem('nexus_q')||0, key=t+'|'+q;
+    if(q&&key!==sent&&window.nxSendStudy&&window.nxSendStudy(t,q)) sent=key;
+  }
+  function report(block){
+    try{
+      var q=numberOf(block);
+      var key=typeof currentSubject!=='undefined'?currentSubject:window.currentSubject;
+      var s=typeof SUBJECTS!=='undefined'&&SUBJECTS[key];
+      if(s) localStorage.setItem('nexus_topic',s.name);
+      if(q>0) localStorage.setItem('nexus_q',String(q));
+      send();
+    }catch(err){}
+  }
+  function onTap(e){
+    var block=e.target.closest&&e.target.closest('.q-item');
+    if(block){clickedAt=Date.now();report(block);}
+  }
+  function onScroll(){
+    if(timer) return;
+    timer=setTimeout(function(){
+      timer=null;
+      var shell=document.getElementById('classroom3DShell');
+      if(document.hidden||(shell&&shell.classList.contains('on'))||Date.now()-clickedAt<1500) return;
+      var line=innerHeight*0.35, list=document.querySelectorAll('.q-item');
+      for(var i=0;i<list.length;i++){
+        var r=list[i].getBoundingClientRect();
+        if(r.height&&r.bottom>line&&r.top<innerHeight){report(list[i]);return;}
+      }
+    },400);
+  }
+  document.addEventListener('click',onTap,true);
+  document.addEventListener('input',onTap,true);
+  document.addEventListener('scroll',onScroll,true);
+  setInterval(send,3000);
+})();
 </script>
 </body>
 </html>
