@@ -5211,13 +5211,69 @@ document.addEventListener('keydown',e=>{
   function el(id){return document.getElementById(id);}
   function overlayOpen(){var s=el('classroom3DShell');return !!(s&&s.classList.contains('on'));}
 
-  /* ONLINE = có lướt/bấm trong ACT_MS (30s) gần nhất. Tab ẩn hoặc đứng im quá 5s => offline.
+  /* ONLINE = có lướt/bấm trong ACT_MS (1 phút 30s) gần nhất. Tab ẩn hoặc đứng im quá 5s => offline.
      Chỉ ghi Firebase khi đổi trạng thái (+ nhịp mỗi giây lúc đang hoạt động) nên không tốn thêm ghi lúc rảnh. */
-  var ACT_MS=30000, lastAct=Date.now(), sentOn=null, idleT=0, armed=false;
-  function isActive(){return !document.hidden&&Date.now()-lastAct<ACT_MS;}
+  var ACT_MS=90000, IDLE_WARN_MS=120000, lastAct=Date.now(), sentOn=null, idleT=0, armed=false;
+  function isActive(){return !document.hidden&&!window.__nxRest&&Date.now()-lastAct<ACT_MS;}
   function armIdle(){armed=true;clearTimeout(idleT);idleT=setTimeout(function(){armed=false;beat();if(isActive())armIdle();},Math.max(100,ACT_MS-(Date.now()-lastAct)+80));}
-  function touchAct(){lastAct=Date.now();if(sentOn!==true)beat();if(!armed)armIdle();}
+  function touchAct(){if(window.__nxRest)return;lastAct=Date.now();if(sentOn!==true)beat();if(!armed)armIdle();}
   ['pointerdown','touchstart','touchmove','wheel','scroll','keydown','click'].forEach(function(ev){document.addEventListener(ev,touchAct,{capture:true,passive:true});});
+
+  /* ===== CẢNH BÁO TREO MÁY: 2 phút không có hoạt động => phủ đỏ toàn màn hình + chế độ nghỉ (offline) ===== */
+  (function(){
+    var box=null;
+    function css(){
+      if(document.getElementById('idleWarnCss')) return;
+      var st=document.createElement('style'); st.id='idleWarnCss';
+      st.textContent=
+        '#idleWarn{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:22px;'+
+        'background:radial-gradient(ellipse at center,rgba(185,20,20,.94),rgba(70,0,8,.97));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);'+
+        'color:#fff;font-family:inherit;text-align:center;animation:idwIn .35s ease both}'+
+        '#idleWarn::before{content:"";position:absolute;inset:0;border:5px solid rgba(255,90,90,.85);box-shadow:inset 0 0 70px rgba(255,40,40,.7);animation:idwPulse 1.4s ease-in-out infinite;pointer-events:none}'+
+        '#idleWarn .idw-card{position:relative;max-width:380px;width:100%;padding:30px 24px 24px;border-radius:26px;'+
+        'background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.22);box-shadow:0 20px 60px rgba(0,0,0,.45)}'+
+        '#idleWarn .idw-ico{font-size:58px;line-height:1;animation:idwShake 1.2s ease-in-out infinite}'+
+        '#idleWarn h2{margin:12px 0 8px;font-size:22px;font-weight:800;letter-spacing:.3px}'+
+        '#idleWarn p{margin:0 0 6px;font-size:14.5px;line-height:1.55;opacity:.92}'+
+        '#idleWarn .idw-sub{font-size:12.5px;opacity:.75;margin-bottom:20px}'+
+        '#idleWarn .idw-btn{border:0;cursor:pointer;font:inherit;font-weight:700;font-size:15px;color:#b10f1f;background:#fff;padding:13px 30px;border-radius:999px;'+
+        'box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .15s ease}'+
+        '#idleWarn .idw-btn:active{transform:scale(.95)}'+
+        '#idleWarn .idw-x{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:0;cursor:pointer;font-size:18px;line-height:34px;padding:0;'+
+        'color:#fff;background:rgba(255,255,255,.18)}'+
+        '@keyframes idwIn{from{opacity:0}to{opacity:1}}'+
+        '@keyframes idwPulse{0%,100%{opacity:.35}50%{opacity:1}}'+
+        '@keyframes idwShake{0%,100%{transform:rotate(0)}20%{transform:rotate(-9deg)}40%{transform:rotate(9deg)}60%{transform:rotate(-5deg)}80%{transform:rotate(5deg)}}';
+      document.head.appendChild(st);
+    }
+    function show(){
+      if(box||window.__nxRest) return;
+      css();
+      window.__nxRest=true;
+      box=document.createElement('div'); box.id='idleWarn'; box.setAttribute('role','alertdialog');
+      box.innerHTML='<div class="idw-card"><button class="idw-x" type="button" aria-label="Đóng">✕</button>'+
+        '<div class="idw-ico">🚨</div><h2>Phát hiện treo máy!</h2>'+
+        '<p>Bạn không có hoạt động nào trong 2 phút.<br>Đã chuyển sang <b>chế độ nghỉ</b>.</p>'+
+        '<p class="idw-sub">Trạng thái của bạn đang hiển thị Offline cho đến khi bạn đóng thông báo này.</p>'+
+        '<button class="idw-btn" type="button">Đóng &amp; tiếp tục học</button></div>';
+      document.body.appendChild(box);
+      var close=function(e){if(e){e.preventDefault();e.stopPropagation();}hide();};
+      box.querySelector('.idw-btn').addEventListener('click',close);
+      box.querySelector('.idw-x').addEventListener('click',close);
+      sentOn=null; beat();
+    }
+    function hide(){
+      if(box){box.remove();box=null;}
+      window.__nxRest=false;
+      lastAct=Date.now(); sentOn=null; touchAct();
+    }
+    function check(){
+      if(window.__nxRest||document.hidden||!ready||banned) return;
+      if(overlayOpen()){lastAct=Date.now();return;} /* đang trong phòng học 1.html: khung bên trong tự lo trạng thái */
+      if(Date.now()-lastAct>=IDLE_WARN_MS) show();
+    }
+    setInterval(check,1000);
+  })();
   function beat(){
     if(!ready||banned||!connected) return;
     applyStealth();
