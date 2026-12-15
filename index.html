@@ -5211,9 +5211,9 @@ document.addEventListener('keydown',e=>{
   function el(id){return document.getElementById(id);}
   function overlayOpen(){var s=el('classroom3DShell');return !!(s&&s.classList.contains('on'));}
 
-  /* ONLINE = có lướt/bấm trong ACT_MS (5s) gần nhất. Tab ẩn hoặc đứng im quá 5s => offline.
+  /* ONLINE = có lướt/bấm trong ACT_MS (30s) gần nhất. Tab ẩn hoặc đứng im quá 5s => offline.
      Chỉ ghi Firebase khi đổi trạng thái (+ nhịp mỗi giây lúc đang hoạt động) nên không tốn thêm ghi lúc rảnh. */
-  var ACT_MS=5000, lastAct=Date.now(), sentOn=null, idleT=0, armed=false;
+  var ACT_MS=30000, lastAct=Date.now(), sentOn=null, idleT=0, armed=false;
   function isActive(){return !document.hidden&&Date.now()-lastAct<ACT_MS;}
   function armIdle(){armed=true;clearTimeout(idleT);idleT=setTimeout(function(){armed=false;beat();if(isActive())armIdle();},Math.max(100,ACT_MS-(Date.now()-lastAct)+80));}
   function touchAct(){lastAct=Date.now();if(sentOn!==true)beat();if(!armed)armIdle();}
