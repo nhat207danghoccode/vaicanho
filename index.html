@@ -3714,6 +3714,7 @@ function buildQuizHTML(){
 
         submitBtn.onclick = function(event){
             if(qBlock.classList.contains("answered")){ return; }
+            if(event && event.type === "click" && !optionsList.querySelector("input:checked")){ showToast("Vui lòng chọn câu trả lời", true); return; }
             const userSubmitted = !!(event && event.isTrusted);
             qBlock.classList.add("answered");
 
