@@ -373,228 +373,557 @@ C. Tiếp tục vì nước đã bớt mùi.
 D. Tăng lượng nước mỗi lần.
 GT: Diễn biến hô hấp xấu phải được ưu tiên trước.
 
-BÀI 11: ĐẶT NỘI KHÍ QUẢN, MỞ KHÍ QUẢN, CATHETER DƯỚI ĐÒN (trang 64–76)
+BÀI 11: ĐẶT NỘI KHÍ QUẢN, MỞ KHÍ QUẢN, CATHETER DƯỚI ĐÒN
 
-54. Trường hợp nào là chống chỉ định đặt catheter tĩnh mạch dưới đòn?
-A. Sốc mất máu cần bù dịch nhanh.
+1. Trường hợp nào là chống chỉ định đặt catheter tĩnh mạch dưới đòn?
+*A. Tiểu cầu dưới 60.000/mm³.
 B. Cần đo áp lực tĩnh mạch trung tâm.
-*C. Tiểu cầu dưới 60.000/mm³.
+C. Sốc mất máu cần bù dịch nhanh.
 D. Cần nuôi dưỡng bằng dung dịch ưu trương.
 GT: Giảm tiểu cầu dưới 60.000/mm³ làm tăng nguy cơ chảy máu; ba ý còn lại là chỉ định.
 
-55. Tư thế người bệnh khi đặt catheter tĩnh mạch dưới đòn là gì?
-*A. Nằm ngửa, đầu nghiêng sang bên đối diện, kê cao vai bên làm thủ thuật.
-B. Ngồi cúi người ra trước, ôm gối.
+2. Tư thế người bệnh khi đặt catheter tĩnh mạch dưới đòn là gì?
+A. Ngồi cúi người ra trước, ôm gối.
+*B. Nằm ngửa, đầu nghiêng sang bên đối diện, kê cao vai bên làm thủ thuật.
 C. Nằm nghiêng về bên làm thủ thuật, đầu cao.
 D. Nằm sấp, đầu quay về bên làm thủ thuật.
 GT: Nằm ngửa, đầu quay đối bên, kê vai giúp bộc lộ vùng chọc.
 
-56. Sau khi rút kim hoặc ống thông dưới đòn, cần ấn chặt nơi chọc trong bao lâu?
-A. 30 giây.
-B. 1 giờ.
+3. Sau khi rút kim hoặc ống thông dưới đòn, cần ấn chặt nơi chọc trong bao lâu?
+A. 1 – 2 phút.
+B. 30 giây.
 *C. 10 – 15 phút.
-D. 1 – 2 phút.
+D. 1 giờ.
 GT: Đề phòng chảy máu bằng cách ấn gạc vô khuẩn 10–15 phút.
 
-57. Nguyên nhân gây đứt ống catheter trong lúc đặt là gì?
+4. Nguyên nhân gây đứt ống catheter trong lúc đặt là gì?
 *A. Để nguyên Troca trong lòng mạch rồi rút ống Polyten ngược ra.
-B. Truyền dịch ưu trương quá nhanh.
-C. Hạ thấp chai dịch để kiểm tra máu.
-D. Băng ép nơi chọc quá chặt.
+B. Hạ thấp chai dịch để kiểm tra máu.
+C. Băng ép nơi chọc quá chặt.
+D. Truyền dịch ưu trương quá nhanh.
 GT: Đầu vát của Troca có thể cắt đứt ống khi kéo ngược ống ra.
 
-58. Trước khi đặt nội khí quản, người bệnh được cho thở oxy 100% trong bao lâu?
+5. Trước khi đặt nội khí quản, người bệnh được cho thở oxy 100% trong bao lâu?
 A. 30 – 45 phút.
 B. 10 – 20 giây.
-*C. 3 – 5 phút.
-D. 1 – 2 giờ.
+C. 1 – 2 giờ.
+*D. 3 – 5 phút.
 GT: Giáo trình: thở oxy 100% qua mũi 3–5 phút trước thủ thuật.
 
-59. Sau đặt nội khí quản, bóp bóng chỉ thấy thông khí ở một bên phổi. Nghĩ đến điều gì?
-A. Người bệnh thiếu oxy, chỉ cần tăng lưu lượng.
+6. Sau đặt nội khí quản, bóp bóng chỉ thấy thông khí ở một bên phổi. Nghĩ đến điều gì?
+A. Bóng chèn bị xẹp, cần bơm thêm thật nhiều.
 *B. Ống vào một nhánh phế quản, cần báo bác sĩ chỉnh lại ống.
-C. Bóng chèn bị xẹp, cần bơm thêm thật nhiều.
-D. Ống ở đúng vị trí, chỉ cần cố định.
+C. Ống ở đúng vị trí, chỉ cần cố định.
+D. Người bệnh thiếu oxy, chỉ cần tăng lưu lượng.
 GT: Thông khí một bên là dấu hiệu ống đặt sâu vào một nhánh phế quản.
 
-60. Sau đặt nội khí quản, ống tụt ra một phần và băng cố định lỏng; sinh viên định tự đẩy ống vào lại. Xử trí nào phù hợp?
-A. Dán thêm băng tại chỗ và ghi hồ sơ cuối ca.
-B. Rút hẳn ống và chờ người bệnh tự thở.
+7. Sau đặt nội khí quản, ống tụt ra một phần và băng cố định lỏng; sinh viên định tự đẩy ống vào lại. Xử trí nào phù hợp?
+*A. Ngăn lại, giữ ống, đánh giá hô hấp và gọi bác sĩ ngay.
+B. Dán thêm băng tại chỗ và ghi hồ sơ cuối ca.
 C. Để sinh viên đẩy nhanh rồi dán lại băng.
-*D. Ngăn lại, giữ ống, đánh giá hô hấp và gọi bác sĩ ngay.
+D. Rút hẳn ống và chờ người bệnh tự thở.
 GT: Tự đẩy ống có thể vào nhầm chỗ hoặc gây tổn thương; cần người có chuyên môn kiểm tra vị trí.
 
-61. Vị trí mở khí quản cao theo giáo trình là vòng sụn nào?
+8. Vị trí mở khí quản cao theo giáo trình là vòng sụn nào?
 A. Ngay trên sụn giáp.
-*B. Vòng sụn 2 – 3.
-C. Vòng sụn 4 – 5.
-D. Vòng sụn 6 – 7.
+B. Vòng sụn 4 – 5.
+C. Vòng sụn 6 – 7.
+*D. Vòng sụn 2 – 3.
 GT: Mở khí quản cao ở vòng sụn 2–3, trên eo tuyến giáp; mở thấp ở vòng 4–5.
 
-62. Người bệnh mới mở khí quản có đờm nhiều, chảy máu quanh chân canuyn và SpO₂ giảm. Việc ưu tiên là gì?
-*A. Hút thông canuyn vô khuẩn, cấp oxy và gọi bác sĩ ngay.
+9. Người bệnh mới mở khí quản có đờm nhiều, chảy máu quanh chân canuyn và SpO₂ giảm. Việc ưu tiên là gì?
+A. Khí dung kháng sinh trước khi làm việc khác.
 B. Rút canuyn để dễ cầm máu.
 C. Thay băng rồi đánh giá lại sau 1 giờ.
-D. Khí dung kháng sinh trước khi làm việc khác.
+*D. Hút thông canuyn vô khuẩn, cấp oxy và gọi bác sĩ ngay.
 GT: Phải bảo đảm đường thở và oxy trước, đồng thời báo bác sĩ xử trí chảy máu.
 
-63. Điều kiện nào phù hợp để xem xét rút canuyn?
-*A. Tự thở qua đường mũi, ho khạc tốt, phổi không bội nhiễm.
-B. Dung tích sống dưới 50% dung tích sinh lý.
-C. Người bệnh còn nhiều đờm, chưa ho được.
-D. Đã đặt canuyn đủ 24 giờ.
+10. Điều kiện nào phù hợp để xem xét rút canuyn?
+A. Dung tích sống dưới 50% dung tích sinh lý.
+B. Đã đặt canuyn đủ 24 giờ.
+*C. Tự thở qua đường mũi, ho khạc tốt, phổi không bội nhiễm.
+D. Người bệnh còn nhiều đờm, chưa ho được.
 GT: Cần tự thở được, phản xạ ho khạc tốt, không bội nhiễm và dung tích sống trên 75%.
 
-64. Chỉ định nào phù hợp với đặt catheter tĩnh mạch dưới đòn?
+11. Chỉ định nào phù hợp với đặt catheter tĩnh mạch dưới đòn?
 *A. Đo áp lực tĩnh mạch trung tâm.
-B. Tràn khí màng phổi toàn thể.
+B. Huyết khối tĩnh mạch trung tâm.
 C. Rối loạn đông máu.
-D. Huyết khối tĩnh mạch trung tâm.
+D. Tràn khí màng phổi toàn thể.
 GT: Đo áp lực tĩnh mạch trung tâm là chỉ định; ba ý kia là chống chỉ định.
 
-65. Vị trí chọc dưới đòn hay dùng nhất, ít tai biến nhất là gì?
+12. Vị trí chọc dưới đòn hay dùng nhất, ít tai biến nhất là gì?
 A. Đầu ngoài xương đòn.
-B. Hõm trên xương ức.
-*C. Điểm 1/3 trong và 2/3 ngoài xương đòn, sát bờ dưới.
-D. Điểm 1/3 ngoài và 2/3 trong, sát bờ trên.
+*B. Điểm 1/3 trong và 2/3 ngoài xương đòn, sát bờ dưới.
+C. Điểm 1/3 ngoài và 2/3 trong, sát bờ trên.
+D. Hõm trên xương ức.
 GT: Sách gọi là vị trí 1, đường vào ngắn, ít tai biến.
 
-66. Dấu hiệu cho biết kim đã vào tĩnh mạch dưới đòn là gì?
-A. Người bệnh ho dữ dội.
-B. Có không khí vào bơm tiêm.
+13. Dấu hiệu cho biết kim đã vào tĩnh mạch dưới đòn là gì?
+*A. Máu tĩnh mạch trào vào bơm tiêm khi kéo ruột bơm.
+B. Người bệnh ho dữ dội.
 C. Máu đỏ tươi phụt thành tia mạnh.
-*D. Máu tĩnh mạch trào vào bơm tiêm khi kéo ruột bơm.
+D. Có không khí vào bơm tiêm.
 GT: Khí gợi ý chọc vào phổi; máu phụt tia gợi ý vào động mạch.
 
-67. Kiểm tra catheter còn trong tĩnh mạch bằng cách nào?
-A. Kéo nhẹ ống ra ngoài.
+14. Kiểm tra catheter còn trong tĩnh mạch bằng cách nào?
+*A. Hạ thấp chai dịch xem máu có chảy ra dây không.
 B. Nâng chai dịch thật cao.
 C. Bơm khí vào ống thông.
-*D. Hạ thấp chai dịch xem máu có chảy ra dây không.
+D. Kéo nhẹ ống ra ngoài.
 GT: Có máu chảy ngược ra dây là còn trong lòng mạch.
 
-68. Theo giáo trình, không nên lưu catheter dưới đòn quá bao lâu?
-A. 24 giờ.
-B. 48 giờ.
-*C. 15 ngày.
-D. 3 tháng.
+15. Theo giáo trình, không nên lưu catheter dưới đòn quá bao lâu?
+A. 48 giờ.
+B. 24 giờ.
+C. 3 tháng.
+*D. 15 ngày.
 GT: Lưu quá lâu gây bội nhiễm.
 
-69. Theo dõi nơi chọc trong giờ đầu sau đặt catheter nhằm phát hiện gì?
-A. Tắc ruột.
-*B. Chảy máu vào trung thất hoặc màng phổi.
+16. Theo dõi nơi chọc trong giờ đầu sau đặt catheter nhằm phát hiện gì?
+*A. Chảy máu vào trung thất hoặc màng phổi.
+B. Tắc ruột.
 C. Loét ép vùng cùng cụt.
 D. Bí tiểu.
 GT: Cần theo dõi mạch, huyết áp, nhịp thở.
 
-70. Chọc vào đỉnh phổi khi đặt catheter có thể gây gì?
-A. Viêm dạ dày.
-B. Liệt dây thanh.
-C. Đứt ống thông.
-*D. Tràn khí màng phổi.
+17. Chọc vào đỉnh phổi khi đặt catheter có thể gây gì?
+*A. Tràn khí màng phổi.
+B. Đứt ống thông.
+C. Liệt dây thanh.
+D. Viêm dạ dày.
 GT: Đỉnh phổi nằm gần đường chọc.
 
-71. Catheter không chảy dịch do tắc. Cách xử trí giáo trình nêu là gì?
-A. Bơm mạnh dịch vào để đẩy cục máu đi.
-*B. Dùng bơm tiêm vô khuẩn hút mạnh ra.
+18. Catheter không chảy dịch do tắc. Cách xử trí giáo trình nêu là gì?
+*A. Dùng bơm tiêm vô khuẩn hút mạnh ra.
+B. Treo chai thật cao và chờ.
 C. Đẩy sâu thêm ống thông.
-D. Treo chai thật cao và chờ.
+D. Bơm mạnh dịch vào để đẩy cục máu đi.
 GT: Không đẩy cục máu vào lòng mạch.
 
-72. Mục đích của đặt nội khí quản là gì?
-A. Đo áp lực tĩnh mạch trung tâm.
-B. Nuôi dưỡng người bệnh.
-C. Dẫn lưu dịch màng phổi.
-*D. Bảo đảm thông khí, hút đờm dễ và hỗ trợ bóp bóng, thở máy.
+19. Mục đích của đặt nội khí quản là gì?
+A. Dẫn lưu dịch màng phổi.
+*B. Bảo đảm thông khí, hút đờm dễ và hỗ trợ bóp bóng, thở máy.
+C. Đo áp lực tĩnh mạch trung tâm.
+D. Nuôi dưỡng người bệnh.
 GT: Ba mục đích đều liên quan đường thở.
 
-73. Chống chỉ định đặt nội khí quản đường mũi là trường hợp nào?
-A. U vòm họng.
+20. Chống chỉ định đặt nội khí quản đường mũi là trường hợp nào?
+A. Vỡ xương hàm.
 *B. Chảy dịch não tủy qua xương sàng.
 C. Sai khớp hàm.
-D. Vỡ xương hàm.
+D. U vòm họng.
 GT: Ba ý còn lại được nêu cho đường miệng.
 
-74. Chống chỉ định đặt nội khí quản đường miệng là trường hợp nào?
+21. Chống chỉ định đặt nội khí quản đường miệng là trường hợp nào?
 A. Viêm xoang.
 *B. Sai khớp hàm.
 C. Sốt xuất huyết.
 D. Phì đại cuốn mũi.
 GT: Sai khớp hàm, u vòm họng, vỡ xương hàm, phẫu thuật hàm họng.
 
-75. Ống nội khí quản nên chuẩn bị cho người lớn là các cỡ nào?
-*A. 7; 7,5 và 8 mm.
-B. 1; 2 và 3 mm.
-C. 10; 11 và 12 mm.
+22. Ống nội khí quản nên chuẩn bị cho người lớn là các cỡ nào?
+A. 10; 11 và 12 mm.
+*B. 7; 7,5 và 8 mm.
+C. 1; 2 và 3 mm.
 D. 3; 4,5 và 5,5 mm.
 GT: Người lớn 7–8 mm; trẻ em 3–5,5 mm.
 
-76. Trên X quang, đầu ống nội khí quản đúng vị trí nằm ở đâu?
-A. Trong thực quản.
-B. Trên dây thanh âm.
-*C. Khoảng 1/3 giữa khí quản.
-D. Trong phế quản gốc phải.
+23. Trên X quang, đầu ống nội khí quản đúng vị trí nằm ở đâu?
+A. Trên dây thanh âm.
+B. Trong thực quản.
+C. Trong phế quản gốc phải.
+*D. Khoảng 1/3 giữa khí quản.
 GT: Hoặc ở giữa hai đầu xương đòn.
 
-77. Kẹp Magill dùng để làm gì?
-A. Kẹp ống dẫn lưu màng phổi.
-B. Cầm máu dưới da.
+24. Kẹp Magill dùng để làm gì?
+A. Cầm máu dưới da.
+*B. Kẹp đầu ống nội khí quản đưa vào khí quản.
 C. Cặp săng.
-*D. Kẹp đầu ống nội khí quản đưa vào khí quản.
+D. Kẹp ống dẫn lưu màng phổi.
 GT: Theo mục chuẩn bị dụng cụ.
 
-78. Sau đặt nội khí quản ở người bệnh tỉnh, sách nêu biện pháp nào để phòng tự rút ống?
-A. Xẹp bóng chèn.
+25. Sau đặt nội khí quản ở người bệnh tỉnh, sách nêu biện pháp nào để phòng tự rút ống?
+A. Để ống không cố định cho dễ chịu.
 B. Cho nằm sấp.
-C. Để ống không cố định cho dễ chịu.
+C. Xẹp bóng chèn.
 *D. Cố định chân, tay người bệnh.
 GT: Đây là nội dung theo giáo trình; thực tế phải có y lệnh và theo dõi sát.
 
-79. Chống chỉ định mở khí quản theo giáo trình là trường hợp nào?
-*A. Tuyến giáp quá to.
-B. Bỏng thanh khí quản.
-C. Dị vật đường thở.
-D. Khối u hạ họng.
+26. Chống chỉ định mở khí quản theo giáo trình là trường hợp nào?
+A. Khối u hạ họng.
+*B. Tuyến giáp quá to.
+C. Bỏng thanh khí quản.
+D. Dị vật đường thở.
 GT: Cùng với rối loạn đông máu và viêm trung thất.
 
-80. Tư thế người bệnh khi mở khí quản là gì?
-*A. Nằm ngửa, kê gối dưới vai, đầu ngửa để bộc lộ cổ.
-B. Nằm sấp, đầu quay một bên.
-C. Ngồi cúi đầu về trước.
-D. Nằm nghiêng, cằm sát ngực.
+27. Tư thế người bệnh khi mở khí quản là gì?
+A. Nằm sấp, đầu quay một bên.
+B. Nằm nghiêng, cằm sát ngực.
+*C. Nằm ngửa, kê gối dưới vai, đầu ngửa để bộc lộ cổ.
+D. Ngồi cúi đầu về trước.
 GT: Giúp khí quản lộ rõ.
 
-81. Chăm sóc nào đúng cho lỗ canuyn sau mở khí quản?
-A. Nhét gạc vào trong lòng canuyn.
-B. Dán kín lỗ canuyn bằng băng dính.
-*C. Phủ gạc hấp lên lỗ canuyn để lọc không khí.
-D. Để dịch thấm tự do vào vết mổ.
+28. Chăm sóc nào đúng cho lỗ canuyn sau mở khí quản?
+A. Dán kín lỗ canuyn bằng băng dính.
+*B. Phủ gạc hấp lên lỗ canuyn để lọc không khí.
+C. Để dịch thấm tự do vào vết mổ.
+D. Nhét gạc vào trong lòng canuyn.
 GT: Không được bít đường thở.
 
-82. Canuyn bằng sắt được thay sau bao lâu?
-A. 2 tuần.
-*B. 24 giờ.
-C. 1 tháng.
-D. 1 tuần.
+29. Canuyn bằng sắt được thay sau bao lâu?
+A. 1 tháng.
+B. 2 tuần.
+C. 1 tuần.
+*D. 24 giờ.
 GT: Canuyn nhựa mềm có thể 48 giờ.
 
-83. Ngày đầu sau mở khí quản, giáo trình nêu tần suất hút đờm thông thường thế nào?
+30. Ngày đầu sau mở khí quản, giáo trình nêu tần suất hút đờm thông thường thế nào?
 A. Ngày 1 lần.
-B. 8 giờ/lần.
-C. Chỉ khi người bệnh tím.
+B. Chỉ khi người bệnh tím.
+C. 8 giờ/lần.
 *D. 20 – 30 phút/lần, và hút ngay khi có ứ đọng.
 GT: Những ngày sau khoảng 1 giờ/lần tùy tình trạng.
 
-84. Sau rút canuyn, chăm sóc vết mổ thế nào?
+31. Sau rút canuyn, chăm sóc vết mổ thế nào?
 A. Khâu kín và không cần theo dõi.
-*B. Băng gạc mỏng và theo dõi 3 – 4 ngày.
-C. Đặt lại canuyn mỗi đêm.
-D. Để hở, không che phủ.
+B. Để hở, không che phủ.
+*C. Băng gạc mỏng và theo dõi 3 – 4 ngày.
+D. Đặt lại canuyn mỗi đêm.
 GT: Theo mục rút canuyn.
 
-85. Điều dưỡng phụ giúp đặt nội khí quản thấy người bệnh tím, ngừng thở trong lúc đưa ống. Việc phù hợp là gì?
+32. Điều dưỡng phụ giúp đặt nội khí quản thấy người bệnh tím, ngừng thở trong lúc đưa ống. Việc phù hợp là gì?
 A. Chờ bác sĩ đặt xong dù mất bao lâu.
-B. Đi ghi hồ sơ trước.
-*C. Báo ngay bác sĩ để tạm ngừng và bóp bóng cấp oxy.
-D. Cho người bệnh ngồi dậy.
+B. Cho người bệnh ngồi dậy.
+C. Đi ghi hồ sơ trước.
+*D. Báo ngay bác sĩ để tạm ngừng và bóp bóng cấp oxy.
 GT: Thiếu oxy phải được xử trí ngay.
+
+33. Trường hợp nào cần đặt catheter dưới đòn để đưa nhanh khối lượng dịch, máu?
+A. Người bệnh viêm mũi.
+B. Người bệnh táo bón kéo dài.
+*C. Sốc mất máu do chấn thương vỡ tạng.
+D. Người bệnh bong gân cổ chân.
+GT: Sốc mất máu, sốc nhiễm khuẩn, mất nước cấp cần bù dịch nhanh.
+
+34. Vì sao dung dịch ưu trương nên truyền qua tĩnh mạch lớn như dưới đòn?
+A. Không cần theo dõi khi truyền.
+B. Tĩnh mạch lớn không bao giờ nhiễm khuẩn.
+C. Dịch đi thẳng vào động mạch.
+*D. Dòng máu lớn pha loãng nhanh, hạn chế kích thích nội mạc và viêm tắc.
+GT: Lưu lượng máu lớn giúp pha loãng dung dịch.
+
+35. Trường hợp nào sau đây là chống chỉ định đặt catheter dưới đòn?
+*A. Giãn phế nang quá mức.
+B. Tạo nhịp tim.
+C. Sốc nhiễm khuẩn.
+D. Lọc huyết tương.
+GT: Giãn phế nang quá mức làm tăng nguy cơ chọc vào phổi.
+
+36. Kim Troca đầu vát cho người lớn dài bao nhiêu?
+A. 1 – 2 cm.
+B. 20 – 40 cm.
+*C. 5 – 7 cm.
+D. 10 – 15 cm.
+GT: Người lớn 5–7 cm, trẻ em 4–5 cm, sơ sinh 3–4 cm.
+
+37. Ống thông Polyten dùng đặt tĩnh mạch dưới đòn dài khoảng bao nhiêu?
+A. 80 – 150 cm.
+B. 100 – 200 cm.
+*C. 20 – 40 cm.
+D. 5 – 7 cm.
+GT: Ống nhựa mềm, đầu tù, dài 20–40 cm.
+
+38. Khóa 3 chạc trong bộ dụng cụ catheter dùng để làm gì?
+A. Bơm bóng chèn.
+*B. Đo áp lực tĩnh mạch trung tâm.
+C. Hút đờm dãi.
+D. Cố định ống vào da.
+GT: Theo mục dụng cụ vô khuẩn.
+
+39. Vùng đặt catheter được sát khuẩn theo thứ tự nào?
+*A. Cồn Iod trước, cồn 70° sau.
+B. Chỉ dùng nước muối.
+C. Cồn 70° trước, nước muối sau.
+D. Nước chín trước, cồn Iod sau.
+GT: Sát khuẩn Iod rồi sát khuẩn lại bằng cồn 70°.
+
+40. Trước khi đưa dây truyền cho bác sĩ nối catheter, điều dưỡng cần làm gì với dây?
+*A. Đuổi hết khí trong dây.
+B. Ngâm dây trong cồn.
+C. Cắt ngắn dây truyền.
+D. Để sẵn khí cho dịch chảy chậm.
+GT: Khí lọt vào lòng mạch gây tắc mạch.
+
+41. Người bệnh hôn mê cần đặt catheter, điều dưỡng giải thích cho ai?
+A. Người bệnh nằm giường bên.
+B. Chỉ ghi vào phiếu chăm sóc.
+C. Không cần giải thích cho ai.
+*D. Người nhà người bệnh.
+GT: Người nhà cần hiểu, đồng ý và yên tâm.
+
+42. Khi bác sĩ đang chọc kim dưới đòn, điều dưỡng cần thường xuyên theo dõi gì?
+A. Màu sắc phân.
+B. Phản xạ gân xương.
+*C. Sắc mặt người bệnh để phát hiện sốc và tai biến.
+D. Lượng thức ăn trong ngày.
+GT: Phát hiện sớm dấu hiệu bất thường.
+
+43. Sau khi đặt xong catheter dưới đòn, việc cố định nào đúng?
+A. Dán băng trực tiếp lên khóa truyền, để hở chỗ chọc.
+B. Để ống tự do để dễ rút.
+C. Buộc ống vào thành giường.
+*D. Khâu cố định catheter vào thành ngực, phủ gạc vô khuẩn và băng lại.
+GT: Cố định chắc và giữ vô khuẩn nơi chọc.
+
+44. Sốt ở người bệnh đang lưu catheter dưới đòn có thể do đâu?
+A. Do nằm tư thế thoải mái.
+B. Do truyền dịch đẳng trương luôn gây sốt.
+*C. Phản ứng với ống thông hoặc nhiễm khuẩn.
+D. Do cố định ống quá chắc.
+GT: Theo mục 5.4.
+
+45. Hạ thấp chai dịch không thấy máu chảy ra, nghi ống Polyten tuột khỏi tĩnh mạch. Xử trí theo giáo trình?
+A. Tăng tốc độ truyền.
+B. Băng ép và tiếp tục truyền.
+C. Đẩy phần ống bên ngoài vào sâu.
+*D. Rút ống ra và đặt lại.
+GT: Không đẩy ống đã tuột trở vào.
+
+46. Khối máu tụ quanh ống thông tại nơi chọc được xử trí thế nào?
+A. Rạch tháo máu tại giường.
+B. Truyền dịch nhanh hơn.
+*C. Băng ép tại chỗ và theo dõi liên tục trong giờ đầu.
+D. Chườm nóng và xoa mạnh.
+GT: Theo mục chảy máu.
+
+47. Trường hợp nào có chỉ định đặt nội khí quản để bảo vệ đường thở khi làm thủ thuật?
+*A. Người bệnh hôn mê cần rửa dạ dày.
+B. Người bệnh tỉnh ăn uống bình thường.
+C. Người bệnh tỉnh cần ghi điện tim.
+D. Người bệnh tỉnh cần thay băng cẳng chân.
+GT: Ống NKQ bảo vệ đường thở trong khi rửa dạ dày.
+
+48. Vài giờ sau rút nội khí quản, người bệnh đột ngột tím, thở rít, khó thở vào. Nghĩ đến gì?
+A. Tắc ruột.
+*B. Co thắt thanh môn, cần báo ngay để có thể đặt lại nội khí quản.
+C. Đói, cần cho ăn.
+D. Diễn biến bình thường, chờ tự hết.
+GT: Đây là chỉ định đặt lại NKQ.
+
+49. Trước đặt nội khí quản, người bệnh ngừng thở hoặc có nguy cơ ngừng thở cần làm gì?
+A. Đặt ngay không cần cấp oxy.
+B. Cho uống nước để thử phản xạ.
+C. Chờ người bệnh tự thở lại.
+*D. Bóp bóng Ambu qua mũi miệng 10 – 15 phút cho đỡ tím rồi đặt.
+GT: Nội dung theo giáo trình; thực tế tiến hành theo chỉ đạo của bác sĩ.
+
+50. Theo kinh nghiệm lâm sàng, cỡ ống nội khí quản cho trẻ em ước lượng bằng gì?
+A. Chiều dài bàn tay.
+*B. Đầu ngón tay út của người bệnh.
+C. Ngón tay cái của người bệnh.
+D. Ngón đeo nhẫn của bác sĩ.
+GT: Trẻ em: ngón út; người lớn: ngón đeo nhẫn.
+
+51. Đặt nội khí quản đường mũi có ưu điểm gì theo giáo trình?
+A. Dùng được cho chấn thương mũi hàm.
+B. Không có tai biến.
+*C. Người bệnh vẫn có thể ăn uống và tránh cắn ống.
+D. Không cần theo dõi nhịp thở.
+GT: Theo mục tiến hành.
+
+52. Tư thế đặt nội khí quản nào đúng theo giáo trình?
+A. Ngồi cúi ra trước.
+B. Nằm sấp.
+C. Nằm nghiêng, cằm sát ngực.
+*D. Nằm ngửa, kê gối dưới vai.
+GT: Đường thở thẳng, tránh đặt nhầm vào thực quản.
+
+53. Trước khi đưa đèn soi thanh quản cho bác sĩ, điều dưỡng cần làm gì?
+A. Tháo pin khỏi đèn.
+B. Quấn gạc kín đầu đèn.
+*C. Lắp đèn và kiểm tra ánh sáng.
+D. Ngâm đèn vào dầu Parafin.
+GT: Đèn phải hoạt động trước khi dùng.
+
+54. Chất nào được bôi trơn ống nội khí quản theo giáo trình?
+*A. Dầu Parafin.
+B. Cồn 70°.
+C. Heparin.
+D. Cồn Iod.
+GT: Điều dưỡng bôi dầu Parafin rồi đưa bác sĩ.
+
+55. Người bệnh co thắt thanh quản nhiều khi đặt nội khí quản, điều dưỡng chuẩn bị đưa thuốc gì?
+*A. Xylocain phun gây tê thanh khí quản.
+B. Than hoạt.
+C. Sorbitol.
+D. Heparin.
+GT: Theo mục đặt đường miệng.
+
+56. Sau khi bơm bóng chèn và cố định ống nội khí quản đường miệng, bước tiếp theo nào đúng?
+A. Rút bớt ống ra.
+*B. Lắp hệ thống oxy vào bóng Ambu và bóp bóng.
+C. Cho người bệnh uống nước.
+D. Ngừng theo dõi.
+GT: Duy trì thông khí.
+
+57. Chảy máu do chấn thương họng, nắp thanh môn khi đặt nội khí quản thường do đâu?
+A. Cho thở oxy trước thủ thuật.
+B. Cố định ống bằng băng dính.
+*C. Làm không đúng kỹ thuật hoặc thô bạo.
+D. Kiểm tra ánh sáng đèn soi.
+GT: Xử trí: hút sạch máu, vệ sinh miệng họng, kháng sinh theo chỉ định.
+
+58. Biến chứng nhiễm khuẩn phổi, phế quản sau đặt nội khí quản thường được nêu xuất hiện sau bao lâu?
+A. 5 phút.
+B. 3 tháng.
+C. 30 phút.
+*D. 24 giờ.
+GT: Xử trí bằng kháng sinh theo chỉ định.
+
+59. Trước khi rút ống nội khí quản cần kiểm tra biến chứng nào?
+A. Loét gót chân.
+B. Bí đại tiện.
+*C. Phù nề nắp thanh môn và dây thanh đới.
+D. Gãy xương đòn.
+GT: Phù nề có thể gây khó thở sau rút ống.
+
+60. Mở khí quản là gì?
+A. Chọc hút dịch màng phổi.
+*B. Tạo đường thông khí mới, không khí không còn đi qua đường mũi họng.
+C. Đưa ống qua mũi vào dạ dày.
+D. Luồn ống vào tĩnh mạch lớn.
+GT: Đường thở mới có thể tạm thời hoặc vĩnh viễn.
+
+61. Đặc điểm của mở khí quản thấp là gì?
+A. Không có nguy cơ chảy máu.
+B. Khí quản rất nông, dễ làm nhất.
+*C. Khí quản nằm sâu, khó tìm, dễ viêm nhiễm và chảy máu vào trung thất.
+D. Thực hiện ở vòng sụn 2 – 3.
+GT: Mở thấp ở vòng sụn 4–5.
+
+62. Trong cấp cứu ngạt thở, giáo trình nêu thường áp dụng loại mở khí quản nào?
+A. Mở khí quản thấp.
+*B. Mở khí quản cao.
+C. Mở qua hõm ức.
+D. Mở qua sụn giáp.
+GT: Khí quản nông, dễ tiến hành nhanh.
+
+63. Trường hợp nào thuộc chỉ định mở khí quản do cản trở đường hô hấp trên?
+A. Tuyến giáp quá to.
+*B. Bỏng thanh khí quản.
+C. Viêm trung thất.
+D. Rối loạn đông máu.
+GT: Ba ý còn lại là chống chỉ định.
+
+64. Chấn thương sọ não, hôn mê sâu, tăng tiết đờm có thể được mở khí quản nhằm mục đích gì?
+A. Nuôi dưỡng người bệnh.
+B. Đo áp lực tĩnh mạch.
+*C. Đảm bảo thông khí và hút đờm hiệu quả.
+D. Rửa dạ dày.
+GT: Thuộc nhóm tổn thương ảnh hưởng trung tâm hô hấp.
+
+65. Mở khí quản dự phòng được nêu trong trường hợp nào?
+*A. Nguy cơ ngạt thở khi vận chuyển người bệnh từ xa đến.
+B. Người bệnh bong gân.
+C. Người bệnh cần lấy máu xét nghiệm.
+D. Người bệnh cần ghi điện tim.
+GT: Theo mục 2.5.
+
+66. Người bệnh đang có ống nội khí quản được chuẩn bị mở khí quản, cần làm gì trước?
+A. Ngừng cấp oxy.
+*B. Hút đờm dãi và cho thở oxy 10 – 15 phút.
+C. Rút ống rồi chờ 30 phút.
+D. Cho ăn no qua ống.
+GT: Theo mục chuẩn bị người bệnh.
+
+67. Người bệnh tỉnh trước mở khí quản có thể được tiêm gì theo chỉ định?
+*A. Atropin, Valium hoặc Dimedron.
+B. Morphin tự cho.
+C. Adrenalin liều cao thường quy.
+D. Heparin.
+GT: Chỉ thực hiện theo y lệnh bác sĩ.
+
+68. Canuyn Krishaber cho trẻ em thường là số mấy?
+A. Số 6.
+B. Số 7.
+*C. Số 2.
+D. Số 8.
+GT: Người lớn số 3, 4, 5.
+
+69. Ưu điểm của canuyn Sjoberg theo giáo trình là gì?
+*A. Nhựa mềm, có bóng cố định ở đầu.
+B. Không cần cố định.
+C. Không cần hút đờm.
+D. Bằng sắt, không cần thay.
+GT: Người lớn số 6, 7, 8; trẻ em 3, 4, 5.
+
+70. Đường rạch da khi mở khí quản được mô tả thế nào?
+*A. Đường dọc giữa cổ, từ bờ dưới sụn nhẫn, dài 3 – 5 cm.
+B. Đường dọc trên xương ức dài 10 cm.
+C. Đường chéo bên cổ dài 1 cm.
+D. Đường ngang dưới xương đòn dài 10 cm.
+GT: Thì 1: rạch da.
+
+71. Ngay sau khi lắp canuyn, điều dưỡng cần làm gì?
+A. Bịt kín lỗ canuyn.
+*B. Hút thông đờm, dịch qua canuyn.
+C. Tháo dây cố định.
+D. Cho người bệnh uống nước.
+GT: Giữ thông đường thở.
+
+72. Canuyn được cố định bằng gì?
+A. Băng ép quanh ngực.
+B. Không cần cố định.
+C. Chỉ khâu vào xương đòn.
+*D. Hai dây vải vòng qua cổ.
+GT: Theo phần sau khâu da.
+
+73. Tai biến chọc thủng thực quản khi mở khí quản do đâu?
+*A. Không cố định tốt vị trí rạch hoặc rạch khí quản quá sâu.
+B. Thay băng hằng ngày.
+C. Hút đờm đúng kỹ thuật.
+D. Phủ gạc lên lỗ canuyn.
+GT: Theo mục tai biến.
+
+74. Tràn khí và máu vào trung thất hay gặp trong trường hợp nào?
+A. Theo dõi mạch huyết áp.
+B. Thay gạc quanh canuyn.
+*C. Mở khí quản thấp làm không đúng kỹ thuật.
+D. Khí dung nước muối.
+GT: Theo mục tai biến.
+
+75. Sau mỗi lần hút, dung dịch nào có thể nhỏ vào canuyn để làm loãng đờm theo y lệnh?
+A. Dầu Parafin.
+B. Cồn Iod.
+C. Cồn 70°.
+*D. Natri bicarbonat 1,4% hoặc nước muối sinh lý.
+GT: Giáo trình nêu 1 ml; thực hành hiện nay không nhỏ thường quy.
+
+76. Ngày đầu sau mở khí quản, vết mổ được rửa và thay băng mấy lần?
+A. Chỉ khi có sốt.
+B. Không được thay.
+C. 1 lần mỗi tuần.
+*D. 2 – 3 lần, thay ngay khi thấm ướt.
+GT: Những ngày sau 1 lần/ngày.
+
+77. Khí dung chống bội nhiễm sau mở khí quản theo giáo trình gồm gì, mấy lần một ngày?
+A. Than hoạt, 2 lần.
+B. Heparin, 6 lần.
+*C. Corticoid và kháng sinh, 2 lần.
+D. Cồn Iod, 1 lần.
+GT: Theo mục 5.3.3.
+
+78. Điều kiện dung tích sống để rút canuyn là bao nhiêu?
+A. Dưới 30%.
+B. Trên 20%.
+*C. Trên 75% dung tích sống sinh lý.
+D. Dưới 50%.
+GT: Cùng với tự thở, ho khạc tốt, không bội nhiễm.
+
+79. Trước khi rút canuyn cần làm gì?
+A. Ngừng theo dõi nhịp thở.
+*B. Khí dung và hút thông đường hô hấp.
+C. Cho ăn qua canuyn.
+D. Khâu kín lỗ mở.
+GT: Theo mục rút canuyn.
