@@ -3591,7 +3591,7 @@ function buildQuizHTML(){
         qTop.appendChild(qMain);
 
         const bmBtn = document.createElement("button");
-        bmBtn.className = "bm" + (bookmarks.includes(item.id) ? " active" : "");
+        bmBtn.className = "bm" + (bookmarks.includes(currentSubject+'|'+item.id) ? " active" : "");
         bmBtn.innerHTML = '<i class="fas fa-bookmark"></i>';
         bmBtn.onclick = (e) => {
             e.preventDefault();
@@ -3781,6 +3781,7 @@ function buildQuizHTML(){
             if(!window.__buildingQuiz) scheduleSave();
 
             if(!allCorrect){ qBlock.classList.add("wrong-question"); }
+            if(!window.__buildingQuiz && !(event && event.isTrusted===false && !event.type)) window.nx2Record?.(item, allCorrect);
 
             if(!window.__buildingQuiz){
                 updateNavColors();
@@ -3935,6 +3936,7 @@ function reorderQuestionsInPlace(){
 }
 
 function toggleBookmark(id, btn){
+    id = currentSubject+'|'+id;
     if(bookmarks.includes(id)){
         bookmarks = bookmarks.filter(x=>x!==id);
         btn.classList.remove("active");
@@ -3997,7 +3999,7 @@ function updateNavColors(){
         } else {
             btn.classList.add("todo");
         }
-        if(bookmarks.includes(q.dataset.questionId)){ btn.className = "nb bookmark"; }
+        if(bookmarks.includes(currentSubject+'|'+q.dataset.questionId)){ btn.className = "nb bookmark"; }
     }
 }
 
@@ -5664,6 +5666,92 @@ mark.qhl-y{background:#fde047}mark.qhl-r{background:#fca5a5}mark.qhl-g{backgroun
     try{ var b=current(); if(b) report(b); }catch(e){}
     send(true);
   },1000);
+})();
+</script>
+<style id="nx2-ui">
+#nx2{position:fixed;inset:0;z-index:2147482000;background:var(--bg);overflow:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 14px 40px;color:var(--txt);font-family:var(--font)}
+#nx2[hidden]{display:none}
+.nx2-wrap{max-width:680px;margin:auto}
+.nx2-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-weight:700}
+.nx2-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-md);padding:20px 16px}
+.nx2-card p{font-weight:600;line-height:1.6;margin-bottom:12px;white-space:pre-wrap}
+.nx2-opt{display:flex;gap:10px;width:100%;padding:12px 14px;margin-top:10px;text-align:left;font:500 14px var(--font);color:var(--txt);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);cursor:pointer}
+.nx2-opt i{font-style:normal;font-weight:700;color:var(--c1)}
+.nx2-opt.ok{background:var(--green-soft);border-color:var(--green-line)}
+.nx2-opt.no{background:var(--red-soft);border-color:var(--red-line)}
+.nx2-btn{padding:10px 16px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);color:var(--txt);font:700 14px var(--font);cursor:pointer;margin:14px 8px 0 0}
+.nx2-btn.go{background:var(--c1);border-color:var(--c1);color:#fff}
+</style>
+<script id="nx2-review">
+(function(){
+ const KEY='nhat_wrong';
+ let W={}; try{W=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(W))}catch(e){}};
+ const sub=()=>W[currentSubject]||(W[currentSubject]={});
+ window.nx2Record=(item,ok)=>{ if(!ok) sub()[item.id]=1; else if(sub()[item.id]) sub()[item.id]=0; save(); };
+ const clean=o=>o.replace(/^\*?[A-E]\s*[\.\:\s]\s*/,'').trim();
+ const right=q=>{const a=getCorrectAnswer(q);const o=q.arr.find(x=>(x.match(/^\*?([A-E])/)||[])[1]===a);return o?clean(o):null};
+ function seed(){ /* gom các câu đã làm sai từ trước */
+  const s=sub();
+  for(const k in progressData){ if(!k.startsWith(currentSubject+'::')) continue;
+   for(const q of parsedQuestionsDS){ const a=(answersCache[k]||{})[q.id];
+    if(s[q.id]===undefined && progressData[k][q.id] && a && a[0].trim()!==right(q)) s[q.id]=1; } }
+  save();
+ }
+ const list=m=>parsedQuestionsDS.filter(q=>m==='wrong'?sub()[q.id]===1:bookmarks.includes(currentSubject+'|'+q.id));
+ const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+ const ov=el('div');ov.id='nx2';ov.hidden=true;document.body.appendChild(ov);
+ let st=null;
+ function close(){ov.hidden=true;st=null;document.body.style.overflow='';refresh();updateNavColors();}
+ function start(mode,items){
+  if(!items.length){showToast(mode==='wrong'?'Chưa có câu sai nào ở môn này':'Chưa lưu câu nào. Bấm biểu tượng dấu trang ở câu hỏi để lưu');return;}
+  st={mode,items:shuffleArray(items.slice()),i:0,miss:[]};ov.hidden=false;document.body.style.overflow='hidden';draw();
+ }
+ function draw(){
+  const title=st.mode==='wrong'?'Làm lại câu sai':'Câu đã lưu';
+  const wrap=el('div','nx2-wrap'),head=el('div','nx2-head'),x=el('button','nx2-btn','Đóng');
+  x.style.margin=0;x.onclick=close;
+  const done=st.i>=st.items.length;
+  head.append(el('span','',done?title:title+': '+(st.i+1)+'/'+st.items.length),x);
+  const card=el('div','nx2-card');wrap.append(head,card);ov.replaceChildren(wrap);ov.scrollTop=0;
+  if(done){
+   card.append(el('p','','Đúng '+(st.items.length-st.miss.length)+'/'+st.items.length+' câu'));
+   if(st.miss.length){const b=el('button','nx2-btn go','Làm lại '+st.miss.length+' câu vừa sai');b.onclick=()=>start(st.mode,st.miss);card.append(b);}
+   return;
+  }
+  const q=st.items[st.i],ans=right(q),btns=[];
+  card.append(el('p','',q.q));
+  shuffleArray(q.arr.map(clean)).forEach((text,n)=>{
+   const b=el('button','nx2-opt');b.append(el('i','','ABCDE'[n]),el('span','',text));
+   b.onclick=()=>{
+    const ok=text===ans; if(!ok){b.classList.add('no');st.miss.push(q);}
+    btns.forEach(o=>{o.b.disabled=true;if(o.text===ans)o.b.classList.add('ok')});
+    nx2Record(q,ok);playAnswerFeedback(ok);
+    if(q.gt){const g=el('p','','Giải thích: '+q.gt);g.style.cssText='font-size:14px;font-weight:400;margin:16px 0 0';card.append(g);}
+    const next=el('button','nx2-btn go',st.i+1<st.items.length?'Câu tiếp':'Xem kết quả');
+    next.onclick=()=>{st.i++;draw()};
+    const sv=el('button','nx2-btn');const lab=()=>sv.textContent=bookmarks.includes(currentSubject+'|'+q.id)?'Bỏ lưu':'Lưu câu này';lab();
+    sv.onclick=()=>{toggleBookmark(q.id,sv);sv.className='nx2-btn';lab();
+     const c=cachedQuestionNodes.find(n=>n.dataset.questionId===String(q.id));c&&c.querySelector('.bm').classList.toggle('active',bookmarks.includes(currentSubject+'|'+q.id));};
+    card.append(next,sv);next.focus();
+   };
+   btns.push({b,text});card.append(b);
+  });
+ }
+ const chips=document.getElementById('chipsRow');
+ const cells=[['wrong','done','Làm sai','fa-circle-xmark'],['saved','wrong','Đã lưu','fa-bookmark']].map(([m,f,label,icon])=>({m,label,icon,old:chips.querySelector('[data-filter="'+f+'"]')}))
+ .map(({m,label,icon,old})=>{
+  const b=el('button','chip'),i=el('i','fas '+icon),n=el('b','','0');b.type='button';b.append(i,' '+label+' ',n);
+  b.onclick=()=>{seed();start(m,list(m))};old.replaceWith(b);return{m,n};
+ });
+ function refresh(){
+  if(!currentSubject||!parsedQuestionsDS.length)return;
+  if(bookmarks.some(b=>!b.includes('|'))){bookmarks=bookmarks.map(b=>b.includes('|')?b:currentSubject+'|'+b);scheduleSave();}
+  seed();cells.forEach(c=>c.n.textContent=list(c.m).length);
+ }
+ setInterval(()=>{if(ov.hidden&&!document.hidden)refresh()},1500);
+ /* bản trước đã đổi sang nền trơn: trả lại nền hình một lần */
+ try{if(localStorage.getItem('nx2_ui')){if(localStorage.getItem('nhat_bg_theme')==='white')document.querySelector('.bgThemeOption[data-theme="fairy"]')?.click();localStorage.removeItem('nx2_ui')}}catch(e){}
 })();
 </script>
 </body>
