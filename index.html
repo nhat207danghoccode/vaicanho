@@ -6002,6 +6002,59 @@ mark.qhl-y{background:#fde047}mark.qhl-r{background:#fca5a5}mark.qhl-g{backgroun
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
 })();
 </script>
+<style id="nxActivityTickerStyle">
+#nxActivityTicker{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:2147483000;width:min(680px,calc(100vw - 22px));height:54px;display:none;align-items:center;overflow:hidden;border:1px solid rgba(255,255,255,.62);border-radius:18px;background:linear-gradient(110deg,rgba(29,24,67,.96),rgba(75,47,133,.96),rgba(135,55,133,.94));box-shadow:0 12px 36px rgba(24,12,65,.3);color:#fff;font:700 13px/1.25 system-ui,-apple-system,Segoe UI,sans-serif;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);cursor:pointer;isolation:isolate}
+#nxActivityTicker .nxat-glow{position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.12) 48%,transparent 70%);transform:translateX(-100%);animation:nxatGlow 2.8s linear infinite}
+#nxActivityTicker .nxat-content{position:relative;z-index:1;display:flex;align-items:center;gap:10px;white-space:nowrap;width:max-content;min-width:100%;padding:0 15px;animation:nxatTravel 9s linear both}
+#nxActivityTicker .nxat-avatar{width:34px;height:34px;flex:0 0 34px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.9);background:#fff2}
+#nxActivityTicker .nxat-icon{font-size:23px;flex:0 0 auto;filter:drop-shadow(0 2px 5px #0005)}
+#nxActivityTicker .nxat-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
+#nxActivityTicker .nxat-title{font-weight:900;font-size:13px;letter-spacing:.1px}
+#nxActivityTicker .nxat-sub{font-size:11px;font-weight:600;opacity:.84}
+#nxActivityTicker .nxat-tag{margin-left:5px;padding:4px 8px;border-radius:99px;background:rgba(255,255,255,.17);font-size:10px;font-weight:900}
+@keyframes nxatTravel{0%{transform:translateX(100%)}100%{transform:translateX(-110%)}}
+@keyframes nxatGlow{to{transform:translateX(100%)}}
+@media(max-width:520px){#nxActivityTicker{bottom:8px;height:50px;border-radius:15px}#nxActivityTicker .nxat-content{animation-duration:8s;gap:8px;padding:0 12px}#nxActivityTicker .nxat-avatar{width:30px;height:30px;flex-basis:30px}}
+@media(prefers-reduced-motion:reduce){#nxActivityTicker .nxat-glow{animation:none}#nxActivityTicker .nxat-content{animation-duration:4s}}
+</style>
+<script id="nxActivityTickerScript">
+(function(){
+  if(window.__nxActivityTickerStarted)return;window.__nxActivityTickerStarted=true;
+  var ROOM='rooms/nhom1',root=null,feedRef=null,seenRef=null,uid='',name='',avatar='',events={},seen={},queue=[],playing=false,known={},seenReady=false;
+  var milestones=[7,15,30,60,100,150,200,300,500,700,1000,1500,2000];
+  function safeKey(v){return String(v||'').replace(/[.#$\[\]\/]/g,'_').slice(0,100)||'user';}
+  function getUid(){return localStorage.getItem('classroom_uid')||localStorage.getItem('chat_device_id')||('guest_'+Math.random().toString(36).slice(2));}
+  function getName(){return (localStorage.getItem('chat_name')||'').trim()||('Thành viên '+uid.slice(-5));}
+  function getAvatar(){return localStorage.getItem('shared_avatar')||'';}
+  function escText(v){return String(v==null?'':v).slice(0,100);}
+  function addStyle(){if(document.getElementById('nxActivityTicker'))return;var d=document.createElement('div');d.id='nxActivityTicker';d.innerHTML='<div class="nxat-glow"></div>';document.body.appendChild(d);}
+  function titleFor(e){if(e.type==='rank-in')return '🏆 '+e.name+' vừa lọt TOP '+e.rank+'!';if(e.type==='rank-up')return '🚀 '+e.name+' vươn lên hạng '+e.rank+'!';if(e.type==='rank-down')return '📉 '+e.name+' tụt xuống hạng '+e.rank+'.';if(e.type==='rank-out')return '💫 '+e.name+' vừa rời TOP 3.';return '🔥 '+e.name+' đạt chuỗi '+e.streak+' ngày!';}
+  function subtitleFor(e){if(e.type.indexOf('rank')===0)return 'Bảng xếp hạng thời gian học · Chúc mừng thành tích!';return 'Cột mốc duy trì học tập đáng tự hào';}
+  function markSeen(id){if(!seenRef)return;seen[id]=true;seenRef.child(id).set(true).catch(function(){});}
+  function playNext(){if(playing||!queue.length)return;var id=queue.shift(),e=events[id];if(!e||seen[id]){playNext();return;}playing=true;var box=document.getElementById('nxActivityTicker');if(!box){playing=false;return;}
+    box.innerHTML='<div class="nxat-glow"></div>';var row=document.createElement('div');row.className='nxat-content';
+    var icon=document.createElement('span');icon.className='nxat-icon';icon.textContent=e.type==='streak'?'🔥':(e.type==='rank-out'?'💔':'🏅');row.appendChild(icon);
+    if(e.avatar&&/^https?:\/\//i.test(e.avatar)){var im=document.createElement('img');im.className='nxat-avatar';im.src=e.avatar;im.alt='';im.referrerPolicy='no-referrer';row.appendChild(im);}
+    var copy=document.createElement('div');copy.className='nxat-copy';var t=document.createElement('div');t.className='nxat-title';t.textContent=titleFor(e);var sub=document.createElement('div');sub.className='nxat-sub';sub.textContent=subtitleFor(e);copy.appendChild(t);copy.appendChild(sub);row.appendChild(copy);
+    var tag=document.createElement('span');tag.className='nxat-tag';tag.textContent=e.type==='streak'?'CHUỖI NGÀY':'BXH TOP';row.appendChild(tag);box.appendChild(row);box.style.display='flex';
+    var done=false;function finish(){if(done)return;done=true;markSeen(id);box.style.display='none';playing=false;setTimeout(playNext,180);}
+    row.addEventListener('animationend',finish,{once:true});box.onclick=function(){try{if(window.lumiOpenProfile)window.lumiOpenProfile(e.uid,e.name,e.avatar||'');}catch(x){}finish();};setTimeout(finish,9600);
+  }
+  function refreshQueue(){if(!seenReady)return;var fresh=Object.keys(events).filter(function(k){return !seen[k]&&!known[k];}).sort(function(a,b){return (Number(events[a].at)||0)-(Number(events[b].at)||0);});fresh.forEach(function(k){known[k]=true;queue.push(k);});playNext();}
+  function startConsumer(){feedRef=root.child('state').child('events');seenRef=root.child('seen').child(safeKey(uid));feedRef.on('value',function(s){events=s.val()||{};refreshQueue();});seenRef.on('value',function(s){seen=s.val()||{};seenReady=true;refreshQueue();});}
+  function emitEvents(){var membersRef=firebase.database().ref(ROOM+'/nexusMembers');membersRef.on('value',function(s){var members=s.val()||{},rows=Object.keys(members).map(function(id){return {uid:id,m:members[id]||{}};}).filter(function(x){var m=x.m;return m&&!m.adm&&!m.hidden&&!m.hideTop&&Number(m.studySec)>0&&m.name!=='Nhật NPC';}).sort(function(a,b){return (Number(b.m.studySec)||0)-(Number(a.m.studySec)||0)||a.uid.localeCompare(b.uid);});var top=rows.slice(0,3).map(function(x){return x.uid;});var streaks={};Object.keys(members).forEach(function(id){var m=members[id]||{};streaks[id]=Math.max(0,Number(m.adm?m.admStreak:m.streak)||0);});var now=Date.now();
+      root.child('state').transaction(function(st){st=st||{};var oldTop=Array.isArray(st.top)?st.top: null,oldStreaks=st.streaks||{},eventsOut=Object.assign({},st.events||{}),seq=Number(st.seq)||0;
+        function push(ev){seq++;var key='ev_'+now+'_'+seq+'_'+safeKey(ev.uid);eventsOut[key]=Object.assign({at:now},ev);}
+        if(oldTop){var all={};oldTop.forEach(function(id,i){all[id]=i+1;});top.forEach(function(id,i){all[id]=all[id]||0;var prev=oldTop.indexOf(id)+1,cur=i+1,m=members[id]||{};if(prev!==cur){var type=prev===0?'rank-in':(cur<prev?'rank-up':'rank-down');push({type:type,uid:id,name:escText(m.name||id),avatar:m.avatar||'',rank:cur});}});oldTop.forEach(function(id){if(top.indexOf(id)<0){var m=members[id]||{};push({type:'rank-out',uid:id,name:escText(m.name||id),avatar:m.avatar||'',rank:0});}});}
+        Object.keys(streaks).forEach(function(id){var n=streaks[id],old=Number(oldStreaks[id])||0;if(Object.prototype.hasOwnProperty.call(oldStreaks,id)&&n>old){milestones.forEach(function(mark){if(old<mark&&n>=mark){var m=members[id]||{};push({type:'streak',uid:id,name:escText(m.name||id),avatar:m.avatar||'',streak:mark});}});}});
+        var keys=Object.keys(eventsOut).sort(function(a,b){return (Number(eventsOut[a].at)||0)-(Number(eventsOut[b].at)||0);});while(keys.length>800)delete eventsOut[keys.shift()];
+        st.top=top;st.streaks=streaks;st.events=eventsOut;st.seq=seq;return st;
+      },function(err){if(err)console.warn('Activity feed transaction:',err);});
+    });}
+  function boot(){try{if(!window.firebase||!firebase.database||!firebase.apps||!firebase.apps.length)return false;uid=getUid();name=getName();avatar=getAvatar();root=firebase.database().ref(ROOM+'/activityFeed');addStyle();startConsumer();emitEvents();return true;}catch(e){return false;}}
+  var tries=0,timer=setInterval(function(){if(boot()||++tries>80)clearInterval(timer);},500);
+})();
+</script>
 </body>
 </html>
 
