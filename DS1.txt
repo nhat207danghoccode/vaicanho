@@ -1,5 +1,3 @@
-
-
 1. Vòi thụt gặp cản và người bệnh đau khi đưa vào. Hành động phù hợp là gì?
 A. Đẩy nhanh qua điểm cản rồi mới hỏi mức độ đau.
 B. Đổi vòi lớn hơn rồi tiếp tục theo hướng cũ.
@@ -285,357 +283,417 @@ GT: Mặt nạ rộng hơn khuôn mặt làm sương thoát ra mép, giảm thu�
 B. Xoa bóp mạnh trực tiếp vùng gót đỏ.
 C. Kê gối trực tiếp dưới gót để tăng lực tỳ tại điểm đỏ.
 D. Chỉ phủ gạc và giữ nguyên tư thế nằm.
+GT: Gót đỏ dai dẳng, ấn không nhạt màu là dấu hiệu loét tỳ đè sớm; cần nâng cẳng chân cho gót hết tỳ rồi đánh giá lại, không xoa bóp hay kê trực tiếp dưới gót.
 
 2. Người bệnh sau mổ tiền liệt tuyến đang rửa bàng quang theo y lệnh. Trong 2 giờ, dịch rửa vào 1000 mL, dịch ra 1300 mL; không rò thoát, lượng máu lẫn không đáng kể và thể tích dịch còn trong bàng quang không thay đổi. Lượng nước tiểu ước tính là bao nhiêu?
 A. 1300 mL.
 B. 1000 mL.
 *C. 300 mL.
 D. 2300 mL.
+GT: Nước tiểu = dịch ra − dịch rửa vào = 1300 − 1000 = 300 mL, vì không rò thoát và lượng dịch còn trong bàng quang không đổi.
 
 3. Người đàn ông 48 tuổi vào cấp cứu vì đau ngực. Khi điều dưỡng hỏi bệnh, người nhà liên tục trả lời thay và cho rằng người bệnh chỉ đau nhẹ; người bệnh lại mô tả đau tăng nhanh. Cách giao tiếp nào giúp phân loại chính xác hơn?
 A. Ngừng khai thác triệu chứng vì các thông tin chưa thống nhất
 B. Lấy mức đau thấp hơn để tránh tăng mức ưu tiên không cần thiết
 *C. Hỏi trực tiếp người bệnh về mức độ và diễn biến, đối chiếu dấu hiệu sống
 D. Chỉ dùng thông tin người nhà vì người bệnh đang lo lắng
+GT: Người bệnh là nguồn thông tin chính về triệu chứng của mình; hỏi trực tiếp và đối chiếu dấu hiệu sống giúp không đánh giá thấp cơn đau ngực đang tăng.
 
 4. Sau xoay nghiêng, người bệnh đau tại vị trí dẫn lưu, dây bị kéo căng và băng cố định bị xê dịch. Nhận định nào hợp lý nhất?
 A. Băng xê dịch cho thấy dẫn lưu đã hoạt động tốt.
 B. Đau tại dẫn lưu là đáp ứng mong đợi khi nằm nghiêng.
 C. Có thể chờ ca sau vì tư thế đã được chỉ định.
 *D. Có nguy cơ kéo tuột, cần kiểm tra dây và chỉnh tư thế.
+GT: Đau, dây căng và băng xê dịch gợi ý dẫn lưu đang bị kéo, dễ tuột; cần kiểm tra ngay dây, cố định và chỉnh tư thế, không chờ ca sau.
 
 5. Người đàn ông 64 tuổi đang ăn cơm thì ho lớn, nói được từng câu và tự thở. Điều dưỡng nên làm gì trước?
 A. Ép bụng ngay để dự phòng tắc hoàn toàn
 B. Vỗ lưng ngay đủ năm lần dù ho vẫn mạnh
 C. Cho uống nước để đẩy thức ăn xuống
 *D. Khuyến khích ho, theo dõi sát và sẵn sàng can thiệp nếu ho yếu đi
+GT: Người bệnh còn ho mạnh, nói và thở được là tắc không hoàn toàn; ho là cơ chế tống dị vật hiệu quả nhất, chỉ can thiệp khi ho yếu hoặc không còn thở, nói được.
 
 6. Hai người bệnh vừa được ghi điện tim liên tiếp. Một bản đủ 12 chuyển đạo, rõ nét nhưng mang tên của người trước. Đánh giá nào đúng nhất trước khi bàn giao bản ghi?
 *A. Chưa đủ điều kiện bàn giao vì cần xác minh đúng người.
 B. Chỉ cần sửa tên theo số giường mà chưa đối chiếu lại.
 C. Có thể giao vì chất lượng sóng quan trọng hơn tên in sẵn.
 D. Có thể chấp nhận nếu hai người bệnh ở cùng phòng.
+GT: Bản ghi rõ nhưng sai tên có thể dẫn đến chẩn đoán, xử trí nhầm người; phải xác minh đúng người bệnh trước khi bàn giao, không sửa tên theo số giường.
 
 7. Người bệnh tỉnh, nuốt được, đang được đặt ống dạ dày theo chỉ định. Khi ống đến vùng họng, người bệnh vẫn thở bình thường. Hướng dẫn phối hợp nào phù hợp?
 A. Hướng dẫn ho mạnh liên tục để ống đi sâu hơn.
 B. Hướng dẫn tự kéo ống mỗi khi cảm thấy vướng.
 *C. Hướng dẫn nuốt phối hợp khi đưa ống nhẹ nhàng.
 D. Hướng dẫn ngửa cổ tối đa và nín thở kéo dài.
+GT: Khi ống đến họng, động tác nuốt làm nắp thanh môn đóng đường thở và đưa ống vào thực quản dễ hơn; ho, ngửa cổ tối đa hay nín thở đều không phù hợp.
 
 8. Sau tại nạn giao thông, người nhà muốn bế nạn nhân nghi gãy đùi lên xe máy vì bệnh viện gần. Nhận xét nào hợp lý nhất?
 A. Có thể bế lên trước rồi bất động khi đã ngồi trên xe.
 *B. Cần vận chuyển có bất động, hỗ trợ và theo dõi phù hợp.
 C. Có thể để nạn nhân tự giữ chi gãy trong hành trình.
 D. Có thể đi xe máy nếu quãng đường ngắn hơn thường lệ.
+GT: Nghi gãy đùi phải bất động trước và vận chuyển bằng phương tiện phù hợp, vì di chuyển không bất động dễ gây thêm tổn thương mạch máu, thần kinh, đau và sốc.
 
 9. Trẻ 8 tháng đang ăn thì hóc, còn tỉnh nhưng không khóc được, ho yếu và tím. Cách phối hợp giải tắc nào phù hợp với trẻ này?
 *A. Luân phiên 5 vỗ lưng và 5 ấn ngực, nâng đỡ đầu cổ thân.
 B. Luân phiên 5 vỗ lưng và 5 ép bụng như người lớn.
 C. Nắm chân dốc ngược, vỗ lưng đến khi trẻ khóc.
 D. Giữ nguyên tư thế, chờ tự ho dù trẻ không phát tiếng.
+GT: Trẻ dưới 1 tuổi tắc đường thở hoàn toàn mà còn tỉnh: luân phiên 5 vỗ lưng và 5 ấn ngực; không ép bụng vì dễ tổn thương tạng và không cầm chân dốc ngược.
 
 10. Người phụ nữ 69 tuổi nằm sau băng chân, đau khu trú ngay nút cố định đặt trên mắt cá; các ngón ấm, không tê, gạc ổn định. Cách sửa phù hợp nhất với dữ kiện hiện tại là gì?
 A. Tháo bỏ toàn bộ gạc và để vết thương hở vì mọi đau đều do gạc
 B. Tăng lực nút tại mắt cá để nút ít xê dịch hơn
 C. Chỉ đợi đến lần thay băng vì đầu ngón chưa bất thường
 *D. Chuyển điểm cố định khỏi chỗ xương nhô và tì đè, kiểm tra lại băng
+GT: Đau khu trú ngay nút buộc cho thấy nút đang tì vào chỗ xương nhô; chỉ cần chuyển nút sang vị trí ít tì đè và kiểm tra lại băng, không cần tháo bỏ hết gạc.
 
 11. Sau thảm họa, một nạn nhân có tổn thương cần can thiệp chuyên môn. Hai cơ sở tiếp nhận khác nhau về khả năng xử trí và tình trạng quá tải. Nhóm vận chuyển nên dựa chủ yếu vào yếu tố nào để chọn nơi chuyển đến?
 *A. Nhu cầu can thiệp của nạn nhân và khả năng tiếp nhận phù hợp
 B. Thói quen lựa chọn nơi chuyển của người lái xe
 C. Sự thuận tiện trong tổng hợp danh sách người bệnh
 D. Mong muốn đưa mọi nạn nhân về cùng một cơ sở
+GT: Nơi chuyển đến phải đáp ứng đúng nhu cầu can thiệp của nạn nhân và còn khả năng tiếp nhận, không chọn theo thói quen hay sự thuận tiện.
 
 12. Người bệnh có gạc ở vùng đầu gối dễ xê dịch khi cử động nhẹ. Điều dưỡng cần chọn kiểu băng cơ bản thích hợp để giữ gạc qua khớp. Nên chọn kiểu nào?
 *A. Băng số 8.
 B. Băng rắn quấn.
 C. Băng hồi quy đầu chi.
 D. Băng vòng tại một điểm.
+GT: Băng số 8 dùng cho vùng khớp, giữ gạc chắc mà vẫn cho phép cử động; các kiểu còn lại không phù hợp để giữ gạc qua khớp gối.
 
 13. Người đàn ông 68 tuổi hôn mê nằm ngửa lâu. Điều dưỡng muốn chọn nhóm vùng da để ưu tiên kiểm tra phù hợp tư thế. Nhóm nào đúng nhất theo giáo trình?
 A. Trán, cằm và lòng bàn chân
 B. Mũi, bụng trước và lòng bàn tay
 C. Ngực trước, rốn và phía trước đùi
 *D. Chẩm, bả vai, xương cụt và gót chân
+GT: Nằm ngửa lâu thì tỳ đè tập trung ở chẩm, bả vai, xương cùng cụt và gót chân, nên cần ưu tiên kiểm tra các vùng này.
 
 14. Người đàn ông 44 tuổi bị máy cắt rạch cẳng chân. Máu chảy nhanh, gạc thấm trong vài giây; người bệnh còn tỉnh và huyết áp 120/80 mmHg. Điều dưỡng nên ưu tiên gì?
 *A. Ép trực tiếp ngay, gọi hỗ trợ và chuẩn bị tăng mức cầm máu nếu không hiệu quả
 B. Đo huyết áp lần hai để xác nhận mức mất máu
 C. Băng phủ nhẹ rồi chờ bác sĩ đánh giá
 D. Rửa sạch rồi xác định mạch bị tổn thương trước cầm máu
+GT: Máu chảy nhanh, thấm ướt gạc trong vài giây cần cầm máu ngay bằng ép trực tiếp; huyết áp còn bình thường không loại trừ mất máu nặng.
 
 15. Vết thương của người bệnh lâu lành, có mủ, bác sĩ chỉ định lấy bệnh phẩm xét nghiệm. Cách chuẩn bị và xử lý mẫu nào phù hợp nhất?
 A. Lấy từ khay thu dọn để tránh tác động thêm vết thương.
 *B. Lấy tại vết thương bằng dụng cụ phù hợp, ghi nhãn đúng người và chỉ định.
 C. Lấy dịch từ băng cũ vì đã thấm đủ bệnh phẩm.
 D. Lấy mẫu xong, dán nhãn đồng loạt theo thứ tự cuối buổi.
+GT: Bệnh phẩm phải lấy đúng tại vết thương bằng dụng cụ vô khuẩn và dán nhãn ngay; lấy từ băng cũ, khay thu dọn hay dán nhãn dồn dễ gây nhiễm bẩn, nhầm mẫu.
 
 16. Người bệnh thường nằm nghiêng, hai gối chạm sát nhau. Da vùng hông chưa đỏ nhưng mặt trong hai gối có dấu ấn tỳ sau mỗi lần đổi tư thế. Điều chỉnh nào trực tiếp kiểm soát nguy cơ tại vị trí này?
 *A. Tách và kê đỡ giữa hai gối, đồng thời kiểm tra da mặt trong khớp gối.
 B. Siết hai chân sát nhau hơn để giảm ma sát khi người bệnh cử động.
 C. Chỉ lót vùng cùng cụt vì mọi loét ép khi nằm nghiêng đều bắt đầu ở cùng cụt.
 D. Kê cao hai gót nhưng tiếp tục để hai đầu gối tì trực tiếp vào nhau.
+GT: Hai gối tì vào nhau là điểm nguy cơ loét khi nằm nghiêng; cần kê tách hai gối và kiểm tra da mặt trong.
 
 17. Người đàn ông 52 tuổi có vết thương sạch ở vùng cẳng chân. Sinh viên rửa một lượt ra ngoài rồi quay miếng gạc đó lại lau giữa vết thương. Lựa chọn sửa phù hợp nhất là gì?
 *A. Bỏ gạc đã dùng, dùng gạc mới cho lượt rửa tiếp theo
 B. Nhúng lại gạc cũ vào cốc dung dịch để làm sạch
 C. Dùng mặt còn lại của gạc cũ đến khi nhìn thấy bẩn
 D. Giữ nguyên vì vết sạch không thể làm bẩn gạc
+GT: Gạc đã lau ra ngoài đã nhiễm bẩn, lau lại vào vết thương sẽ đưa vi khuẩn vào; mỗi lượt rửa dùng một miếng gạc mới, đi từ sạch đến bẩn.
 
 18. Người bệnh đang được hút qua nội khí quản đột ngột tím, mạch chậm và không đều. Ống hút vẫn nằm trong nội khí quản. Điều dưỡng cần thực hiện hành động nào trước?
 A. Giảm áp lực, giữ ống tại chỗ và chờ nhịp tim ổn định.
 *B. Ngừng hút, rút ống hút và đánh giá hỗ trợ hô hấp tuần hoàn.
 C. Hút thêm một lần ngắn để lấy hết đờm trước khi hỗ trợ.
 D. Đổi sang ống nhỏ hơn rồi tiếp tục hút để thông đường thở.
+GT: Tím, mạch chậm không đều khi đang hút là dấu hiệu thiếu oxy và kích thích phế vị; phải ngừng hút, rút ống hút ngay và hỗ trợ hô hấp, tuần hoàn.
 
 19. Trong chọc hút dịch màng phổi, bơm hút cần được tháo ra để thay. Điều dưỡng khóa hệ thống trước khi ngắt nối rồi mới gắn bơm mới. Mục tiêu an toàn trực tiếp nhất của thao tác này là gì?
 A. Giữ tốc độ tháo dịch không đổi nên không cần theo dõi người bệnh.
 B. Ngăn dịch đông chỉ bằng cách tạo khoảng nghỉ giữa các lần hút.
 *C. Hạn chế không khí lọt vào khoang màng phổi khi hệ thống bị mở.
 D. Tăng áp lực âm nhờ giữ lại một lượng khí trong hệ thống.
+GT: Khoang màng phổi có áp lực âm, nếu hệ thống hở thì không khí bị hút vào gây tràn khí màng phổi; vì vậy phải khóa trước khi tháo bơm.
 
 20. Người đàn ông 78 tuổi không tự trở mình, được chỉ định nghiêng trái. Sinh viên kéo riêng cánh tay để lật người trong khi phần mông chưa được đỡ. Cách sửa phù hợp nhất là gì?
 *A. Phối hợp người phụ, đỡ vai và mông để xoay nhẹ nhàng
 B. Chỉ gập chân rồi yêu cầu người bệnh tự lật
 C. Giữ mông nguyên vị trí và chỉ xoay đầu sang trái
 D. Kéo mạnh hơn cánh tay để mông tự xoay theo
+GT: Người bệnh không tự trở mình phải được đỡ đồng thời vai và mông khi xoay; kéo riêng cánh tay dễ gây tổn thương khớp vai và vặn cột sống.
 
 21. Người bệnh tỉnh từ chối tư thế được đề xuất vì đau vai mới xuất hiện. Điều dưỡng định giữ nguyên kế hoạch mà chưa hỏi thêm. Cách giải quyết nào phù hợp nhất?
 *A. Đánh giá đau, trao đổi và điều chỉnh kế hoạch phù hợp.
 B. Bỏ toàn bộ chăm sóc tư thế sau một lần từ chối.
 C. Giữ nguyên vì kế hoạch đã ghi trong hồ sơ.
 D. Nhờ người nhà giữ vai thay việc đánh giá đau.
+GT: Đau vai mới xuất hiện là dữ liệu mới cần đánh giá; kế hoạch chăm sóc phải được trao đổi và điều chỉnh, không ép buộc và cũng không bỏ chăm sóc.
 
 22. Tại khoa cấp cứu, người bệnh nôn máu ồ ạt, huyết áp tụt và mệt lả. Theo phân nhóm trong giáo trình, người bệnh cần được xếp vào nhóm nào?
 A. Nhóm 4, cần khám theo hướng ngoại trú
 *B. Nhóm 1, cần khám và xử trí khẩn cấp
 C. Nhóm 2, cần đánh giá đầy đủ mức độ nặng
 D. Nhóm 3, cần theo dõi tình trạng còn che giấu
+GT: Nôn máu ồ ạt kèm tụt huyết áp là tình trạng đe dọa tính mạng, thuộc nhóm 1, cần khám và xử trí khẩn cấp.
 
 23. Người đàn ông 34 tuổi bất tỉnh trong bể nước ngầm có thể có khí độc. Điều dưỡng chưa được huấn luyện cứu hộ không gian kín. Việc ưu tiên là gì?
 A. Buộc dây vào eo rồi xuống ngay vì đã có người giữ dây
 B. Nín thở rồi vào vì thời gian cấp cứu rất ngắn
 C. Đeo khẩu trang y tế và xuống cứu nhanh
 *D. Cảnh báo người khác, gọi cứu hộ chuyên trách, không tự vào khu vực nguy hiểm
+GT: Không gian kín có khí độc dễ làm người cứu trở thành nạn nhân; chưa được huấn luyện thì cảnh báo và gọi lực lượng chuyên trách, không tự xuống.
 
 24. Nạn nhân tỉnh sau tai nạn, đường thở thông, cẳng chân gãy hở đang chảy máu. Cách sơ cứu vùng tổn thương nào phù hợp nhất?
 A. Nắn đầu xương vào rồi băng kín để hạn chế mất máu.
 *B. Kiểm soát chảy máu, che phủ và bất động theo tư thế gãy.
 C. Kéo chi thẳng trước, kiểm tra chảy máu sau khi nẹp.
 D. Rửa sâu đầu xương bằng dụng cụ có sẵn rồi cố định.
+GT: Gãy hở cần cầm máu, che phủ vô khuẩn và bất động nguyên tư thế; không đẩy xương vào, không kéo thẳng hay rửa sâu tại hiện trường.
 
 25. Người bệnh 31 tuổi có mảnh kính lớn cắm sâu cẳng tay; máu chảy quanh chân dị vật. Lựa chọn sơ cứu phù hợp nhất?
 A. Rửa sâu dưới dị vật trước băng cố định
 B. Ép mạnh ngay trên kính để bịt nguồn máu
 C. Rút kính nhanh rồi ép trực tiếp vào lỗ
 *D. Giữ dị vật, ép quanh và kê đỡ cố định tránh di động
+GT: Dị vật cắm sâu đang có tác dụng chèn cầm máu; không rút, mà ép quanh chân dị vật và cố định để nó không di động gây tổn thương thêm.
 
 26. Người đàn ông 54 tuổi có chỉ định mở khí quản theo kế hoạch, không có tổn thương cột sống cổ và chịu được tư thế bác sĩ yêu cầu. Điều dưỡng cần chuẩn bị tư thế nào để bộc lộ vùng cổ?
 A. Nằm sấp, đầu quay sang bên và hai tay ôm gối
 B. Nằm nghiêng, chân co và lưng quay về phía bác sĩ
 *C. Nằm ngửa, kê gối dưới vai theo chỉ dẫn để bộc lộ vùng cổ
 D. Nằm ngửa, kê gối cao dưới đầu để cằm sát ngực
+GT: Mở khí quản cần nằm ngửa, kê gối dưới vai để cổ ngửa, khí quản nổi rõ ở đường giữa; chỉ làm khi không tổn thương cột sống cổ.
 
 27. Người vừa tháo dây thắt cổ còn khàn tiếng, đau cổ và thở khó. Nhận định nào phù hợp?
 A. Quy triệu chứng cho tâm lý vì dây đã tháo.
 B. Chỉ chăm sóc vết hằn vì người bệnh còn nói được.
 *C. Đánh giá tiếp đường thở và tổn thương vùng cổ.
 D. Cho uống nước để thử ngay khả năng nuốt.
+GT: Khàn tiếng, đau cổ, khó thở sau thắt cổ gợi ý tổn thương thanh quản, khí quản; đường thở có thể phù nề muộn nên phải tiếp tục đánh giá.
 
 28. Tại khoa Nôi, người bệnh tỉnh, tự xoay trở được và đã có chỉ định thụt tháo. Tư thế thường được chọn trong quy trình là gì?
 *A. Nằm nghiêng trái
 B. Ngồi thẳng trên ghế
 C. Nằm nghiêng phải
 D. Nằm sấp đầu thấp
+GT: Nằm nghiêng trái giúp dung dịch thụt chảy theo trọng lực vào đại tràng sigma và đại tràng xuống theo đúng giải phẫu.
 
 29. Người bệnh 67 tuổi ngã, nghi gãy đùi, mạch 126 lần/phút, huyết áp 90/58, da lạnh. Không thấy máu ngoài. Ưu tiên?
 *A. Huy động cấp cứu, đánh giá toàn trạng và sốc, nâng đỡ chi khi chuẩn bị chuyển
 B. Cho thử đứng để phân biệt gãy cổ đùi
 C. Hoàn tất đo chiều dài hai chân trước báo
 D. Chỉ theo dõi đau tại ổ gãy
+GT: Mạch nhanh, huyết áp thấp, da lạnh là dấu hiệu sốc, có thể do mất máu trong ổ gãy đùi; ưu tiên cấp cứu toàn thân, nâng đỡ chi và không cho đứng.
 
 30. Nạn nhân có garô ở đùi đã kiểm soát được chảy máu. Khi lập phiếu chuyển cấp cứu, điều dưỡng cần ghi nhóm thông tin nào?
 A. Loại garô, số vòng siết và người hỗ trợ tại hiện trường.
 B. Lượng máu trước đặt và thời điểm dự kiến đến viện.
 C. Giờ xe đến, hướng vận chuyển và số người đi cùng.
 *D. Giờ đặt, vị trí garô, diễn biến chảy máu và tình trạng.
+GT: Phiếu chuyển cần ghi giờ đặt, vị trí garô, diễn biến chảy máu và tình trạng nạn nhân để tuyến sau tính thời gian thiếu máu chi và xử trí kịp.
 
 31. Nạn nhân chấn thương kín sau va đập mạnh, quần áo không thấm máu nhưng mạch tăng dần, huyết áp giảm và đau bụng tăng. Cách giải thích nào liên kết các dữ kiện tốt nhất?
 *A. Có thể đang mất máu vào mô hoặc khoang bên trong dù chưa thấy máu ra ngoài.
 B. Quần áo khô cho thấy lượng máu tuần hoàn chưa thể giảm đáng kể.
 C. Huyết áp giảm chủ yếu do đau nếu chưa có vết thương hở.
 D. Chỉ khi xuất hiện máu ở miệng hoặc mũi mới cần nghĩ đến mất máu trong.
+GT: Mạch tăng, huyết áp giảm, đau bụng tăng sau va đập mạnh gợi ý chảy máu trong ổ bụng, dù bên ngoài không thấy máu.
 
 32. Người bệnh vừa được chăm sóc vết loét cùng cụt. Nhóm dữ liệu nào cần ghi để ca sau đánh giá tiến triển và tiếp tục chăm sóc?
 *A. Giờ, tình trạng loét, can thiệp thực tế và đáp ứng.
 B. Thuốc dự kiến dùng trong lần thay băng kế tiếp.
 C. Số lần thay ga và tên người thu dọn.
 D. Chỉ ghi có loét nếu người bệnh than đau.
+GT: Hồ sơ cần ghi thời điểm, tình trạng vết loét, can thiệp đã thực hiện và đáp ứng để ca sau so sánh tiến triển; không ghi điều chưa làm.
 
 33. Trước nẹp cẳng tay, bàn tay nạn nhân ấm và hồng; sau buộc nẹp, bàn tay tím lạnh và tê tăng. Điều dưỡng cần làm gì?
 A. Chờ đến bệnh viện vì nẹp đang giữ đúng hình dạng.
 *B. Đỡ chi, đánh giá đầu chi và chỉnh phần buộc gây chèn ép.
 C. Buộc thêm để giữ chi ổn định hơn khi vận chuyển.
 D. Chườm ấm bàn tay nhưng giữ nguyên lực buộc nẹp.
+GT: Bàn tay đang ấm hồng chuyển tím lạnh, tê tăng sau buộc nẹp là do chèn ép tuần hoàn; phải nới, chỉnh dây buộc ngay và kiểm tra lại đầu chi.
 
 34. Người lớn ngừng tuần hoàn đang được ép ngực;Khi ép tim người cấp cứu cần ém tim với mức độ sâu phù hợp là bao nhiêu?
 A. Khoảng 7–8 cm.
 B. Khoảng 2–3 cm.
 *C. Khoảng 5–6 cm.
 D. Khoảng 3–4 cm.
+GT: Ép tim người lớn cần sâu khoảng 5–6 cm và để lồng ngực nở lại hoàn toàn; nông hơn thì không đủ cung lượng, sâu hơn dễ gây chấn thương.
 
 35. Người phụ nữ 80 tuổi tiểu không tự chủ, vùng mông bẩn và ga ướt. Khi chuẩn bị chăm sóc, thứ tự công việc nào giải quyết đầy đủ vấn đề?
 A. Thay vải trải trước rồi bỏ qua da vì ga mới đã sạch
 *B. Vệ sinh vùng bẩn, thấm khô, thay vải trải và kiểm tra da
 C. Chỉ đổi tư thế sang bên khô và chờ xử lý cuối ca
 D. Che vùng mông bằng gạc khô rồi giữ nguyên ga
+GT: Phải làm sạch, thấm khô da, thay vải ướt bẩn và kiểm tra da để phòng viêm da do ẩm và loét tỳ đè.
 
 36. Trong cấp cứu ngừng tuần hoàn cho nạn nhân là người lớn, khi ép tim người cấp cứu cần thực hiện với tần số bao nhiêu?
 A. 140–160 lần/phút.
 B. 80–90 lần/phút.
 C. 60–80 lần/phút.
 *D. 100–120 lần/phút.
+GT: Tần số ép tim ở người lớn là 100–120 lần/phút; chậm hơn không đủ tưới máu, nhanh hơn làm tim không đủ thời gian đổ đầy.
 
 37. Người bệnh 58 tuổi đang được cấp cứu ngừng tuần hoàn bỗng mở mắt, cử động có mục đích. Đánh giá nhanh thấy mạch cảnh 90 lần/phút nhưng chỉ tự thở 4 lần/phút, ngực nâng yếu. Hành động phù hợp nhất là gì?
 A. Tiếp tục ép tim và thổi ngạt 30:2 đến khi nhịp thở đạt bình thường
 B. Chỉ cho oxy qua mặt nạ vì nhịp thở đã xuất hiện
 C. Ngừng toàn bộ hỗ trợ vì đã có mạch và mở mắt
 *D. Ngừng ép ngực, hỗ trợ hô hấp và tiếp tục theo dõi
+GT: Đã có mạch nên không ép ngực, nhưng thở 4 lần/phút và yếu là không đủ; cần hỗ trợ hô hấp và theo dõi mạch liên tục.
 
 38. Người bệnh sau mổ có y lệnh morphine 2 mg/h. Bơm thuốc đã được kiểm tra chứa 30 mg trong tổng 30 mL. Với chế độ mL/h, điều dưỡng cần cài tốc độ bao nhiêu?
 A. 1 mL/h.
 *B. 2 mL/h.
 C. 60 mL/h.
 D. 15 mL/h.
+GT: Nồng độ = 30 mg / 30 mL = 1 mg/mL; liều 2 mg/h tương ứng tốc độ 2 mL/h.
 
 39. Tại phòng thực hành tiền lâm sàng, khi đặt ông thông dạ dày cho người bệnh bạn sinh viên đẩy ống thông vào dạ dày đã đến vạch đo và được dán chắc sau đó thực hiện bơm thức ăn vào cho người bệnh. Đánh giá nào đúng nhất?
 A. Có thể dùng vì vạch đo xác nhận đầu ống ở dạ dày.
 B. Có thể dùng nếu người bệnh chưa ho sau đặt.
 C. Có thể dùng khi băng đã giữ ống không di chuyển.
 *D. Chưa đủ điều kiện sử dụng vì chưa xác nhận vị trí.
+GT: Vạch đo và băng dán chỉ cho biết độ sâu, không xác nhận đầu ống ở dạ dày; chưa kiểm tra vị trí mà bơm thức ăn có nguy cơ gây sặc vào phổi.
 
 40. Người bệnh tỉnh khó thở khi nằm phẳng, đã được bác sĩ đánh giá và chỉ định Fowler. Cách thực hiện nào phù hợp nhất?
 A. Chuyển nằm sấp để thay tư thế đã chỉ định.
 B. Chỉ kê cằm cao trong khi thân vẫn nằm phẳng.
 *C. Nâng đầu giường, kê đỡ và đánh giá đáp ứng.
 D. Nâng phía chân giường để cho đầu thấp.
+GT: Tư thế Fowler (nâng đầu giường) làm cơ hoành hạ xuống, phổi giãn nở dễ hơn; sau đó cần đánh giá lại nhịp thở và sự dễ chịu.
 
 41. AED đã khuyến cáo sốc cho người lớn ngừng tuần hoàn. Một nhân viên vẫn đang chạm ngực người bệnh. Đánh giá nào đúng về thời điểm nhấn nút sốc?
 A. Nên bỏ sốc và chỉ tiếp tục ép vì đang có người chạm.
 B. Có thể sốc nếu nhân viên đang mang găng.
 C. Có thể sốc nếu người chạm đứng trên nền khô.
 *D. Chưa an toàn; phải xác nhận mọi người rời tiếp xúc rồi mới sốc theo hướng dẫn.
+GT: Chạm vào người bệnh lúc sốc khiến người đó có thể bị điện giật; phải hô mọi người tránh ra và xác nhận không ai chạm rồi mới bấm sốc.
 
 42. Là điều dưỡng trực tổng tài cấp cứu, khi tiếp nhận tin thảm họa, thông tin nào cần hỏi rõ?
 A. Chỉ số xe cứu thương
 B. Chỉ tên người báo tin
 C. Chỉ thời tiết
 *D. Vị trí, nguyên nhân, quy mô và ước tính số nạn nhân
+GT: Vị trí, nguyên nhân, quy mô và số nạn nhân là thông tin cốt lõi để huy động đúng nhân lực, phương tiện và bảo đảm an toàn cho đội cấp cứu.
 
 43. Điều dưỡng chuẩn bị khí dung cho người bệnh hen còn ổn định. Sau bật máy, động cơ chạy nhưng bầu không tạo sương. Điều dưỡng nên làm gì trước khi đeo mặt nạ?
 *A. Kiểm tra bầu, dây nối và hoạt động tạo sương.
 B. Thêm thuốc vào bầu trước khi kiểm tra dây nối.
 C. Đeo mặt nạ và bắt đầu tính thời gian điều trị.
 D. Tăng mức máy đến tối đa rồi tiếp tục thực hiện.
+GT: Máy chạy mà không tạo sương thì thuốc không đến được người bệnh; phải kiểm tra bầu khí dung, dây nối trước khi đeo mặt nạ.
 
 44. Trước khi in bản ghi điện tâm đồ cho người bệnh đau ngực, điều dưỡng phát hiện V1 đang đặt ở liên sườn II cạnh ức phải. Cần chuyển V1 đến vị trí nào?
 *A. Khoang liên sườn IV sát bờ ức phải.
 B. Khoang liên sườn II sát bờ ức phải.
 C. Khoang liên sườn V đường giữa đòn trái.
 D. Khoang liên sườn IV sát bờ ức trái.
+GT: V1 đặt ở khoang liên sườn IV sát bờ ức phải (V2 đối xứng bên trái); đặt cao ở liên sườn II làm sai lệch hình ảnh sóng.
 
 45. Trong ca trực tại khoa Nội, điều dưỡng nhận y lệnh chuẩn bị người bệnh và và phụ giúp bác sĩ thực hiện thủ thuật não tủy cho người bệnh. Điều dưỡng xác định vị trí chọc dịch là:
 *A. Vị trí chọc là vùng thắt lưng III và IV
 B. Vị trí chọc là vùng thắt lưng II và III
 C. Vị trí chọc là vùng thắt lưng I và II
 D. Vị trí chọc là vùng thắt lưng V và VI
+GT: Chọc dò tủy sống thường ở khe thắt lưng III–IV vì tủy sống người lớn kết thúc khoảng L1–L2, chọc ở đây tránh tổn thương tủy.
 
 46. Người phụ nữ 35 tuổi bong gân cổ chân đã được bác sĩ đánh giá, cần băng ép nâng đỡ với vật liệu co giãn. Sinh viên đề nghị dùng băng vải thường và siết chặt hơn để đạt hiệu quả tương tự. Lựa chọn phù hợp nhất là gì?
 A. Chọn băng dính, kéo căng quanh khớp thay toàn bộ băng ép
 B. Chọn băng vải thường, tăng lực kéo để bù thiếu tính co giãn
 C. Chọn băng cao su, giữ lực siết đến khi chi được bất động
 *D. Chọn băng thun, kiểm soát độ chặt và theo dõi phần chi dưới băng
+GT: Băng thun có độ đàn hồi nên ép và nâng đỡ khớp được; cần kiểm soát độ chặt và theo dõi màu sắc, nhiệt độ, cảm giác phần chi phía dưới.
 
 47. Nạn nhân đứt lìa bàn tay, máu chảy ồ ạt; nhóm có garô chuẩn và người biết dùng. Ưu tiên nào đúng nhất?
 A. Tìm phần chi đứt rời trước để kịp bảo quản.
 B. Cho uống nước trước để hỗ trợ lượng máu đã mất.
 *C. Cầm máu đe dọa tính mạng và gọi cấp cứu ngay.
 D. Băng lỏng mỏm cụt rồi chờ đội cấp cứu đến.
+GT: Chảy máu ồ ạt đe dọa tính mạng nên phải cầm máu trước (đặt garô) và gọi cấp cứu; bảo quản phần chi đứt làm sau.
 
 48. Người bệnh đến cắt chỉ theo hẹn nhưng vết mổ còn sưng, căng và có dịch. Hành động nào phù hợp nhất?
 A. Kéo mạnh hai mép để thử độ chắc trước cắt.
 B. Cắt đủ chỉ theo ngày hẹn rồi đánh giá mép sau.
 *C. Đánh giá và báo bác sĩ trước khi quyết định cắt.
 D. Băng lại và ghi đã cắt theo lịch dù chưa thực hiện.
+GT: Vết mổ sưng, căng, có dịch gợi ý nhiễm khuẩn hoặc chưa liền; cắt chỉ lúc này dễ bục vết mổ nên cần đánh giá và báo bác sĩ.
 
 49. Người bệnh tỉnh, tự thở, không nghi tổn thương cột sống và đã được đánh giá có thể nằm sấp theo kế hoạch. Cách bố trí đầu nào phù hợp?
 A. Phủ quanh mặt rồi đánh giá thở sau khi đặt xong.
 B. Gập cổ tối đa để giữ đầu không xoay.
 C. Úp mặt xuống đệm mềm để đầu ít cử động.
 *D. Đầu nghiêng bên, đỡ phù hợp và bảo đảm đường thở thông.
+GT: Đầu nghiêng một bên và được đỡ giúp đường thở thông, dịch tiết chảy ra ngoài, mũi miệng không bị đệm bít.
 
 50. Trong ca trực tại khoa Nội, điều dưỡng nhận y lệnh chuẩn bị người bệnh và phụ giúp bác sĩ thực hiện thủ thuật chọc dịch màng bụng cho người bệnh xơ gan. Điều dưỡng xác định vị trí chọc dịch là:
 A. Vị trí chọc là giao điểm 2/3 ngoài và 1/3 trong của đường kẻ từ rốn tới gai chậu trước trên bên trái
 B. Vị trí chọc là giao điểm 1/3 ngoài và 2/3 trong của đường kẻ từ rốn tới gai chậu trước trên bên phải
 C. Vị trí chọc là giao điểm 2/3 ngoài và 1/3 trong của đường kẻ từ rốn tới gai chậu trước trên bên phải
 *D. Vị trí chọc là giao điểm 1/3 ngoài và 2/3 trong của đường kẻ từ rốn tới gai chậu trước trên bên trái
+GT: Vị trí chọc là điểm nối 1/3 ngoài và 2/3 trong của đường từ rốn đến gai chậu trước trên bên trái, giúp tránh bó mạch thượng vị, gan và manh tràng.
 
 51. Nạn nhân tai nạn giao thông, cần bộc lộ vết thương ở chi do đang nghi gãy, quần bó chặt. Cách làm phù hợp nhất là gì?
 A. Xoay chi nhiều lần để nới phần vải đang bó.
 B. Kéo ống quần qua bàn chân để giữ quần nguyên.
 *C. Cắt dọc đường may, hạn chế di chuyển chi.
 D. Cho nạn nhân đứng lên và tự kéo quần xuống.
+GT: Cắt dọc đường may giúp bộc lộ nhanh mà không phải di chuyển chi nghi gãy, tránh đau và tổn thương thêm.
 
 52. Trong ca trực tại khoa nội hô hấp, điều dưỡng nhận y lệnh chuẩn bị người bệnh và dụng cụ để bác sĩ thực hiện thủ thuật chọc dịch màng phổi. Điều dưỡng xác định vị trí chọc dịch màng phổi là:
 *A. Khoang liên sườn VIII–IX đường nách sau
 B. Khoang liên sườn VIII–IX đường nách giữa
 C. Liên sườn II cạnh ức
 D. Khoang liên sườn VIII–IX đường nách trước
+GT: Chọc ở khoang liên sườn VIII–IX đường nách sau vì đây là vùng thấp, dịch tự do đọng nhiều; kim đi sát bờ trên xương sườn dưới để tránh bó mạch thần kinh.
 
 53. Nạn nhân đuối nước thở lại rồi khó thở tăng, ho bọt hồng. Dữ kiện này gợi điều gì?
 A. Chỉ cần giữ ấm trước khi xem lại hô hấp.
 B. Cần dốc nước để xử lý phần dịch còn lại.
 C. Có thể về vì đã tự thở và đang đẩy dịch ra.
 *D. Có diễn biến hô hấp xấu cần cấp cứu và theo dõi tại viện.
+GT: Khó thở tăng, ho bọt hồng sau đuối nước gợi ý phù phổi cấp; cần cấp cứu, thở oxy và theo dõi tại viện, không dốc nước.
 
 54. Người bệnh đang mang băng cẳng chân báo tê đầu ngón mới xuất hiện. Điều dưỡng cần làm gì trước tiên?
 A. Cho đi vài bước để thử mức tê rồi mới kiểm tra.
 B. Quấn thêm để chi ít di động hơn trước đánh giá.
 C. Chờ mốc kiểm tra thường quy rồi tháo băng nếu còn tê.
 *D. Kiểm tra đầu chi và giải phóng phần băng gây chèn ép.
+GT: Tê mới xuất hiện gợi ý băng chèn ép thần kinh, mạch máu; phải kiểm tra đầu chi và nới băng ngay.
 
 55. Người đàn ông 48 tuổi có băng dính chặt do dịch khô. Khi kéo thử, người bệnh đau và mép gạc kéo theo mô. Hành động phù hợp nhất tiếp theo là gì?
 A. Kéo dứt khoát một lần để kết thúc đau nhanh hơn
 B. Tiếp tục kéo trong khi người nhà giữ chặt chi người bệnh
 C. Cắt bỏ phần băng ngoài và giữ nguyên gạc dính qua ngày sau
 *D. Dừng kéo, làm ẩm bằng dung dịch phù hợp rồi tháo từ từ
+GT: Gạc dính kéo theo mô thì phải thấm ướt bằng dung dịch phù hợp (như NaCl 0,9%) rồi tháo nhẹ để không làm tổn thương mô mới.
 
 56. Người bệnh vừa được cắt chỉ và chuẩn bị về nhà. Điều dưỡng cần đưa nội dung nào vào kế hoạch hướng dẫn theo dõi?
 *A. Chăm sóc theo hướng dẫn, báo tách mép, chảy máu, đau tăng hoặc mủ.
 B. Tự bôi sát khuẩn đậm đặc, chỉ báo khi đau không chịu được.
 C. Tháo hết che phủ, chờ tự liền nếu mép tách và chảy máu.
 D. Kéo thử hai mép hằng ngày, tự lấy mô khi thấy dịch.
+GT: Người bệnh cần biết cách chăm sóc tại nhà và các dấu hiệu bất thường (tách mép, chảy máu, đau tăng, có mủ) để quay lại khám kịp thời.
 
 57. Người bệnh có đầu mỏm cụt đã phủ gạc, cần băng giữ để che kín đầu mỏm. Kiểu băng cơ bản nào phù hợp với yêu cầu che phủ này?
 A. Băng xoáy ốc
 B. Băng rắn quấn
 C. Băng vòng
 *D. Băng hồi quy
+GT: Băng hồi quy đi qua lại trên đầu mỏm nên che kín được đầu chi cụt; băng vòng, xoáy ốc, rắn quấn không che được phần đầu.
 
 58. Trong lúc bóp bóng qua mặt nạ cho người lớn đang đươc cấp cứu ngừng tuần hoàn, lồng ngực hầu như không nâng và người phụ nghe khí thoát nhiều quanh mép mặt nạ. Hành động nào phù hợp nhất trước khi bóp mạnh hoặc nhanh hơn?
 *A. Kiểm tra lại mở đường thở và độ kín của mặt nạ, sau đó thông khí đủ để thấy lồng ngực nâng.
 B. Dừng ép ngực kéo dài để tập trung thông khí cho đến khi SpO₂ tăng.
 C. Giữ nguyên mặt nạ và bóp với thể tích lớn hơn cho đến khi bụng phồng rõ.
 D. Tăng ngay tốc độ bóp bóng vì không thấy ngực nâng chứng tỏ cần nhiều nhịp hơn.
+GT: Ngực không nâng, khí thoát quanh mặt nạ là do đường thở chưa mở hoặc mặt nạ chưa kín; phải sửa hai yếu tố này, bóp mạnh hơn dễ làm căng dạ dày.
 
 59. Người bệnh cần oxy liên tục đã từng hết khí giữa đường đi chụp. Điều dưỡng chuẩn bị cho lần vận chuyển tiếp theo. Kế hoạch nào kiểm soát tốt nhất nguy cơ gián đoạn oxy?
 A. Ghi giờ đi và về, thay bình khi người bệnh có dấu hiệu thiếu oxy.
 *B. Dự tính nhu cầu khí, chuẩn bị nguồn dự phòng và người theo dõi.
 C. Mang nguồn đủ lúc xuất phát, dự kiến mượn bình khi gần hết.
 D. Chuẩn bị bình mới, giữ lưu lượng thấp hơn y lệnh khi đi đường.
+GT: Cần tính đủ lượng oxy cho cả đi, về và thời gian chờ, có bình dự phòng và người theo dõi; không được tự giảm lưu lượng so với y lệnh.
 
 60. Hai nạn nhân ở hiện trường đang chờ cùng một phương tiện: người thứ nhất thẻ đỏ, người thứ hai thẻ vàng; cả hai đã được xử trí tối thiểu cần thiết. Phương án điều phối nào phù hợp nhất?
 *A. Ưu tiên thẻ đỏ trước và tiếp tục theo dõi người thẻ vàng
 B. Chọn người có người nhà đi cùng để thuận tiện bàn giao
 C. Ưu tiên thẻ vàng trước vì người này dễ di chuyển hơn
 D. Chọn người đến điểm tập kết sớm hơn để vận chuyển
+GT: Thẻ đỏ là mức nguy kịch được ưu tiên vận chuyển trước; người thẻ vàng vẫn phải được theo dõi vì tình trạng có thể nặng lên.
