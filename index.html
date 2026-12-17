@@ -5713,7 +5713,7 @@ mark.qhl-y{background:#fde047}mark.qhl-r{background:#fca5a5}mark.qhl-g{backgroun
   function escText(v){return String(v==null?'':v).slice(0,100);}
   function addStyle(){if(document.getElementById('nxActivityTicker'))return;var d=document.createElement('div');d.id='nxActivityTicker';d.innerHTML='<div class="nxat-glow"></div>';document.body.appendChild(d);}
   function titleFor(e){if(e.type==='rank-in')return '🏆 '+e.name+' vừa lọt TOP '+e.rank+'!';if(e.type==='rank-up')return '🚀 '+e.name+' vươn lên hạng '+e.rank+'!';if(e.type==='rank-down')return '📉 '+e.name+' tụt xuống hạng '+e.rank+'.';if(e.type==='rank-out')return '💫 '+e.name+' vừa rời TOP 3.';return '🔥 '+e.name+' đạt chuỗi '+e.streak+' ngày!';}
-  function subtitleFor(e){if(e.type.indexOf('rank')===0)return 'Bảng xếp hạng thời gian học · Chúc mừng thành tích!';return 'Cột mốc duy trì học tập đáng tự hào';}
+  function subtitleFor(e){if(e.type==='rank-down'||e.type==='rank-out')return 'Cố lên, học thêm chút nữa là giành lại hạng!';if(e.type.indexOf('rank')===0)return 'Bảng xếp hạng thời gian học · Chúc mừng thành tích!';return 'Cột mốc duy trì học tập đáng tự hào';}
   function markSeen(id){if(!seenRef)return;seen[id]=true;seenRef.child(id).set(true).catch(function(){});}
   function playNext(){if(playing||!queue.length)return;var id=queue.shift(),e=events[id];if(!e||seen[id]){playNext();return;}playing=true;var box=document.getElementById('nxActivityTicker');if(!box){playing=false;return;}
     box.innerHTML='<div class="nxat-glow"></div>';var row=document.createElement('div');row.className='nxat-content';
