@@ -219,3 +219,64 @@ A. Trên 5 ml/kg cân nặng.
 B. Trên 10 ml/kg cân nặng.
 *C. Trên 15 ml/kg cân nặng.
 D. Trên 30 ml/kg cân nặng.
+Dưới đây là bộ câu hỏi trắc nghiệm tập trung hoàn toàn vào vị trí đặt các điện cực trước tim (V1 – V6) theo đúng định dạng bạn yêu cầu:
+1. Điện cực V1 trong kỹ thuật đo điện tâm đồ được đặt tại vị trí giải phẫu nào?
+A. Khoang liên sườn 4, bờ trái xương ức.
+*B. Khoang liên sườn 4, bờ phải xương ức.
+C. Khoang liên sườn 5, bờ phải xương ức.
+D. Khoang liên sườn 5, đường trung đòn trái.
+2. Điện cực V2 được đặt ở vị trí nào trên thành ngực người bệnh?
+*A. Khoang liên sườn 4, bờ trái xương ức.
+B. Khoang liên sườn 4, bờ phải xương ức.
+C. Khoang liên sườn 5, bờ trái xương ức.
+D. Điểm giữa đoạn thẳng nối V1 và V4.
+3. Vị trí đặt đúng của điện cực V3 khi ghi điện tâm đồ là ở đâu?
+A. Khoang liên sườn 5, đường trung đòn trái.
+B. Khoang liên sườn 4, đường trung đòn trái.
+*C. Điểm giữa đoạn thẳng nối điện cực V2 và V4.
+D. Giao điểm của đường nách trước trái với đường ngang qua V4.
+4. Điện cực V4 được đặt tại vị trí nào trên lồng ngực?
+A. Khoang liên sườn 4, đường trung đòn trái.
+*B. Khoang liên sườn 5, đường trung đòn trái.
+C. Khoang liên sườn 5, đường nách trước trái.
+D. Khoang liên sườn 6, đường trung đòn trái.
+5. Vị trí đặt điện cực V5 được xác định như thế nào?
+A. Khoang liên sườn 5, đường nách giữa trái.
+B. Giao điểm đường nách giữa trái với đường ngang đi qua V4.
+*C. Giao điểm đường nách trước trái với đường ngang đi qua V4.
+D. Khoang liên sườn 4, đường nách trước trái.
+6. Điện cực V6 được đặt tại vị trí nào trên thành ngực bên trái?
+A. Giao điểm đường nách trước trái với đường ngang đi qua V4.
+*B. Giao điểm đường nách giữa trái với đường ngang đi qua V4.
+C. Giao điểm đường nách sau trái với đường ngang đi qua V4.
+D. Khoang liên sườn 6, đường nách giữa trái.
+7. Điện cực trước tim nào được đặt tại khoang liên sườn 4, bờ phải xương ức?
+*A. V1.
+B. V2.
+C. V3.
+D. V4.
+8. Điện cực trước tim nào được đặt tại khoang liên sườn 5, đường trung đòn trái?
+A. V2.
+B. V3.
+*C. V4.
+D. V5.
+9. Tại giao điểm đường nách trước trái với đường ngang đi qua V4 là vị trí đặt của điện cực nào?
+A. V3.
+B. V4.
+*C. V5.
+D. V6.
+10. Điện cực nào nằm ở giao điểm đường nách giữa trái với đường ngang đi qua V4?
+A. V3.
+B. V4.
+C. V5.
+*D. V6.
+11. Khi đo điện tâm đồ, điện cực nào được xác định bằng cách lấy điểm giữa đoạn thẳng nối V2 và V4?
+A. V1.
+*B. V3.
+C. V5.
+D. V6.
+12. Trong các điện cực trước tim dưới đây, cặp điện cực nào được đặt đối xứng nhau qua hai bờ xương ức tại khoang liên sườn 4?
+*A. V1 và V2.
+B. V2 và V3.
+C. V3 và V4.
+D. V4 và V5.
