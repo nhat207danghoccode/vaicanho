@@ -2,8 +2,8 @@
 14. Thời gian lưu ống thông dạ dày (ống Levin) thông thường theo giáo trình là bao lâu?
 A. 1 – 2 ngày.
 *B. 3 – 5 ngày (tối đa 7 ngày).
-C. 10 – 14 ngày.
-D. 1 tháng.
+C. 10 – 14 ngày (tối đa 21 ngày).
+D. 1 tháng (tối đa 30 ngày).
 15. Bơm tiêm dùng để bơm thức ăn qua ống thông dạ dày thường có dung tích bao nhiêu?
 A. 5 – 10 ml.
 B. 20 ml.
@@ -26,52 +26,52 @@ C. 700 – 1000 ml.
 D. 1500 ml.
 19. Khi người bệnh ở tư thế nằm để rửa dạ dày, phễu đổ nước cần được giữ ở vị trí nào?
 A. Cao hơn đầu người bệnh 30 – 40 cm.
-*B. Ngang tầm với đầu (hoặc hơi cao hơn đầu) người bệnh.
+*B. Cao hơn mặt người bệnh khoảng 15 cm.
 C. Ngang tầm với bụng người bệnh.
 D. Thấp hơn mặt giường 15 – 20 cm.
 20. Khi người bệnh ở tư thế ngồi để rửa dạ dày, phễu đổ nước cần được giữ ở vị trí nào?
-*A. Ngang tầm với vai người bệnh.
+*A. Ngang tầm với đầu người bệnh.
 B. Cao hơn đỉnh đầu người bệnh 50 cm.
 C. Ngang tầm với rốn người bệnh.
 D. Thấp hơn đầu gối người bệnh.
 21. Ống thông Faucher dùng trong rửa dạ dày cho người lớn theo giáo trình thường có kích thước (đường kính ngoài) khoảng bao nhiêu?
 A. 12Fr – 16Fr.
 B. 20Fr – 24Fr.
-*C. 30Fr – 36Fr (hoặc đường kính 10 – 12 mm).
+*C. 30Fr – 36Fr.
 D. 40Fr – 45Fr.
 22. Dung dịch Sorbitol 70% thường được sử dụng sau khi rửa dạ dày trong ngộ độc cấp nhằm mục đích gì?
-A. Trung hòa chất độc trực tiếp.
-B. Gây nôn tống chất độc ra ngoài.
-*C. Làm thuốc nhuận tràng (tẩy xổ) để tống nhanh chất độc ra khỏi ruột.
-D. Chống co giật cho người bệnh.
+A. Trung hòa chất độc trực tiếp trong dạ dày.
+B. Kích thích phản xạ nôn để tống chất độc ra ngoài.
+*C. Làm thuốc nhuận tràng đẩy nhanh chất độc qua ruột.
+D. Ức chế thần kinh trung ương để chống co giật.
 23. Thuốc Atropin được chuẩn bị trong khay dụng cụ đặt nội khí quản hoặc rửa dạ dày nhằm mục đích gì?
-*A. Giảm tiết dịch đờm dãi và chống phản xạ phế vị (ngừng tim).
-B. Gây mê toàn thân cho người bệnh.
-C. Chống đông máu trong ống thông.
-D. An thần, chống co giật.
+*A. Giảm tiết dịch đờm dãi và chống phản xạ phế vị.
+B. Gây mê toàn thân và ức chế hô hấp.
+C. Chống đông máu trong lòng ống thông.
+D. An thần, giãn cơ và chống co giật.
 24. Thuốc Heparin được sử dụng trong kỹ thuật đặt catheter tĩnh mạch dưới đòn nhằm mục đích gì?
-A. Gây tê tại chỗ vùng chọc kim.
-*B. Chống đông máu, giữ cho lòng catheter không bị tắc.
-C. Sát khuẩn vị trí đặt catheter.
-D. Giảm đau sau thủ thuật.
+A. Gây tê tại chỗ vùng da chuẩn bị chọc kim.
+*B. Chống đông máu, giữ lòng catheter thông suốt.
+C. Sát khuẩn bề mặt da quanh vị trí đặt catheter.
+D. Giảm đau sau khi hoàn tất thủ thuật.
 25. Thuốc Valium (Diazepam) được chuẩn bị trong các thủ thuật xâm lấn (như đặt nội khí quản, đặt catheter) nhằm mục đích gì?
-A. Chống đông máu.
-B. Giảm tiết dịch hô hấp.
+A. Chống đông máu và cầm máu tại chỗ.
+B. Giảm tiết dịch nhầy ở đường hô hấp trên.
 *C. An thần, giãn cơ và chống co giật.
-D. Gây tê bề mặt niêm mạc.
+D. Gây tê bề mặt niêm mạc vùng hầu họng.
 26. Dung dịch Xylocain (Lidocaine) dạng phun sương được dùng trong đặt nội khí quản nhằm mục đích gì?
-A. Sát khuẩn đường hô hấp trên.
-*B. Gây tê niêm mạc vùng hầu họng, thanh khí quản để giảm phản xạ ho, sặc.
-C. Làm giãn phế quản cấp cứu.
-D. Bôi trơn ống nội khí quản.
+A. Sát khuẩn niêm mạc đường hô hấp trên.
+*B. Gây tê niêm mạc vùng hầu họng, thanh khí quản.
+C. Làm giãn cơ trơn phế quản trong cơn cấp cứu.
+D. Bôi trơn bề mặt ngoài của ống nội khí quản.
 27. Than hoạt tính (Activated Charcoal) được bơm vào dạ dày sau khi rửa dạ dày trong trường hợp ngộ độc cấp nhằm mục đích gì?
-A. Nhuận tràng, tăng nhu động ruột.
-*B. Hấp phụ các chất độc còn sót lại trong đường tiêu hóa.
-C. Trung hòa axit dịch vị.
-D. Cầm máu niêm mạc dạ dày.
+A. Tăng nhu động ruột để gây tiêu chảy đào thải.
+*B. Hấp phụ chất độc còn sót lại trong đường tiêu hóa.
+C. Trung hòa môi trường axit của dịch vị.
+D. Cầm máu tại vùng niêm mạc dạ dày bị tổn thương.
 28. Liều dung dịch Sorbitol 70% dùng làm thuốc nhuận tràng sau rửa dạ dày cho người lớn theo giáo trình là bao nhiêu?
 A. 10 – 20 ml.
-*B. 50 – 100 ml (hoặc 1 – 2 g/kg cân nặng).
+*B. 50 – 100 ml.
 C. 200 – 300 ml.
 D. 500 ml.
 29. Liều dung dịch MgSO4 (Magie sulfat) 10% dùng làm thuốc nhuận tràng sau rửa dạ dày theo giáo trình là bao nhiêu?
@@ -92,28 +92,28 @@ D. 20 – 30 phút.
 32. Vị trí chọc tĩnh mạch dưới đòn hay được sử dụng nhất và ít gây tai biến nhất là vị trí nào?
 A. Đường trên xương đòn, 1/3 ngoài.
 B. Đường dưới xương đòn, 1/3 ngoài.
-*C. Đường dưới xương đòn, điểm nối 1/3 trong và 2/3 ngoài (hoặc 1/3 trong).
-D. Ngay hõm ức.
+*C. Đường dưới xương đòn, điểm nối 1/3 trong và 2/3 ngoài.
+D. Ngay hõm ức, trên xương đòn.
 33. Thời gian lưu catheter tĩnh mạch dưới đòn thông thường không nên để quá bao lâu để tránh biến chứng nhiễm khuẩn?
 A. 24 giờ.
 B. 3 ngày.
-*C. 7 – 10 ngày (tối đa 2 tuần).
+*C. 7 – 10 ngày.
 D. 1 tháng.
 34. Cách kiểm tra chắc chắn đầu catheter vẫn đang nằm đúng trong lòng tĩnh mạch dưới đòn là gì?
 A. Bơm 20 ml nước muối sinh lý thấy vào dễ dàng.
-*B. Hạ thấp chai dịch truyền xuống dưới mức giường thấy máu chảy ngược vào dây truyền.
-C. Người bệnh không cảm thấy đau nhức vùng cổ.
-D. Đo huyết áp thấy chỉ số ổn định.
+*B. Hạ thấp chai dịch xuống dưới mức giường thấy máu chảy ngược.
+C. Người bệnh không thấy đau nhức ở vùng cổ và ngực.
+D. Chỉ số huyết áp đo được luôn giữ ở mức ổn định.
 35. Việc theo dõi sát nơi chọc trong giờ đầu sau khi đặt catheter tĩnh mạch dưới đòn nhằm mục đích chính là phát hiện biến chứng gì?
 *A. Chảy máu hoặc tụ máu tại chỗ.
-B. Nhiễm khuẩn huyết.
-C. Tắc mạch do cục máu đông.
-D. Viêm tắc tĩnh mạch.
+B. Nhiễm khuẩn huyết toàn thân.
+C. Tắc mạch phổi do cục máu đông.
+D. Viêm tắc tĩnh mạch sâu.
 36. Nếu kỹ thuật viên chọc kim quá sâu vào đỉnh phổi khi đặt catheter tĩnh mạch dưới đòn sẽ gây ra tai biến nguy hiểm nào?
 A. Tràn dịch màng ngoài tim.
-*B. Tràn khí màng phổi (hoặc tràn máu màng phổi).
+*B. Tràn khí màng phổi.
 C. Liệt dây thần kinh quặt ngược.
-D. Thủng thực quản.
+D. Thủng thành thực quản.
 37. Kim Troca đầu vát dùng để chọc tĩnh mạch dưới đòn cho người lớn thường có chiều dài bao nhiêu?
 A. 3 – 4 cm.
 *B. 6 – 8 cm.
@@ -121,21 +121,21 @@ C. 10 – 12 cm.
 D. 15 – 20 cm.
 38. Ống thông Polyten dùng để luồn vào tĩnh mạch dưới đòn thường dài khoảng bao nhiêu?
 A. 5 – 10 cm.
-*B. 15 – 20 cm (hoặc 20 – 30 cm tùy loại).
+*B. 15 – 20 cm.
 C. 40 – 50 cm.
 D. 70 – 80 cm.
 39. Khóa 3 chạc trong bộ dụng cụ đặt catheter tĩnh mạch dưới đòn dùng để làm gì?
-A. Cố định ống thông vào da người bệnh.
-*B. Đóng mở đường truyền, phối hợp nhiều đường truyền hoặc đo áp lực tĩnh mạch trung tâm (CVP).
-C. Lọc vi khuẩn và bọt khí trước khi vào tĩnh mạch.
-D. Đo nhiệt độ máu tĩnh mạch.
+A. Cố định chắc chắn ống thông trên bề mặt da.
+*B. Đóng mở đường truyền, phối hợp truyền hoặc đo CVP.
+C. Lọc vi khuẩn và bọt khí trước khi vào lòng mạch.
+D. Đo thân nhiệt của dòng máu chảy qua tĩnh mạch.
 40. Khi chọc Troca đặt catheter dưới đòn (ở vị trí dưới đòn), góc chọc so với mặt phẳng nằm ngang (da ngực) khoảng bao nhiêu độ?
-*A. 15 – 30 độ (hướng mũi kim về phía hõm ức).
+*A. 15 – 30 độ.
 B. 45 độ.
 C. 60 độ.
 D. 90 độ.
 41. Sau khi đã luồn dây Polyten vào lòng kim Troca, bác sĩ thường hạ kim Troca về góc bao nhiêu độ so với trục nằm ngang để đẩy ống sâu vào tĩnh mạch dễ dàng?
-*A. Gần như song song với mặt da (khoảng 10 – 15 độ).
+*A. Khoảng 10 – 15 độ (gần song song mặt da).
 B. 30 độ.
 C. 45 độ.
 D. 60 độ.
@@ -150,34 +150,34 @@ B. Valium 1 – 2%.
 *C. Novocain hoặc Xylocain 1 – 2%.
 D. Atropin 1 – 2%.
 44. Khi ống thông tĩnh mạch dưới đòn bị tắc do cục máu đông và đã dùng bơm tiêm vô khuẩn hút mạnh không được, giáo trình nêu có thể dùng dụng cụ nào để lấy cục máu đông?
-A. Que thông bằng kim loại cứng.
-*B. Ống thông nhỏ hơn (hoặc catheter Fogarty) luồn vào trong lòng ống để hút.
+A. Que thông kim loại cứng.
+*B. Ống thông nhỏ hơn luồn vào lòng ống để hút.
 C. Kẹp phẫu tích đầu nhọn.
-D. Bơm nước áp lực cao để đẩy cục máu đông vào tuần hoàn.
+D. Bơm dịch áp lực cao đẩy thẳng vào mạch.
 45. Trước khi tiến hành đặt nội khí quản, người bệnh cần được cho thở oxy 100% qua bóng Ambu và mặt nạ trong thời gian bao lâu?
 A. 30 giây.
 B. 1 phút.
 *C. 3 – 5 phút.
 D. 15 phút.
 46. Mục đích chính của kỹ thuật đặt nội khí quản là gì?
-A. Nuôi dưỡng người bệnh hôn mê dài ngày.
-*B. Khai thông đường thở, hút đờm dãi và hỗ trợ thông khí (bóp bóng, thở máy).
-C. Rửa phế quản trong điều trị hen phế quản.
-D. Cầm máu đường hô hấp trên.
+A. Nuôi dưỡng qua đường tiêu hóa khi hôn mê kéo dài.
+*B. Khai thông đường thở, hút đờm và hỗ trợ thông khí.
+C. Rửa phế quản trong xử trí cơn hen phế quản.
+D. Cầm máu vùng niêm mạc đường hô hấp trên.
 47. Ống nội khí quản cần chuẩn bị cho người lớn thường có kích cỡ (đường kính trong) là bao nhiêu?
 A. Số 3,0 – 4,5.
 B. Số 5,0 – 6,0.
-*C. Số 7,0 – 8,5 (Nữ: 7,0 – 7,5; Nam: 7,5 – 8,5).
+*C. Số 7,0 – 8,5.
 D. Số 9,5 – 10,5.
 48. Trên phim chụp X-quang ngực thẳng, vị trí đúng của đầu ống nội khí quản nằm ở đâu?
 A. Ngay dưới dây thanh âm.
 B. Đi sâu vào phế quản gốc phải.
-*C. Cách chỗ chia đôi của khí quản (Carina) khoảng 2 – 4 cm.
+*C. Cách chỗ chia đôi khí quản khoảng 2 – 4 cm.
 D. Ngang mức xương đòn.
 49. Kẹp Magill trong bộ dụng cụ đặt nội khí quản dùng để làm gì?
 A. Cố định ống nội khí quản vào má người bệnh.
-*B. Gắp dị vật vùng hầu họng hoặc dẫn hướng đầu ống nội khí quản (khi đặt đường mũi) vào thanh quản.
-C. Kẹp giữ lưỡi người bệnh kéo ra ngoài.
+*B. Gắp dị vật hầu họng hoặc dẫn hướng ống qua mũi.
+C. Kẹp giữ đầu lưỡi kéo ra ngoài khoang miệng.
 D. Bơm bóng chèn của ống nội khí quản.
 50. Biến chứng nhiễm khuẩn phổi, phế quản sau khi đặt nội khí quản thường được nêu xuất hiện sau bao lâu?
 A. Sau 6 giờ.
@@ -190,15 +190,15 @@ B. Vòng sụn 4 – 5.
 C. Vòng sụn 6 – 7.
 D. Ngay màng giáp nhẫn.
 52. Canuyn mở khí quản bằng kim loại (bằng bạc hoặc sắt) cần được tháo ra để vệ sinh, khử khuẩn và thay thế sau bao lâu?
-*A. Mỗi ngày 1 lần (hoặc 24 giờ/lần).
+*A. Mỗi ngày 1 lần.
 B. 3 ngày 1 lần.
 C. 7 ngày 1 lần.
 D. 1 tháng 1 lần.
 53. Trong ngày đầu tiên sau khi mở khí quản, giáo trình nêu tần suất hút đờm thông thường cho người bệnh như thế nào?
 A. Mỗi 4 giờ một lần.
-B. Chỉ hút khi người bệnh có cơn ho sặc sụa.
-*C. Thường xuyên, cứ khoảng 15 – 30 phút/lần (hoặc bất cứ khi nào có đờm).
-D. Sáng 1 lần, chiều 1 lần.
+B. Chỉ hút khi có cơn ho sặc sụa.
+*C. Khoảng 15 – 30 phút/lần hoặc khi có đờm.
+D. Sáng 1 lần và chiều 1 lần.
 54. Canuyn Krishaber dùng cho trẻ em thường là các số nào?
 *A. Số 00, 0, 1, 2.
 B. Số 3, 4.
@@ -207,16 +207,15 @@ D. Số 7, 8.
 55. Canuyn Krishaber dùng cho người lớn thường là các số nào?
 A. Số 0, 1.
 B. Số 2, 3.
-*C. Số 4, 5, 6 (hoặc 5, 6, 7 tùy kích cỡ cổ).
+*C. Số 4, 5, 6.
 D. Số 8, 9.
 56. Ưu điểm nổi bật của canuyn Sjoberg so với canuyn Krishaber theo giáo trình là gì?
-A. Làm bằng bạc nên không bị rỉ sét.
-B. Có 2 nòng lồng vào nhau dễ tháo rửa.
-*C. Làm bằng nhựa mềm có bóng chèn, giúp bịt kín khí quản, chống sặc dịch từ trên xuống và hỗ trợ thở máy tốt.
-D. Giá thành rẻ, có thể tái sử dụng nhiều lần.
+A. Chế tạo bằng bạc nên không bị rỉ sét.
+B. Có hai nòng lồng nhau giúp dễ tháo rửa.
+*C. Nhựa mềm có bóng chèn, làm kín và hỗ trợ thở máy.
+D. Chi phí thấp và tái sử dụng được nhiều lần.
 57. Điều kiện về dung tích sống của người bệnh để bác sĩ quyết định rút canuyn mở khí quản là bao nhiêu?
 A. Trên 5 ml/kg cân nặng.
 B. Trên 10 ml/kg cân nặng.
-*C. Trên 15 ml/kg cân nặng (hoặc > 1000 ml).
+*C. Trên 15 ml/kg cân nặng.
 D. Trên 30 ml/kg cân nặng.
-Nếu bạn cần mình hỗ trợ thêm, hãy cho biết:
