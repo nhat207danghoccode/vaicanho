@@ -5673,15 +5673,16 @@ mark.qhl-y{background:#fde047}mark.qhl-r{background:#fca5a5}mark.qhl-g{backgroun
       Object.keys(pres).forEach(function(id){
         var p=pres[id], m=members[id]||{}; if(!p||id===uid||p.online!==true||t-(p.lastSeen||0)>=5000) return;
         var name=m.name||p.name; if(!name||(mine.lk&&m.lk===mine.lk)) return;
-        by[m.lk||id]={id:id,name:name,color:m.color||p.color||'#c08ad8'};
+        var same=Object.keys(members).map(function(k){return members[k]||{};}).filter(function(r){return r.avatar&&(m.adm?r.adm:m.lk&&r.lk===m.lk);})[0];
+        by[m.lk||id]={id:id,name:name,color:m.color||p.color||'#c08ad8',photo:m.avatar||(same&&same.avatar)||'',key:m.adm?'admin':(m.lk||id)};
       });
       var arr=Object.keys(by).map(function(k){return by[k];}).sort(function(a,b){return a.name.localeCompare(b.name);});
       if(pick&&!arr.some(function(i){return i.id===pick.id;})) pick=null;
-      var now=arr.map(function(i){return i.id+i.name;}).join('|'); if(now===sig) return; sig=now;
+      var now=arr.map(function(i){return i.id+i.name+i.photo.length+i.photo.slice(-24);}).join('|'); if(now===sig) return; sig=now;
       lab.textContent='Đang online ('+arr.length+')';
       people.textContent=''; if(!arr.length){people.appendChild(E('span','cv-empty','Chưa có bạn nào online, lát quay lại nha'));return;}
       arr.forEach(function(it){
-        var b=E('button','cv-p'+(pick&&pick.id===it.id?' sel':''));var av=E('div','cv-av',Array.from(it.name)[0].toUpperCase());av.style.background=it.color;
+        var b=E('button','cv-p'+(pick&&pick.id===it.id?' sel':''));var av=E('div','cv-av');av.style.background=it.color;var img=E('img');img.alt='';img.style.cssText='width:100%;height:100%;border-radius:50%;object-fit:cover';img.onerror=function(){this.onerror=null;this.src=window.lumiCat(it.key);};img.src=it.photo||window.lumiCat(it.key);av.appendChild(img);
         b.appendChild(av);b.appendChild(E('span','cv-nm',it.name));
         b.onclick=function(){pick=it;[].forEach.call(people.children,function(n){n.classList.remove('sel');});b.classList.add('sel');refreshPunch();};
         people.appendChild(b);
