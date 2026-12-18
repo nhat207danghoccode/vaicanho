@@ -1,282 +1,1309 @@
+NGÂN HÀNG CÂU HỎI TRẮC NGHIỆM TÌNH HUỐNG – 14 BÀI GIÁO TRÌNH
+Định dạng: dấu * đặt ngay trước phương án đúng. Mỗi câu có một đáp án đúng nhất.
+Bộ câu hỏi được biên soạn theo 14 bài trong mục lục và các nội dung đọc được từ ảnh giáo trình đã gửi; câu hỏi tập trung vào nhận định, dấu hiệu, biến chứng và chăm sóc. Đây là tài liệu ôn tập, không phải đề thi chính thức.
 
-14. Thời gian lưu ống thông dạ dày (ống Levin) thông thường theo giáo trình là bao lâu?
-A. 1 – 2 ngày.
-*B. 3 – 5 ngày (tối đa 7 ngày).
-C. 10 – 14 ngày (tối đa 21 ngày).
-D. 1 tháng (tối đa 30 ngày).
-15. Bơm tiêm dùng để bơm thức ăn qua ống thông dạ dày thường có dung tích bao nhiêu?
-A. 5 – 10 ml.
-B. 20 ml.
-*C. 50 ml (hoặc 60 ml).
-D. 100 ml.
-16. Khi kiểm tra vị trí ống thông dạ dày bằng cách bơm khí vào ống và nghe bằng ống nghe ở vùng thượng vị, lượng không khí bơm vào khoảng bao nhiêu?
-A. 5 – 10 ml.
-B. 10 – 15 ml.
-*C. 20 – 30 ml.
-D. 50 – 60 ml.
-17. Trong chuẩn bị mổ đường tiêu hóa, rửa dạ dày được chỉ định nếu người bệnh đã ăn cách đó chưa quá bao lâu?
-A. 2 giờ.
-B. 4 giờ.
-*C. 6 giờ.
-D. 12 giờ.
-18. Khi tiến hành rửa dạ dày cho người lớn, lượng nước đổ vào qua phễu mỗi lần khoảng bao nhiêu?
-A. 50 – 100 ml.
-*B. 250 – 500 ml.
-C. 700 – 1000 ml.
-D. 1500 ml.
-19. Khi người bệnh ở tư thế nằm để rửa dạ dày, phễu đổ nước cần được giữ ở vị trí nào?
-A. Cao hơn đầu người bệnh 30 – 40 cm.
-*B. Cao hơn mặt người bệnh khoảng 15 cm.
-C. Ngang tầm với bụng người bệnh.
-D. Thấp hơn mặt giường 15 – 20 cm.
-20. Khi người bệnh ở tư thế ngồi để rửa dạ dày, phễu đổ nước cần được giữ ở vị trí nào?
-*A. Ngang tầm với đầu người bệnh.
-B. Cao hơn đỉnh đầu người bệnh 50 cm.
-C. Ngang tầm với rốn người bệnh.
-D. Thấp hơn đầu gối người bệnh.
-21. Ống thông Faucher dùng trong rửa dạ dày cho người lớn theo giáo trình thường có kích thước (đường kính ngoài) khoảng bao nhiêu?
-A. 12Fr – 16Fr.
-B. 20Fr – 24Fr.
-*C. 30Fr – 36Fr.
-D. 40Fr – 45Fr.
-22. Dung dịch Sorbitol 70% thường được sử dụng sau khi rửa dạ dày trong ngộ độc cấp nhằm mục đích gì?
-A. Trung hòa chất độc trực tiếp trong dạ dày.
-B. Kích thích phản xạ nôn để tống chất độc ra ngoài.
-*C. Làm thuốc nhuận tràng đẩy nhanh chất độc qua ruột.
-D. Ức chế thần kinh trung ương để chống co giật.
-23. Thuốc Atropin được chuẩn bị trong khay dụng cụ đặt nội khí quản hoặc rửa dạ dày nhằm mục đích gì?
-*A. Giảm tiết dịch đờm dãi và chống phản xạ phế vị.
-B. Gây mê toàn thân và ức chế hô hấp.
-C. Chống đông máu trong lòng ống thông.
-D. An thần, giãn cơ và chống co giật.
-24. Thuốc Heparin được sử dụng trong kỹ thuật đặt catheter tĩnh mạch dưới đòn nhằm mục đích gì?
-A. Gây tê tại chỗ vùng da chuẩn bị chọc kim.
-*B. Chống đông máu, giữ lòng catheter thông suốt.
-C. Sát khuẩn bề mặt da quanh vị trí đặt catheter.
-D. Giảm đau sau khi hoàn tất thủ thuật.
-25. Thuốc Valium (Diazepam) được chuẩn bị trong các thủ thuật xâm lấn (như đặt nội khí quản, đặt catheter) nhằm mục đích gì?
-A. Chống đông máu và cầm máu tại chỗ.
-B. Giảm tiết dịch nhầy ở đường hô hấp trên.
-*C. An thần, giãn cơ và chống co giật.
-D. Gây tê bề mặt niêm mạc vùng hầu họng.
-26. Dung dịch Xylocain (Lidocaine) dạng phun sương được dùng trong đặt nội khí quản nhằm mục đích gì?
-A. Sát khuẩn niêm mạc đường hô hấp trên.
-*B. Gây tê niêm mạc vùng hầu họng, thanh khí quản.
-C. Làm giãn cơ trơn phế quản trong cơn cấp cứu.
-D. Bôi trơn bề mặt ngoài của ống nội khí quản.
-27. Than hoạt tính (Activated Charcoal) được bơm vào dạ dày sau khi rửa dạ dày trong trường hợp ngộ độc cấp nhằm mục đích gì?
-A. Tăng nhu động ruột để gây tiêu chảy đào thải.
-*B. Hấp phụ chất độc còn sót lại trong đường tiêu hóa.
-C. Trung hòa môi trường axit của dịch vị.
-D. Cầm máu tại vùng niêm mạc dạ dày bị tổn thương.
-28. Liều dung dịch Sorbitol 70% dùng làm thuốc nhuận tràng sau rửa dạ dày cho người lớn theo giáo trình là bao nhiêu?
-A. 10 – 20 ml.
-*B. 50 – 100 ml.
-C. 200 – 300 ml.
-D. 500 ml.
-29. Liều dung dịch MgSO4 (Magie sulfat) 10% dùng làm thuốc nhuận tràng sau rửa dạ dày theo giáo trình là bao nhiêu?
-A. 20 – 30 ml.
-B. 50 – 100 ml.
-*C. 150 – 200 ml.
-D. 500 ml.
-30. Khi rửa dạ dày cho người bệnh xuất huyết tiêu hóa, sau khi bơm 200 ml dịch lạnh vào dạ dày thì cần chờ bao lâu rồi mới tháo ra?
-A. Tháo ra ngay lập tức.
-*B. 1 – 2 phút.
-C. 10 – 15 phút.
-D. 30 phút.
-31. Sau khi rút kim hoặc ống thông tĩnh mạch dưới đòn, cần dùng gạc vô khuẩn ấn chặt nơi chọc trong thời gian bao lâu để cầm máu?
-A. 30 giây – 1 phút.
-B. 1 – 2 phút.
-*C. 5 – 10 phút.
-D. 20 – 30 phút.
-32. Vị trí chọc tĩnh mạch dưới đòn hay được sử dụng nhất và ít gây tai biến nhất là vị trí nào?
-A. Đường trên xương đòn, 1/3 ngoài.
-B. Đường dưới xương đòn, 1/3 ngoài.
-*C. Đường dưới xương đòn, điểm nối 1/3 trong và 2/3 ngoài.
-D. Ngay hõm ức, trên xương đòn.
-33. Thời gian lưu catheter tĩnh mạch dưới đòn thông thường không nên để quá bao lâu để tránh biến chứng nhiễm khuẩn?
-A. 24 giờ.
-B. 3 ngày.
-*C. 7 – 10 ngày.
-D. 1 tháng.
-34. Cách kiểm tra chắc chắn đầu catheter vẫn đang nằm đúng trong lòng tĩnh mạch dưới đòn là gì?
-A. Bơm 20 ml nước muối sinh lý thấy vào dễ dàng.
-*B. Hạ thấp chai dịch xuống dưới mức giường thấy máu chảy ngược.
-C. Người bệnh không thấy đau nhức ở vùng cổ và ngực.
-D. Chỉ số huyết áp đo được luôn giữ ở mức ổn định.
-35. Việc theo dõi sát nơi chọc trong giờ đầu sau khi đặt catheter tĩnh mạch dưới đòn nhằm mục đích chính là phát hiện biến chứng gì?
-*A. Chảy máu hoặc tụ máu tại chỗ.
-B. Nhiễm khuẩn huyết toàn thân.
-C. Tắc mạch phổi do cục máu đông.
-D. Viêm tắc tĩnh mạch sâu.
-36. Nếu kỹ thuật viên chọc kim quá sâu vào đỉnh phổi khi đặt catheter tĩnh mạch dưới đòn sẽ gây ra tai biến nguy hiểm nào?
-A. Tràn dịch màng ngoài tim.
-*B. Tràn khí màng phổi.
-C. Liệt dây thần kinh quặt ngược.
-D. Thủng thành thực quản.
-37. Kim Troca đầu vát dùng để chọc tĩnh mạch dưới đòn cho người lớn thường có chiều dài bao nhiêu?
-A. 3 – 4 cm.
-*B. 6 – 8 cm.
-C. 10 – 12 cm.
-D. 15 – 20 cm.
-38. Ống thông Polyten dùng để luồn vào tĩnh mạch dưới đòn thường dài khoảng bao nhiêu?
-A. 5 – 10 cm.
-*B. 15 – 20 cm.
-C. 40 – 50 cm.
-D. 70 – 80 cm.
-39. Khóa 3 chạc trong bộ dụng cụ đặt catheter tĩnh mạch dưới đòn dùng để làm gì?
-A. Cố định chắc chắn ống thông trên bề mặt da.
-*B. Đóng mở đường truyền, phối hợp truyền hoặc đo CVP.
-C. Lọc vi khuẩn và bọt khí trước khi vào lòng mạch.
-D. Đo thân nhiệt của dòng máu chảy qua tĩnh mạch.
-40. Khi chọc Troca đặt catheter dưới đòn (ở vị trí dưới đòn), góc chọc so với mặt phẳng nằm ngang (da ngực) khoảng bao nhiêu độ?
-*A. 15 – 30 độ.
-B. 45 độ.
-C. 60 độ.
-D. 90 độ.
-41. Sau khi đã luồn dây Polyten vào lòng kim Troca, bác sĩ thường hạ kim Troca về góc bao nhiêu độ so với trục nằm ngang để đẩy ống sâu vào tĩnh mạch dễ dàng?
-*A. Khoảng 10 – 15 độ (gần song song mặt da).
-B. 30 độ.
-C. 45 độ.
-D. 60 độ.
-42. Ống thông tĩnh mạch dưới đòn được đẩy sâu vào đến tĩnh mạch chủ trên với độ dài khoảng bao nhiêu cm tính từ điểm chọc?
-A. 3 – 5 cm.
-B. 6 – 8 cm.
-*C. 10 – 15 cm.
-D. 25 – 30 cm.
-43. Thuốc gây tê nào thường được chuẩn bị khi thực hiện thủ thuật đặt catheter tĩnh mạch dưới đòn?
-A. Heparin 1 – 2%.
-B. Valium 1 – 2%.
-*C. Novocain hoặc Xylocain 1 – 2%.
-D. Atropin 1 – 2%.
-44. Khi ống thông tĩnh mạch dưới đòn bị tắc do cục máu đông và đã dùng bơm tiêm vô khuẩn hút mạnh không được, giáo trình nêu có thể dùng dụng cụ nào để lấy cục máu đông?
-A. Que thông kim loại cứng.
-*B. Ống thông nhỏ hơn luồn vào lòng ống để hút.
-C. Kẹp phẫu tích đầu nhọn.
-D. Bơm dịch áp lực cao đẩy thẳng vào mạch.
-45. Trước khi tiến hành đặt nội khí quản, người bệnh cần được cho thở oxy 100% qua bóng Ambu và mặt nạ trong thời gian bao lâu?
-A. 30 giây.
-B. 1 phút.
-*C. 3 – 5 phút.
-D. 15 phút.
-46. Mục đích chính của kỹ thuật đặt nội khí quản là gì?
-A. Nuôi dưỡng qua đường tiêu hóa khi hôn mê kéo dài.
-*B. Khai thông đường thở, hút đờm và hỗ trợ thông khí.
-C. Rửa phế quản trong xử trí cơn hen phế quản.
-D. Cầm máu vùng niêm mạc đường hô hấp trên.
-47. Ống nội khí quản cần chuẩn bị cho người lớn thường có kích cỡ (đường kính trong) là bao nhiêu?
-A. Số 3,0 – 4,5.
-B. Số 5,0 – 6,0.
-*C. Số 7,0 – 8,5.
-D. Số 9,5 – 10,5.
-48. Trên phim chụp X-quang ngực thẳng, vị trí đúng của đầu ống nội khí quản nằm ở đâu?
-A. Ngay dưới dây thanh âm.
-B. Đi sâu vào phế quản gốc phải.
-*C. Cách chỗ chia đôi khí quản khoảng 2 – 4 cm.
-D. Ngang mức xương đòn.
-49. Kẹp Magill trong bộ dụng cụ đặt nội khí quản dùng để làm gì?
-A. Cố định ống nội khí quản vào má người bệnh.
-*B. Gắp dị vật hầu họng hoặc dẫn hướng ống qua mũi.
-C. Kẹp giữ đầu lưỡi kéo ra ngoài khoang miệng.
-D. Bơm bóng chèn của ống nội khí quản.
-50. Biến chứng nhiễm khuẩn phổi, phế quản sau khi đặt nội khí quản thường được nêu xuất hiện sau bao lâu?
-A. Sau 6 giờ.
-B. Sau 12 giờ.
-*C. Sau 24 – 48 giờ.
-D. Sau 7 ngày.
-51. Vị trí mở khí quản cao theo giáo trình Điều dưỡng cơ bản là ở vòng sụn khí quản số mấy?
-*A. Vòng sụn 1 – 2 (hoặc 2 – 3).
-B. Vòng sụn 4 – 5.
-C. Vòng sụn 6 – 7.
-D. Ngay màng giáp nhẫn.
-52. Canuyn mở khí quản bằng kim loại (bằng bạc hoặc sắt) cần được tháo ra để vệ sinh, khử khuẩn và thay thế sau bao lâu?
-*A. Mỗi ngày 1 lần.
-B. 3 ngày 1 lần.
-C. 7 ngày 1 lần.
-D. 1 tháng 1 lần.
-53. Trong ngày đầu tiên sau khi mở khí quản, giáo trình nêu tần suất hút đờm thông thường cho người bệnh như thế nào?
-A. Mỗi 4 giờ một lần.
-B. Chỉ hút khi có cơn ho sặc sụa.
-*C. Khoảng 15 – 30 phút/lần hoặc khi có đờm.
-D. Sáng 1 lần và chiều 1 lần.
-54. Canuyn Krishaber dùng cho trẻ em thường là các số nào?
-*A. Số 00, 0, 1, 2.
-B. Số 3, 4.
-C. Số 5, 6.
-D. Số 7, 8.
-55. Canuyn Krishaber dùng cho người lớn thường là các số nào?
-A. Số 0, 1.
-B. Số 2, 3.
-*C. Số 4, 5, 6.
-D. Số 8, 9.
-56. Ưu điểm nổi bật của canuyn Sjoberg so với canuyn Krishaber theo giáo trình là gì?
-A. Chế tạo bằng bạc nên không bị rỉ sét.
-B. Có hai nòng lồng nhau giúp dễ tháo rửa.
-*C. Nhựa mềm có bóng chèn, làm kín và hỗ trợ thở máy.
-D. Chi phí thấp và tái sử dụng được nhiều lần.
-57. Điều kiện về dung tích sống của người bệnh để bác sĩ quyết định rút canuyn mở khí quản là bao nhiêu?
-A. Trên 5 ml/kg cân nặng.
-B. Trên 10 ml/kg cân nặng.
-*C. Trên 15 ml/kg cân nặng.
-D. Trên 30 ml/kg cân nặng.
-Dưới đây là bộ câu hỏi trắc nghiệm tập trung hoàn toàn vào vị trí đặt các điện cực trước tim (V1 – V6) theo đúng định dạng bạn yêu cầu:
-1. Điện cực V1 trong kỹ thuật đo điện tâm đồ được đặt tại vị trí giải phẫu nào?
-A. Khoang liên sườn 4, bờ trái xương ức.
-*B. Khoang liên sườn 4, bờ phải xương ức.
-C. Khoang liên sườn 5, bờ phải xương ức.
-D. Khoang liên sườn 5, đường trung đòn trái.
-2. Điện cực V2 được đặt ở vị trí nào trên thành ngực người bệnh?
-*A. Khoang liên sườn 4, bờ trái xương ức.
-B. Khoang liên sườn 4, bờ phải xương ức.
-C. Khoang liên sườn 5, bờ trái xương ức.
-D. Điểm giữa đoạn thẳng nối V1 và V4.
-3. Vị trí đặt đúng của điện cực V3 khi ghi điện tâm đồ là ở đâu?
-A. Khoang liên sườn 5, đường trung đòn trái.
-B. Khoang liên sườn 4, đường trung đòn trái.
-*C. Điểm giữa đoạn thẳng nối điện cực V2 và V4.
-D. Giao điểm của đường nách trước trái với đường ngang qua V4.
-4. Điện cực V4 được đặt tại vị trí nào trên lồng ngực?
-A. Khoang liên sườn 4, đường trung đòn trái.
-*B. Khoang liên sườn 5, đường trung đòn trái.
-C. Khoang liên sườn 5, đường nách trước trái.
-D. Khoang liên sườn 6, đường trung đòn trái.
-5. Vị trí đặt điện cực V5 được xác định như thế nào?
-A. Khoang liên sườn 5, đường nách giữa trái.
-B. Giao điểm đường nách giữa trái với đường ngang đi qua V4.
-*C. Giao điểm đường nách trước trái với đường ngang đi qua V4.
-D. Khoang liên sườn 4, đường nách trước trái.
-6. Điện cực V6 được đặt tại vị trí nào trên thành ngực bên trái?
-A. Giao điểm đường nách trước trái với đường ngang đi qua V4.
-*B. Giao điểm đường nách giữa trái với đường ngang đi qua V4.
-C. Giao điểm đường nách sau trái với đường ngang đi qua V4.
-D. Khoang liên sườn 6, đường nách giữa trái.
-7. Điện cực trước tim nào được đặt tại khoang liên sườn 4, bờ phải xương ức?
-*A. V1.
-B. V2.
-C. V3.
-D. V4.
-8. Điện cực trước tim nào được đặt tại khoang liên sườn 5, đường trung đòn trái?
-A. V2.
-B. V3.
-*C. V4.
-D. V5.
-9. Tại giao điểm đường nách trước trái với đường ngang đi qua V4 là vị trí đặt của điện cực nào?
-A. V3.
-B. V4.
-*C. V5.
-D. V6.
-10. Điện cực nào nằm ở giao điểm đường nách giữa trái với đường ngang đi qua V4?
-A. V3.
-B. V4.
-C. V5.
-*D. V6.
-11. Khi đo điện tâm đồ, điện cực nào được xác định bằng cách lấy điểm giữa đoạn thẳng nối V2 và V4?
-A. V1.
-*B. V3.
-C. V5.
-D. V6.
-12. Trong các điện cực trước tim dưới đây, cặp điện cực nào được đặt đối xứng nhau qua hai bờ xương ức tại khoang liên sườn 4?
-*A. V1 và V2.
-B. V2 và V3.
-C. V3 và V4.
-D. V4 và V5.
+==============================================================================
+BÀI 1. KHÁM LÂM SÀNG HỆ TIM MẠCH
+==============================================================================
+1. Người bệnh 58 tuổi đến khám vì hồi hộp từng cơn. Khi khai thác bệnh sử, thông tin nào cần hỏi trước để làm rõ triệu chứng?
+*A. Thời điểm khởi phát, thời gian kéo dài, yếu tố làm tăng/giảm và triệu chứng kèm theo
+B. Món ăn yêu thích từ nhỏ
+C. Màu sắc quần áo thường mặc
+D. Sở thích xem truyền hình
+
+2. Người bệnh than đau ngực khi đi nhanh, nghỉ thì đỡ. Điều dưỡng cần khai thác thêm điều gì?
+A. Chỉ hỏi người bệnh có mất ngủ không
+*B. Vị trí, tính chất, mức độ, hướng lan, thời gian đau và yếu tố khởi phát
+C. Chỉ hỏi số bữa ăn mỗi ngày
+D. Không cần hỏi vì đau đã tự hết
+
+3. Khi nhận định người bệnh nghi bệnh tim mạch, nhóm dấu hiệu sinh tồn nào cần được theo dõi?
+A. Chỉ chiều cao và cân nặng
+B. Chỉ nhiệt độ
+*C. Mạch, huyết áp, nhịp thở, nhiệt độ và SpO₂ khi có chỉ định
+D. Chỉ số lần đi tiểu
+
+4. Người bệnh có phù mắt cá chân hai bên. Cách nhận định nào phù hợp?
+A. Bỏ qua vì phù luôn là dấu hiệu bình thường
+B. Chỉ hỏi người bệnh có đau đầu không
+C. Chỉ đo thân nhiệt
+*D. Quan sát vị trí, mức độ, tính chất phù và so sánh hai bên; kết hợp hỏi thời điểm xuất hiện
+
+5. Khi bắt mạch ngoại vi, điều dưỡng thấy nhịp không đều. Việc cần làm là gì?
+*A. Đếm mạch đủ thời gian, ghi nhận tần số và tính chất, báo nhân viên phụ trách để đánh giá thêm
+B. Tự kết luận loại rối loạn nhịp
+C. Xoa bóp mạnh động mạch
+D. Không ghi vào hồ sơ
+
+6. Người bệnh khó thở, tím môi và vã mồ hôi khi đang khám. Ưu tiên của điều dưỡng là gì?
+A. Tiếp tục hỏi tiền sử gia đình
+B. Để người bệnh tự đi ra ngoài
+*C. Đánh giá ngay hô hấp-tuần hoàn, hỗ trợ tư thế phù hợp và báo cấp cứu/nhân viên phụ trách
+D. Cho ăn no để hồi sức
+
+7. Khi đo huyết áp, điều dưỡng quấn băng đo quá nhỏ so với cánh tay. Kết quả có thể bị ảnh hưởng thế nào?
+A. Luôn thấp giả
+*B. Có thể cao giả, cần chọn băng quấn đúng kích thước
+C. Không ảnh hưởng
+D. Chỉ làm thay đổi nhiệt độ
+
+8. Người bệnh có tĩnh mạch cổ nổi, phù chân và gan to. Cụm dấu hiệu này gợi ý cần đánh giá tình trạng nào?
+A. Bệnh ngoài da đơn thuần
+B. Rối loạn thị giác
+C. Viêm tai giữa
+*D. Ứ trệ tuần hoàn hệ thống, cần đánh giá suy tim phải và nguyên nhân liên quan
+
+==============================================================================
+BÀI 2. CHĂM SÓC BỆNH NHÂN TĂNG HUYẾT ÁP
+==============================================================================
+9. Người bệnh 64 tuổi có nhiều lần đo huyết áp cao nhưng không đau đầu nên tự cho là khỏe. Tư vấn nào đúng?
+*A. Tăng huyết áp có thể không có triệu chứng; vẫn cần theo dõi và quản lý theo hướng dẫn
+B. Chỉ cần điều trị khi đau đầu
+C. Không cần đo lại nếu không chóng mặt
+D. Tự uống thuốc của người nhà
+
+10. Người bệnh thường ăn dưa muối, mì chính và thức ăn chế biến sẵn. Điều dưỡng nên ưu tiên tư vấn gì?
+A. Tăng ăn mặn để giữ huyết áp ổn định
+*B. Giảm muối và thực phẩm nhiều natri, chọn thức ăn tươi phù hợp
+C. Nhịn ăn hoàn toàn
+D. Chỉ uống nước ngọt
+
+11. Người bệnh tăng huyết áp tự ngừng thuốc vì vài ngày đo thấy huyết áp bình thường. Cách xử trí tư vấn phù hợp là gì?
+A. Ngừng thuốc luôn
+B. Uống gấp đôi khi huyết áp tăng lại
+*C. Không tự ý ngừng/đổi thuốc; trao đổi với người kê đơn và tiếp tục theo kế hoạch
+D. Chỉ uống thuốc khi đau đầu
+
+12. Người bệnh đo huyết áp ngay sau khi leo cầu thang và ghi kết quả rất cao. Điều dưỡng hướng dẫn lần đo sau thế nào?
+A. Đo ngay khi vừa vận động
+B. Đo khi đang nói chuyện
+C. Đo qua áo dày
+*D. Nghỉ yên trước đo, ngồi đúng tư thế, tay ngang mức tim và ghi kết quả
+
+13. Một người có huyết áp cao tại phòng khám nhưng thường thấp hơn khi đo tại nhà đúng cách. Cần nghĩ đến khả năng nào?
+*A. Hiệu ứng áo choàng trắng; cần đánh giá bằng đo lặp lại/đo tại nhà hoặc lưu động theo chỉ định
+B. Chắc chắn bị suy tim
+C. Chắc chắn bị thiếu máu
+D. Không cần theo dõi nữa
+
+14. Người bệnh tăng huyết áp kèm thừa cân và ít vận động. Kế hoạch thay đổi lối sống nào phù hợp?
+A. Nằm nghỉ cả ngày
+*B. Giảm cân hợp lý, vận động đều phù hợp sức khỏe, ăn cân đối và hạn chế muối
+C. Tập gắng sức đột ngột
+D. Ăn nhiều đồ chiên mặn
+
+15. Người bệnh tăng huyết áp đột ngột đau đầu dữ dội, nhìn mờ, yếu liệt một bên. Điều dưỡng cần làm gì?
+A. Cho về nhà nghỉ
+B. Chỉ khuyên uống nước
+*C. Đánh giá khẩn cấp và báo cấp cứu vì có thể là biến chứng cấp tính
+D. Hẹn kiểm tra sau một tháng
+
+16. Người bệnh ghi nhật ký huyết áp tại nhà. Thông tin nào nên ghi kèm?
+A. Chỉ ghi số thấp nhất
+B. Chỉ ghi ngày sinh
+C. Chỉ ghi tên thuốc bổ
+*D. Thời điểm đo, chỉ số, triệu chứng và thuốc đã dùng theo hướng dẫn
+
+==============================================================================
+BÀI 3. CHĂM SÓC BỆNH NHÂN SUY TIM
+==============================================================================
+17. Người bệnh suy tim trái khó thở tăng khi nằm, phải kê nhiều gối mới ngủ được. Dấu hiệu này gợi ý điều gì?
+*A. Ứ huyết phổi/khó thở khi nằm liên quan suy tim trái
+B. Viêm da
+C. Táo bón
+D. Đau khớp
+
+18. Người bệnh suy tim phải có phù hai chân, tĩnh mạch cổ nổi và gan to. Nhận định phù hợp nhất là gì?
+A. Thiếu máu đơn thuần
+*B. Ứ trệ tuần hoàn hệ thống
+C. Hen phế quản đơn thuần
+D. Viêm dạ dày
+
+19. Người bệnh suy tim đang khó thở khi nằm. Tư thế hỗ trợ ban đầu thường phù hợp là gì?
+A. Nằm đầu thấp
+B. Nằm sấp ép ngực
+*C. Ngồi hoặc nửa ngồi, nâng cao đầu-ngực nếu dung nạp
+D. Trendelenburg
+
+20. Điều dưỡng theo dõi người bệnh suy tim hằng ngày. Chỉ số nào có giá trị phát hiện sớm ứ dịch?
+A. Màu tóc
+B. Chiều dài bàn chân
+C. Thị lực
+*D. Cân nặng cùng thời điểm mỗi ngày và tình trạng phù
+
+21. Người bệnh suy tim tự ý uống thêm thuốc lợi tiểu khi thấy phù. Điều dưỡng nên khuyên gì?
+*A. Không tự tăng liều; dùng thuốc đúng đơn và báo nhân viên y tế khi phù/khó thở tăng
+B. Tăng liều gấp đôi
+C. Ngừng mọi thuốc
+D. Chỉ uống khi ăn no
+
+22. Người bệnh suy tim đột ngột khó thở dữ dội, ho bọt hồng. Ưu tiên xử trí là gì?
+A. Cho đi bộ
+*B. Báo cấp cứu ngay, hỗ trợ tư thế ngồi và theo dõi hô hấp-tuần hoàn
+C. Cho uống thật nhiều nước
+D. Để tự ngủ
+
+23. Người bệnh suy tim được dặn hạn chế muối/dịch theo chỉ định nhưng gia đình vẫn cho ăn mặn. Điều dưỡng nên làm gì?
+A. Không cần giải thích
+B. Cấm ăn mọi loại thức ăn
+*C. Giải thích mục đích, hướng dẫn lựa chọn thực phẩm và tuân thủ mức hạn chế cá thể hóa
+D. Khuyên bỏ thuốc
+
+24. Người bệnh suy tim mệt khi làm việc nhà. Hướng dẫn sinh hoạt nào phù hợp?
+A. Cố làm liên tục để tăng sức
+B. Tránh nghỉ giữa các hoạt động
+C. Tập nặng khi đang khó thở
+*D. Phân chia hoạt động, nghỉ xen kẽ và tăng dần theo khả năng/khuyến cáo
+
+==============================================================================
+BÀI 4. KHÁM LÂM SÀNG HỆ HÔ HẤP
+==============================================================================
+25. Người bệnh ho kéo dài. Khi khai thác triệu chứng, điều dưỡng cần hỏi nội dung nào?
+*A. Thời điểm, thời gian ho, ho khan/ho đờm, màu-số lượng đờm và yếu tố liên quan
+B. Chỉ hỏi sở thích âm nhạc
+C. Chỉ hỏi nghề nghiệp của hàng xóm
+D. Không cần hỏi vì ho là triệu chứng nhẹ
+
+26. Người bệnh khó thở khi gắng sức. Dữ kiện nào cần đánh giá trực tiếp?
+A. Màu tóc
+*B. Nhịp thở, kiểu thở, co kéo cơ hô hấp, khả năng nói và SpO₂
+C. Cỡ giày
+D. Số người trong gia đình
+
+27. Khi quan sát lồng ngực, điều dưỡng thấy hai bên di động không đều. Việc phù hợp là gì?
+A. Bỏ qua
+B. Cho người bệnh chạy thử
+*C. Ghi nhận bất thường, đánh giá thêm hô hấp và báo người phụ trách
+D. Kết luận chắc chắn viêm phổi
+
+28. Người bệnh khạc đờm vàng xanh. Cần khai thác thêm gì?
+A. Chỉ hỏi cân nặng
+B. Chỉ hỏi số giờ xem tivi
+C. Chỉ hỏi thị lực
+*D. Lượng đờm, mùi, thời gian xuất hiện, sốt, đau ngực và khó thở
+
+29. Người bệnh thở nhanh, tím tái, SpO₂ giảm. Ưu tiên điều dưỡng là gì?
+*A. Đánh giá ABC, hỗ trợ hô hấp/oxy theo quy trình và báo khẩn
+B. Cho ăn
+C. Để nằm một mình
+D. Chờ đến cuối ca mới ghi nhận
+
+30. Khi nghe phổi, điều dưỡng cần hướng dẫn người bệnh thế nào?
+A. Nói liên tục
+*B. Thở đều theo hướng dẫn, nghe đối xứng hai bên theo trình tự
+C. Nín thở suốt lúc khám
+D. Ho liên tục
+
+31. Người bệnh ho ra máu. Điều dưỡng cần nhận định thêm điều gì?
+A. Chỉ hỏi có đau chân không
+B. Chỉ đo chiều cao
+*C. Lượng máu, màu sắc, số lần, dấu hiệu khó thở/choáng và báo nhân viên y tế
+D. Không cần báo nếu máu ít
+
+32. Người cao tuổi viêm phổi có thể không sốt rõ. Điều dưỡng cần lưu ý gì?
+A. Không sốt nghĩa là không nhiễm trùng
+B. Chỉ theo dõi đau bụng
+C. Chỉ theo dõi da
+*D. Theo dõi thay đổi tri giác, ăn uống, nhịp thở, SpO₂ và tình trạng toàn thân
+
+==============================================================================
+BÀI 5. CHĂM SÓC BỆNH NHÂN VIÊM PHỔI
+==============================================================================
+33. Người bệnh viêm phổi sốt, ho đờm, đau ngực khi ho. Nhận định nào cần thực hiện thường xuyên?
+*A. Nhiệt độ, nhịp thở, SpO₂, tính chất đờm và mức độ khó thở
+B. Chỉ chiều cao
+C. Chỉ thị lực
+D. Chỉ số đo vòng đầu
+
+34. Người bệnh viêm phổi có đờm đặc, khó khạc. Hướng dẫn nào phù hợp nếu không chống chỉ định?
+A. Hạn chế hoàn toàn vận động
+*B. Uống đủ nước theo chỉ định, tập ho-hít thở và hỗ trợ dẫn lưu/khạc đờm phù hợp
+C. Nằm bất động cả ngày
+D. Tự dùng thuốc ức chế ho bất kỳ
+
+35. Người bệnh viêm phổi đột ngột lơ mơ, thở nhanh và tím môi. Điều dưỡng cần làm gì?
+A. Chờ đến sáng
+B. Cho ăn
+*C. Báo động/cấp cứu, đánh giá hô hấp-tuần hoàn và hỗ trợ oxy theo quy trình
+D. Cho tự đi vệ sinh
+
+36. Người bệnh được kê kháng sinh điều trị viêm phổi. Tư vấn nào đúng?
+A. Ngừng khi hết sốt dù chưa đủ liệu trình
+B. Chia thuốc cho người nhà
+C. Uống tùy ý khi ho
+*D. Dùng đúng thuốc, liều, thời gian theo đơn; không tự ý ngừng hoặc đổi thuốc
+
+37. Người bệnh nằm lâu, ho yếu. Biện pháp chăm sóc nào giúp giảm ứ đọng đờm?
+*A. Thay đổi tư thế, vận động phù hợp, tập thở-ho và vệ sinh hô hấp theo tình trạng
+B. Không cho ngồi dậy
+C. Hạn chế vệ sinh miệng
+D. Ép nằm ngửa liên tục
+
+38. Người bệnh viêm phổi ăn kém, mệt. Điều dưỡng nên tổ chức bữa ăn thế nào?
+A. Ép ăn một bữa thật nhiều
+*B. Chia nhỏ bữa, thức ăn phù hợp, đủ năng lượng và hỗ trợ khi ăn
+C. Bỏ bữa
+D. Chỉ uống nước ngọt
+
+39. Gia đình hỏi cách phòng viêm phổi tái phát ở người cao tuổi. Tư vấn phù hợp là gì?
+A. Tránh mọi vận động
+B. Không cần vệ sinh răng miệng
+*C. Tiêm chủng theo khuyến cáo, vệ sinh tay-miệng, dinh dưỡng và vận động phù hợp
+D. Tự dùng kháng sinh dự phòng
+
+40. Người bệnh viêm phổi có đau ngực khi ho. Điều dưỡng nên làm gì?
+A. Bỏ qua đau
+B. Cho vận động gắng sức
+C. Tự ý dùng thuốc không kê đơn
+*D. Đánh giá mức độ đau, hỗ trợ tư thế/ho hiệu quả và báo khi đau tăng hoặc kèm dấu hiệu nặng
+
+==============================================================================
+BÀI 6. CHĂM SÓC BỆNH NHÂN HEN PHẾ QUẢN
+==============================================================================
+41. Người bệnh hen lên cơn khò khè sau khi tiếp xúc bụi. Việc đầu tiên phù hợp là gì?
+*A. Đưa khỏi yếu tố khởi phát, đánh giá mức độ khó thở và thực hiện thuốc cắt cơn theo kế hoạch/đơn
+B. Bắt nằm sấp
+C. Cho tiếp xúc thêm bụi
+D. Tự ý dùng kháng sinh
+
+42. Người bệnh hen nói chỉ dùng thuốc khi lên cơn và bỏ thuốc kiểm soát. Điều dưỡng nên giải thích gì?
+A. Mọi thuốc hen đều chỉ dùng lúc khó thở
+*B. Thuốc kiểm soát và thuốc cắt cơn có vai trò khác nhau; cần dùng đúng kế hoạch điều trị
+C. Có thể dùng chung thuốc với người khác
+D. Ngừng thuốc khi hết khò khè
+
+43. Người bệnh đang lên cơn hen, không nói được câu dài, co kéo cơ hô hấp. Đây là dấu hiệu gì?
+A. Cơn nhẹ chắc chắn
+B. Dấu hiệu hồi phục
+*C. Dấu hiệu nặng cần đánh giá và xử trí khẩn
+D. Dấu hiệu rối loạn tiêu hóa
+
+44. Người bệnh dùng bình xịt định liều nhưng kỹ thuật sai. Điều dưỡng cần làm gì?
+A. Không cần hướng dẫn
+B. Khuyên xịt nhiều nhát cùng lúc
+C. Bảo người bệnh tự tìm hiểu
+*D. Làm mẫu, hướng dẫn phối hợp thao tác-hít vào và yêu cầu người bệnh thực hành lại
+
+45. Người bệnh hen thường lên cơn khi dọn nhà có bụi. Tư vấn phòng tránh phù hợp là gì?
+*A. Giảm tiếp xúc bụi, khói, dị nguyên đã biết và dùng biện pháp bảo vệ phù hợp
+B. Tăng tiếp xúc để quen dần
+C. Ngừng mọi thuốc
+D. Chỉ uống nước lạnh
+
+46. Sau dùng thuốc xịt corticosteroid dạng hít, điều dưỡng nhắc người bệnh điều gì?
+A. Không cần vệ sinh miệng
+*B. Súc miệng và nhổ bỏ nước sau hít để giảm nguy cơ nấm miệng
+C. Uống thêm liều tùy ý
+D. Nằm ngay không cần theo dõi
+
+47. Người bệnh hen có SpO₂ giảm, kiệt sức và tiếng rì rào phế nang giảm rõ. Điều dưỡng cần làm gì?
+A. Cho về nhà
+B. Chỉ khuyên uống trà
+*C. Xử trí cấp cứu theo quy trình và gọi hỗ trợ ngay
+D. Đợi tự hết
+
+48. Người bệnh hen ổn định muốn tự theo dõi tại nhà. Hướng dẫn nào hữu ích?
+A. Không cần nhận biết dấu hiệu cảnh báo
+B. Chỉ dựa vào cảm giác
+C. Ngừng thuốc khi khỏe
+*D. Tuân thủ kế hoạch hành động, nhận biết dấu hiệu nặng và biết khi nào cần đi cấp cứu
+
+==============================================================================
+BÀI 7. KHÁM LÂM SÀNG HỆ TIÊU HÓA
+==============================================================================
+49. Người bệnh đau bụng. Khi khai thác bệnh sử, điều dưỡng cần hỏi gì?
+*A. Vị trí, tính chất, mức độ, thời điểm đau, liên quan bữa ăn và triệu chứng kèm
+B. Chỉ hỏi nghề nghiệp
+C. Chỉ hỏi sở thích
+D. Không cần hỏi vì đau bụng thường tự khỏi
+
+50. Khi khám bụng, trình tự thường dùng để tránh làm thay đổi nhu động ruột là gì?
+A. Sờ rồi nghe rồi gõ rồi nhìn
+*B. Nhìn, nghe, gõ, sờ
+C. Nghe, sờ, nhìn, gõ
+D. Gõ, sờ, nhìn, nghe
+
+51. Người bệnh nôn nhiều. Điều dưỡng cần đánh giá thêm điều gì?
+A. Chỉ hỏi chiều cao
+B. Chỉ đo vòng đầu
+*C. Số lần, lượng, tính chất chất nôn và dấu hiệu mất nước
+D. Chỉ hỏi thị lực
+
+52. Người bệnh đi ngoài phân đen, mệt và chóng mặt. Cần nghĩ đến nguy cơ nào?
+A. Viêm da
+B. Đau khớp
+C. Cảm lạnh
+*D. Xuất huyết tiêu hóa, cần báo nhân viên y tế và đánh giá khẩn
+
+53. Người bệnh bụng chướng, bí trung đại tiện và đau tăng. Điều dưỡng nên làm gì?
+*A. Báo nhân viên y tế, theo dõi dấu hiệu sinh tồn và không tự ý cho ăn/uống hay dùng thuốc khi chưa có chỉ định
+B. Cho ăn thật no
+C. Cho thuốc nhuận tràng bất kỳ
+D. Bỏ qua
+
+54. Người bệnh tiêu chảy nhiều lần. Vấn đề cần theo dõi ưu tiên là gì?
+A. Màu tóc
+*B. Mất nước, điện giải và lượng nước tiểu
+C. Chiều cao
+D. Thị lực
+
+55. Người bệnh đau thượng vị liên quan bữa ăn. Điều dưỡng cần hỏi thêm gì?
+A. Chỉ hỏi đau chân
+B. Chỉ hỏi giấc mơ
+*C. Liên quan ăn no/đói, thuốc đang dùng, nôn, ợ chua và tiền sử bệnh tiêu hóa
+D. Không cần hỏi thuốc
+
+56. Khi sờ bụng, người bệnh đau chói và co cứng thành bụng. Điều dưỡng nên làm gì?
+A. Ấn sâu nhiều lần
+B. Cho người bệnh tự xoa bụng
+C. Tiếp tục khám mạnh
+*D. Dừng thao tác gây đau, báo bác sĩ/nhân viên phụ trách ngay
+
+==============================================================================
+BÀI 8. CHĂM SÓC BỆNH NHÂN XƠ GAN
+==============================================================================
+57. Người bệnh xơ gan bụng to nhanh, phù chân và khó thở. Điều dưỡng cần nghĩ đến vấn đề nào?
+*A. Cổ trướng và ứ dịch, cần đánh giá hô hấp-tuần hoàn và báo người phụ trách
+B. Viêm kết mạc
+C. Đau răng
+D. Viêm da
+
+58. Người bệnh xơ gan nôn ra máu. Ưu tiên điều dưỡng là gì?
+A. Cho ăn
+*B. Báo cấp cứu, đánh giá dấu hiệu sinh tồn và tình trạng mất máu, bảo đảm an toàn đường thở
+C. Cho đi bộ
+D. Chờ lần khám sau
+
+59. Người bệnh xơ gan lơ mơ, ngủ gà và thay đổi hành vi. Điều dưỡng cần lưu ý biến chứng nào?
+A. Viêm tai
+B. Táo bón đơn thuần
+*C. Bệnh não gan
+D. Cận thị
+
+60. Người bệnh xơ gan được dặn hạn chế muối do cổ trướng. Gia đình vẫn thêm nhiều nước mắm. Điều dưỡng nên làm gì?
+A. Không cần giải thích
+B. Khuyên ăn mặn hơn
+C. Bỏ theo dõi cân nặng
+*D. Giải thích vai trò hạn chế natri và hướng dẫn lựa chọn thức ăn phù hợp chỉ định
+
+61. Người bệnh xơ gan có nguy cơ chảy máu. Điều dưỡng cần theo dõi gì?
+*A. Chấm xuất huyết, bầm tím, chảy máu chân răng, phân đen/nôn máu và xét nghiệm theo chỉ định
+B. Chỉ theo dõi chiều cao
+C. Chỉ hỏi thị lực
+D. Chỉ đo nhiệt độ
+
+62. Người bệnh cổ trướng được chọc tháo dịch theo chỉ định. Điều dưỡng cần làm gì?
+A. Không theo dõi sau thủ thuật
+*B. Theo dõi mạch, huyết áp, hô hấp, đau bụng và dấu hiệu biến chứng theo quy trình
+C. Cho vận động mạnh ngay
+D. Tự ý tháo dịch
+
+63. Người bệnh xơ gan ăn kém, teo cơ. Kế hoạch dinh dưỡng cần được thực hiện thế nào?
+A. Tự ý cắt toàn bộ đạm cho mọi người bệnh
+B. Chỉ ăn một bữa/ngày
+*C. Đánh giá dinh dưỡng và thực hiện chế độ ăn cá thể hóa theo tình trạng, chỉ định chuyên môn
+D. Nhịn ăn kéo dài
+
+64. Người bệnh xơ gan uống rượu hằng ngày. Tư vấn quan trọng là gì?
+A. Chỉ giảm một nửa
+B. Đổi sang loại rượu nhẹ
+C. Uống rượu khi ăn
+*D. Ngừng rượu và được hỗ trợ điều trị/ngăn tái sử dụng
+
+==============================================================================
+BÀI 9. CHĂM SÓC BỆNH NHÂN LOÉT DẠ DÀY – TÁ TRÀNG
+==============================================================================
+65. Người bệnh đau vùng thượng vị tái diễn. Điều dưỡng cần khai thác đặc điểm nào?
+*A. Liên quan bữa ăn, thời điểm đau, mức độ, thuốc đã dùng và triệu chứng kèm
+B. Chỉ hỏi chiều cao
+C. Chỉ hỏi nghề nghiệp hàng xóm
+D. Không cần hỏi
+
+66. Người bệnh thường tự dùng thuốc giảm đau chống viêm khi đau khớp và có tiền sử loét. Điều dưỡng cần lưu ý gì?
+A. Thuốc này luôn bảo vệ dạ dày
+*B. Một số thuốc giảm đau chống viêm có thể làm tăng nguy cơ loét/xuất huyết; cần báo người kê đơn
+C. Tăng liều thuốc
+D. Dùng chung thuốc của người khác
+
+67. Người bệnh loét dạ dày đột ngột đau bụng dữ dội, bụng cứng. Cần nghĩ đến biến chứng nào?
+A. Táo bón
+B. Viêm mũi
+*C. Thủng ổ loét, cần cấp cứu
+D. Đau cơ
+
+68. Người bệnh đi ngoài phân đen, chóng mặt, da xanh. Điều dưỡng cần làm gì?
+A. Cho về nhà
+B. Khuyên ăn cay
+C. Chờ tự hết
+*D. Nghi xuất huyết tiêu hóa, báo ngay và theo dõi huyết động
+
+69. Người bệnh được kê thuốc điều trị loét và nhiễm H. pylori. Tư vấn nào đúng?
+*A. Dùng đúng phác đồ, đủ thời gian; không tự ý bỏ thuốc khi triệu chứng giảm
+B. Ngừng kháng sinh sau một liều
+C. Chia thuốc cho người nhà
+D. Chỉ dùng khi đau
+
+70. Người bệnh hút thuốc và uống rượu, thường đau thượng vị. Tư vấn phù hợp là gì?
+A. Tăng hút thuốc
+*B. Ngừng hút thuốc, tránh rượu và các yếu tố kích thích đã xác định
+C. Ăn thật cay
+D. Bỏ mọi bữa ăn
+
+71. Người bệnh loét dạ dày sợ ăn vì đau. Điều dưỡng nên làm gì?
+A. Để người bệnh nhịn dài ngày
+B. Ép ăn một lượng lớn
+*C. Đánh giá dung nạp, hướng dẫn ăn phù hợp chia bữa và phối hợp điều trị
+D. Chỉ uống nước ngọt
+
+72. Người bệnh đang đau bụng dữ dội nghi biến chứng loét. Điều dưỡng nên tránh điều gì?
+A. Báo bác sĩ
+B. Theo dõi dấu hiệu sinh tồn
+C. Đảm bảo an toàn
+*D. Tự ý cho ăn uống hoặc dùng thuốc khi chưa có chỉ định
+
+==============================================================================
+BÀI 10. CHĂM SÓC BỆNH NHÂN THIẾU MÁU
+==============================================================================
+73. Người bệnh mệt mỏi, hoa mắt, da niêm nhợt. Điều dưỡng cần khai thác thêm gì?
+*A. Chế độ ăn, mất máu, kinh nguyệt, bệnh mạn tính và thuốc đang dùng
+B. Chỉ hỏi sở thích âm nhạc
+C. Chỉ hỏi màu quần áo
+D. Không cần khai thác
+
+74. Người bệnh thiếu máu than hồi hộp và khó thở khi đi lại. Điều dưỡng cần đánh giá gì?
+A. Chỉ thị lực
+*B. Mạch, nhịp thở, mức độ gắng sức gây triệu chứng và dấu hiệu thiếu oxy mô
+C. Chỉ chiều cao
+D. Chỉ số lần gội đầu
+
+75. Người bệnh có phân đen và xét nghiệm thiếu máu. Điều dưỡng cần nghĩ đến nguyên nhân nào cần loại trừ?
+A. Viêm da
+B. Cận thị
+*C. Mất máu đường tiêu hóa
+D. Đau khớp
+
+76. Người bệnh thiếu máu được chỉ định bổ sung sắt uống. Hướng dẫn nào phù hợp?
+A. Tự ngừng khi phân sẫm màu
+B. Uống gấp nhiều lần liều
+C. Dùng chung với mọi thuốc mà không hỏi
+*D. Dùng đúng liều; giải thích tác dụng phụ tiêu hóa và cách dùng theo hướng dẫn kê đơn
+
+77. Người bệnh thiếu máu chóng mặt khi đứng dậy. Điều dưỡng nên ưu tiên gì?
+*A. Hỗ trợ thay đổi tư thế từ từ, phòng ngã và đánh giá dấu hiệu sinh tồn
+B. Yêu cầu chạy nhanh
+C. Để tự đi một mình
+D. Không cần báo khi ngất
+
+78. Người bệnh ăn nghèo thực phẩm giàu sắt. Tư vấn phù hợp là gì?
+A. Chỉ ăn bánh kẹo
+*B. Bổ sung thực phẩm giàu sắt phù hợp như thịt, cá, đậu và rau xanh; phối hợp vitamin C theo khẩu phần
+C. Nhịn ăn
+D. Chỉ uống nước ngọt
+
+79. Người bệnh thiếu máu nặng xuất hiện đau ngực, khó thở khi nghỉ và mạch nhanh. Điều dưỡng cần làm gì?
+A. Hẹn tháng sau
+B. Cho vận động
+*C. Báo khẩn và đánh giá tuần hoàn-hô hấp ngay
+D. Cho tự về
+
+80. Người bệnh được truyền máu theo chỉ định. Điều dưỡng cần làm gì?
+A. Truyền nhanh không cần quan sát
+B. Không kiểm tra thông tin
+C. Rời khỏi buồng bệnh
+*D. Đối chiếu đúng người bệnh/chế phẩm, theo dõi dấu hiệu sinh tồn và phản ứng truyền máu theo quy trình
+
+==============================================================================
+BÀI 11. CHĂM SÓC BỆNH NHÂN ĐÁI THÁO ĐƯỜNG
+==============================================================================
+81. Người bệnh khát nhiều, tiểu nhiều, ăn nhiều nhưng sút cân. Điều dưỡng cần nghĩ đến tình trạng nào?
+*A. Tăng đường huyết/đái tháo đường cần đánh giá xét nghiệm
+B. Viêm tai
+C. Gãy xương
+D. Viêm da tiếp xúc
+
+82. Người bệnh đái tháo đường được hướng dẫn theo dõi đường huyết. Việc nào quan trọng?
+A. Chỉ đo khi đau đầu
+*B. Theo dõi theo lịch được hướng dẫn, ghi kết quả và liên hệ với bữa ăn/thuốc/triệu chứng
+C. Không ghi kết quả
+D. Dùng chung máy không vệ sinh
+
+83. Người bệnh đang vã mồ hôi, run tay, đói cồn cào và lú lẫn sau khi dùng thuốc hạ đường huyết. Cần nghĩ đến gì?
+A. Tăng huyết áp
+B. Viêm phổi
+*C. Hạ đường huyết
+D. Xơ gan
+
+84. Người bệnh đái tháo đường có vết phồng ở bàn chân nhưng không đau. Điều dưỡng nên hướng dẫn gì?
+A. Tự chọc vỡ bóng nước
+B. Ngâm chân nước nóng
+C. Đi chân trần
+*D. Kiểm tra bàn chân hằng ngày, giữ sạch-khô, không tự xử lý vết thương và báo nhân viên y tế
+
+85. Người bệnh đái tháo đường ăn nhiều bánh kẹo và ít vận động. Tư vấn nào phù hợp?
+*A. Ăn uống cân đối, kiểm soát khẩu phần carbohydrate, vận động phù hợp và tuân thủ điều trị
+B. Bỏ hoàn toàn mọi bữa ăn
+C. Chỉ uống nước ép ngọt
+D. Ngừng thuốc
+
+86. Người bệnh dùng insulin nhưng định tiêm rồi bỏ bữa. Điều dưỡng cần nhắc gì?
+A. Không liên quan
+*B. Phối hợp thời điểm insulin với bữa ăn theo hướng dẫn, không tự ý bỏ bữa và biết xử trí hạ đường huyết
+C. Tiêm gấp đôi
+D. Chỉ ăn khi chóng mặt
+
+87. Người bệnh đái tháo đường sốt, nôn, ăn uống kém. Điều dưỡng nên khuyên gì?
+A. Tự ngừng tất cả thuốc
+B. Không đo đường huyết
+*C. Liên hệ cơ sở y tế để được hướng dẫn xử trí trong những ngày bị ốm, theo dõi đường huyết và tình trạng mất nước
+D. Uống nước ngọt liên tục
+
+88. Người bệnh hỏi vì sao phải khám mắt, thận và bàn chân định kỳ. Giải thích nào đúng?
+A. Chỉ để làm thủ tục
+B. Không có lợi ích
+C. Chỉ người già mới cần
+*D. Để phát hiện sớm biến chứng mạch máu, thần kinh, võng mạc và thận
+
+==============================================================================
+BÀI 12. QUÁ TRÌNH HÓA GIÀ
+==============================================================================
+89. Một sinh viên cho rằng mọi cơ quan trong cơ thể đều lão hóa cùng tốc độ. Nhận định nào đúng hơn theo bài học?
+*A. Lão hóa không đồng thì và không đồng tốc giữa các cơ quan/bộ phận
+B. Mọi cơ quan luôn già đồng thời
+C. Chỉ da lão hóa
+D. Lão hóa chỉ xảy ra khi mắc bệnh
+
+90. Người cao tuổi giảm khả năng thích nghi khi thời tiết thay đổi. Điều này liên quan đến đặc điểm nào?
+A. Tăng hoàn toàn khả năng dự trữ
+*B. Suy giảm chức năng cơ quan và khả năng duy trì cân bằng nội môi
+C. Không liên quan lão hóa
+D. Chỉ do tâm lý
+
+91. Theo thuyết gốc tự do được trình bày trong bài, tổn thương tế bào có thể xảy ra như thế nào?
+A. Gốc tự do luôn có lợi
+B. Gốc tự do không phản ứng với phân tử khác
+*C. Gốc tự do lấy electron từ phân tử lành, làm biến đổi cấu trúc và chức năng
+D. Gốc tự do chỉ tồn tại trong xương
+
+92. Theo thuyết miễn dịch về hóa già, yếu tố nào được nhấn mạnh?
+A. Miễn dịch tăng không giới hạn
+B. Không có thay đổi miễn dịch
+C. Chỉ thay đổi hệ tiêu hóa
+*D. Suy giảm miễn dịch và hiện tượng tự miễn/tự kháng thể
+
+93. Người cao tuổi giảm khối cơ và sức cơ. Đây là thay đổi nổi bật của hệ nào?
+*A. Hệ vận động
+B. Hệ thị giác đơn thuần
+C. Hệ sinh sản đơn thuần
+D. Không thuộc lão hóa
+
+94. Người cao tuổi giảm trí nhớ và tốc độ xử lý thông tin. Cách ứng xử chăm sóc nào phù hợp?
+A. Quát mắng để nhớ nhanh
+*B. Giao tiếp chậm, rõ, từng ý và tạo thời gian phản hồi
+C. Nói thật nhanh
+D. Không cho tham gia quyết định
+
+95. Một người cao tuổi mắc bệnh nhẹ nhưng hồi phục chậm hơn trước. Giải thích phù hợp với bài học là gì?
+A. Người già không thể hồi phục
+B. Chắc chắn do giả vờ
+*C. Khả năng phục hồi và thích nghi giảm theo quá trình lão hóa
+D. Không liên quan tuổi tác
+
+96. Sinh viên cần phân biệt lão hóa sinh lý với bệnh lý. Nguyên tắc nào đúng?
+A. Mọi biểu hiện ở người già đều là bình thường
+B. Không cần đánh giá triệu chứng mới
+C. Không cần tìm nguyên nhân
+*D. Không quy mọi triệu chứng cho tuổi già; dấu hiệu bất thường cần được đánh giá như bệnh lý
+
+==============================================================================
+BÀI 13. ĐẶC ĐIỂM BỆNH LÝ NGƯỜI CAO TUỔI
+==============================================================================
+97. Người bệnh 82 tuổi viêm phổi nhưng không sốt, chỉ ăn kém và lú lẫn mới xuất hiện. Điều dưỡng nên nhận định thế nào?
+*A. Người cao tuổi có thể biểu hiện bệnh không điển hình; cần đánh giá nhiễm trùng và báo nhân viên y tế
+B. Không sốt nghĩa là không bệnh
+C. Chỉ là tuổi già
+D. Không cần theo dõi
+
+98. Người cao tuổi mắc đồng thời tăng huyết áp, đái tháo đường và thoái hóa khớp. Đặc điểm nào được thể hiện?
+A. Bệnh đơn lẻ
+*B. Đa bệnh lý, cần đánh giá tổng thể và phối hợp chăm sóc
+C. Không có bệnh mạn tính
+D. Chỉ có bệnh cấp tính
+
+99. Người cao tuổi dùng nhiều loại thuốc, thường chóng mặt và dễ té ngã. Điều dưỡng cần làm gì?
+A. Tự ý ngừng tất cả thuốc
+B. Bỏ qua triệu chứng
+*C. Rà soát thuốc cùng người kê đơn, đánh giá tác dụng phụ và nguy cơ té ngã
+D. Tăng liều thuốc
+
+100. Người cao tuổi nhập viện vì bệnh cấp tính, sau vài ngày nằm lâu yếu rõ và đi lại khó. Vấn đề cần phòng ngừa là gì?
+A. Tăng thị lực
+B. Sâu răng
+C. Viêm da đầu
+*D. Suy giảm chức năng do bất động; cần vận động và phục hồi phù hợp
+
+101. Người cao tuổi có biểu hiện lú lẫn cấp tính khác hẳn thường ngày. Điều dưỡng nên làm gì?
+*A. Tìm nguyên nhân cấp như nhiễm trùng, mất nước, thuốc hoặc rối loạn chuyển hóa; báo nhân viên y tế
+B. Coi là sa sút trí tuệ chắc chắn
+C. Không cần hỏi gia đình
+D. Để tự khỏi
+
+102. Người cao tuổi sống một mình, ăn uống kém và sụt cân. Điều dưỡng cần đánh giá gì?
+A. Chỉ chiều cao
+*B. Dinh dưỡng, khả năng tự chăm sóc, điều kiện sống và mạng lưới hỗ trợ
+C. Chỉ sở thích giải trí
+D. Chỉ màu da
+
+103. Người cao tuổi nghe kém nên không hiểu hướng dẫn thuốc. Cách giao tiếp phù hợp là gì?
+A. Nói từ xa và quay lưng
+B. Nói thật nhanh
+*C. Đứng đối diện, nói rõ từng ý, kiểm tra lại người bệnh hiểu đúng
+D. Chỉ đưa giấy không giải thích
+
+104. Gia đình cho rằng đau ngực ở người già là chuyện bình thường. Điều dưỡng nên giải thích gì?
+A. Đúng, không cần khám
+B. Chỉ cần xoa dầu
+C. Đợi đau nhiều ngày
+*D. Không nên quy triệu chứng mới cho tuổi già; đau ngực cần được đánh giá kịp thời
+
+==============================================================================
+BÀI 14. DINH DƯỠNG NGƯỜI CAO TUỔI
+==============================================================================
+105. Người bệnh 76 tuổi ít vận động, thừa cân, thích bánh kẹo và ăn nhiều thịt mỡ. Điều dưỡng cần nhận định nguy cơ nào?
+*A. Mất cân bằng dinh dưỡng, thừa năng lượng và nguy cơ rối loạn chuyển hóa
+B. Chắc chắn suy dinh dưỡng nặng
+C. Không có nguy cơ
+D. Chỉ thiếu vitamin C
+
+106. Người cao tuổi nuốt khó nhưng sinh viên đưa miếng thức ăn khô, lớn và thúc ăn nhanh. Đánh giá nào đúng?
+A. Cách làm tốt
+*B. Không an toàn, tăng nguy cơ sặc; cần đánh giá nuốt và điều chỉnh độ mềm-kích thước-tốc độ ăn
+C. Cứ tiếp tục nếu người bệnh không phản đối
+D. Chỉ cần cho uống nước
+
+107. Người cao tuổi ăn rất ít, sút cân, yếu cơ và sống một mình. Ưu tiên chăm sóc ban đầu là gì?
+A. Chỉ khuyên tập thể dục
+B. Bỏ qua vì tuổi già
+*C. Đánh giá nguy cơ suy dinh dưỡng, khả năng ăn uống và nguyên nhân xã hội/sức khỏe; xây dựng hỗ trợ phù hợp
+D. Cho nhịn ăn
+
+108. Người cao tuổi uống rất ít nước vì ít cảm thấy khát và sợ tiểu đêm. Điều dưỡng nên làm gì?
+A. Khuyên tiếp tục hạn chế nước
+B. Chỉ uống khi khát dữ dội
+C. Uống thật nhiều ngay trước khi ngủ
+*D. Đánh giá tình trạng dịch và bệnh kèm, hướng dẫn phân bố nước hợp lý trong ngày theo chỉ định
+
+109. Gia đình cho người cao tuổi ăn khẩu phần như lao động trẻ vì sợ ăn ít sẽ yếu. Điều dưỡng nên giải thích gì?
+*A. Nhu cầu năng lượng thường thay đổi theo tuổi và mức hoạt động; cần khẩu phần đủ chất, phù hợp cá thể
+B. Người già luôn cần ăn gấp đôi
+C. Chỉ cần ăn chất béo
+D. Không cần quan tâm chất lượng bữa ăn
+
+110. Người cao tuổi ăn ít do răng yếu và nhai khó. Biện pháp phù hợp là gì?
+A. Cho ăn thức ăn cứng
+*B. Chọn thức ăn mềm, dễ nhai nuốt, giàu dinh dưỡng và kiểm tra sức khỏe răng miệng
+C. Chỉ uống nước đường
+D. Bỏ thịt cá hoàn toàn
+
+111. Người cao tuổi có nguy cơ đái tháo đường muốn thực đơn một ngày. Nguyên tắc nào phù hợp?
+A. Dùng nhiều bánh kẹo
+B. Bỏ rau
+*C. Ăn cân đối, kiểm soát lượng tinh bột/đường, tăng rau và chọn nguồn đạm phù hợp
+D. Chỉ ăn trái cây ngọt
+
+112. Người cao tuổi dễ táo bón, ít vận động và ăn ít rau. Tư vấn nào phù hợp nếu không có chống chỉ định?
+A. Giảm chất xơ
+B. Hạn chế vận động hoàn toàn
+C. Nhịn đi ngoài
+*D. Tăng dần chất xơ, uống đủ nước theo chỉ định và vận động phù hợp
+
+==============================================================================
+PHẦN BỔ SUNG: CHUYỂN CÁC BÀI TẬP TÌNH HUỐNG TRONG GIÁO TRÌNH THÀNH ĐỀ
+==============================================================================
+
+Lưu ý: Phần này bám theo các tình huống đọc được trong những trang giáo trình có tiêu đề “BÀI TẬP TÌNH HUỐNG”, gồm tình huống về viêm phổi, suy tim và chăm sóc người cao tuổi. Những chỗ chữ trên ảnh bị mờ/khuyết không được tự ý khẳng định thêm; câu hỏi chỉ khai thác dữ kiện đọc được và kiến thức chăm sóc được nêu trong bài tương ứng.
+
+PHẦN A. TRẮC NGHIỆM TÌNH HUỐNG
+
+BÀI: CHĂM SÓC NGƯỜI BỆNH VIÊM PHỔI
+
+1. Người bệnh 66 tuổi sốt, rét run, đau ngực, thở nhanh, ho và chán ăn. Nhận định nào cần được ưu tiên?
+*A. Đánh giá hô hấp, nhịp thở, SpO₂, tính chất ho/đờm và dấu hiệu nhiễm trùng
+B. Chỉ hỏi số bữa ăn trong ngày
+C. Chỉ đo chiều cao và cân nặng
+D. Cho người bệnh vận động ngay để đánh giá sức bền
+
+2. Với người bệnh viêm phổi có đờm đặc nhiều, sốt cao, thở nhanh và uống ít nước, vấn đề chăm sóc nào cần quan tâm?
+A. Nguy cơ táo bón là vấn đề duy nhất
+*B. Ứ đọng đờm, khó khạc đờm và nguy cơ thiếu dịch
+C. Nguy cơ tăng cân nhanh
+D. Rối loạn thị giác cấp tính
+
+3. Trong tình huống viêm phổi, sinh viên cho người bệnh nằm bất động hoàn toàn và không hướng dẫn ho khạc vì sợ mệt. Đánh giá nào phù hợp nhất?
+A. Đúng vì người bệnh viêm phổi tuyệt đối không được ho
+B. Đúng vì bất động giúp phổi thông khí tốt hơn
+*C. Chưa phù hợp; cần đánh giá khả năng người bệnh, hỗ trợ tư thế và hướng dẫn ho khạc, vận động phù hợp
+D. Chỉ cần cho người bệnh uống thuốc, không cần chăm sóc hô hấp
+
+4. Người bệnh viêm phổi đột ngột khó thở tăng, tím môi, mạch nhanh và lơ mơ. Điều dưỡng cần làm gì trước tiên?
+*A. Báo động/cầu trợ giúp và đánh giá, hỗ trợ đường thở – hô hấp ngay
+B. Cho người bệnh tự đi lại để tỉnh táo
+C. Chờ đến lần đo dấu hiệu sinh tồn tiếp theo
+D. Cho ăn một bữa đầy đủ trước khi xử trí
+
+5. Khi theo dõi người bệnh viêm phổi, nhóm dấu hiệu nào phản ánh trực tiếp tình trạng hô hấp?
+A. Màu tóc, móng tay và chiều cao
+*B. Nhịp thở, kiểu thở, SpO₂, tím tái, mức độ khó thở và âm phổi
+C. Số lần đại tiện và lượng tóc rụng
+D. Thị lực và thính lực
+
+6. Người bệnh viêm phổi sốt cao, ăn uống kém. Kế hoạch chăm sóc phù hợp là gì?
+A. Hạn chế hoàn toàn nước uống trong mọi trường hợp
+B. Ép người bệnh ăn thật nhiều trong một bữa
+*C. Theo dõi nhiệt độ, tình trạng dịch, dinh dưỡng và hỗ trợ ăn uống phù hợp khả năng
+D. Ngừng theo dõi dấu hiệu sinh tồn khi người bệnh ngủ
+
+BÀI: CHĂM SÓC NGƯỜI BỆNH SUY TIM
+
+7. Người bệnh 70 tuổi khó thở khi nằm, phù hai chân, mệt khi đi vài bước. Nhận định nào phù hợp nhất?
+*A. Có biểu hiện gợi ý suy tim; cần đánh giá khó thở, phù, mạch, huyết áp, cân nặng và lượng nước tiểu
+B. Chắc chắn chỉ mắc bệnh xương khớp
+C. Đây là biểu hiện bình thường của tuổi già, không cần đánh giá
+D. Chỉ cần hỏi người bệnh có đau đầu hay không
+
+8. Người bệnh suy tim trái ho ra bọt hồng, khó thở tăng nhanh. Đây là dấu hiệu cần nghĩ đến tình trạng nào?
+A. Táo bón cấp
+*B. Phù phổi cấp
+C. Viêm da tiếp xúc
+D. Thiếu máu nhẹ đơn thuần
+
+9. Khi nghi người bệnh suy tim trái có phù phổi cấp, hành động phù hợp nhất là gì?
+*A. Gọi hỗ trợ cấp cứu, đánh giá đường thở – hô hấp – tuần hoàn và hỗ trợ tư thế phù hợp
+B. Để người bệnh nằm đầu thấp và chờ tự hết khó thở
+C. Cho người bệnh đi bộ quanh phòng
+D. Cho uống thật nhiều nước ngay lập tức
+
+10. Người bệnh suy tim phù nhiều nhưng sinh viên không theo dõi cân nặng và lượng nước tiểu vì cho rằng chỉ cần đo huyết áp. Nhận định nào đúng?
+A. Đúng, cân nặng và nước tiểu không liên quan suy tim
+*B. Sai, cần theo dõi cân nặng, phù, lượng nước vào – ra và nước tiểu để đánh giá ứ dịch
+C. Đúng, chỉ cần đo nhiệt độ
+D. Sai vì chỉ cần đo chiều cao mỗi ngày
+
+11. Người bệnh suy tim mệt, khó thở khi nằm, lo lắng và liên tục cố đi lại. Ưu tiên chăm sóc là gì?
+*A. Hạn chế gắng sức, hỗ trợ tư thế dễ thở, trấn an và theo dõi hô hấp – tuần hoàn
+B. Khuyến khích đi lại liên tục để hết phù
+C. Không cho người bệnh nghỉ ngơi
+D. Để người bệnh tự xử trí, không cần theo dõi
+
+12. Người bệnh suy tim phải phù mềm, gan to, tĩnh mạch cổ nổi. Những dấu hiệu này chủ yếu phản ánh điều gì?
+A. Ứ máu ở tuần hoàn phổi do suy tim trái đơn thuần
+*B. Ứ máu ngoại biên/hệ tĩnh mạch do suy tim phải
+C. Hạ đường huyết
+D. Viêm loét dạ dày
+
+13. Khi chăm sóc người bệnh suy tim, nội dung theo dõi nào cần thực hiện thường xuyên?
+A. Chỉ theo dõi màu tóc
+B. Chỉ hỏi mức độ ngon miệng
+*C. Khó thở, phù, cân nặng, mạch, huyết áp, lượng nước vào – ra và nước tiểu
+D. Chỉ đo chiều cao mỗi tuần
+
+14. Người bệnh suy tim chuẩn bị ra viện. Nội dung giáo dục sức khỏe nào quan trọng?
+*A. Tuân thủ điều trị, chế độ ăn và dịch theo hướng dẫn, theo dõi cân nặng/phù/khó thở và tái khám
+B. Tự ý ngừng thuốc khi thấy đỡ
+C. Uống thuốc của người bệnh khác nếu khó thở
+D. Chỉ tái khám khi xuất hiện hôn mê
+
+BÀI: ĐẶC ĐIỂM BỆNH LÝ NGƯỜI CAO TUỔI
+
+15. Người cao tuổi nhập khoa Nội, ăn kém, không sốt rõ nhưng thở nhanh và lơ mơ. Nhận định nào phù hợp?
+*A. Không loại trừ bệnh nặng; cần đánh giá ngay hô hấp, tuần hoàn, tri giác và dấu hiệu nhiễm trùng
+B. Không sốt nghĩa là chắc chắn không nhiễm trùng
+C. Lơ mơ là biểu hiện bình thường ở mọi người cao tuổi
+D. Chỉ cần hỏi người bệnh có đau khớp không
+
+16. Người cao tuổi đang dùng nhiều thuốc từ nhiều cơ sở khác nhau. Điều dưỡng cần làm gì?
+*A. Khai thác đầy đủ tên thuốc, liều, cách dùng, thời điểm dùng và thuốc tự mua để nhận diện nguy cơ dùng trùng/tương tác
+B. Khuyên người bệnh uống tất cả thuốc cùng lúc
+C. Bỏ qua thuốc không có vỏ hộp
+D. Tự ý ngừng toàn bộ thuốc ngay mà không báo người phụ trách
+
+17. Điều dưỡng hạn chế hoàn toàn vận động của người cao tuổi nhiều ngày để “tránh ngã”. Đánh giá nào đúng?
+A. Luôn đúng vì người cao tuổi không nên vận động
+*B. Không phù hợp; cần đánh giá nguy cơ ngã và hỗ trợ vận động an toàn, tránh bất động kéo dài
+C. Đúng vì bất động không gây biến chứng
+D. Chỉ cần khóa cửa phòng để người bệnh không đi lại
+
+18. Người cao tuổi tiêu chảy nhẹ nhưng lơ mơ, da khô và huyết áp giảm. Ưu tiên nhận định nào?
+*A. Nghi mất nước/giảm thể tích tuần hoàn; cần đánh giá dấu hiệu sinh tồn, tri giác, lượng dịch và báo nhân viên phụ trách
+B. Chỉ là đói bụng thông thường
+C. Chắc chắn tăng đường huyết, không cần kiểm tra
+D. Không cần xử trí vì tiêu chảy nhẹ
+
+19. Vì sao người cao tuổi mắc nhiều bệnh cùng lúc cần được đánh giá toàn diện?
+A. Vì các bệnh ở người cao tuổi không ảnh hưởng lẫn nhau
+*B. Vì bệnh có thể biểu hiện không điển hình, nhiều bệnh và nhiều thuốc làm tăng nguy cơ biến chứng
+C. Vì chỉ cần đánh giá một triệu chứng nổi bật
+D. Vì người cao tuổi không cần khai thác tiền sử
+
+20. Khi người cao tuổi có biểu hiện mới xuất hiện là lú lẫn/lơ mơ, cách xử trí phù hợp là gì?
+*A. Xem đây là dấu hiệu cần đánh giá nguyên nhân cấp tính, kiểm tra dấu hiệu sinh tồn và báo nhân viên phụ trách
+B. Mặc định do tuổi già nên không cần can thiệp
+C. Cho người bệnh ngủ và không theo dõi
+D. Hạn chế mọi giao tiếp với người bệnh
+
+BÀI: DINH DƯỠNG NGƯỜI CAO TUỔI
+
+21. Người bệnh 76 tuổi ít hoạt động, tăng cân, thích bánh kẹo, mắt mờ, khô miệng và thường ăn thịt mỡ. Nhận định nào phù hợp?
+*A. Có nhiều yếu tố nguy cơ dinh dưỡng/chuyển hóa; cần đánh giá khẩu phần, cân nặng, vận động, bệnh nền và dấu hiệu liên quan
+B. Chắc chắn suy dinh dưỡng nặng
+C. Chỉ cần khuyên ăn thêm bánh kẹo
+D. Không cần đánh giá vì người bệnh đang tăng cân
+
+22. Với người cao tuổi có biểu hiện khát nhiều, khô miệng và mắt mờ, điều dưỡng nên khai thác thêm nội dung nào?
+A. Chỉ hỏi sở thích âm nhạc
+*B. Lượng nước uống, tiểu nhiều hay không, cân nặng, tiền sử bệnh và các dấu hiệu bất thường khác
+C. Chỉ hỏi số giờ xem tivi
+D. Không cần khai thác thêm
+
+23. Gia đình cho người cao tuổi ăn khẩu phần giống người lao động trẻ vì sợ “ăn ít sẽ yếu”. Nhận định nào đúng?
+*A. Khẩu phần cần phù hợp tuổi, mức hoạt động, tình trạng sức khỏe và nhu cầu dinh dưỡng; không nên áp dụng máy móc khẩu phần của người lao động trẻ
+B. Người cao tuổi luôn cần ăn nhiều hơn người lao động trẻ
+C. Mọi người cao tuổi phải ăn cùng một khẩu phần
+D. Chỉ cần tăng thức ăn nhiều mỡ
+
+24. Người cao tuổi nuốt khó nhưng sinh viên đưa thức ăn khô, miếng lớn và thúc ăn nhanh. Đánh giá nào đúng?
+A. Đúng vì ăn nhanh giúp tiết kiệm sức
+B. Đúng vì thức ăn khô luôn an toàn
+*C. Không an toàn, làm tăng nguy cơ sặc; cần điều chỉnh độ mềm/ẩm, kích thước miếng, tư thế và tốc độ ăn
+D. Chỉ cần cho người bệnh nằm ăn
+
+25. Người cao tuổi ăn rất ít, sút cân, yếu cơ và sống một mình; tủ lạnh gần như trống. Ưu tiên chăm sóc ban đầu là gì?
+*A. Đánh giá tình trạng dinh dưỡng, khả năng tự chăm sóc, nguồn thực phẩm và nguy cơ mất an toàn; phối hợp hỗ trợ phù hợp
+B. Chỉ yêu cầu người bệnh tập thể dục nặng
+C. Bỏ qua vì đây là lựa chọn cá nhân
+D. Chỉ cân người bệnh một lần rồi kết thúc đánh giá
+
+26. Người cao tuổi uống rất ít nước vì ít cảm thấy khát và sợ tiểu đêm. Tư vấn nào phù hợp?
+*A. Hướng dẫn phân bố lượng nước phù hợp trong ngày theo tình trạng bệnh và chỉ định; theo dõi dấu hiệu thiếu nước
+B. Khuyên nhịn nước cả ngày
+C. Chỉ uống nước khi khát dữ dội
+D. Thay toàn bộ nước bằng nước ngọt
+
+27. Khi xây dựng thực đơn một ngày cho người cao tuổi khó nhai và có nguy cơ đái tháo đường, nguyên tắc nào phù hợp?
+*A. Thức ăn mềm/dễ nhai, khẩu phần cân đối, kiểm soát lượng đường và phù hợp bệnh nền
+B. Chỉ dùng cháo trắng loãng cả ngày
+C. Tăng bánh kẹo để bổ sung năng lượng
+D. Loại bỏ hoàn toàn mọi nhóm chất dinh dưỡng
+
+PHẦN B. CÂU HỎI ĐÚNG – SAI THEO TÌNH HUỐNG
+
+Hướng dẫn: Mỗi nhận định chọn Đúng hoặc Sai. Dấu * đặt trước đáp án đúng.
+
+BÀI: VIÊM PHỔI
+
+1. Người bệnh viêm phổi sốt, thở nhanh, ho và đau ngực. Khi nhận định cần đánh giá cả nhịp thở, mức độ khó thở, SpO₂ và tính chất đờm.
+*A. Đúng
+B. Sai
+
+2. Người bệnh viêm phổi có đờm đặc, uống ít nước thì không cần quan tâm tình trạng dịch vì bệnh chỉ khu trú ở phổi.
+A. Đúng
+*B. Sai
+
+3. Người bệnh viêm phổi đột ngột tím môi, khó thở tăng và lơ mơ là tình huống cần báo hỗ trợ và đánh giá hô hấp khẩn cấp.
+*A. Đúng
+B. Sai
+
+4. Mọi người bệnh viêm phổi đều phải nằm bất động hoàn toàn trong suốt thời gian điều trị.
+A. Đúng
+*B. Sai
+
+5. Hướng dẫn ho khạc và hỗ trợ vận động phù hợp tình trạng người bệnh có thể là nội dung chăm sóc hô hấp.
+*A. Đúng
+B. Sai
+
+6. Khi người bệnh viêm phổi ăn uống kém, điều dưỡng không cần theo dõi dinh dưỡng và lượng dịch.
+A. Đúng
+*B. Sai
+
+BÀI: SUY TIM
+
+7. Khó thở khi nằm, phù hai chân và mệt khi gắng sức là những dữ kiện cần khai thác ở người bệnh nghi suy tim.
+*A. Đúng
+B. Sai
+
+8. Ho ra bọt hồng kèm khó thở tăng ở người bệnh suy tim trái có thể gợi ý phù phổi cấp.
+*A. Đúng
+B. Sai
+
+9. Ở người bệnh suy tim phù nhiều, theo dõi cân nặng và lượng nước tiểu là không cần thiết nếu huyết áp ổn định.
+A. Đúng
+*B. Sai
+
+10. Phù ngoại biên, gan to và tĩnh mạch cổ nổi có thể gặp trong suy tim phải.
+*A. Đúng
+B. Sai
+
+11. Người bệnh suy tim đang khó thở nên được khuyến khích đi lại liên tục để nhanh hết phù.
+A. Đúng
+*B. Sai
+
+12. Giáo dục trước ra viện cần nhấn mạnh tuân thủ điều trị, theo dõi triệu chứng bất thường và tái khám.
+*A. Đúng
+B. Sai
+
+13. Cân nặng tăng nhanh ở người bệnh suy tim có thể là dữ kiện gợi ý tình trạng giữ dịch cần được đánh giá.
+*A. Đúng
+B. Sai
+
+14. Khi người bệnh suy tim đột ngột khó thở dữ dội, điều dưỡng có thể chờ đến cuối ca mới báo bác sĩ nếu người bệnh vẫn tỉnh.
+A. Đúng
+*B. Sai
+
+BÀI: ĐẶC ĐIỂM BỆNH LÝ NGƯỜI CAO TUỔI
+
+15. Người cao tuổi bị bệnh nặng vẫn có thể không sốt rõ hoặc biểu hiện không điển hình.
+*A. Đúng
+B. Sai
+
+16. Người cao tuổi lơ mơ mới xuất hiện có thể mặc định là do tuổi già.
+A. Đúng
+*B. Sai
+
+17. Khai thác tất cả thuốc đang sử dụng giúp phát hiện nguy cơ dùng trùng hoặc tương tác thuốc.
+*A. Đúng
+B. Sai
+
+18. Hạn chế hoàn toàn vận động nhiều ngày luôn là cách tốt nhất để phòng ngã ở người cao tuổi.
+A. Đúng
+*B. Sai
+
+19. Tiêu chảy kèm da khô, lơ mơ và huyết áp giảm ở người cao tuổi cần nghĩ đến nguy cơ mất nước/giảm thể tích tuần hoàn.
+*A. Đúng
+B. Sai
+
+20. Đánh giá người cao tuổi chỉ cần tập trung vào bệnh chính, không cần xem xét bệnh kèm và thuốc đang dùng.
+A. Đúng
+*B. Sai
+
+21. Vận động an toàn, có hỗ trợ và phù hợp khả năng thường hợp lý hơn bất động kéo dài không có chỉ định.
+*A. Đúng
+B. Sai
+
+BÀI: DINH DƯỠNG NGƯỜI CAO TUỔI
+
+22. Người cao tuổi ít vận động, tăng cân và thường ăn bánh kẹo cần được đánh giá khẩu phần và mức hoạt động.
+*A. Đúng
+B. Sai
+
+23. Có thể áp dụng nguyên xi khẩu phần của người lao động trẻ cho mọi người cao tuổi.
+A. Đúng
+*B. Sai
+
+24. Người cao tuổi nuốt khó nên được cho ăn miếng lớn, thức ăn khô và ăn thật nhanh.
+A. Đúng
+*B. Sai
+
+25. Sút cân, yếu cơ và thiếu thực phẩm trong nhà là các dữ kiện cần lưu ý khi đánh giá nguy cơ suy dinh dưỡng.
+*A. Đúng
+B. Sai
+
+26. Người cao tuổi ít cảm thấy khát nên vẫn có nguy cơ uống không đủ nước.
+*A. Đúng
+B. Sai
+
+27. Tư vấn nước uống cần cân nhắc bệnh nền và chỉ định điều trị, không nên khuyên mọi người cao tuổi uống một lượng cố định bất kể tình trạng sức khỏe.
+*A. Đúng
+B. Sai
+
+28. Người cao tuổi có khó nhai cần được cân nhắc điều chỉnh độ mềm và kích thước thức ăn để bảo đảm an toàn khi ăn.
+*A. Đúng
+B. Sai
+
+29. Người cao tuổi có nguy cơ đái tháo đường nên được khuyến khích ăn bánh kẹo thường xuyên để tránh mệt.
+A. Đúng
+*B. Sai
+
+30. Khi lập thực đơn cho người cao tuổi, cần xem xét khả năng nhai nuốt, bệnh nền và nhu cầu dinh dưỡng.
+*A. Đúng
+B. Sai
+
+KẾT THÚC PHẦN CHUYỂN BÀI TẬP TÌNH HUỐNG
+
+
+==============================================================================
+PHẦN BỔ SUNG: CÂU HỎI VẬN DỤNG TÌNH HUỐNG – CHỌN CÁCH XỬ TRÍ ĐÚNG NHẤT
+==============================================================================
+Phần này khai thác sâu hơn các tình huống bài tập đọc được trong giáo trình. Ngoài nhận diện bệnh/vấn đề, câu hỏi tập trung vào dữ kiện cần thu thập, thứ tự ưu tiên và hành động điều dưỡng phù hợp.
+
+A. TÌNH HUỐNG SUY TIM
+
+1. Người bệnh 70 tuổi khó thở khi nằm, phù hai chân và mệt khi đi vài bước. Điều dưỡng cần ưu tiên làm gì?
+A. Khuyến khích người bệnh đi bộ ngay để kiểm tra sức bền
+*B. Đánh giá mức độ khó thở, nhịp thở, SpO₂, mạch, huyết áp; cho tư thế dễ thở và báo nhân viên phụ trách
+C. Cho người bệnh uống thật nhiều nước
+D. Để người bệnh nằm đầu thấp và chờ tự hết
+
+2. Người bệnh suy tim trái đột ngột ho ra bọt hồng, khó thở tăng. Nhận định nào cần nghĩ đến trước tiên?
+A. Táo bón
+B. Viêm da tiếp xúc
+*C. Phù phổi cấp, tình trạng cấp cứu
+D. Thiếu máu nhẹ
+
+3. Trong tình huống trên, hành động điều dưỡng phù hợp nhất là gì?
+A. Cho người bệnh tự đi vệ sinh
+B. Cho ăn uống để lấy sức
+*C. Gọi hỗ trợ/cấp cứu ngay, đánh giá đường thở-hô hấp-tuần hoàn, hỗ trợ tư thế ngồi đầu cao nếu dung nạp và theo dõi sát dấu hiệu sinh tồn
+D. Chờ đến lần đo huyết áp kế tiếp mới báo
+
+4. Người bệnh suy tim phù nhiều. Sinh viên chỉ đo huyết áp mà không theo dõi cân nặng và lượng nước tiểu. Đánh giá nào đúng nhất?
+A. Đúng vì huyết áp là chỉ số duy nhất cần theo dõi
+*B. Chưa đầy đủ; cần theo dõi cân nặng hằng ngày trong điều kiện thống nhất, dịch vào-ra, nước tiểu, phù, khó thở và dấu hiệu sinh tồn
+C. Đúng nếu người bệnh không sốt
+D. Không cần ghi nhận phù nếu đã có chẩn đoán suy tim
+
+5. Người bệnh suy tim mệt, khó thở khi nằm và lo lắng nhưng liên tục cố đi lại trong buồng bệnh. Điều dưỡng nên làm gì trước?
+A. Quát để người bệnh nằm yên
+B. Buộc người bệnh bất động tuyệt đối trong mọi trường hợp
+*C. Đánh giá khó thở và an toàn tức thời, hỗ trợ tư thế dễ thở, giải thích ngắn gọn và trợ giúp khi di chuyển
+D. Cho người bệnh tự đi lại để giải tỏa lo lắng
+
+6. Một người bệnh suy tim phải phù mềm hai chân, gan to, tĩnh mạch cổ nổi; người bệnh suy tim trái khó thở và ran ẩm phổi. Cách giải thích nào phù hợp nhất?
+A. Hai nhóm biểu hiện hoàn toàn không liên quan đến tim
+*B. Suy tim phải thường gây ứ trệ tuần hoàn ngoại biên; suy tim trái thường gây ứ máu phổi
+C. Suy tim trái chỉ gây phù chân, suy tim phải chỉ gây đau đầu
+D. Đây chắc chắn là biểu hiện của bệnh tiêu hóa
+
+7. Khi lập kế hoạch chăm sóc người bệnh suy tim, mục tiêu nào phù hợp nhất?
+A. Người bệnh tăng hoạt động thể lực càng nhanh càng tốt
+*B. Người bệnh giảm khó thở, được theo dõi tình trạng ứ dịch, thực hiện chế độ điều trị và biết dấu hiệu cần báo nhân viên y tế
+C. Người bệnh không cần theo dõi cân nặng
+D. Người bệnh tự ý ngừng thuốc khi thấy đỡ
+
+8. Người bệnh suy tim chuẩn bị ra viện. Nội dung giáo dục sức khỏe nào quan trọng nhất?
+A. Chỉ hướng dẫn cách chọn quần áo
+B. Khuyên tự tăng liều thuốc khi thấy mệt
+*C. Hướng dẫn dùng thuốc đúng đơn, chế độ ăn và dịch theo chỉ định, theo dõi cân nặng/triệu chứng, tái khám và dấu hiệu cần đi khám ngay
+D. Không cần tái khám nếu hết phù
+
+B. TÌNH HUỐNG VIÊM PHỔI VÀ HÔ HẤP
+
+9. Người bệnh 66 tuổi sốt, rét run, đau ngực, thở nhanh và ho; tiền sử hút thuốc nhiều năm. Nhận định ban đầu phù hợp nhất là gì?
+A. Chỉ nghĩ đến bệnh da
+*B. Nghi ngờ bệnh lý nhiễm khuẩn hô hấp như viêm phổi; cần đánh giá thêm để xác định
+C. Kết luận chắc chắn hen phế quản
+D. Không cần thăm khám vì đã có ho
+
+10. Với người bệnh ở câu trên, nhóm dữ kiện nào cần thu thập thêm để đánh giá tình trạng hô hấp?
+A. Sở thích âm nhạc và màu sắc yêu thích
+*B. Nhịp thở, SpO₂, nhiệt độ, mạch, mức độ khó thở, tính chất đờm, đau ngực và dấu hiệu nghe phổi theo phạm vi chuyên môn
+C. Chỉ hỏi chiều cao
+D. Chỉ hỏi nghề nghiệp của hàng xóm
+
+11. Người bệnh viêm phổi có đờm đặc nhiều, sốt cao, thở nhanh và uống ít nước. Vấn đề chăm sóc nào cần ưu tiên đánh giá?
+A. Nguy cơ tăng cân
+*B. Tình trạng hô hấp, khả năng khạc đờm và nguy cơ thiếu dịch
+C. Nguy cơ sâu răng là vấn đề duy nhất
+D. Chỉ cần đánh giá giấc ngủ
+
+12. Với người bệnh đờm đặc, điều dưỡng nên áp dụng cách nào?
+A. Hạn chế mọi vận động và không hướng dẫn ho khạc
+B. Tự ý cho uống lượng nước lớn bất kể bệnh nền
+*C. Đánh giá khả năng ho khạc, hỗ trợ vệ sinh hô hấp và khuyến khích dịch phù hợp nếu không có chống chỉ định; thực hiện điều trị theo y lệnh
+D. Cho người bệnh nằm đầu thấp liên tục
+
+13. Sinh viên cho người bệnh viêm phổi nằm bất động hoàn toàn và không hướng dẫn ho khạc vì sợ mệt. Nhận xét nào đúng nhất?
+A. Luôn đúng với mọi người bệnh viêm phổi
+*B. Không phù hợp nếu không có chỉ định; cần vận động/thay đổi tư thế phù hợp khả năng và hỗ trợ khạc đờm an toàn
+C. Đúng vì ho khạc luôn gây nguy hiểm
+D. Không cần quan tâm nguy cơ ứ đọng đờm
+
+14. Sau một ngày điều trị, người bệnh đột ngột khó thở tăng, tím môi, mạch nhanh và lơ mơ. Điều dưỡng cần làm gì?
+A. Chờ người nhà đến mới xử trí
+B. Tiếp tục ghi hồ sơ rồi đánh giá sau
+*C. Báo động/cấp cứu ngay, đánh giá ABC và SpO₂, hỗ trợ hô hấp theo quy trình và theo dõi liên tục
+D. Cho người bệnh tự đi lại
+
+15. Người bệnh ho khạc đờm khó. Hướng dẫn nào phù hợp nhất nếu tình trạng cho phép?
+A. Nằm bất động, không thay đổi tư thế
+*B. Hướng dẫn ho hiệu quả, tư thế hỗ trợ khạc đờm, vệ sinh miệng và vận động phù hợp; theo dõi khó thở, SpO₂
+C. Ngậm đờm trong miệng để tránh mất sức
+D. Tự ý dùng thuốc ức chế ho cho mọi trường hợp
+
+C. TÌNH HUỐNG NGƯỜI CAO TUỔI
+
+16. Người cao tuổi ăn kém, không sốt rõ, lú lẫn; đồng thời dùng nhiều thuốc từ nhiều cơ sở khác nhau. Nhận định nào phù hợp nhất?
+A. Lú lẫn ở người cao tuổi luôn là bình thường, không cần đánh giá
+*B. Cần đánh giá toàn diện, tìm thay đổi cấp tính, tình trạng dinh dưỡng-mất nước và rà soát toàn bộ thuốc đang dùng
+C. Chỉ cần hỏi tuổi
+D. Tự ý ngừng tất cả thuốc ngay lập tức
+
+17. Khi khai thác thuốc ở người cao tuổi dùng thuốc từ nhiều cơ sở, thông tin nào quan trọng nhất?
+A. Màu hộp thuốc
+*B. Tên thuốc, liều, cách dùng, thời điểm dùng, thuốc không kê đơn/thảo dược và việc dùng thực tế
+C. Nơi mua quần áo
+D. Chỉ hỏi thuốc mới nhất
+
+18. Người cao tuổi có bệnh tim mạch, đái tháo đường và xuất hiện lú lẫn mới. Điều dưỡng nên làm gì?
+A. Cho rằng đây là biểu hiện tất yếu của tuổi già
+B. Chỉ khuyên ngủ thêm
+*C. Đánh giá dấu hiệu sinh tồn, đường huyết khi có chỉ định/quy trình, tình trạng ý thức và các nguyên nhân cấp tính; báo nhân viên phụ trách
+D. Hạn chế giao tiếp với người bệnh
+
+19. Điều dưỡng hạn chế hoàn toàn vận động của người cao tuổi nhiều ngày để “tránh ngã”. Đánh giá nào đúng nhất?
+A. Đây là biện pháp tối ưu cho tất cả người cao tuổi
+*B. Không hợp lý; cần đánh giá nguy cơ ngã và hỗ trợ vận động an toàn, điều chỉnh môi trường, phương tiện trợ giúp phù hợp
+C. Nên khóa người bệnh trong phòng
+D. Không cần đánh giá khả năng đi lại
+
+20. Người cao tuổi tiêu chảy nhẹ nhưng lơ mơ, da khô và huyết áp giảm. Ưu tiên nào đúng nhất?
+A. Chỉ tư vấn ăn nhiều rau
+B. Đợi đến ngày hôm sau
+*C. Nghi ngờ mất nước/giảm thể tích tuần hoàn; đánh giá nhanh tuần hoàn, ý thức, dấu hiệu sinh tồn, báo nhân viên phụ trách và xử trí theo quy trình
+D. Cho vận động để tỉnh táo
+
+21. Người cao tuổi sống một mình, ăn kém, sút cân, yếu cơ và tủ lạnh gần như trống. Hành động ban đầu phù hợp nhất là gì?
+A. Chỉ yêu cầu người bệnh ăn nhiều hơn
+*B. Đánh giá tình trạng dinh dưỡng, khả năng tự chăm sóc, bệnh nền, khó khăn kinh tế-xã hội và nguồn hỗ trợ; xác định nhu cầu cần can thiệp
+C. Kết luận người bệnh cố tình bỏ ăn
+D. Bỏ qua vì không có sốt
+
+22. Người cao tuổi có nguy cơ ngã khi đi vệ sinh ban đêm. Biện pháp nào phù hợp nhất?
+A. Tắt hết đèn để dễ ngủ
+B. Để sàn nhà ướt cho dễ lau
+*C. Bảo đảm lối đi đủ sáng, sàn khô, chuông gọi trong tầm tay, giày dép chống trượt và hỗ trợ khi cần
+D. Khuyến khích đi thật nhanh
+
+D. TÌNH HUỐNG DINH DƯỠNG NGƯỜI CAO TUỔI
+
+23. Người bệnh 76 tuổi ít hoạt động, tăng cân, thích bánh kẹo, mắt mờ, khô miệng và ăn thịt mỡ hằng ngày. Điều dưỡng cần làm gì?
+A. Chỉ yêu cầu nhịn ăn hoàn toàn
+*B. Đánh giá khẩu phần, hoạt động thể lực, bệnh nền và khả năng tự chăm sóc; tư vấn điều chỉnh chế độ ăn cân đối, phù hợp
+C. Khuyên ăn thêm bánh kẹo
+D. Không cần đánh giá vì tăng cân luôn tốt
+
+24. Gia đình cho người cao tuổi ăn khẩu phần giống người lao động trẻ vì sợ “ăn ít sẽ yếu”. Nhận định nào đúng nhất?
+A. Mọi lứa tuổi đều cần khẩu phần giống hệt nhau
+*B. Nhu cầu dinh dưỡng cần điều chỉnh theo tuổi, mức hoạt động, thể trạng, bệnh nền và khả năng nhai nuốt
+C. Người cao tuổi luôn cần ăn nhiều chất béo
+D. Chỉ cần tăng lượng cơm, không cần quan tâm chất lượng bữa ăn
+
+25. Người cao tuổi nuốt khó nhưng sinh viên đưa thức ăn khô, miếng lớn và thúc ăn nhanh. Cách xử trí nào đúng nhất?
+A. Tiếp tục vì ăn nhanh giúp đủ năng lượng
+*B. Dừng cách cho ăn không an toàn, đánh giá nguy cơ sặc và khả năng nuốt; điều chỉnh độ mềm/đặc, kích thước miếng, tư thế và tốc độ theo hướng dẫn chuyên môn
+C. Cho uống nước thật nhanh sau mỗi miếng
+D. Cho ăn khi người bệnh đang nằm ngửa
+
+26. Người cao tuổi nuốt khó, ho sặc khi ăn. Dấu hiệu này cần khiến điều dưỡng lưu ý nguy cơ nào?
+A. Tăng huyết áp
+*B. Sặc và hít thức ăn/dịch vào đường thở
+C. Cận thị
+D. Viêm da
+
+27. Người cao tuổi uống rất ít nước vì ít cảm thấy khát và sợ tiểu đêm. Cách tư vấn nào phù hợp nhất?
+A. Không cần uống nước nữa
+B. Uống thật nhiều ngay trước khi ngủ
+*C. Đánh giá lượng dịch, bệnh nền và chỉ định hạn chế dịch nếu có; xây dựng cách phân bố nước phù hợp trong ngày
+D. Chỉ uống nước khi khát dữ dội
+
+28. Người cao tuổi sút cân, yếu cơ, ăn rất ít và sống một mình. Thứ tự tiếp cận nào hợp lý nhất?
+A. Kết luận ngay do tuổi già
+*B. Đánh giá mức độ sút cân và ăn uống, khả năng nhai nuốt, bệnh lý, thuốc, điều kiện sinh hoạt và nguồn thực phẩm; sau đó lập kế hoạch hỗ trợ
+C. Chỉ đo chiều cao
+D. Chỉ khuyên mua thực phẩm bổ sung mà không đánh giá
+
+29. Khi thiết kế thực đơn một ngày cho người cao tuổi khó nhai và có nguy cơ đái tháo đường, nguyên tắc nào phù hợp nhất?
+A. Dùng thức ăn cứng và nhiều đường để tăng năng lượng
+*B. Chọn thức ăn mềm phù hợp khả năng nuốt, chia bữa hợp lý, cân đối các nhóm chất và kiểm soát lượng đường theo tình trạng bệnh
+C. Bỏ hoàn toàn mọi nguồn tinh bột
+D. Chỉ ăn một bữa lớn trong ngày
+
+30. Người cao tuổi có bệnh nền cần hạn chế dịch theo chỉ định. Điều dưỡng tư vấn uống nước thế nào?
+A. Áp dụng một mức nước cố định cho mọi người
+B. Khuyên uống càng nhiều càng tốt
+*C. Tuân thủ lượng dịch được chỉ định riêng, theo dõi dấu hiệu mất nước/ứ dịch và trao đổi với nhân viên điều trị khi có thay đổi
+D. Khuyên ngừng uống nước hoàn toàn
+
+==============================================================================
+PHẦN ĐÚNG – SAI: VẬN DỤNG VÀ RA QUYẾT ĐỊNH TRONG TÌNH HUỐNG
+==============================================================================
+
+1. Người bệnh suy tim trái đột ngột ho bọt hồng và khó thở tăng là tình trạng cần báo động/cấp cứu ngay.
+*A. Đúng
+B. Sai
+
+2. Với người bệnh suy tim phù nhiều, chỉ đo huyết áp là đủ để đánh giá tình trạng ứ dịch.
+A. Đúng
+*B. Sai
+
+3. Theo dõi cân nặng, phù, lượng dịch vào-ra và nước tiểu có giá trị trong theo dõi người bệnh suy tim.
+*A. Đúng
+B. Sai
+
+4. Người bệnh khó thở nên được đánh giá hô hấp và hỗ trợ tư thế dễ thở trước khi tiếp tục các câu hỏi không cấp thiết.
+*A. Đúng
+B. Sai
+
+5. Suy tim phải có thể biểu hiện phù ngoại biên, gan to và tĩnh mạch cổ nổi.
+*A. Đúng
+B. Sai
+
+6. Người bệnh suy tim đã đỡ khó thở có thể tự ý ngừng thuốc khi xuất viện.
+A. Đúng
+*B. Sai
+
+7. Người bệnh viêm phổi thở nhanh, tím môi và lơ mơ cần được đánh giá và báo hỗ trợ khẩn cấp.
+*A. Đúng
+B. Sai
+
+8. Đờm đặc và uống ít nước là dữ kiện cần đánh giá khi lập kế hoạch chăm sóc hô hấp.
+*A. Đúng
+B. Sai
+
+9. Mọi người bệnh viêm phổi đều phải nằm bất động hoàn toàn trong suốt thời gian điều trị.
+A. Đúng
+*B. Sai
+
+10. Hướng dẫn ho khạc đờm và thay đổi tư thế phù hợp có thể hỗ trợ làm thông thoáng đường thở khi người bệnh đủ khả năng.
+*A. Đúng
+B. Sai
+
+11. Khi người bệnh đột ngột khó thở tăng, tím tái và lơ mơ, điều dưỡng nên đợi hết ca trực mới báo bác sĩ.
+A. Đúng
+*B. Sai
+
+12. Người cao tuổi lú lẫn mới xuất hiện cần được đánh giá nguyên nhân, không nên mặc định đó là biểu hiện bình thường của tuổi già.
+*A. Đúng
+B. Sai
+
+13. Rà soát thuốc ở người cao tuổi cần bao gồm cả thuốc kê đơn, thuốc không kê đơn và sản phẩm/thảo dược đang dùng.
+*A. Đúng
+B. Sai
+
+14. Hạn chế hoàn toàn vận động kéo dài là cách phòng ngã tốt nhất cho mọi người cao tuổi.
+A. Đúng
+*B. Sai
+
+15. Người cao tuổi tiêu chảy kèm da khô, lơ mơ và huyết áp giảm có thể đang mất nước nghiêm trọng.
+*A. Đúng
+B. Sai
+
+16. Khi người cao tuổi sút cân, yếu cơ và ăn kém, cần đánh giá cả tình trạng dinh dưỡng lẫn điều kiện sống và khả năng tự chăm sóc.
+*A. Đúng
+B. Sai
+
+17. Người cao tuổi nuốt khó nên được cho ăn nhanh, miếng lớn để giảm thời gian ăn.
+A. Đúng
+*B. Sai
+
+18. Ho sặc khi ăn là dấu hiệu cần lưu ý nguy cơ sặc/hít thức ăn vào đường thở.
+*A. Đúng
+B. Sai
+
+19. Tư vấn lượng nước cho người cao tuổi cần cân nhắc bệnh nền và chỉ định hạn chế dịch nếu có.
+*A. Đúng
+B. Sai
+
+20. Khi lập thực đơn cho người cao tuổi, có thể bỏ qua khả năng nhai nuốt vì chỉ cần đủ năng lượng.
+A. Đúng
+*B. Sai
+
+HẾT PHẦN BỔ SUNG VẬN DỤNG TÌNH HUỐNG
