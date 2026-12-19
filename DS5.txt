@@ -11,7 +11,7 @@ B. Sai
 *A. Đúng
 B. Sai
 
-3. Người bệnh nói “không sao” nhưng nhăn mặt và nắm chặt tay. Nhận định: Câu trả lời bằng lời đã đủ căn cứ để kết thúc việc tìm hiểu sự khó chịu của người bệnh.
+3. Người bệnh nói “không sao” nhưng nhăn mặt và nắm chặt thành giường. Nhận định: Câu trả lời bằng lời đã đủ căn cứ để kết thúc việc tìm hiểu sự khó chịu của người bệnh.
 A. Đúng
 *B. Sai
 
@@ -63,7 +63,7 @@ A. Đúng
 *A. Đúng
 B. Sai
 
-16. Cơ sở tiếp nhận công nhân mới, nhóm ưu tiên trao đổi các nguy cơ trong công việc và cách hỗ trợ tại nơi làm việc. Nhận định: Lựa chọn nhóm đối tượng này phù hợp định hướng của bài.
+16. Cơ sở tiếp nhận công nhân mới, nhóm ưu tiên trao đổi các nguy cơ trong công việc và cách tìm hỗ trợ tại nơi làm việc. Nhận định: Lựa chọn nhóm đối tượng này phù hợp định hướng của bài.
 *A. Đúng
 B. Sai
 
@@ -84,7 +84,7 @@ C. Vì một con số cân nặng bất kỳ đủ để xác định toàn bộ
 D. Vì bảng ghi chỉ có giá trị khi gia đình học thuộc tên mọi bệnh thường gặp ở trẻ.
 
 20. Trong bài tập lập kế hoạch về bữa sáng, nhóm cần mục tiêu có thể kiểm tra ngay cuối buổi. Cách viết nào phù hợp nhất?
-*A. Cuối buổi, mọi học sinh tham gia nêu được một lựa chọn bữa sáng phù hợp theo tiêu chí đã hướng dẫn.
+*A. Cuối buổi, mỗi học sinh tham gia nêu được một lựa chọn bữa sáng phù hợp theo tiêu chí đã hướng dẫn.
 B. Cuối hoạt động, bài trình chiếu hoàn thiện và có nhiều hình ảnh hấp dẫn về các nhóm chất dinh dưỡng.
 C. Trong tháng, nhóm sinh viên cố gắng truyền đạt thật nhiều kiến thức dinh dưỡng cho tất cả học sinh.
 D. Sau khi nghe, học sinh được nâng cao nhận thức toàn diện về dinh dưỡng và có sức khỏe ngày càng tốt.
@@ -107,10 +107,10 @@ B. Ưu tiên vị thế nghề nghiệp của người cung cấp dịch vụ.
 C. Rút ngắn giao tiếp để giữ nhịp làm việc của đơn vị.
 D. Sử dụng cùng một nghi thức cho mọi cuộc giao tiếp.
 
-24. Một người bệnh muốn trao đổi khó khăn tự chăm sóc sau ra viện nhưng người tư vấn ngay lập tức đưa ra một lời khuyên chung cho mọi người. Sai sót nổi bật là gì?
-A. Chưa phát thêm tài liệu để người bệnh tự đọc thay cho việc lắng nghe trong buổi tư vấn.
+24. Một người bệnh muốn trao đổi khó khăn tự chăm sóc sau ra viện nhưng người tư vấn ngay lập tức đưa ra cùng một lời khuyên cho mọi người. Sai sót nổi bật là gì?
+A. Chưa phát thêm tài liệu dài để người bệnh tự đọc thay cho việc lắng nghe trong buổi tư vấn.
 B. Chưa nói với giọng quả quyết đủ lớn để khiến người bệnh chấp nhận lời khuyên ban đầu.
-C. Chưa chuyển cuộc tư vấn thành cuộc hỏi đáp nhóm vì tư vấn cá nhân không cho phép đặt câu hỏi.
+C. Chưa chuyển cuộc tư vấn thành cuộc họp nhóm vì tư vấn cá nhân không cho phép đặt câu hỏi.
 *D. Chưa tìm hiểu lựa chọn, nhu cầu và điều kiện của người được tư vấn trước khi đề xuất giải pháp.
 
 25. Trạm y tế tổ chức khám định kỳ và muốn dành vài phút tư vấn một nội dung sức khỏe liên quan nhu cầu người đến khám. Điểm nào cho thấy đây là lồng ghép phù hợp?
@@ -128,7 +128,7 @@ D. Nhờ bạn đi xin lỗi thay, gửi lại thông tin và chờ khách phả
 27. Nhóm hoàn thiện phiếu quan sát với ba mức thực hiện. Thiết kế nào phù hợp nhất?
 A. Chia tiêu chí theo đồng phục, biển tên, thời gian; đánh dấu có hay không và công bố thứ hạng.
 B. Chia tiêu chí theo số lượt gặp, số câu hỏi, số hồ sơ; tính tổng hoạt động và khen người nhiều nhất.
-C. Chia tiêu chí theo tình cảm, tự tin, nhanh nhẹn; chấm cảm nhận và cộng điểm chung cuối buổi.
+C. Chia tiêu chí theo thiện cảm, tự tin, nhanh nhẹn; chấm cảm nhận và cộng điểm chung cuối buổi.
 *D. Chia tiêu chí theo môi trường, tư thế, ánh mắt, lắng nghe; mô tả ba mức và ghi việc cần sửa.
 
 28. Khoa gửi nhắc hẹn; một số người dùng chung điện thoại với gia đình và vấn đề sức khỏe có thể nhạy cảm. Cách chuẩn bị phù hợp nhất?
@@ -149,11 +149,11 @@ B. Cho phép coi mọi kinh nghiệm được chia sẻ là đúng mà không c�
 C. Bảo đảm ngay mọi người sẽ duy trì hành vi vì đã tham gia từ đầu buổi học.
 *D. Tạo tham gia và tìm nhu cầu trước khi bổ sung nội dung có căn cứ.
 
-31. Nhóm có mẫu tờ chăm sóc trẻ với một số hướng dẫn chưa xác định nguồn. Theo tiêu chí khoa học và đúng vai trò, nên làm gì?
+31. Nhóm có mẫu thẻ chăm sóc trẻ với một số hướng dẫn chưa xác định nguồn. Theo tiêu chí khoa học và đúng vai trò, nên làm gì?
 *A. Đề nghị người phụ trách kiểm tra các hướng dẫn trước khi thử cách hiểu với gia đình.
 B. Thử ngay trên gia đình; nội dung nào được nhiều người đồng ý thì giữ lại để phát rộng.
 C. Chỉ sửa lỗi chính tả và bổ sung tên trường để người nhận biết tài liệu do đơn vị nào soạn.
-D. Giữ mọi nội dung vì đã được trình bày bằng hình ảnh dễ hiểu và chữ đủ lớn.
+D. Giữ mọi nội dung vì thẻ đã được trình bày bằng hình ảnh dễ hiểu và chữ đủ lớn.
 
 32. Hai người học cùng nhìn mẫu nhưng thực hiện lại sai ở hai bước khác nhau. Cách phản hồi nào phù hợp nhất?
 A. Lặp toàn bộ bài nói giống nhau cho cả nhóm rồi chuyển sang nội dung khác.
@@ -185,55 +185,55 @@ A. Đã đặt câu hỏi mở để người bệnh tự nêu điều kiện th
 C. Đã công nhận quyền lựa chọn và mức độ sẵn sàng thay đổi của người bệnh.
 D. Đã kết hợp bằng chứng với lắng nghe để xây dựng đồng thuận trong trao đổi.
 
-37. Người bệnh phản ánh điều dưỡng đọc lời hướng dẫn với giọng quá gấp và đơn điệu, dù câu chữ chính xác. Yếu tố cốt lõi nào giải thích trực tiếp nhất cảm giác khó theo dõi?
+37. Người bệnh phản ánh điều dưỡng đọc lời hướng dẫn với giọng quá gấp và dồn dập, dù câu chữ chính xác. Yếu tố cốt lõi nào giải thích trực tiếp nhất cảm giác khó theo dõi?
 *A. Âm điệu và tốc độ nói tác động cách người nghe tiếp nhận, không chỉ nội dung từ ngữ.
 B. Chỉ số lượng người đang đợi ở khoa quyết định mức độ hiểu của người bệnh.
-C. Mọi lời hướng dẫn đều được hiểu như nhau bất kể cách nói.
-D. Chỉ việc dùng trang phục chỉnh tề mới giúp người bệnh tập trung nghe.
+C. Mọi lời hướng dẫn đúng chữ đều được hiểu như nhau bất kể cách nói.
+D. Chỉ việc dùng trang phục chưa đúng mới gây khó khăn trong tiếp nhận hướng dẫn.
 
-38. Cùng chủ đề, bản đăng mạng xã hội nêu ba việc cần làm, bảng tin có khẩu hiệu rất chung và loa truyền đạt khác tên địa điểm liên hệ. Nguy cơ nổi bật là gì?
-A. Một chủ đề truyền thông không bao giờ được sử dụng tài liệu in vì có thể gây nhiễu.
+38. Cùng chủ đề, bản đăng mạng xã hội nêu ba việc cần làm, bảng tin chỉ có khẩu hiệu rất chung và loa truyền đạt khác tên địa điểm liên hệ. Nguy cơ nổi bật là gì?
+A. Một chủ đề truyền thông không bao giờ được sử dụng từ hai kênh trở lên trong cùng thời điểm.
 B. Thông điệp càng khác nhau giữa kênh càng chắc chắn tạo tương tác tích cực với cộng đồng.
-*C. Các kênh thiếu thống nhất thông điệp thiết yếu, khiến người nhận khó biết hướng dẫn nào cần làm theo.
+*C. Các kênh thiếu thống nhất thông tin thiết yếu, khiến người nhận khó biết hướng dẫn nào cần làm theo.
 D. Sử dụng bảng tin cùng loa sẽ làm cho mọi đối tượng lập tức hiểu đúng mà không cần đối chiếu.
 
 39. Hai nhóm thiết kế buổi giáo dục trước ra viện. A theo thứ tự các chương trong sách; B theo ba hành động ưu tiên của người bệnh, dùng nguồn đã được xác nhận và kiểm tra hiểu. Theo mục tiêu học tập, cách nào hợp lý hơn?
 A. Hai cách như nhau vì mục tiêu và khả năng tiếp nhận không liên quan trình tự nội dung.
-B. A vì bao quát kiến thức lý thuyết chứng minh người bệnh đã hiểu đầy đủ vấn đề.
+B. A vì bao quát kiến thức lý thuyết chứng minh việc thay đổi hành vi đã xảy ra.
 *C. B vì tổ chức kiến thức thành những điều người bệnh cần thực hiện trong hoàn cảnh cụ thể.
 D. A vì thứ tự trong giáo trình tự nó đảm bảo phù hợp mọi nhu cầu cá nhân người bệnh.
 
 40. Người gọi đề nghị sinh viên trả lời ngay một vấn đề vượt thẩm quyền và bắt đầu áp đặt. Cách xử lý phù hợp nhất?
-A. Chuyển máy bất kỳ cho điều dưỡng nhiều kinh nghiệm để họ giải quyết phần yêu cầu của họ.
-B. Nói mình đang bận và kết thúc ngay trước khi người gọi trình bày tiếp.
+A. Chuyển máy bất kỳ cho đồng nghiệp rồi để họ giải quyết phần yêu cầu còn lại.
+B. Nói rằng mình đang bận và kết thúc ngay trước khi người gọi trình bày tiếp.
 *C. Nêu giới hạn xử lý, hướng đến đầu mối phù hợp và lịch sự xin phép dừng cuộc gọi.
-D. Tiếp tục suy đoán câu trả lời để duy trì cuộc gọi và giảm bức xúc của người gọi.
+D. Tiếp tục suy đoán câu trả lời để duy trì cuộc gọi và giảm bực tức của người gọi.
 
-41. Buổi truyền thông tổ chức vội vàng, thiếu dụng cụ, không ghi nhận người tham dự và không có cách đánh giá. Nhận xét nào đầy đủ nhất?
-A. Cần thêm người tham dự để chứng minh cơ sở hỗ trợ đạt được mục tiêu ban đầu.
-B. Ví dụ chỉ tiêu về kỹ năng thuyết trình của người được phân công nổi bật.
-C. Chỉ cần diễn tập buổi nói lại giải quyết được thiếu dụng cụ và thông tin đánh giá.
+41. Buổi truyền thông trùng nội dung, thiếu dụng cụ, không ghi nhận người tham dự và không có cách đánh giá. Nhận xét nào đầy đủ nhất?
+A. Cần thêm người tham dự để chương trình có cơ hội đạt được mục tiêu ban đầu.
+B. Vấn đề chỉ nằm ở kỹ năng thuyết trình của người được phân công nói chính.
+C. Chỉ cần kéo dài buổi nói là giải quyết được thiếu dụng cụ và thông tin đánh giá.
 *D. Thiếu chuẩn bị liên kết nội dung, nguồn lực, phối hợp và đánh giá.
 
 42. Người nhà tiến sát, nói lớn về việc chăm sóc; sinh viên chưa có đủ thông tin. Phản ứng ban đầu nào phù hợp nhất?
-*A. Giữ nét bình tĩnh, khoảng cách phù hợp và nói sẽ làm rõ với người phụ trách.
+*A. Giữ tư thế bình tĩnh, khoảng cách phù hợp và nói sẽ làm rõ với người phụ trách.
 B. Giữ nguyên vị trí, tranh luận về thái độ người nhà trước khi tìm hiểu yêu cầu.
-C. Đứng gần hơn, nói nhanh để giải thích khả năng nguyên nhân chăm sóc.
-D. Lùi đi khỏi nơi lớn tiếng, ra hiệu người nhà tự hỏi tại quầy trực của khoa.
+C. Đứng gần hơn, nói nhanh để giải thích khả năng nguyên nhân chậm chăm sóc.
+D. Lùi đi không trả lời, ra hiệu người nhà tự hỏi tại quầy trực của khoa.
 
-43. Nhân viên đến thăm gia đình để hiểu cách các thành viên hỗ trợ một hành vi chăm sóc. Lợi thế phù hợp nhất của cách này là gì?
+43. Nhân viên đến gia đình để hiểu cách các thành viên hỗ trợ một hành vi chăm sóc. Lợi thế phù hợp nhất của cách này là gì?
 A. Bảo đảm những hướng dẫn đưa ra được thực hiện ngay mà không cần theo dõi sau đó.
 B. Tiết kiệm nhân lực hơn mọi phương pháp khác vì không cần chuẩn bị nội dung trước.
-*C. Tiếp cận trực tiếp gia đình trong bối cảnh sinh hoạt và phối hợp hỗ trợ.
+*C. Tiếp cận trực tiếp nhóm gia đình trong bối cảnh sinh hoạt và phối hợp hỗ trợ.
 D. Cho phép chia sẻ mọi thông tin cá nhân với tất cả người đang có mặt trong nhà.
 
-44. Trong tháng chiến dịch truyền thông, người phụ trách dự một buổi, quan sát điểm chưa phù hợp và cùng nhân viên sửa quy trình tổ chức. Hoạt động này phản ánh nội dung nào của quản lý?
+44. Trong tháng đầu truyền thông, người phụ trách dự một buổi, quan sát điểm chưa phù hợp và cùng nhân viên sửa quy trình tổ chức. Hoạt động này phản ánh nội dung nào của quản lý?
 A. Kiểm tra chỉ nhằm tìm người sai và chấm trách nhiệm vào cuối năm hoạt động.
 *B. Giám sát có hỗ trợ nhằm phát hiện vấn đề và cải thiện cách thực hiện trong quá trình triển khai.
-C. Thay thế toàn bộ kế hoạch bằng nhận xét cá nhân mà không kiểm tra điều kiện hoạt động.
+C. Thay thế toàn bộ kế hoạch bằng nhận xét cá nhân mà không kiểm tra dữ kiện hoạt động.
 D. Đánh giá tác động sức khỏe dài hạn chỉ từ một lần quan sát buổi giáo dục.
 
-45. Điều dưỡng hướng dẫn người nhà cách phối hợp chuẩn bị đồ dùng của người bệnh theo kế hoạch của khoa, sau đó hỏi họ có thể thực hiện phần việc nào. Nếu phân loại theo mục đích giao tiếp, tình huống phù hợp nhất với loại nào?
+45. Điều dưỡng hướng dẫn người nhà cách phối hợp chuyển đồ dùng của người bệnh theo kế hoạch của khoa, sau đó hỏi họ có thể thực hiện phần việc nào. Nếu phân loại theo mục đích giao tiếp, tình huống phù hợp nhất với loại nào?
 A. Giao tiếp nội bộ vì nội dung liên quan việc điều trị trong khoa.
 *B. Giao tiếp hướng tới sự cộng tác giữa các bên trong một công việc cụ thể.
 C. Giao tiếp gián tiếp do có nhiều đối tượng cùng tham gia trao đổi.
@@ -245,15 +245,15 @@ B. Bất cứ thông tin riêng nào cũng nên hỏi ngay trước đông ngư�
 *C. Bối cảnh kín đáo và cảm giác e ngại có thể là rào cản trao đổi dù người bệnh vẫn muốn được hỗ trợ.
 D. Người bệnh thuộc chuyên khoa này nên luôn cần người nhà trả lời thay mọi câu hỏi.
 
-47. Hai cơ sở sản xuất có yếu tố tác hại khác nhau nên soạn nội dung phòng chống khác nhau. Căn cứ lựa chọn là gì?
-A. Nhóm cán bộ có cùng tuổi hoặc cùng một đơn vị để tham gia lớp tập huấn.
-B. Mỗi cơ sở nên học nội dung hoàn toàn khác để tránh trùng lặp hoạt động của người hướng dẫn.
-C. Nội dung chỉ cần dựa vào phương tiện chiếu hiện có của ngành nghề, cơ sở.
+47. Hai cơ sở sản xuất có yếu tố tác hại khác nhau nên soạn nội dung phòng bệnh khác nhau. Căn cứ lựa chọn là gì?
+A. Nhóm công nhân có cùng tuổi luôn cần cùng nội dung bất kể công việc thực hiện.
+B. Mỗi cơ sở nên học nội dung hoàn toàn khác để tránh trùng lặp hoạt động của ngành y tế.
+C. Nội dung chỉ cần dựa vào phương tiện chiếu hiện có của người hướng dẫn.
 *D. Nội dung cần hướng vào nguy cơ và điều kiện của từng ngành nghề, cơ sở.
 
-48. Người bệnh đọc chậm muốn xem lại thông tin đã được giải thích khi về nhà. Tờ rơi có điểm nào của tài liệu chưa phù hợp nhu cầu này nếu thiết kế sai, và ưu điểm gì nếu thiết kế đúng? *(Theo ngữ cảnh chọn ưu điểm của tài liệu in)*
-A. Phù hợp nhu cầu cho mọi người nhận hiểu khác với ý người soạn.
-B. Tự diễn đạt nội dung khó khiến người nhận hiểu khác với ý người soạn.
+48. Người bệnh đọc tốt muốn xem lại thông tin đã được giải thích khi về nhà. Ưu điểm nào của tài liệu chữ viết phù hợp nhu cầu này?
+A. Phù hợp như nhau cho mọi người bất kể khả năng đọc và ngôn ngữ.
+B. Tự điều chỉnh được nội dung khi người nhận hiểu khác với ý người soạn.
 C. Luôn tạo phản hồi ngay mà không cần người hướng dẫn trao đổi thêm.
 *D. Có thể giữ lại và đọc nhiều lần theo thời gian của người nhận.
 
@@ -263,19 +263,19 @@ B. Chưa tổ chức đánh giá lại toàn bộ kiến thức chuyên môn v�
 *C. Chưa quan sát việc vận dụng nghi thức thành hành vi trong đúng bối cảnh công việc.
 D. Chưa yêu cầu sinh viên thuộc thêm tên của nhiều người giữ chức vụ tại bệnh viện.
 
-50. Sinh viên có mô hình phù hợp, đã được duyệt chính thức cho chủ đề. Cách sử dụng nào tốt nhất?
+50. Sinh viên có mô hình phù hợp, đã được dùng chính thức cho chủ đề. Cách sử dụng nào tốt nhất?
 A. Đặt tất cả mô hình trên bàn từ đầu, để người học tự quan sát trong khi nghe nhiều nội dung.
 B. Giữ mô hình ở phía người nói, giải thích bằng lời dù người ngồi sau không thấy rõ vật minh họa.
-C. Ưu tiên mô hình bắt mắt nhất và điều chỉnh mọi nội dung đang dạy để phù hợp với việc trưng bày.
+C. Ưu tiên mô hình bắt mắt nhất và điều chỉnh nội dung đang dạy để phù hợp với việc trưng bày.
 *D. Đưa mô hình khi cần minh họa, bảo đảm nhìn rõ và giải thích theo trình tự liên quan.
 
 51. Học sinh thường bỏ bữa sáng; sinh viên có 15 phút và không có máy chiếu. Cách tổ chức nào sát nhiệm vụ nhất?
-A. Chuyển sang giảng toàn bộ vật chất bằng lời để không cần dùng thiết bị hay vật liệu minh họa.
+A. Chuyển sang giảng toàn bộ vi chất bằng lời để không cần dùng thiết bị hay vật liệu minh họa.
 *B. Trao đổi thói quen, dùng thẻ thực phẩm sẵn có và giúp mỗi em chọn một việc khả thi cho ngày mai.
 C. Hoãn hoạt động đến khi có máy chiếu vì giáo dục dinh dưỡng cần bài trình chiếu đầy đủ.
 D. Phát tài liệu dài về các bệnh dinh dưỡng và yêu cầu học sinh đọc trong thời gian còn lại.
 
-52. Hai phương án cùng nội dung: một bài giảng cố định nhiều chữ; một hoạt động nhóm dùng vật sẵn có, có thực hành và phản hồi. Với nhóm đọc chậm, phương án thứ hai tốt hơn vì sao?
+52. Hai phương án cùng nội dung đúng: một bài giảng cố định nhiều chữ; một hoạt động nhóm dùng vật sẵn có, có thực hành và hỏi phản hồi. Với nhóm đọc chậm, phương án thứ hai tốt hơn vì sao?
 A. Thay thế hoàn toàn vai trò của người hướng dẫn nhờ sử dụng các vật dụng có sẵn.
 B. Bảo đảm mọi người sẽ đổi hành vi ngay sau một buổi vì đã có phương tiện trực quan.
 C. Loại bỏ nhu cầu kiểm tra nội dung do người dân trực tiếp tham gia vào hoạt động.
@@ -294,7 +294,7 @@ C. Chứng minh mọi quy trình tại cơ sở đều an toàn.
 D. Khẳng định thay đổi ngay kết quả điều trị bệnh.
 
 55. Sinh viên gặp trở ngại chưa xử lý được trong phần việc được giao. Cách báo cáo nào phù hợp nhất?
-*A. Báo người phụ trách trực tiếp, nêu điều kiện và phương án cần xin ý kiến.
+*A. Báo người phụ trách trực tiếp, nêu dữ kiện và phương án cần xin ý kiến.
 B. Tự chọn giải pháp thuận tiện, hoàn thành rồi mới báo nếu được hỏi.
 C. Báo nhiều người cùng lúc, nêu trở ngại và chờ ai trả lời trước.
 D. Nhờ bạn báo hộ, chỉ nói việc khó và đề nghị chuyển cho người khác.
@@ -315,13 +315,13 @@ D. Chuyển tất cả sang bàn bên cạnh rồi giữ nguyên vị trí ghế
 A. Việc hỏi nhiều khẳng định người bệnh đang phản đối mọi hoạt động của nhân viên.
 *B. Trải nghiệm trước có thể ảnh hưởng lòng tin và nhu cầu được giải thích hiện tại.
 C. Nhập viện nhiều lần khiến người bệnh không còn cần thông tin về chăm sóc.
-D. Từng điều trị chưa tốt đủ để kết luận mọi lo lắng tại đây đều do nhân viên gây ra.
+D. Từng điều trị chưa tốt đủ để kết luận mọi lo lắng hiện tại đều do nhân viên gây ra.
 
-59. Tổ dân phố muốn cải thiện việc giữ vệ sinh khu vực chung; người dân nơi đây đã biết bỏ rác đúng nơi nhưng điểm tập kết ở xa. Sinh viên nên đề xuất cách phối hợp nào?
+59. Tổ dân phố muốn cải thiện việc giữ vệ sinh khu vực chung; người dân nói đã biết bỏ rác đúng nơi nhưng điểm tập kết ở xa. Sinh viên nên đề xuất cách phối hợp nào?
 A. Phát lại nhiều lần nguyên bài nói về tác hại của rác mà không tìm hiểu trở ngại địa điểm.
 B. Dặn người dân tự xoay xở mọi khó khăn vì điều kiện thu gom không liên quan giáo dục sức khỏe.
 *C. Truyền thông nhắc hành vi, đồng thời chuyển phản ánh về điểm tập kết cho bộ phận có trách nhiệm xử lý.
-D. Chỉ yêu cầu ký cam kết sau buổi họp mà không thảo luận cách thực hiện trong điều kiện hiện có.
+D. Chỉ yêu cầu ký cam kết sau buổi học mà không thảo luận cách thực hiện trong điều kiện hiện có.
 
 60. Nhóm thử tờ rơi cho một người từng học chuyên ngành y, người đó đọc hiểu ngay. Sau đó nhóm định phát cho cộng đồng ít sử dụng thuật ngữ. Sai lệch lớn nhất là gì?
 A. Nhóm đã dùng thử một lần thay vì in tờ rơi thành nhiều bản trước khi khảo sát.
