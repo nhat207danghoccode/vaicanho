@@ -336,7 +336,7 @@ D. Tờ rơi có chữ nên không thể được sử dụng cho bất kỳ ch�
 ## PHẦN I. CÂU HỎI ĐÚNG/SAI (18 câu)
 *(Chọn A nếu nhận định đúng; chọn B nếu nhận định sai)*
 
-1. Mục tiêu buổi học là giúp người bệnh biết việc cần thực hiện tại nhà, nhưng nội dung chủ yếu là giải thích cơ chế bệnh. Nhận định: Có khoảng cách giữa mục tiêu và nội dung được ưu tiên.
+1. Mục tiêu buổi học là giúp người bệnh biết việc cần thực hiện tại nhà, nhưng nội dung chủ yếu là giải thích cơ chế dài. Nhận định: Có khoảng cách giữa mục tiêu và nội dung được ưu tiên.
 *A. Đúng
 B. Sai
 
@@ -364,7 +364,7 @@ B. Sai
 *A. Đúng
 B. Sai
 
-8. Nhóm chọn hỏi những người dễ gặp rồi cho rằng số liệu đại diện toàn cộng đồng. Nhận định: Cách suy luận này đã bảo đảm yêu cầu tính đại diện của thông tin.
+8. Nhóm chỉ hỏi những người dễ gặp rồi cho rằng số liệu đại diện toàn cộng đồng. Nhận định: Cách suy luận này đã bảo đảm yêu cầu tính đại diện của thông tin.
 A. Đúng
 *B. Sai
 
@@ -409,9 +409,8 @@ A. Đúng
 *B. Sai
 
 ## PHẦN II. CÂU HỎI LỰA CHỌN ĐÁP ÁN ĐÚNG NHẤT
-*(Lưu ý: Bản gốc bị khuyết từ Câu 33 đến Câu 39)*
 
-19. Người hướng dẫn muốn dùng hình ảnh động để thảo luận với một nhóm cụ thể. Vì sao video phù hợp hơn việc chỉ chờ chương trình truyền hình phát sẵn?
+19. Người hướng dẫn muốn dừng hình để thảo luận với một nhóm cụ thể. Vì sao video phù hợp hơn việc chỉ chờ chương trình truyền hình phát sẵn?
 A. Video không cần thiết bị hoặc điều kiện sử dụng nên phù hợp ở mọi địa điểm.
 *B. Video cho phép chủ động sử dụng cho nhóm đích và kết hợp trao đổi trực tiếp.
 C. Video làm cho việc kiểm tra nguồn và tính đúng của nội dung trở nên không cần thiết.
@@ -465,7 +464,7 @@ A. Kết thúc ngay không trao đổi thêm vì người bệnh đã cho thấy
 C. Nói nhanh hơn toàn bộ nội dung để vừa đủ bài vừa bảo đảm người bệnh rời đi sớm.
 D. Tiếp tục đọc đủ tài liệu vì thay đổi giữa chừng sẽ làm mất tính đầy đủ của buổi giáo dục.
 
-28. Người bệnh đang giải thích một lo lắng khó; sinh viên cần ghi chép vài ý để bàn giao. Cách kết hợp nào thể hiện chú ý thực chất nhất?
+28. Người bệnh đang giải thích một lo lắng kéo dài; sinh viên cần ghi chép vài ý để bàn giao. Cách kết hợp nào thể hiện chú ý thực chất nhất?
 *A. Thông báo ngắn việc ghi ý chính, giữ hướng cơ thể về người bệnh và trở lại lắng nghe khi họ nói.
 B. Cúi đầu chép liên tục không ngẩng lên vì ghi đủ chữ đã thay thế phản hồi bằng mắt.
 C. Ngắt lời sau mỗi câu để điền hồ sơ chính xác trước khi nghe nội dung tiếp theo.
@@ -518,7 +517,7 @@ C. Đầu vào: chỉ liệt kê các nguồn kinh phí dự định huy động
 D. Tác động: chỉ xem tỷ lệ bệnh của toàn cộng đồng đã giảm hay chưa.
 37. Phụ nữ mang thai nói không đến đúng hẹn vì khó đi lại. Nội dung trao đổi nào phù hợp nhất?
 A. Bỏ nội dung theo dõi thai kỳ vì gia đình chưa có điều kiện đi lại thuận tiện như người khác.
-B. Tự giảm số lần theo dõi trong hướng dẫn để phù hợp với khả năng đi lại của người phụ nữ.
+B. Tự giảm số lần theo dõi trong hướng dẫn để phù hợp hơn với khả năng đi lại của người phụ nữ.
 *C. Tìm hiểu trở ngại và hướng đầu mối chuyên môn để thống nhất cách tiếp cận chăm sóc phù hợp.
 D. Nhắc lại toàn bộ lịch chung và yêu cầu cam kết làm đúng, không cần thêm nguyên nhân.
 38. Sau một lần được hướng dẫn, người dân làm đúng tại buổi học nhưng ít duy trì khi về nhà. Yêu cầu nào cần xem xét thêm?
@@ -535,18 +534,18 @@ D. Dùng cùng một bài trấn an vì cùng chuyên khoa nên nhu cầu tâm l
 
 40. Nhóm chỉ tính tiền hỗ trợ bên ngoài, bỏ qua địa điểm, người có kỹ năng và phương tiện sẵn có tại địa phương. Thiếu sót là gì?
 A. Đã thực hiện đúng vì nguồn lực tại chỗ không thuộc kế hoạch truyền thông giáo dục sức khỏe.
-B. Đã bảo đảm nguồn lực vì kinh phí luôn có thể thay mọi điều kiện còn lại.
+B. Đã bảo đảm nguồn lực vì kinh phí luôn có thể thay ngay mọi điều kiện còn lại.
 C. Chưa chọn đủ chủ đề để sử dụng hết khoản tài trợ ngoài cộng đồng đang dự kiến.
 *D. Chưa nhận diện đầy đủ nguồn lực có thể huy động từ cộng đồng.
 
-41. Trong buổi học, một nhóm theo dõi sát còn nhóm phía sau liên tục nhìn sang nhau và hơi nhấp nhổm. Cách sử dụng quan sát phù hợp nhất?
+41. Trong buổi học, một nhóm theo dõi sát còn nhóm phía sau liên tục nhìn sang nhau và hỏi nhỏ. Cách sử dụng quan sát phù hợp nhất?
 A. Kết luận nhóm phía sau thiếu thái độ học tập nên chỉ tiếp tục với nhóm đang tập trung.
 B. Dừng mọi trao đổi giữa người học vì nói chuyện với nhau luôn làm giảm kết quả học tập.
 C. Tiếp tục bài giảng vì sự chú ý của nhóm đầu đã chứng minh phương pháp đang phù hợp.
 *D. Kiểm tra nhóm phía sau có nghe, nhìn và hiểu được để điều chỉnh cách trình bày.
 
 42. Nhóm đã biết nhiều người chưa thực hiện hành vi nhưng chưa biết vì sao. Loại thông tin nên bổ sung là gì?
-A. Chỉ điểm lại số người tham dự các buổi truyền thông trước đây của địa phương.
+A. Chỉ đếm lại số người tham dự các buổi truyền thông trước đây của địa phương.
 B. Chỉ xin thêm danh sách thiết bị vì thiết bị quyết định toàn bộ nguyên nhân hành vi.
 *C. Trao đổi định tính về niềm tin, hoàn cảnh và khó khăn liên quan hành vi.
 D. Tăng số câu hỏi có/không về hành vi mà không tìm hiểu lý do đằng sau câu trả lời.
@@ -557,7 +556,7 @@ B. Các nhận xét của người ngoài về tính cách hai người trong cu
 *C. Vấn đề công việc và dữ liệu dùng để so sánh các phương án.
 D. Vị trí công tác của hai người để xác định ai nên ngừng phát biểu.
 
-44. Hai vấn đề cùng được người dân nhắc đến: A được nhiều người hỏi nhưng chưa có điều kiện can thiệp; B khá phổ biến và có nguồn lực triển khai. Nhóm chọn A chỉ vì dễ trình bày. Điều gì thiếu trong quyết định?
+44. Hai vấn đề cùng được người dân nhắc đến: A được nhiều người hỏi nhưng nhóm chưa có điều kiện can thiệp; B khá phổ biến và có nguồn lực triển khai. Nhóm chọn A chỉ vì dễ trình bày. Điều gì thiếu trong quyết định?
 *A. Chưa cân nhắc đồng thời tầm quan trọng, tính cấp thiết và khả năng giải quyết khi xác định ưu tiên.
 B. Chưa chuẩn bị các biểu tượng minh họa để vấn đề phổ biến nhất bắt mắt hơn.
 C. Chưa chọn đúng phông chữ cho bảng lựa chọn nên người dân chưa đánh giá được bảng.
@@ -587,7 +586,7 @@ B. Việc cho người học thực hành sẽ làm mất giá trị của nội
 C. Mục tiêu thao tác phải được đổi thành mục tiêu học thuộc để phù hợp số trang trình chiếu.
 *D. Phương pháp đã thiên về truyền đạt kiến thức hơn là tạo cơ hội tập và nhận phản hồi về thao tác.
 
-49. Sinh viên hỏi “Điều gì đang làm bác lo nhất trước phẫu thuật?” thay cho “Bác có sợ không?”. Ưu thế chính của câu đầu là gì?
+49. Sinh viên hỏi “Điều gì đang làm bác lo nhất trước thủ thuật?” thay cho “Bác có sợ không?”. Ưu thế chính của câu đầu là gì?
 A. Giảm nhu cầu lắng nghe vì câu hỏi đã hướng đến một đáp án xác định.
 *B. Cho người bệnh diễn đạt nội dung lo lắng theo cách của họ.
 C. Giúp xác nhận ngay một triệu chứng cụ thể bằng câu trả lời có hoặc không.
@@ -623,7 +622,7 @@ B. Để thành viên có kinh nghiệm tự quyết định thay toàn bộ ng�
 C. Để mọi người thực hiện đúng cùng một khối lượng việc bất kể năng lực.
 *D. Phát huy điểm mạnh và bảo đảm sự phù hợp giữa người với nhiệm vụ.
 
-55. Trong một buổi giáo dục dinh dưỡng, nhóm dự định nói về số lượng thực phẩm, bỏ qua hoàn toàn cách chọn, bảo quản và vệ sinh khi chế biến. Vì sao không nên như vậy dù đã đủ lượng?
+55. Trong một buổi giáo dục dinh dưỡng, nhóm dự định chỉ nói về số lượng thực phẩm, bỏ hoàn toàn cách chọn, bảo quản và vệ sinh khi chế biến. Vì sao khung này chưa đầy đủ?
 *A. Vì nội dung giáo dục dinh dưỡng gồm cả ăn uống hợp lý và vệ sinh an toàn thực phẩm trong sinh hoạt.
 B. Vì người nghe tự có thói quen bảo quản nên phần vệ sinh có thể mặc định luôn đúng.
 C. Vì giáo dục dinh dưỡng chỉ cần nhắc số calo, còn vệ sinh thực phẩm thuộc duy nhất môn hóa học.
