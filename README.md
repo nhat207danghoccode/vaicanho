@@ -1,3 +1,1 @@
-# Tracnghiemeditor
-Mấy con gà biết gì em hazz
-test 2
+quã đá rồi ai xâm chiếm thế giới
