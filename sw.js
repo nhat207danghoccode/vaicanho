@@ -60,6 +60,7 @@ function networkFirst(e, req) {
         const c = await caches.open(CACHE);
         await c.put(keyOf(req), res.clone());
       }
+      if (res.status === 404) await (await caches.open(CACHE)).delete(keyOf(req));   // file đã xoá thì xoá luôn bản lưu
       if (res.status >= 500) { const hit = await lookup(req); if (hit) return finish(hit); }
       finish(res);
     }).catch(async () => {
