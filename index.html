@@ -2608,19 +2608,23 @@ async function fetchQuestionText(file){
     try{ attempts.push({url:new URL(file, window.location.href).href}); }catch(e){}
     // 3) Dự phòng trên GitHub Pages
     QUESTION_BASES.forEach(b=>attempts.push({url:new URL(file,b).href+"?_r="+Date.now()}));
-    let lastErr=null;
+    let lastErr=null, missing=0;
     for(const at of attempts){
         try{
             const opt={cache:"no-store"};
             if(at.headers) opt.headers=at.headers;
             const res=await fetch(at.url,opt);
+            if(res.status===404) missing++;
             if(!res.ok) throw new Error("HTTP "+res.status);
             const text=await res.text();
-            if(!text.trim()) throw new Error("empty");
+            // File trống = đã xoá hết câu hỏi: bỏ luôn bản lưu cũ
+            if(!text.trim()){ try{ localStorage.removeItem(cacheKey); }catch(e){} return ""; }
             try{ localStorage.setItem(cacheKey,text); }catch(e){}
             return text;
         }catch(e){ lastErr=e; console.warn("Thử tải thất bại:", at.url, e); }
     }
+    // File đã bị xoá (mọi địa chỉ đều báo 404): không lấy bản lưu cũ
+    if(missing===attempts.length){ try{ localStorage.removeItem(cacheKey); }catch(e){} return ""; }
     try{
         const cached=localStorage.getItem(cacheKey);
         if(cached) return cached;
@@ -2675,6 +2679,7 @@ async function loadQuestionFiles(){
             }catch(e){ console.error("Firebase listener lỗi:", e); }
         };
         attachListener(0);
+        if(!parsedQuestionsDS.length) showToast("Môn này chưa có câu hỏi", true);
     }catch(err){
         console.error("Lỗi tải câu hỏi:", err);
         if(loadToken===subjectLoadToken && !parsedQuestionsDS.length){
