@@ -1,0 +1,31 @@
+.hidden#moreMenu,.hidden#chillPlayer{display:none!important}
+.float-toolbar,.tb-reopen,.bottom-hint,.pill-version,.pill-clock{display:none!important}
+#moreMenu{position:fixed;right:8px;top:calc(64px + env(safe-area-inset-top,0px));z-index:60;display:flex;flex-direction:column;background:#fff;border:1px solid #ded8f2;border-radius:12px;padding:8px;min-width:180px}
+#moreMenu button{display:flex;align-items:center;justify-content:flex-start;margin:3px 0;padding:10px 12px;width:100%;height:auto;border:1px solid #ded8f2;border-radius:10px;background:#f5f3ff;color:#40365e;font:600 14px sans-serif}
+#moreMenu button>*{margin-right:6px}
+#btnChill.active{background:#7054c5!important;color:#fff!important}
+#chillPlayer{position:fixed;left:8px;right:8px;margin:auto;max-width:460px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;background:#fff;color:#40365e;border-radius:14px;padding:8px;font:600 14px sans-serif}
+#chillPlayer label,#chillPlayer button{position:relative;flex:none;margin-right:8px;padding:10px 12px;border:0;border-radius:10px;background:#7054c5;color:#fff;font:inherit}
+#chillPlayer button:disabled{opacity:.4}
+#chillFile{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0}
+#chillName{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+/* bỏ chat và giao việc */
+#btnBossChat,#chatPanel,#taskToast,#insViewTasks,#insAssignTask,#insBossPanel{display:none!important}
+.note{position:absolute;z-index:5;font-style:normal;font-weight:700;pointer-events:none;text-shadow:0 0 6px #fff;animation:2.4s ease-out forwards}
+@keyframes noteL{0%{opacity:0;transform:translate(0,0) scale(.5)}20%{opacity:1;transform:translate(-18px,-22px)}60%{transform:translate(6px,-60px) rotate(12deg)}100%{opacity:0;transform:translate(-20px,-105px) rotate(-14deg)}}
+@keyframes noteR{0%{opacity:0;transform:translate(0,0) scale(.5)}20%{opacity:1;transform:translate(18px,-22px)}60%{transform:translate(-6px,-60px) rotate(-12deg)}100%{opacity:0;transform:translate(20px,-105px) rotate(14deg)}}
+/* bảng xếp hạng */
+.hidden#rankPanel{display:none!important}
+#rankPanel{position:fixed;right:8px;top:calc(64px + env(safe-area-inset-top,0px));width:320px;max-width:calc(100% - 16px);max-height:60%;display:flex;flex-direction:column;z-index:55;background:#fff;color:#40365e;border:1px solid #ded8f2;border-radius:14px;font:14px sans-serif}
+.rk-head{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid #eee9fa}
+.rk-head button{border:0;background:none;font-size:22px;color:#40365e}
+.rk-body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px 12px;min-height:0}
+.rk-row{display:flex;align-items:center;padding:8px 0}
+.rk-no{width:32px;flex:none;font-weight:700}
+.rk-name{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin-right:8px}
+/* icon SVG */
+#btnChill,#btnMore,#btnRank,#chillPlayer label{display:inline-flex;align-items:center}
+#btnChill span,#btnMore span,#btnRank span,#chillPlayer label span{margin-left:5px}
+.rk-no{display:inline-block;height:24px;line-height:24px;width:24px;margin-right:8px;text-align:center;border-radius:50%}
+.rk-no.top1{background:#ffd75e}.rk-no.top2{background:#dfe4ee}.rk-no.top3{background:#f0b98a}
+.rk-name.on::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#2fae68;margin-right:6px}
