@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trắc Nghiệm</title>
+<style>
+  :root{
+    --bg:#f5f5f4;
+    --surface:#ffffff;
+    --border:#e4e4e7;
+    --text:#18181b;
+    --muted:#71717a;
+    --accent:#2563eb;
+    --accent-soft:#eff6ff;
+    --ok:#16a34a;
+    --ok-soft:#f0fdf4;
+    --bad:#dc2626;
+    --bad-soft:#fef2f2;
+    --mark:#d97706;
+    --mark-soft:#fffbeb;
+    --radius:10px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg);color:var(--text);
+    font-size:15px;line-height:1.5;
+    padding:24px 16px;-webkit-font-smoothing:antialiased;
+  }
+  .app{
+    max-width:720px;margin:0 auto;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:14px;
+    overflow:hidden;
+    position:relative;
+  }
+
+  /* ---------- Header ---------- */
+  .head{
+    display:flex;align-items:center;gap:10px;
+    padding:16px 20px;
+    border-bottom:1px solid var(--border);
+  }
+  .head > svg{width:18px;height:18px;color:var(--accent);flex:none}
+  .head-title{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+  .head h1{font-size:15px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+  .head .subject-now{font-size:12px;color:var(--muted);font-weight:500}
+  .head .sub{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap}
+
+  /* ---------- Toolbar ---------- */
+  .bar{
+    display:flex;flex-wrap:wrap;gap:8px;
+    padding:12px 20px;
+    border-bottom:1px solid var(--border);
+    background:#fafafa;
+  }
+  .field{
+    display:flex;align-items:center;gap:6px;
+    height:34px;padding:0 10px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:8px;
+    font-size:13px;color:var(--muted);
+  }
+  .field > svg{width:15px;height:15px;flex:none}
+  .field button{
+    border:0;background:transparent;outline:none;
+    font:inherit;font-weight:500;color:var(--text);
+    cursor:pointer;padding:0 2px;
+    display:inline-flex;align-items:center;gap:5px;
+  }
+  .field button:hover{color:var(--accent)}
+  .field button svg{width:14px;height:14px}
+
+  .chill-btn{
+    display:inline-flex;align-items:center;gap:6px;
+    height:34px;padding:0 12px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:8px;
+    font:inherit;font-size:13px;font-weight:500;color:var(--text);
+    text-decoration:none;cursor:pointer;
+    transition:background .15s,border-color .15s,color .15s;
+  }
+  .chill-btn:hover{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+  .chill-btn svg{width:15px;height:15px;flex:none}
+
+  /* ---------- Custom dropdown ---------- */
+  .dd{position:relative}
+  .dd-btn{
+    display:flex;align-items:center;gap:8px;
+    height:34px;padding:0 10px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:8px;
+    font:inherit;font-size:13px;color:var(--text);
+    cursor:pointer;min-width:130px;
+    transition:border-color .15s,background .15s;
+  }
+  .dd-btn:hover{border-color:#a1a1aa}
+  .dd-btn[aria-expanded="true"]{border-color:var(--accent);background:var(--accent-soft)}
+  .dd-btn > svg:first-child{width:15px;height:15px;flex:none;color:var(--muted)}
+  .dd-btn .dd-label{flex:1;text-align:left;font-weight:500}
+  .dd-btn .dd-caret{width:14px;height:14px;flex:none;color:var(--muted);transition:transform .15s}
+  .dd-btn[aria-expanded="true"] .dd-caret{transform:rotate(180deg)}
+
+  .dd-menu{
+    position:absolute;top:calc(100% + 6px);left:0;
+    min-width:100%;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:10px;padding:4px;
+    box-shadow:0 8px 24px rgba(24,24,27,.12);
+    z-index:20;
+    opacity:0;transform:translateY(-4px);
+    pointer-events:none;
+    transition:opacity .15s,transform .15s;
+  }
+  .dd.open .dd-menu{opacity:1;transform:none;pointer-events:auto}
+
+  .dd-item{
+    display:flex;align-items:center;gap:8px;
+    width:100%;padding:8px 10px;
+    border:0;background:transparent;border-radius:6px;
+    font:inherit;font-size:13px;color:var(--text);
+    cursor:pointer;text-align:left;white-space:nowrap;
+    transition:background .12s;
+  }
+  .dd-item:hover{background:#f4f4f5}
+  .dd-item.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+  .dd-item .check{width:14px;height:14px;margin-left:auto;opacity:0;flex:none}
+  .dd-item.active .check{opacity:1}
+
+  /* Switch */
+  .switch{position:relative;width:34px;height:20px;flex:none;cursor:pointer}
+  .switch input{position:absolute;opacity:0;width:0;height:0}
+  .track{
+    position:absolute;inset:0;border-radius:20px;
+    background:#d4d4d8;transition:background .15s;
+  }
+  .track::after{
+    content:"";position:absolute;top:2px;left:2px;
+    width:16px;height:16px;border-radius:50%;
+    background:#fff;transition:transform .15s;
+  }
+  .switch input:checked + .track{background:var(--accent)}
+  .switch input:checked + .track::after{transform:translateX(14px)}
+  .switch-label{font-size:12px;color:var(--muted);min-width:22px;text-align:right}
+
+  /* ---------- Body ---------- */
+  .body{padding:20px}
+  .meta{
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:12px;color:var(--muted);margin-bottom:8px;
+  }
+  .meta b{color:var(--text);font-weight:600}
+  .progress{height:4px;background:#f4f4f5;border-radius:4px;overflow:hidden;margin-bottom:18px}
+  .progress > i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+
+  .q{font-size:16px;font-weight:600;line-height:1.55;margin-bottom:16px}
+
+  /* ---------- Options ---------- */
+  .opts{display:flex;flex-direction:column;gap:8px}
+  .opt{
+    display:flex;align-items:flex-start;gap:10px;
+    padding:11px 14px;
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    background:var(--surface);
+    cursor:pointer;
+    transition:border-color .15s,background .15s;
+  }
+  .opt:hover:not(.locked){border-color:#a1a1aa;background:#fafafa}
+  .opt.locked{cursor:default}
+  .key{
+    flex:none;width:22px;height:22px;border-radius:6px;
+    border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:center;
+    font-size:11px;font-weight:600;color:var(--muted);
+    background:#fafafa;
+  }
+  .txt{font-size:14px;line-height:1.5;padding-top:1px}
+
+  .opt.selected{border-color:var(--accent);background:var(--accent-soft)}
+  .opt.selected .key{border-color:var(--accent);background:var(--accent);color:#fff}
+  .opt.correct{border-color:var(--ok);background:var(--ok-soft)}
+  .opt.correct .key{border-color:var(--ok);background:var(--ok);color:#fff}
+  .opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+  .opt.wrong .key{border-color:var(--bad);background:var(--bad);color:#fff}
+
+  /* ---------- Feedback ---------- */
+  .fb{
+    display:none;align-items:center;gap:8px;
+    margin-top:14px;padding:10px 14px;
+    border-radius:var(--radius);font-size:13px;font-weight:500;
+  }
+  .fb.show{display:flex}
+  .fb svg{width:16px;height:16px;flex:none}
+  .fb.ok{background:var(--ok-soft);color:var(--ok);border:1px solid #bbf7d0}
+  .fb.bad{background:var(--bad-soft);color:var(--bad);border:1px solid #fecaca}
+
+  /* ---------- Footer ---------- */
+  .foot{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:12px 20px;border-top:1px solid var(--border);
+    background:#fafafa;gap:8px;
+  }
+  .foot .group{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:6px;
+    height:36px;padding:0 14px;
+    border-radius:8px;border:1px solid var(--border);
+    background:var(--surface);color:var(--text);
+    font:inherit;font-size:13px;font-weight:500;
+    cursor:pointer;transition:background .15s,border-color .15s;
+    white-space:nowrap;
+  }
+  .btn svg{width:15px;height:15px}
+  .btn:hover:not(:disabled){background:#f4f4f5}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.primary:hover:not(:disabled){background:#1d4ed8;border-color:#1d4ed8}
+
+  .list-btn{
+    display:inline-flex;align-items:center;gap:6px;
+    height:36px;padding:0 12px;
+    border-radius:8px;border:1px solid var(--border);
+    background:var(--surface);color:var(--text);
+    font:inherit;font-size:13px;font-weight:500;
+    cursor:pointer;
+    transition:background .15s,border-color .15s,color .15s;
+    white-space:nowrap;
+  }
+  .list-btn:hover{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+  .list-btn svg{width:15px;height:15px;flex:none}
+  .list-btn .tab-count{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-width:20px;height:20px;padding:0 6px;
+    border-radius:10px;
+    background:var(--accent);color:#fff;
+    font-size:11px;font-weight:700;line-height:1;
+  }
+  .list-btn .tab-count.zero{background:#e4e4e7;color:var(--muted)}
+
+  /* ---------- Question list drawer ---------- */
+  .overlay{
+    position:absolute;inset:0;
+    background:rgba(24,24,27,.35);
+    opacity:0;pointer-events:none;
+    transition:opacity .2s;z-index:10;
+  }
+  .overlay.open{opacity:1;pointer-events:auto}
+
+  .drawer{
+    position:absolute;top:0;right:0;bottom:0;
+    width:300px;max-width:88%;
+    background:var(--surface);
+    border-left:1px solid var(--border);
+    transform:translateX(100%);
+    transition:transform .22s ease;
+    z-index:11;display:flex;flex-direction:column;
+  }
+  .drawer.open{transform:translateX(0)}
+
+  .drawer-head{
+    display:flex;align-items:center;gap:8px;
+    padding:14px 16px;border-bottom:1px solid var(--border);
+  }
+  .drawer-head h2{font-size:14px;font-weight:600}
+  .drawer-head .icon-btn{margin-left:auto;width:28px;height:28px}
+  .drawer-head .icon-btn svg{width:14px;height:14px}
+  .icon-btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    border:1px solid var(--border);background:var(--surface);
+    color:var(--text);cursor:pointer;border-radius:8px;
+    transition:background .15s,border-color .15s;
+  }
+  .icon-btn:hover{background:#f4f4f5;border-color:#d4d4d8}
+
+  /* Bộ lọc: chỉ Sai + Đánh dấu */
+  .filters{
+    display:flex;flex-wrap:wrap;gap:6px;
+    padding:10px 14px;border-bottom:1px solid var(--border);
+  }
+  .chip{
+    display:inline-flex;align-items:center;gap:5px;
+    height:28px;padding:0 10px;
+    border:1px solid var(--border);border-radius:999px;
+    background:var(--surface);color:var(--muted);
+    font:inherit;font-size:11.5px;font-weight:500;
+    cursor:pointer;white-space:nowrap;
+    transition:background .12s,border-color .12s,color .12s;
+  }
+  .chip:hover{border-color:#a1a1aa;color:var(--text)}
+  .chip.active{
+    background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600;
+  }
+  .chip .n{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-width:16px;height:16px;padding:0 4px;
+    border-radius:8px;background:#f4f4f5;color:var(--muted);
+    font-size:10px;font-weight:700;
+  }
+  .chip.active .n{background:var(--accent);color:#fff}
+
+  /* Hàng nút thao tác nhanh */
+  .quick{
+    display:flex;flex-wrap:wrap;gap:6px;
+    padding:10px 14px;border-bottom:1px solid var(--border);
+    background:#fafafa;
+  }
+  .qbtn{
+    display:inline-flex;align-items:center;gap:5px;
+    height:30px;padding:0 10px;
+    border:1px solid var(--border);border-radius:8px;
+    background:var(--surface);color:var(--text);
+    font:inherit;font-size:11.5px;font-weight:500;
+    cursor:pointer;white-space:nowrap;
+    transition:background .12s,border-color .12s,color .12s;
+  }
+  .qbtn:hover{background:#f4f4f5;border-color:#a1a1aa}
+  .qbtn svg{width:12px;height:12px;flex:none}
+  .qbtn.danger:hover{border-color:var(--bad);color:var(--bad)}
+  .qbtn.mark:hover{border-color:var(--mark);color:var(--mark)}
+
+  .legend{
+    display:flex;flex-wrap:wrap;gap:10px;
+    padding:10px 16px;border-bottom:1px solid var(--border);
+    font-size:11px;color:var(--muted);
+  }
+  .legend span{display:inline-flex;align-items:center;gap:5px}
+  .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+  .dot.todo{background:#e4e4e7;border:1px solid #d4d4d8}
+  .dot.ok{background:var(--ok)}
+  .dot.bad{background:var(--bad)}
+  .dot.cur{background:var(--accent)}
+  .dot.mark{background:var(--mark)}
+
+  /* Ô chuyển câu to như cũ */
+  .grid{
+    display:grid;grid-template-columns:repeat(5,1fr);gap:8px;
+    padding:14px 16px;overflow-y:auto;flex:1;
+    align-content:start;
+  }
+  .cell{
+    aspect-ratio:1/1;border-radius:8px;
+    border:1px solid var(--border);background:var(--surface);
+    color:var(--muted);font:inherit;font-size:12px;font-weight:600;
+    cursor:pointer;display:flex;align-items:center;justify-content:center;
+    transition:border-color .15s,background .15s,color .15s;
+    position:relative;
+    user-select:none;
+    -webkit-touch-callout:none;
+  }
+  .cell:hover{border-color:#a1a1aa}
+  .cell.ok{background:var(--ok-soft);border-color:#bbf7d0;color:var(--ok)}
+  .cell.bad{background:var(--bad-soft);border-color:#fecaca;color:var(--bad)}
+  .cell.cur{box-shadow:0 0 0 2px var(--accent) inset;border-color:var(--accent);color:var(--accent)}
+  .cell.marked{background:var(--mark-soft);border-color:#fde68a;color:var(--mark)}
+
+  .cell.marked::after{
+    content:"";
+    position:absolute;top:4px;right:4px;
+    width:6px;height:6px;border-radius:50%;
+    background:var(--mark);
+  }
+
+  .empty{
+    grid-column:1/-1;
+    padding:24px 8px;text-align:center;
+    color:var(--muted);font-size:12px;
+  }
+
+  .drawer-foot{
+    padding:12px 16px;border-top:1px solid var(--border);
+    font-size:12px;color:var(--muted);
+    display:flex;justify-content:space-between;
+    gap:8px;flex-wrap:wrap;
+  }
+  .drawer-foot b{color:var(--text)}
+
+  /* ---------- Modal ---------- */
+  .modal-mask{
+    position:fixed;inset:0;
+    background:rgba(24,24,27,.45);
+    display:flex;align-items:center;justify-content:center;
+    padding:16px;z-index:50;
+    opacity:0;pointer-events:none;transition:opacity .18s;
+  }
+  .modal-mask.open{opacity:1;pointer-events:auto}
+
+  .modal{
+    width:100%;max-width:360px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:20px;
+    transform:translateY(8px) scale(.98);
+    transition:transform .18s;
+  }
+  .modal-mask.open .modal{transform:none}
+
+  .modal h3{font-size:15px;font-weight:600;margin-bottom:6px}
+  .modal p{font-size:13px;color:var(--muted);line-height:1.55}
+  .modal .actions{
+    display:flex;justify-content:flex-end;gap:8px;margin-top:18px;
+  }
+
+  .result-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:10px;
+    margin-top:14px;
+  }
+  .result-grid div{
+    background:#fafafa;border:1px solid var(--border);
+    border-radius:10px;padding:12px;
+  }
+  .result-grid span{display:block;font-size:11px;color:var(--muted);margin-bottom:2px}
+  .result-grid b{font-size:18px;font-weight:700}
+
+  /* ---------- Range inputs ---------- */
+  .range-row{
+    display:flex;align-items:flex-end;gap:10px;
+    margin-top:14px;
+  }
+  .range-field{flex:1;display:flex;flex-direction:column;gap:4px}
+  .range-field label{font-size:11px;color:var(--muted);font-weight:500}
+  .range-input{
+    height:36px;padding:0 10px;
+    border:1px solid var(--border);border-radius:8px;
+    background:var(--surface);color:var(--text);
+    font:inherit;font-size:14px;font-weight:600;
+    outline:none;text-align:center;
+    transition:border-color .15s;
+    -moz-appearance:textfield;
+    appearance:textfield;
+  }
+  .range-input::-webkit-outer-spin-button,
+  .range-input::-webkit-inner-spin-button{
+    -webkit-appearance:none;margin:0;
+  }
+  .range-input:focus{border-color:var(--accent)}
+  .range-sep{padding-bottom:8px;color:var(--muted);font-weight:600}
+  .hint{font-size:11px;color:var(--muted);margin-top:8px}
+  .hint b{color:var(--text)}
+  .error{font-size:12px;color:var(--bad);margin-top:8px;display:none}
+  .error.show{display:block}
+
+  /* ---------- Toast ---------- */
+  .toast-wrap{
+    position:fixed;left:50%;bottom:20px;
+    transform:translateX(-50%);
+    display:flex;flex-direction:column;gap:8px;
+    z-index:60;pointer-events:none;
+  }
+  .toast{
+    display:flex;align-items:center;gap:8px;
+    padding:10px 14px;
+    background:#18181b;color:#fff;
+    border-radius:10px;font-size:13px;font-weight:500;
+    box-shadow:0 4px 12px rgba(0,0,0,.15);
+    opacity:0;transform:translateY(8px);
+    transition:opacity .2s,transform .2s;
+  }
+  .toast.show{opacity:1;transform:none}
+  .toast svg{width:15px;height:15px;flex:none}
+
+  @media (max-width:520px){
+    body{padding:12px 8px}
+    .head,.bar,.body,.foot{padding-left:14px;padding-right:14px}
+    .head .sub{display:none}
+    .btn,.list-btn{padding:0 10px;font-size:12px}
+    .btn .txt-md{display:none}
+    .list-btn .tab-label{display:none}
+    .drawer{width:92%}
+    .qbtn{font-size:11px;padding:0 8px}
+  }
+
+  /* lưới số câu gọn, nằm ngay dưới bộ lọc */
+  .drawer,.overlay{position:fixed}
+  .drawer{width:320px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(36px,1fr));grid-auto-rows:34px;gap:6px;padding:12px 14px;min-height:0}
+  .cell{aspect-ratio:auto;height:34px;border-radius:7px}
+  .cell.marked::after{top:3px;right:3px;width:5px;height:5px}
+  .legend{gap:8px;font-size:10.5px;padding:8px 14px}
+  .quick{border-bottom:0;border-top:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr}
+  .qbtn{justify-content:center;min-width:0;white-space:normal;line-height:1.2;height:34px}
+  @media (max-width:520px){.drawer{width:88%}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- HEADER -->
+  <header class="head">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+      <rect x="9" y="3" width="6" height="4" rx="1"/>
+      <path d="M9 12h6M9 16h4"/>
+    </svg>
+    <div class="head-title">
+      <h1>Trắc nghiệm</h1>
+      <span class="subject-now" id="subjectNow">Toán</span>
+    </div>
+    <span class="sub">Ôn tập nhanh</span>
+  </header>
+
+  <!-- TOOLBAR -->
+  <div class="bar">
+
+    <div class="dd" id="subjectDD">
+      <button class="dd-btn" id="subjectBtn" type="button" aria-haspopup="listbox" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/>
+          <path d="M4 19.5A2 2 0 0 1 6 17.5h13"/>
+        </svg>
+        <span class="dd-label" id="subjectLabel">Toán</span>
+        <svg class="dd-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9l6 6 6-6"/>
+        </svg>
+      </button>
+      <div class="dd-menu" id="subjectMenu" role="listbox"></div>
+    </div>
+
+    <div class="field">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>
+      </svg>
+      <span>Xáo câu</span>
+      <label class="switch">
+        <input type="checkbox" id="shuffle">
+        <span class="track"></span>
+      </label>
+      <span class="switch-label" id="shuffleState">Tắt</span>
+    </div>
+
+    <div class="field">
+      <button id="shuffleRange" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 7h4l5 10h6"/>
+          <path d="M21 14l-3 3 3 3"/>
+          <path d="M3 17h4l2-4"/>
+          <path d="M14 7h4l3 3"/>
+          <path d="M21 10l-3-3"/>
+        </svg>
+        Xáo đoạn
+      </button>
+    </div>
+
+    <a class="chill-btn" href="#" title="Góc Chill" onclick="window.parent.closeOneByOne();window.parent.openClassroom3D();return false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>
+        <circle cx="12" cy="12" r="3"/>
+      </svg>
+      Góc Chill
+    </a>
+  </div>
+
+  <!-- BODY -->
+  <main class="body">
+    <div class="meta">
+      <span>Câu <b id="qNo">1</b> / <b id="qTotal">4</b></span>
+      <span>Điểm <b id="score">0</b></span>
+    </div>
+    <div class="progress"><i id="bar"></i></div>
+
+    <div class="q" id="question"></div>
+    <div class="opts" id="options"></div>
+    <div class="fb" id="feedback"></div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="foot">
+    <div class="group">
+      <button class="btn" id="prev" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 18l-6-6 6-6"/>
+        </svg>
+        <span class="txt-md">Trước</span>
+      </button>
+      <button class="btn" id="reset" type="button" title="Làm lại từ đầu (giữa chừng cũng được)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+          <path d="M3 3v5h5"/>
+        </svg>
+        <span class="txt-md">Làm lại</span>
+      </button>
+    </div>
+    <div class="group">
+      <button class="list-btn" id="openList" type="button" title="Chuyển câu / Danh sách câu hỏi" aria-label="Mở danh sách câu hỏi để chuyển câu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 6h16M4 12h16M4 18h10"/>
+        </svg>
+        <span class="tab-label">Câu hỏi</span>
+        <span class="tab-count zero" id="tabCount">0</span>
+      </button>
+      <button class="btn primary" id="next" type="button">
+        <span id="nextText">Tiếp</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18l6-6-6-6"/>
+        </svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- OVERLAY + DRAWER -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>Chuyển câu</h2>
+      <button class="icon-btn" id="closeList" type="button" aria-label="Đóng danh sách" style="width:28px;height:28px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Bộ lọc: chỉ Sai + Đánh dấu -->
+    <div class="filters" id="filters">
+      <button class="chip" data-filter="bad" type="button">Sai <span class="n" id="nBad">0</span></button>
+      <button class="chip" data-filter="marked" type="button">Đánh dấu <span class="n" id="nMark">0</span></button>
+    </div>
+
+    <div class="legend">
+      <span><i class="dot todo"></i>Chưa làm</span>
+      <span><i class="dot ok"></i>Đúng</span>
+      <span><i class="dot bad"></i>Sai</span>
+      <span><i class="dot cur"></i>Đang xem</span>
+      <span><i class="dot mark"></i>Đánh dấu</span>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <!-- Hàng nút thao tác nhanh -->
+    <div class="quick">
+      <button class="qbtn" data-action="all" type="button" title="Làm tất cả câu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        Làm tất cả
+      </button>
+      <button class="qbtn danger" data-action="bad" type="button" title="Làm các câu sai">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        Làm câu sai
+      </button>
+      <button class="qbtn mark" data-action="marked" type="button" title="Làm các câu đánh dấu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v18"/><path d="M5 4h11l-2 3 2 3H5"/></svg>
+        Làm câu đánh dấu
+      </button>
+      <button class="qbtn" data-action="best" type="button" title="Làm các câu 4 lựa chọn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.8 7.1 18.2 8 12.7 4 8.8 9.5 8z"/></svg>
+        Làm câu đúng nhất
+      </button>
+      <button class="qbtn" data-action="truefalse" type="button" title="Làm các câu 2 lựa chọn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9l3 3 3-3"/><path d="M9 15l3-3 3 3"/></svg>
+        Làm câu hỏi đúng sai
+      </button>
+    </div>
+
+    <div class="drawer-foot">
+      <span>Đã làm <b id="doneCount">0</b>/<b id="totalCount">0</b></span>
+      <span>Đúng <b id="okCount">0</b></span>
+      <span>Đánh dấu <b id="markCount">0</b></span>
+    </div>
+  </aside>
+
+</div>
+
+<!-- MODAL CHUNG -->
+<div class="modal-mask" id="modalMask">
+  <div class="modal" id="modal" role="dialog" aria-modal="true">
+    <h3 id="modalTitle"></h3>
+    <p id="modalText"></p>
+    <div class="result-grid" id="resultGrid" style="display:none">
+      <div><span>Đúng</span><b id="rOk">0</b></div>
+      <div><span>Sai</span><b id="rBad">0</b></div>
+      <div><span>Đã làm</span><b id="rDone">0</b></div>
+      <div><span>Tổng</span><b id="rTotal">0</b></div>
+    </div>
+    <div class="actions" id="modalActions"></div>
+  </div>
+</div>
+
+<!-- MODAL XÁO ĐOẠN -->
+<div class="modal-mask" id="rangeMask">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rangeTitle">
+    <h3 id="rangeTitle">Xáo đoạn câu hỏi</h3>
+    <p>Chọn khoảng câu muốn xáo trộn thứ tự.</p>
+
+    <div class="range-row">
+      <div class="range-field">
+        <label for="rangeFrom">Từ câu</label>
+        <input class="range-input" id="rangeFrom" type="number" inputmode="numeric" min="1" value="1">
+      </div>
+      <div class="range-sep">→</div>
+      <div class="range-field">
+        <label for="rangeTo">Đến câu</label>
+        <input class="range-input" id="rangeTo" type="number" inputmode="numeric" min="1" value="4">
+      </div>
+    </div>
+
+    <div class="hint">Tổng số câu: <b id="rangeTotal">4</b></div>
+    <div class="error" id="rangeError"></div>
+
+    <div class="actions">
+      <button class="btn" id="rangeCancel" type="button">Huỷ</button>
+      <button class="btn primary" id="rangeOk" type="button">Xáo đoạn</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+/* type: "4" = 4 lựa chọn (đúng nhất), "2" = 2 lựa chọn (đúng sai) */
+const host = window.parent.lumiOneByOne;
+const bank = {};
+let SUBJECTS = [];
+const $ = id => document.getElementById(id);
+const LETTERS = ["A","B","C","D","E","F"];
+
+let subject = "";
+let questions = [];
+let idx = 0;
+let picked = [];
+let marked = [];
+let score = 0;
+let filter = "";   // "" | "bad" | "marked" | "type4" | "type2"
+
+const shuffle = arr => {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+};
+
+const subjectLabel = v => (SUBJECTS.find(s => s.id === v) || {}).label || v;
+
+/* ===== Custom dropdown môn ===== */
+function renderDropdown() {
+  const menu = $("subjectMenu");
+  menu.innerHTML = "";
+  SUBJECTS.forEach(s => {
+    const item = document.createElement("button");
+    item.type = "button";
+    item.className = "dd-item" + (s.id === subject ? " active" : "");
+    item.setAttribute("role", "option");
+    item.setAttribute("aria-selected", s.id === subject ? "true" : "false");
+    item.innerHTML = `<span>${s.label}</span>
+      <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`;
+    item.addEventListener("click", () => {
+      closeDropdown();
+      if (s.id === subject) return;
+      onSubjectPick(s.id);
+    });
+    menu.appendChild(item);
+  });
+  $("subjectLabel").textContent = subjectLabel(subject);
+  $("subjectNow").textContent = subjectLabel(subject);
+}
+
+function openDropdown() {
+  $("subjectDD").classList.add("open");
+  $("subjectBtn").setAttribute("aria-expanded", "true");
+}
+function closeDropdown() {
+  $("subjectDD").classList.remove("open");
+  $("subjectBtn").setAttribute("aria-expanded", "false");
+}
+function toggleDropdown() {
+  if ($("subjectDD").classList.contains("open")) closeDropdown();
+  else { renderDropdown(); openDropdown(); }
+}
+
+async function onSubjectPick(next) {
+  const hasProgress = picked.some(x => x !== undefined);
+  if (hasProgress) {
+    const ok = await confirmModal(
+      "Đổi môn học?",
+      `Đề hiện tại sẽ bị reset. Tiếp tục chuyển sang ${subjectLabel(next)}?`,
+      "Đổi môn",
+      "Ở lại"
+    );
+    if (!ok) return;
+  }
+  await loadSubject(next);
+}
+
+$("subjectBtn").addEventListener("click", e => {
+  e.stopPropagation();
+  toggleDropdown();
+});
+
+document.addEventListener("click", e => {
+  if (!$("subjectDD").contains(e.target)) closeDropdown();
+});
+
+/* ===== Modal chung ===== */
+let modalResolve = null;
+function openModal({ title, text, result, actions }) {
+  $("modalTitle").textContent = title || "";
+  $("modalText").textContent = text || "";
+  $("modalText").style.display = text ? "" : "none";
+
+  const rg = $("resultGrid");
+  if (result) {
+    rg.style.display = "grid";
+    $("rOk").textContent = result.ok;
+    $("rBad").textContent = result.bad;
+    $("rDone").textContent = result.done;
+    $("rTotal").textContent = result.total;
+  } else {
+    rg.style.display = "none";
+  }
+
+  const box = $("modalActions");
+  box.innerHTML = "";
+  (actions || []).forEach(a => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "btn" + (a.primary ? " primary" : "");
+    b.textContent = a.label;
+    b.addEventListener("click", () => {
+      closeModal();
+      if (a.onClick) a.onClick();
+      if (modalResolve) { const r = modalResolve; modalResolve = null; r(a.value); }
+    });
+    box.appendChild(b);
+  });
+
+  $("modalMask").classList.add("open");
+}
+
+function closeModal() { $("modalMask").classList.remove("open"); }
+
+function confirmModal(title, text, okLabel, cancelLabel) {
+  return new Promise(resolve => {
+    modalResolve = resolve;
+    openModal({
+      title, text,
+      actions: [
+        { label: cancelLabel || "Huỷ", value: false },
+        { label: okLabel || "Đồng ý", value: true, primary: true }
+      ]
+    });
+  });
+}
+
+/* ===== Modal xáo đoạn ===== */
+function openRangeModal() {
+  const total = questions.length;
+  $("rangeTotal").textContent = total;
+  $("rangeFrom").value = 1;
+  $("rangeTo").value = total;
+  $("rangeFrom").max = total;
+  $("rangeTo").max = total;
+  $("rangeError").className = "error";
+  $("rangeError").textContent = "";
+  $("rangeMask").classList.add("open");
+  setTimeout(() => $("rangeFrom").focus(), 60);
+}
+function closeRangeModal() { $("rangeMask").classList.remove("open"); }
+
+function applyRangeShuffle() {
+  const total = questions.length;
+  let from = parseInt($("rangeFrom").value, 10);
+  let to = parseInt($("rangeTo").value, 10);
+
+  if (!Number.isFinite(from) || !Number.isFinite(to)) {
+    showRangeError("Vui lòng nhập số hợp lệ.");
+    return;
+  }
+  if (from < 1 || to > total) {
+    showRangeError(`Phạm vi phải trong khoảng 1–${total}.`);
+    return;
+  }
+  if (from > to) {
+    showRangeError("Câu bắt đầu phải nhỏ hơn hoặc bằng câu kết thúc.");
+    return;
+  }
+  if (from === to) {
+    showRangeError("Cần ít nhất 2 câu để xáo.");
+    return;
+  }
+
+  const start = from - 1;
+  const end = to - 1;
+  const segment = questions.slice(start, end + 1);
+  const shuffled = shuffle(segment);
+  questions.splice(start, segment.length, ...shuffled);
+
+  closeRangeModal();
+  idx = 0;
+  picked = new Array(questions.length).fill(undefined);
+  marked = new Array(questions.length).fill(false);
+  score = 0;
+  render();
+  toast(`Đã xáo câu ${from}–${to}`, "ok");
+}
+
+function showRangeError(msg) {
+  const el = $("rangeError");
+  el.textContent = msg;
+  el.className = "error show";
+}
+
+$("shuffleRange").addEventListener("click", openRangeModal);
+$("rangeCancel").addEventListener("click", closeRangeModal);
+$("rangeOk").addEventListener("click", applyRangeShuffle);
+$("rangeMask").addEventListener("click", e => {
+  if (e.target === $("rangeMask")) closeRangeModal();
+});
+["rangeFrom","rangeTo"].forEach(id => {
+  $(id).addEventListener("keydown", e => {
+    if (e.key === "Enter") applyRangeShuffle();
+  });
+});
+
+/* ===== Toast ===== */
+function toast(msg, type) {
+  const el = document.createElement("div");
+  el.className = "toast";
+  const icon = type === "ok"
+    ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`
+    : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4M12 16h.01"/><circle cx="12" cy="12" r="9"/></svg>`;
+  el.innerHTML = icon + `<span>${msg}</span>`;
+  $("toastWrap").appendChild(el);
+  requestAnimationFrame(() => el.classList.add("show"));
+  setTimeout(() => {
+    el.classList.remove("show");
+    setTimeout(() => el.remove(), 220);
+  }, 1800);
+}
+
+/* ===== Build đề: LUÔN xáo đáp án, xáo câu nếu toggle bật ===== */
+function build(sub, doShuffleQuestions) {
+  let qs = bank[sub].map(x => ({
+    q: x.q,
+    o: x.o.slice(),
+    a: x.a,
+    type: x.type || "4"
+  }));
+  qs = qs.map(x => {
+    const right = x.o[x.a];
+    const o = shuffle(x.o);
+    return { ...x, o, a: o.indexOf(right) };
+  });
+  if (doShuffleQuestions) qs = shuffle(qs);
+  return qs;
+}
+
+function reset(showToast) {
+  const on = $("shuffle").checked;
+  questions = build(subject, on);
+  idx = 0;
+  picked = new Array(questions.length).fill(undefined);
+  marked = new Array(questions.length).fill(false);
+  score = 0;
+  filter = "";
+  setActiveChip("");
+  render();
+  if (showToast) toast("Đã tải đề " + subjectLabel(subject), "ok");
+}
+
+function setActiveChip(name) {
+  document.querySelectorAll(".chip").forEach(c => {
+    c.classList.toggle("active", c.dataset.filter === name);
+  });
+}
+
+function render() {
+  if (!questions.length) return;
+  const q = questions[idx];
+  const total = questions.length;
+
+  $("qNo").textContent = idx + 1;
+  $("qTotal").textContent = total;
+  $("score").textContent = score;
+  $("bar").style.width = (idx / total * 100) + "%";
+  $("question").textContent = q.q;
+
+  const box = $("options");
+  box.innerHTML = "";
+  const answered = picked[idx] !== undefined;
+
+  q.o.forEach((text, i) => {
+    const el = document.createElement("div");
+    el.className = "opt" + (answered ? " locked" : "");
+    if (answered) {
+      if (i === q.a) el.classList.add("correct");
+      if (picked[idx] === i && i !== q.a) el.classList.add("wrong");
+    }
+    const key = document.createElement("span");
+    key.className = "key";
+    key.textContent = LETTERS[i];
+    const txt = document.createElement("span");
+    txt.className = "txt";
+    txt.textContent = text;
+    el.append(key, txt);
+    if (!answered) el.addEventListener("click", () => choose(i));
+    box.appendChild(el);
+  });
+
+  const fb = $("feedback");
+  if (answered) {
+    const right = picked[idx] === q.a;
+    fb.className = "fb show " + (right ? "ok" : "bad");
+    fb.innerHTML = right
+      ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Chính xác</span>`
+      : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg><span>Đáp án đúng: ${LETTERS[q.a]}. ${q.o[q.a]}</span>`;
+  } else {
+    fb.className = "fb";
+    fb.innerHTML = "";
+  }
+
+  $("prev").disabled = idx === 0;
+  const last = idx === total - 1;
+  $("nextText").textContent = last ? "Hoàn thành" : "Tiếp";
+  $("next").querySelector("svg").style.display = last ? "none" : "";
+
+  renderList();
+}
+
+function choose(i) {
+  if (picked[idx] !== undefined) return;
+  picked[idx] = i;
+  if (i === questions[idx].a) score++;
+  render();
+}
+
+/* ===== Thống kê & lọc ===== */
+function stats() {
+  const total = questions.length;
+  let done = 0, ok = 0, bad = 0, mark = 0;
+  questions.forEach((q, i) => {
+    if (picked[i] !== undefined) {
+      done++;
+      if (picked[i] === q.a) ok++; else bad++;
+    }
+    if (marked[i]) mark++;
+  });
+  return { total, done, ok, bad, mark };
+}
+
+function matchFilter(i) {
+  const q = questions[i];
+  const ans = picked[i];
+  if (filter === "bad")    return ans !== undefined && ans !== q.a;
+  if (filter === "marked") return !!marked[i];
+  if (filter === "type4")  return q.type === "4";
+  if (filter === "type2")  return q.type === "2";
+  return true;
+}
+
+/* ===== Ô chuyển câu: to như cũ, đánh dấu bằng giữ lâu ===== */
+let longPressTimer = null;
+let longPressFired = false;
+
+function renderList() {
+  const grid = $("grid");
+  grid.innerHTML = "";
+
+  const s = stats();
+
+  $("nBad").textContent  = s.bad;
+  $("nMark").textContent = s.mark;
+
+  $("doneCount").textContent = s.done;
+  $("totalCount").textContent = s.total;
+  $("okCount").textContent = s.ok;
+  $("markCount").textContent = s.mark;
+
+  const badge = $("tabCount");
+  badge.textContent = s.done;
+  badge.classList.toggle("zero", s.done === 0);
+
+  let shown = 0;
+  questions.forEach((q, i) => {
+    if (!matchFilter(i)) return;
+    shown++;
+
+    const cell = document.createElement("button");
+    cell.type = "button";
+    cell.className = "cell";
+    cell.textContent = i + 1;
+
+    const ans = picked[i];
+    if (ans !== undefined) {
+      cell.classList.add(ans === q.a ? "ok" : "bad");
+    }
+    if (i === idx) cell.classList.add("cur");
+    if (marked[i]) cell.classList.add("marked");
+
+    const startPress = () => {
+      longPressFired = false;
+      clearTimeout(longPressTimer);
+      longPressTimer = setTimeout(() => {
+        longPressFired = true;
+        marked[i] = !marked[i];
+        renderList();
+        toast(marked[i] ? `Đánh dấu câu ${i + 1}` : `Bỏ đánh dấu câu ${i + 1}`, "ok");
+      }, 500);
+    };
+    const cancelPress = () => {
+      clearTimeout(longPressTimer);
+      longPressTimer = null;
+    };
+
+    cell.addEventListener("pointerdown", startPress);
+    cell.addEventListener("pointerup", cancelPress);
+    cell.addEventListener("pointerleave", cancelPress);
+    cell.addEventListener("pointercancel", cancelPress);
+    cell.addEventListener("contextmenu", e => e.preventDefault());
+
+    cell.addEventListener("click", () => {
+      if (longPressFired) { longPressFired = false; return; }
+      idx = i;
+      render();
+      closeDrawer();
+    });
+
+    grid.appendChild(cell);
+  });
+
+  if (shown === 0) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "Không có câu nào phù hợp bộ lọc.";
+    grid.appendChild(empty);
+  }
+}
+
+/* Bấm chip lọc: chỉ Sai / Đánh dấu, bấm lại để bỏ lọc */
+document.querySelectorAll(".chip").forEach(chip => {
+  chip.addEventListener("click", () => {
+    const f = chip.dataset.filter;
+    filter = (filter === f) ? "" : f;
+    setActiveChip(filter);
+    renderList();
+  });
+});
+
+/* Hàng nút thao tác nhanh */
+document.querySelectorAll(".qbtn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    applyQuickAction(btn.dataset.action);
+  });
+});
+
+function applyQuickAction(action) {
+  let list = [];
+  let nextFilter = "";
+
+  if (action === "all") {
+    list = questions.map((_, i) => i);
+    nextFilter = "";
+  } else if (action === "bad") {
+    questions.forEach((q, i) => {
+      if (picked[i] !== undefined && picked[i] !== q.a) list.push(i);
+    });
+    nextFilter = "bad";
+  } else if (action === "marked") {
+    questions.forEach((_, i) => {
+      if (marked[i]) list.push(i);
+    });
+    nextFilter = "marked";
+  } else if (action === "best") {
+    // "Đúng nhất" = câu 4 lựa chọn
+    questions.forEach((q, i) => {
+      if (q.type === "4") list.push(i);
+    });
+    nextFilter = "type4";
+  } else if (action === "truefalse") {
+    // "Đúng sai" = câu 2 lựa chọn
+    questions.forEach((q, i) => {
+      if (q.type === "2") list.push(i);
+    });
+    nextFilter = "type2";
+  }
+
+  if (list.length === 0) {
+    toast("Không có câu nào để làm", "warn");
+    return;
+  }
+
+  filter = nextFilter;
+  setActiveChip(filter === "bad" || filter === "marked" ? filter : "");
+
+  idx = list[0];
+  render();
+  closeDrawer();
+  toast(`Bắt đầu làm ${list.length} câu`, "ok");
+}
+
+/* ===== Drawer ===== */
+function openDrawer() {
+  $("drawer").classList.add("open");
+  $("overlay").classList.add("open");
+  $("drawer").setAttribute("aria-hidden", "false");
+}
+function closeDrawer() {
+  $("drawer").classList.remove("open");
+  $("overlay").classList.remove("open");
+  $("drawer").setAttribute("aria-hidden", "true");
+}
+
+/* ===== Sự kiện ===== */
+$("openList").addEventListener("click", openDrawer);
+$("closeList").addEventListener("click", closeDrawer);
+$("overlay").addEventListener("click", closeDrawer);
+
+$("shuffle").addEventListener("change", e => {
+  $("shuffleState").textContent = e.target.checked ? "Bật" : "Tắt";
+  reset(false);
+  toast(e.target.checked ? "Đã bật xáo câu hỏi" : "Đã tắt xáo câu hỏi");
+});
+
+$("prev").addEventListener("click", () => {
+  if (idx > 0) { idx--; render(); }
+});
+
+$("next").addEventListener("click", () => {
+  if (idx < questions.length - 1) {
+    idx++; render();
+    return;
+  }
+  const s = stats();
+  openModal({
+    title: "Hoàn thành",
+    text: `Bạn đã làm ${s.done}/${s.total} câu.`,
+    result: { ok: s.ok, bad: s.bad, done: s.done, total: s.total },
+    actions: [
+      { label: "Làm lại", onClick: () => reset(true) },
+      { label: "Đóng", primary: true }
+    ]
+  });
+});
+
+$("reset").addEventListener("click", async () => {
+  const hasProgress = picked.some(x => x !== undefined);
+  const inMiddle = idx > 0 || hasProgress;
+
+  if (inMiddle) {
+    const ok = await confirmModal(
+      "Làm lại đề?",
+      "Toàn bộ câu đã làm sẽ bị xóa và đề được tạo lại từ đầu. Bạn có thể làm lại ngay từ câu 1.",
+      "Làm lại",
+      "Huỷ"
+    );
+    if (!ok) return;
+  }
+  reset(true);
+});
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    if ($("rangeMask").classList.contains("open")) {
+      closeRangeModal();
+    } else if ($("modalMask").classList.contains("open")) {
+      closeModal();
+      if (modalResolve) { const r = modalResolve; modalResolve = null; r(false); }
+    } else if ($("subjectDD").classList.contains("open")) {
+      closeDropdown();
+    } else if ($("drawer").classList.contains("open")) {
+      closeDrawer();
+    }
+  }
+});
+
+$("modalMask").addEventListener("click", e => {
+  if (e.target === $("modalMask")) {
+    closeModal();
+    if (modalResolve) { const r = modalResolve; modalResolve = null; r(false); }
+  }
+});
+
+async function loadSubject(id) {
+  const prev = subject;
+  try {
+    if (!bank[id]) {
+      const list = await host.load(id);
+      if (!list.length) { toast("Môn này chưa có câu hỏi"); return; }
+      bank[id] = list;
+    }
+    subject = id;
+    renderDropdown();
+    reset(true);
+  } catch (e) {
+    subject = prev;
+    toast("Không tải được đề, kiểm tra mạng");
+  }
+}
+window.syncSubject = () => {
+  const cur = host.current();
+  if (cur && cur !== subject) loadSubject(cur);
+};
+/* báo cho index biết người học vẫn đang thao tác */
+["pointerdown","touchstart","wheel"].forEach(ev => document.addEventListener(ev, () => {
+  window.parent.document.dispatchEvent(new window.parent.Event(ev));
+}, { passive:true }));
+
+/* Khởi tạo */
+SUBJECTS = host.subjects();
+if (SUBJECTS.length) loadSubject(host.current() || SUBJECTS[0].id);
+</script>
+</body>
+</html>
