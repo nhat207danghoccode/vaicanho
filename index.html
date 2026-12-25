@@ -6296,7 +6296,7 @@ body:has(#subjectSelect.on) #v2Nav,body:has(#subjectSelect.on) .dock{display:non
     var t=(($('#subjectTitle')||{}).textContent||'').replace(/^[^\p{L}\p{N}]+/u,'').replace(/^Môn\s+/,'');
     set2($('#v2Title span'),t||'Chọn môn');
     var c={};try{c=JSON.parse(localStorage.getItem('lumi_mecard'))||{}}catch(e){}
-    set('v2Meta',[c.name&&c.name+(c.tick?' ✓':''),c.rank].filter(function(x,i,a){return x&&a.indexOf(x)===i}).join('  •  '));
+    (function(){var q=function(s){var e=$('#meCard '+s);return e?e.textContent:''},tk=$('#meCard .me-tick'),n=q('.me-name'),r=q('.me-rank'),on=!!(tk&&!tk.hidden),k=n+'|'+on+'|'+r,m=$('#v2Meta');if(m.dataset.k===k)return;m.dataset.k=k;m.textContent=n;if(on){var v=document.createElement('b');v.className='v2tick';v.title='Đã xác minh';v.textContent='✓';m.appendChild(v)}if(r)m.appendChild(document.createTextNode('  •  '+r))})();
     items.forEach(function(it,i){
       var n=it.querySelector('.q-idx'); if(n){var l=it.querySelector('.v2n');if(!l){l=document.createElement('span');l.className='v2n';var tg=it.querySelector('.q-tags');if(tg)tg.appendChild(l)}var s='Câu '+String(n.textContent.trim()||i+1).padStart(2,'0')+' / '+total;set2(l,s)}
       var top=it.querySelector('.q-top'); if(top&&!top.querySelector('.v2eye')){var e=document.createElement('button');e.type='button';e.className='v2eye';e.title='Hiện đáp án';e.innerHTML='<i class="far fa-eye"></i>';e.onclick=function(ev){ev.preventDefault();toggleAllAnswers()};top.appendChild(e)}
@@ -6445,6 +6445,7 @@ html body #mainApp #quiz-container .opt{cursor:pointer}
 html body #mainApp #quiz-container .opt:hover{border-color:#c6c9ee!important}
 }
 </style>
+<style>#v2Meta{white-space:pre}#v2Meta .v2tick{display:inline-block;width:13px;height:13px;margin-left:4px;border-radius:50%;background:#3280f6;color:#fff;font:900 8px/13px sans-serif;text-align:center;vertical-align:1px}</style>
 </body>
 </html>
 
