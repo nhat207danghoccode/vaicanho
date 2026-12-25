@@ -488,6 +488,34 @@
   .quick{border-bottom:0;border-top:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr}
   .qbtn{justify-content:center;min-width:0;white-space:normal;line-height:1.2;height:34px}
   @media (max-width:520px){.drawer{width:88%}}
+
+  /* Chế độ cuộn toàn bộ / từng câu */
+  .scroll-question-list{display:flex;flex-direction:column;gap:14px;margin-top:4px}
+  .scroll-question{
+    border:1px solid var(--border);border-radius:12px;background:var(--surface);
+    padding:16px;scroll-margin:18px;transition:border-color .15s,box-shadow .15s;
+  }
+  .scroll-question.current{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+  .scroll-question-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .scroll-question-number{font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:4px 9px;border-radius:7px}
+  .scroll-question-status{font-size:12px;color:var(--muted);font-weight:600}
+  .scroll-question-status.ok,.scroll-feedback.ok{color:var(--ok)}
+  .scroll-question-status.bad,.scroll-feedback.bad{color:var(--bad)}
+  .scroll-question-text{font-size:15px;line-height:1.6;font-weight:600;margin-bottom:12px;white-space:pre-wrap}
+  .scroll-options{display:flex;flex-direction:column;gap:8px}
+  .scroll-opt{width:100%;text-align:left;font-family:inherit;color:inherit}
+  .scroll-opt:disabled{opacity:1}
+  .scroll-feedback{font-size:13px;font-weight:600;margin-top:10px;padding:9px 11px;border-radius:8px;background:#f4f4f5}
+  .scroll-feedback.ok{background:var(--ok-soft)}
+  .scroll-feedback.bad{background:var(--bad-soft)}
+  .body.scroll-mode{padding-bottom:18px}
+  .body.scroll-mode .meta{position:sticky;top:0;z-index:5;background:var(--surface);padding:5px 0}
+  @media(max-width:600px){
+    .scroll-question{padding:12px}
+    .scroll-question-text{font-size:14px}
+    .bar{gap:6px;padding:10px}
+  }
+
 </style>
 </head>
 <body>
@@ -548,6 +576,13 @@
         Xáo đoạn
       </button>
     </div>
+
+    <button class="chill-btn" id="modeToggle" type="button" title="Chuyển giữa cuộn toàn bộ và từng câu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 5h12M8 12h12M8 19h12"/><path d="m3 5 1 1 2-2M3 12h3M3 19h3"/>
+      </svg>
+      <span id="modeToggleText">Chế độ: Cuộn</span>
+    </button>
 
     <a class="chill-btn" href="#" title="Góc Chill" onclick="window.parent.closeOneByOne();window.parent.openClassroom3D();return false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -727,6 +762,7 @@ let picked = [];
 let marked = [];
 let score = 0;
 let filter = "";   // "" | "bad" | "marked" | "type4" | "type2"
+let viewMode = "scroll"; // mặc định cuộn toàn bộ câu hỏi
 
 const shuffle = arr => {
   const a = arr.slice();
@@ -972,6 +1008,113 @@ function setActiveChip(name) {
 }
 
 function render() {
+  if (viewMode === "scroll") renderScroll();
+  else renderSingle();
+}
+
+function renderScroll() {
+  if (!questions.length) return;
+  const total = questions.length;
+  const st = stats();
+
+  $("qNo").textContent = st.done;
+  $("qTotal").textContent = total;
+  $("score").textContent = score;
+  $("bar").style.width = (st.done / total * 100) + "%";
+
+  const main = document.querySelector(".body");
+  main.classList.add("scroll-mode");
+  const oldList = main.querySelector(".scroll-question-list");
+  if (oldList) oldList.remove();
+
+  $("question").style.display = "none";
+  $("options").style.display = "none";
+  $("feedback").style.display = "none";
+
+  const list = document.createElement("div");
+  list.className = "scroll-question-list";
+
+  questions.forEach((q, qi) => {
+    const card = document.createElement("section");
+    card.className = "scroll-question" + (qi === idx ? " current" : "");
+    card.id = "scrollQuestion" + qi;
+
+    const heading = document.createElement("div");
+    heading.className = "scroll-question-heading";
+    const number = document.createElement("span");
+    number.className = "scroll-question-number";
+    number.textContent = "Câu " + (qi + 1);
+    const status = document.createElement("span");
+    status.className = "scroll-question-status";
+    if (picked[qi] === undefined) status.textContent = "Chưa làm";
+    else if (picked[qi] === q.a) {
+      status.textContent = "Đúng";
+      status.classList.add("ok");
+    } else {
+      status.textContent = "Sai";
+      status.classList.add("bad");
+    }
+    heading.append(number, status);
+
+    const prompt = document.createElement("div");
+    prompt.className = "scroll-question-text";
+    prompt.textContent = q.q;
+
+    const choices = document.createElement("div");
+    choices.className = "scroll-options";
+    const answered = picked[qi] !== undefined;
+
+    q.o.forEach((text, oi) => {
+      const option = document.createElement("button");
+      option.type = "button";
+      option.className = "opt scroll-opt" + (answered ? " locked" : "");
+      if (answered) {
+        if (oi === q.a) option.classList.add("correct");
+        if (picked[qi] === oi && oi !== q.a) option.classList.add("wrong");
+      }
+      const key = document.createElement("span");
+      key.className = "key";
+      key.textContent = LETTERS[oi];
+      const txt = document.createElement("span");
+      txt.className = "txt";
+      txt.textContent = text;
+      option.append(key, txt);
+      option.disabled = answered;
+      if (!answered) option.addEventListener("click", () => {
+        idx = qi;
+        choose(oi, qi);
+      });
+      choices.appendChild(option);
+    });
+
+    card.append(heading, prompt, choices);
+    if (answered) {
+      const fb = document.createElement("div");
+      const right = picked[qi] === q.a;
+      fb.className = "scroll-feedback " + (right ? "ok" : "bad");
+      fb.textContent = right ? "Chính xác" : `Đáp án đúng: ${LETTERS[q.a]}. ${q.o[q.a]}`;
+      card.appendChild(fb);
+    }
+    list.appendChild(card);
+  });
+
+  main.appendChild(list);
+  renderList();
+  $("prev").style.display = "none";
+  $("next").style.display = "none";
+}
+
+function renderSingle() {
+  const main = document.querySelector(".body");
+  main.classList.remove("scroll-mode");
+  const oldList = main.querySelector(".scroll-question-list");
+  if (oldList) oldList.remove();
+  $("question").style.display = "";
+  $("options").style.display = "";
+  $("feedback").style.display = "";
+  $("prev").style.display = "";
+  $("next").style.display = "";
+
   if (!questions.length) return;
   const q = questions[idx];
   const total = questions.length;
@@ -1024,10 +1167,11 @@ function render() {
   renderList();
 }
 
-function choose(i) {
-  if (picked[idx] !== undefined) return;
-  picked[idx] = i;
-  if (i === questions[idx].a) score++;
+function choose(i, questionIndex = idx) {
+  if (picked[questionIndex] !== undefined) return;
+  picked[questionIndex] = i;
+  if (i === questions[questionIndex].a) score++;
+  idx = questionIndex;
   render();
 }
 
@@ -1120,6 +1264,10 @@ function renderList() {
       idx = i;
       render();
       closeDrawer();
+      if (viewMode === "scroll") {
+        const target = $("scrollQuestion" + i);
+        if (target) target.scrollIntoView({behavior:"smooth", block:"center"});
+      }
     });
 
     grid.appendChild(cell);
@@ -1194,6 +1342,23 @@ function applyQuickAction(action) {
   closeDrawer();
   toast(`Bắt đầu làm ${list.length} câu`, "ok");
 }
+
+/* ===== Chuyển chế độ cuộn / từng câu ===== */
+function updateModeToggle() {
+  $("modeToggleText").textContent = viewMode === "scroll" ? "Chế độ: Cuộn" : "Chế độ: Từng câu";
+  $("modeToggle").setAttribute("aria-pressed", viewMode === "single" ? "true" : "false");
+}
+$("modeToggle").addEventListener("click", () => {
+  viewMode = viewMode === "scroll" ? "single" : "scroll";
+  updateModeToggle();
+  render();
+  if (viewMode === "scroll") {
+    const target = $("scrollQuestion" + idx);
+    if (target) target.scrollIntoView({behavior:"smooth", block:"center"});
+  } else {
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+});
 
 /* ===== Drawer ===== */
 function openDrawer() {
@@ -1304,6 +1469,7 @@ window.syncSubject = () => {
 
 /* Khởi tạo */
 SUBJECTS = host.subjects();
+updateModeToggle();
 if (SUBJECTS.length) loadSubject(host.current() || SUBJECTS[0].id);
 </script>
 </body>
