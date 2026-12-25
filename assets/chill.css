@@ -126,3 +126,26 @@
 .rk-me .rk-ava{width:32px;height:32px;margin:0}
 .rk-me .rk-name{font-weight:700;font-size:13px}
 .rk-edit{flex:none;margin-left:6px;padding:6px 9px;border:1px solid #ded8f2;border-radius:8px;background:#f5f3ff;color:#40365e;font:600 12px sans-serif}
+
+/* ngọn lửa chuỗi: cỡ và chuyển động giống Nexus cũ */
+.rk-fire i{width:16px;height:20px}
+.rk-fire.f4 i,.rk-fire.f5 i,.rk-fire.f6 i{width:19px;height:23px}
+.rk-fire.f6:not(.off) i{background:linear-gradient(#ffe600,#ff2d95,#7b2ff7,#00c2ff,#ffe600);background-size:100% 300%;animation:rkBurn 2s linear infinite}
+.rk-fire.off i{background:#b4b9ca;animation:none}
+@keyframes rkBurn{to{background-position:0 300%}}
+@media(prefers-reduced-motion:reduce){.rk-fire i{animation:none!important}}
+
+/* nhiệm vụ + khung khoá */
+.rk-quest{padding:11px;margin-bottom:9px;border-radius:14px;background:#f3f0fd;color:#33304a}
+.rk-quest.ready{box-shadow:inset 0 0 0 2px #f5b301}
+.rk-qrow{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rk-qrow b,.rk-qrow small{display:block}.rk-qrow b{font-size:13px}.rk-qrow small{font-size:11px;opacity:.7}
+.rk-qrow button{flex:none;border:0;border-radius:10px;padding:8px 14px;font:700 12px system-ui,sans-serif;background:#7157c8;color:#fff;cursor:pointer}
+.rk-qrow button:disabled{opacity:.35;cursor:default}
+.rk-qbar{height:6px;margin-top:8px;border-radius:9px;background:#ddd7f2;overflow:hidden}.rk-qbar i{display:block;height:100%;background:#7157c8}
+.rk-qrw{display:flex;flex-wrap:wrap;gap:12px 16px;padding:18px 8px 6px}
+.rk-quest .rk-qrw .fx *,.rk-choice.locked .fx *{animation:none!important}
+.rk-group{grid-column:1/-1;margin-top:6px;font-size:12px;font-weight:800;opacity:.7}
+.rk-choice.locked{position:relative;cursor:default}.rk-choice.locked .rk-frame,.rk-choice.locked small{filter:grayscale(1);opacity:.45}
+.rk-lock{position:absolute;top:4px;right:6px;font-size:12px}
+.rk-grid .rk-group{flex:0 0 100%;text-align:left}

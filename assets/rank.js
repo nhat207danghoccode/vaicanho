@@ -110,23 +110,75 @@ function show(on){
 function render(){if(view==='board')draw(all,online);else views[view]();}
 const views={};
 function tab(key,label){const b=el('button',key===view?'active':'',label);b.onclick=()=>{view=key;[...nav.children].forEach(x=>x.classList.toggle('active',x===b));body.scrollTop=0;body.textContent='';render();};nav.append(b);}
-tab('board','Bảng');tab('frames','Tủ khung');if(isAdm)tab('adm','Menu ADM');
+tab('board','Bảng');tab('quests','Nhiệm vụ');tab('frames','Tủ khung');if(isAdm)tab('adm','Menu ADM');
 
 // ----- tủ khung -----
 const preview=(key,label,cur,fn)=>{const b=el('button','rk-choice'+(cur?' active':'')),f=el('span','rk-frame');f.append(el('span','rk-ava',''));
  if(key)f.insertAdjacentHTML('beforeend',boFrameSvg(key));b.append(f,el('small','',label));b.onclick=fn;return b;};
 const run=(p,msg)=>p.then(()=>{alertLine=msg;load();}).catch(()=>{alertLine='Không lưu được, kiểm tra quyền Firebase.';render();});
 let alertLine='';
+// ----- nhiệm vụ + tủ khung (cùng mốc và phần thưởng với Nexus cũ) -----
+const KEYS=Object.keys(boCatalog),groupOf=k=>boCatalog[k][4]||'Lấp lánh';
+const thisWeek=()=>{const d=new Date(Date.now()+7*36e5);d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7);return d.toISOString().slice(0,10);};
+const QUESTS=[];
+{const G=g=>KEYS.filter(k=>groupOf(k)===g),take=(l,n,i)=>l.slice(Math.floor(i*l.length/n),Math.floor((i+1)*l.length/n));
+ const ladder=(type,marks,label,group)=>marks.forEach((v,i)=>QUESTS.push({id:type+v,type,v,label:label(v),rewards:take(G(group),marks.length,i)}));
+ ladder('hour',[1,3,6],v=>'Học tổng cộng '+v+' giờ','Tai thú');
+ ladder('hour',[10],v=>'Học tổng cộng '+v+' giờ','Thú xinh');
+ ladder('streak',[3,5],v=>'Giữ chuỗi '+v+' ngày','Đồ ngọt');
+ ladder('streak',[7],v=>'Giữ chuỗi '+v+' ngày','Hoa lá');
+ ladder('week',[5,10],v=>'Học '+v+' giờ trong tuần','Mạng nhện');
+ const used=new Set(QUESTS.flatMap(q=>q.rewards)),left=KEYS.filter(k=>!used.has(k)),legend=left.filter(k=>['Huyền thoại','Cao cấp'].includes(groupOf(k))),rest=left.filter(k=>!legend.includes(k)),hard=['hour10','week10','streak7'].map(id=>QUESTS.find(q=>q.id===id));
+ legend.forEach((k,i)=>hard[i%hard.length].rewards.push(k));
+ rest.forEach((k,i)=>QUESTS[Math.floor(i*QUESTS.length/rest.length)].rewards.push(k));}
+const mineM=()=>all[me]||{};
+const owned=()=>new Set(isAdm?KEYS:Object.keys(mineM().frames||{}).concat(mineM().customFrame||[]).filter(k=>boCatalog.hasOwnProperty(k)));
+const myStreak=()=>{const m=mineM(),rows=m.lk?Object.values(all).filter(x=>x&&!x.adm&&x.lk===m.lk):[m];return Math.max(0,...rows.map(x=>x.lastDay===day(0)||x.lastDay===day(1)?Number(x.streak)||0:0));};
+function state(q){
+ const m=mineM(),have=owned(),claimed=q.rewards.every(k=>have.has(k));
+ const cur=q.type==='hour'?(Number(m.studySec)||0)/3600:q.type==='week'?(m.week===thisWeek()?Number(m.weekSec)||0:0)/3600:myStreak();
+ return {claimed,ready:!claimed&&cur>=q.v,pct:claimed?100:Math.min(100,cur/q.v*100),text:q.type==='streak'?Math.min(Math.floor(cur),q.v)+'/'+q.v+' ngày':Math.min(cur,q.v).toFixed(1)+'/'+q.v+' giờ'};
+}
+const frameIcon=key=>{const f=el('span','rk-frame');f.append(el('span','rk-ava',''));if(key)f.insertAdjacentHTML('beforeend',boFrameSvg(key));return f;};
+const noProfile=()=>{if(all[me])return false;body.append(el('p','','Máy này chưa có hồ sơ Nexus. Vào trang trắc nghiệm một lần rồi mở lại.'));return true;};
+let saving=false;
+function savePatch(patch,msg){
+ if(saving)return;saving=true;
+ const ids=isAdm?Object.keys(all).filter(i=>all[i]&&all[i].adm===true):[];
+ run(Promise.all((ids.length?ids:[me]).map(i=>send('nexusMembers/'+i,patch))),msg).then(()=>{saving=false;});
+}
+views.quests=()=>{
+ const top=body.scrollTop;body.textContent='';
+ if(noProfile())return;
+ if(alertLine)body.append(el('p','',alertLine));
+ const order=s=>s.ready?0:s.claimed?2:1;
+ QUESTS.map(q=>({q,s:state(q)})).sort((a,b)=>order(a.s)-order(b.s)).forEach(({q,s})=>{
+  const box=el('div','rk-quest'+(s.ready?' ready':'')),row=el('div','rk-qrow'),info=el('div'),bar=el('div','rk-qbar'),fill=el('i'),rw=el('div','rk-qrw');
+  info.append(el('b','',q.label),el('small','',(s.claimed?'Đã nhận':s.text)+' · thưởng '+q.rewards.length+' khung'));
+  const b=el('button','',s.claimed?'✓':'Nhận');b.type='button';b.disabled=!s.ready;
+  b.onclick=()=>{b.disabled=true;savePatch(Object.fromEntries(q.rewards.map(k=>['frames/'+k,true])),'🎉 Đã nhận '+q.rewards.length+' khung, mở Tủ khung để dùng.');};
+  row.append(info,b);fill.style.width=s.pct+'%';bar.append(fill);
+  q.rewards.forEach(k=>{const f=frameIcon(k);f.title=boCatalog[k][0];rw.append(f);});
+  box.append(row,bar,rw);body.append(box);
+ });
+ body.scrollTop=top;
+};
 views.frames=()=>{
- body.textContent='';
- const m=all[me];
- if(!m){body.append(el('p','','Máy này chưa có hồ sơ Nexus nên chưa có tủ khung.'));return;}
- const have=Object.keys(m.frames||{}).concat(m.customFrame||[]).filter((k,i,a)=>boCatalog.hasOwnProperty(k)&&a.indexOf(k)===i);
- const wear=k=>{const patch={customFrame:k};if(boCatalog.hasOwnProperty(m.customFrame))patch['frames/'+m.customFrame]=true;run(send('nexusMembers/'+me,patch),'Đã đổi khung.');};
+ const top=body.scrollTop;body.textContent='';
+ if(noProfile())return;
+ const m=mineM(),have=owned();
+ const wear=k=>{const patch={customFrame:k};if(!isAdm&&boCatalog.hasOwnProperty(m.customFrame))patch['frames/'+m.customFrame]=true;savePatch(patch,'Đã đổi khung.');};
  const grid=el('div','rk-grid');
  grid.append(preview('','Mặc định',!m.customFrame,()=>wear(null)),preview('','Tắt khung',m.customFrame==='off',()=>wear('off')));
- have.forEach(k=>grid.append(preview(k,boCatalog[k][0],m.customFrame===k,()=>wear(k))));
- body.append(el('p','',alertLine||'Bạn có '+have.length+' khung.'),grid);
+ let group='';
+ KEYS.forEach(k=>{
+  if(groupOf(k)!==group)grid.append(el('div','rk-group',group=groupOf(k)));
+  const has=have.has(k),b=preview(k,boCatalog[k][0],m.customFrame===k,()=>{if(has)wear(k);});
+  if(!has){b.classList.add('locked');b.disabled=true;b.append(el('span','rk-lock','🔒'));}
+  grid.append(b);
+ });
+ body.append(el('p','',alertLine||'Bạn có '+have.size+'/'+KEYS.length+' khung. Khung khoá mở bằng nhiệm vụ.'),grid);
+ body.scrollTop=top;
 };
 
 // ----- menu ADM -----
