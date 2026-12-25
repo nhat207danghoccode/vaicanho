@@ -29,3 +29,53 @@
 .rk-no{display:inline-block;height:24px;line-height:24px;width:24px;margin-right:8px;text-align:center;border-radius:50%}
 .rk-no.top1{background:#ffd75e}.rk-no.top2{background:#dfe4ee}.rk-no.top3{background:#f0b98a}
 .rk-name.on::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#2fae68;margin-right:6px}
+/* bục top 3 */
+#rankPanel{width:380px;max-height:75%}
+.rk-mine{margin:4px 0;padding:8px 10px;border-radius:10px;background:#f1edff;font-weight:600}
+.rk-podium{display:flex;align-items:flex-end;margin:10px 0}
+.rk-pod{flex:1;min-width:0;margin:0 3px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;text-align:center;border-radius:16px 16px 8px 8px;background:#eef0f6}
+.rk-pod.p1{background:#fff1bd;padding-top:22px}.rk-pod.p3{background:#fbe3d0}
+.rk-pod .rk-ava{width:58px;height:58px;border:3px solid #fff}
+.rk-pod .rk-no{margin:-12px 0 4px;position:relative}
+.rk-pod .rk-name{flex:none;width:100%;margin:0}
+.rk-ava{position:relative;flex:none;width:34px;height:34px;margin-right:8px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+.rk-pod .rk-ava{margin:0}
+.rk-ava img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+.rk-fire{display:inline-flex;align-items:center;flex:none;color:#9a98a8;font-weight:700;font-size:12px;margin-right:8px}
+.rk-fire.on{color:#f26a1b}.rk-fire .bo-icon{width:14px;height:14px}
+.rk-pod .rk-fire{margin:3px 0 0}
+.rk-row.me{background:#f1edff;border-radius:10px}
+#app #floatToolbar,#app #btnReopenToolbar{display:none!important}
+/* khung avatar */
+.rk-frame{position:relative;display:block;flex:none}
+.rk-frame .fx{z-index:1}
+.rk-pod .rk-frame{margin:8px 0 6px}
+.rk-row .rk-frame{margin:4px 12px 4px 4px}
+.rk-row .rk-ava{margin:0}
+.rk-pod .rk-no{z-index:2}
+/* tích xanh, tủ khung, menu ADM */
+.rk-tick{display:inline-block;vertical-align:-2px;width:14px;height:14px;margin-left:3px;border-radius:50%;background:#1d9bf0;color:#fff}
+.rk-tick .bo-icon{display:block;width:14px;height:14px;stroke-width:3.5}
+.rk-nav{display:flex;flex:none;padding:6px 8px 0}
+.rk-nav button{flex:1;margin:0 3px;padding:8px 4px;border:0;border-radius:9px;background:#f1edff;color:#40365e;font:600 13px sans-serif}
+.rk-nav button.active{background:#7054c5;color:#fff}
+.rk-grid{display:flex;flex-wrap:wrap}
+.rk-choice{width:33.33%;display:flex;flex-direction:column;align-items:center;padding:14px 2px 8px;border:1px solid transparent;border-radius:12px;background:none;color:#40365e}
+.rk-choice.active{border-color:#7054c5;background:#f1edff}
+.rk-choice .rk-ava{width:46px;height:46px;margin:0;background:#c9c3e6}
+.rk-choice small{margin-top:14px}
+.rk-adm select,.rk-adm input{box-sizing:border-box;padding:8px;border:1px solid #ded8f2;border-radius:8px;font-size:16px;background:#fff;color:#40365e}
+.rk-adm select{width:100%;margin-bottom:6px}
+.rk-line{display:flex;margin-top:8px}
+.rk-line input{flex:1;min-width:0;width:0}
+.rk-line button{flex:none;margin-left:6px;padding:8px 10px;border:0;border-radius:8px;background:#7054c5;color:#fff;font-weight:600}
+.rk-line button:first-child{margin-left:0}
+/* điện thoại: 4 nút vừa một hàng */
+.topbar .dot-live,#apiBadge,.pill{display:none!important}
+@media (max-width:520px){
+ .topbar .brand{display:none!important}
+ .topbar .topbar-actions{display:flex!important;width:100%;margin:0;overflow:visible}
+ .topbar .topbar-actions button{flex:1 1 0;min-width:0;justify-content:center;padding:6px 2px!important;font-size:12px}
+}
+.topbar .mode-switch{display:none!important}
+@media (max-width:520px){#btnModeOffice br{display:none}.topbar .topbar-actions button{gap:3px!important}.topbar .topbar-actions button>*{margin-left:0;margin-right:0}.topbar .topbar-actions .bo-icon,.topbar .topbar-actions .ic{width:15px;height:15px}}
