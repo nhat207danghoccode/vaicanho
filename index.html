@@ -4537,7 +4537,7 @@ html.bg-white body{background:#fff!important;color:#202338!important}
 </style>
 <div id="classroom3DShell" aria-hidden="true"><div id="classroom3DBar"><button id="classroom3DClose" type="button" onclick="closeClassroom3D()" aria-label="Quay lại"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Quay lại</span></button></div><iframe id="classroom3DFrame" title="Góc chill" allow="autoplay; fullscreen; gamepad; gyroscope; accelerometer"></iframe></div>
 <script>
-const BEAR_URL='bear-office/index.html'; // đường dẫn tới Bear, đổi nếu mày để chỗ khác
+const BEAR_URL='1.html'; // trang Bear (kèm thư mục assets nằm cạnh)
 function openClassroom3D(){
  const shell=document.getElementById('classroom3DShell');
  const frame=document.getElementById('classroom3DFrame');
@@ -4581,8 +4581,8 @@ document.addEventListener('keydown',e=>{
  trigger.addEventListener('click',()=>{input.value=getName();modal.classList.add('on');modal.setAttribute('aria-hidden','false');setTimeout(()=>{input.focus();input.select();},50);});
  document.getElementById('profileNameCancel').addEventListener('click',close);
  modal.addEventListener('click',e=>{if(e.target===modal)close();});
- document.getElementById('profileNameSave').addEventListener('click',()=>{const name=input.value.trim();if(!name||name.length>20){input.focus();return;}const old=getName();localStorage.setItem('chat_name',name);localStorage.setItem('chat_name_user_set','1');refresh();close();
-   try{const app=firebase.app('classroomPresence'),db=app.database(),uid=localStorage.getItem('classroom_uid');if(uid){db.ref('rooms/nhom1/presence/'+uid).update({name,uid,online:localStorage.getItem('nx_adm_stealth')!=='1',lastSeen:firebase.database.ServerValue.TIMESTAMP});db.ref('rooms/nhom1/learningStats/'+uid+'/name').set(name);if(old&&old!==name)db.ref('rooms/nhom1/members/'+old).remove();db.ref('rooms/nhom1/members/'+name).update({uid,name,online:true,lastSeen:firebase.database.ServerValue.TIMESTAMP});}}catch(e){}
+ document.getElementById('profileNameSave').addEventListener('click',()=>{const name=input.value.trim();if(!name||name.length>20){input.focus();return;}const old=getName();localStorage.setItem('chat_name',name);localStorage.setItem('chat_name_user_set','1');localStorage.setItem('lumi_nexus_shared_name',name);refresh();close();window.dispatchEvent(new Event('storage'));
+   try{const app=firebase.app('classroomPresence'),db=app.database(),uid=localStorage.getItem('classroom_uid');if(uid){db.ref('rooms/nhom1/presence/'+uid).update({name,uid,online:localStorage.getItem('nx_adm_stealth')!=='1',lastSeen:firebase.database.ServerValue.TIMESTAMP});db.ref('rooms/nhom1/learningStats/'+uid+'/name').set(name);db.ref('rooms/nhom1/nexusMembers/'+uid+'/name').set(name);if(old&&old!==name)db.ref('rooms/nhom1/members/'+old).remove();db.ref('rooms/nhom1/members/'+name).update({uid,name,online:true,lastSeen:firebase.database.ServerValue.TIMESTAMP});}}catch(e){}
  });
  input.addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('profileNameSave').click();if(e.key==='Escape')close();});
  window.addEventListener('storage',e=>{if(e.key==='chat_name')refresh();});refresh();
