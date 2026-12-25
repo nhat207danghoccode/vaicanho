@@ -581,10 +581,11 @@ function baseFrameSvg(key){
   }
   return `<svg class="fx fx-custom fx-${key}" viewBox="-50 -50 100 100" aria-label="${label}"><defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="-36" y1="-36" x2="36" y2="36"><stop stop-color="${stops[0]}"/><stop offset=".5" stop-color="${stops[1]}"/><stop offset="1" stop-color="${stops[2]}"/></linearGradient></defs>${c(34.5,c1,9,'opacity=".18"')}${back}${ring}${front}</svg>`;
 }
-window.boCatalog=FRAME_CATALOG;window.boFrameSvg=customFrameSvg;
+window.boCatalog=FRAME_CATALOG;window.boRankSvg=FRAME_SVG;window.boFrameSvg=customFrameSvg;
 window.boFrame=(m,rank)=>{
  if(m.customFrame==='off')return '';
  if(Object.prototype.hasOwnProperty.call(FRAME_CATALOG,m.customFrame))return customFrameSvg(m.customFrame);
+ if(m.adm)return FRAME_SVG.adm;
  return rank<3?FRAME_SVG[rank+1]:'';
 };
 })();

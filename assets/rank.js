@@ -10,7 +10,7 @@ const get=p=>fetch(BASE+p+'.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw ne
 const fmt=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?h+'g '+m+'p':m+' phút';};
 let timer,busy=false,view='board',all={},online={},ticks={},topIds=[];
 const nav=el('div','rk-nav');panel.insertBefore(nav,body);
-let session=null,me=null;try{session=JSON.parse(localStorage.getItem('lumi_session'));me=localStorage.getItem('classroom_uid');}catch(e){}
+let session=null,me=null;try{session=JSON.parse(localStorage.getItem('lumi_session'));me=window.lumiGid?lumiGid():localStorage.getItem('classroom_uid');}catch(e){}
 const isAdm=!!(session&&!session.guest&&(session.admin===true||session.key==='admin'));
 const enc=k=>encodeURIComponent(k).replace(/\./g,'%2E');
 function ticked(id){ // top 3, được ADM cấp, hoặc tài khoản đã gắn có tích
@@ -21,17 +21,56 @@ function ticked(id){ // top 3, được ADM cấp, hoặc tài khoản đã gắ
 const send=(path,data)=>fetch(BASE+path+'.json',{method:'PATCH',body:JSON.stringify(data)}).then(r=>{if(!r.ok)throw new Error(r.status);});
 const day=back=>new Date(Date.now()+7*36e5-back*864e5).toISOString().slice(0,10); // giờ VN
 const okImg=a=>typeof a==='string'&&/^(data:image\/|https:\/\/)/.test(a);
+function catKey(m){return m.adm?'admin':m.lk||(m.id===me&&session&&!session.guest&&session.key)||m.id||m.name;}
 function avatar(m){
  const a=el('span','rk-ava',(m.name||'?').trim().charAt(0).toUpperCase());a.style.background=m.color||'#aab';
- if(okImg(m.avatar)){const img=el('img');img.alt='';img.src=m.avatar;img.onerror=()=>img.remove();a.append(img);}
+ const src=okImg(m.avatar)?m.avatar:window.lumiCat&&lumiCat(catKey(m));
+ if(okImg(src)){const img=el('img');img.alt='';img.src=src;img.onerror=()=>img.remove();a.append(img);}
  return a;
+}
+// ----- tên và ảnh của mình -----
+const ls=k=>{try{return localStorage.getItem(k)||'';}catch(e){return '';}};
+const keep=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
+const myName=()=>ls('chat_name').trim()||(all[me]&&all[me].name)||'Khách-'+String(me).slice(-6);
+function saveMe(data){
+ all[me]=Object.assign({},all[me],data);render();
+ send('nexusMembers/'+me,Object.assign({uid:me},data)).then(load).catch(()=>alert('Không lưu được, thử lại nhé.'));
+}
+function rename(){
+ const name=(prompt('Tên mới (tối đa 20 ký tự):',myName())||'').trim().slice(0,20);
+ if(!name)return;
+ if(!isAdm&&/admin|nhat adm|adm web|nhật npc|nhat npc/i.test(name)){alert('Tên này dành cho ADM.');return;}
+ ['chat_name','lumi_nexus_shared_name'].forEach(k=>keep(k,name));keep('chat_name_user_set','1');
+ send('presence/'+me,{uid:me,name}).catch(()=>{});saveMe({name});
+}
+function pickAvatar(){if(window.lumiPickAvatar)lumiPickAvatar(v=>{keep('shared_avatar',v);saveMe({avatar:v||null});});}
+function meBar(members){
+ const m=Object.assign({},members[me],{id:me,name:myName()});
+ const bar=el('div','rk-me'),pic=el('button','rk-mepic'),edit=el('button','rk-edit','Đổi tên'),photo=el('button','rk-edit','Đổi ảnh');
+ pic.type=edit.type=photo.type='button';pic.title='Đổi ảnh';pic.append(avatar(m));
+ pic.onclick=photo.onclick=pickAvatar;edit.onclick=rename;
+ bar.append(pic,el('span','rk-name',m.name),edit,photo);return bar;
 }
 function framed(m,i){const w=el('span','rk-frame');w.append(avatar(m));
  try{w.insertAdjacentHTML('beforeend',window.boFrame(m,i));}catch(e){}return w;}
 function streak(all,m){ // chuỗi ngày, gộp các máy chung một tài khoản
  const rows=m.lk?Object.values(all).filter(x=>x&&!x.adm&&x.lk===m.lk):[m];
  const n=Math.max(0,...rows.map(x=>x.lastDay===day(0)||x.lastDay===day(1)?Number(x.streak)||0:0));
- const s=el('span','rk-fire'+(rows.some(x=>x.lastDay===day(0))&&n>=3?' on':''));s.innerHTML=boIcon('fire')+n;return s;
+ return flame(n,rows.some(x=>x.lastDay===day(0)));
+}
+function flame(n,lit){ // màu lửa theo mốc chuỗi, giống Nexus
+ const t=n>=100?6:n>=60?5:n>=30?4:n>=14?3:n>=7?2:n>=3?1:0;
+ const s=el('span','rk-fire f'+t+(lit?'':' off'));s.title='Chuỗi '+n+' ngày';s.append(el('i'),String(n));return s;
+}
+function adCard(members){ // thẻ ADM, gộp mọi máy ADM làm một
+ const rows=Object.values(members).filter(x=>x&&x.adm===true).sort((a,b)=>(b.lastSeen||0)-(a.lastSeen||0));
+ if(!rows.length)return null;
+ const days=rows.map(x=>Number(x.admStreak)).filter(Number.isFinite);
+ const custom=rows.find(x=>x.customFrame);
+ const m={adm:true,id:'admin',name:rows[0].name||'ADM',color:rows[0].color,avatar:(rows.find(x=>okImg(x.avatar))||{}).avatar,customFrame:rows.some(x=>x.customFrame==='off')?'off':custom&&custom.customFrame};
+ const c=el('div','rk-adcard'),info=el('div','rk-adinfo'),name=el('b','',m.name),tick=el('i','rk-tick'),sub=el('small');
+ tick.innerHTML=boIcon('check');name.append(tick);sub.append(flame(days.length?Math.max(...days):999,true),'Quản trị viên');
+ info.append(name,sub);c.append(framed(m,0),info,el('span','rk-adtag','ADM'));return c;
 }
 function draw(members,presence){
  const top=Object.keys(members).map(id=>Object.assign({id},members[id]))
@@ -42,6 +81,8 @@ function draw(members,presence){
   if(ticked(m.id)){const v=el('i','rk-tick');v.innerHTML=boIcon('check');n.append(v);}return n;};
  topIds=top.slice(0,3).map(m=>m.id);if(view!=='board')return;
  const scroll=body.scrollTop;body.textContent='';
+ body.append(meBar(members));
+ const ad=adCard(members);if(ad)body.append(ad);
  if(!top.length){body.append(el('p','','Chưa có ai trên bảng.'));return;}
  const mine=top.findIndex(m=>m.id===me);
  if(mine>=0){const up=top[mine-1];body.append(el('div','rk-mine','Bạn đang hạng '+(mine+1)+(up&&!up.hideTime?' · học thêm '+fmt(up.studySec-top[mine].studySec+60)+' để vượt hạng '+mine:'')));}

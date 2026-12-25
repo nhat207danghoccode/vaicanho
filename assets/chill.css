@@ -79,3 +79,50 @@
 }
 .topbar .mode-switch{display:none!important}
 @media (max-width:520px){#btnModeOffice br{display:none}.topbar .topbar-actions button{gap:3px!important}.topbar .topbar-actions button>*{margin-left:0;margin-right:0}.topbar .topbar-actions .bo-icon,.topbar .topbar-actions .ic{width:15px;height:15px}}
+
+/* ===== gọn lại: top 1-3, chuỗi, thẻ ADM, nút trên điện thoại ===== */
+#rankPanel{width:360px}
+.rk-podium{margin:8px 0}
+.rk-pod{margin:0 4px;padding:6px 3px 8px;overflow:hidden}
+.rk-pod.p1{padding-top:12px}
+.rk-pod .rk-frame{margin:14px 0 12px}
+.rk-pod .rk-ava{width:38px;height:38px;border-width:2px}
+.rk-pod.p1 .rk-ava{width:46px;height:46px}
+.rk-pod .rk-no{width:19px;height:19px;line-height:19px;margin:-6px 0 3px;font-size:11px}
+.rk-pod .rk-name{font-size:12px;font-weight:700}
+.rk-pod small{font-size:11px}
+.rk-row{padding:4px 0}
+.rk-row .rk-ava{width:30px;height:30px}
+.rk-row .rk-name{font-size:13px}
+.rk-time{font-size:12px;white-space:nowrap}
+.rk-adcard{display:flex;align-items:center;margin:4px 0;padding:3px 8px;border-radius:12px;border:1px solid #d9b8ff;color:#fff;background:linear-gradient(120deg,#1b1548,#4a1d7a 60%,#8a1f63)}
+.rk-adcard .rk-frame{margin:6px 12px 6px 6px}
+.rk-adcard .rk-ava{width:28px;height:28px;margin:0;font-size:12px}
+.rk-adinfo{flex:1;min-width:0;font-size:12.5px}
+.rk-adinfo b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk-adinfo small{display:flex;align-items:center;font-size:10.5px;color:#e6d9ff}
+.rk-adtag{flex:none;margin-left:8px;padding:2px 7px;border-radius:7px;background:#ffd45a;color:#3a2200;font:800 10px sans-serif}
+.rk-fire{font-size:11px;margin-right:6px}
+.rk-fire i{width:11px;height:14px;margin-right:2px;background:#b4b9ca;-webkit-mask:var(--fm) center/contain no-repeat;mask:var(--fm) center/contain no-repeat}
+:root{--fm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13 1c1 5 7 7 7 14a8 8 0 0 1-16 0c0-3 1.5-5 3-6 0 2 1 3 2 3C8 7 10 3 13 1z'/%3E%3C/svg%3E")}
+.rk-fire.f0,.rk-fire.f1{color:#f07800}.rk-fire.f0 i,.rk-fire.f1 i{background:linear-gradient(#ffd43b,#ff7a00)}
+.rk-fire.f2{color:#e8364f}.rk-fire.f2 i{background:linear-gradient(#ffb300,#ff2d55)}
+.rk-fire.f3{color:#9b3be8}.rk-fire.f3 i{background:linear-gradient(#ff5db1,#7b2ff7)}
+.rk-fire.f4{color:#1677e8}.rk-fire.f4 i{background:linear-gradient(#5ff2ff,#2456ff)}
+.rk-fire.f5{color:#079b78}.rk-fire.f5 i{background:linear-gradient(#d4ff5c,#00b894 55%,#0077ff)}
+.rk-fire.f6{color:#c026d3}.rk-fire.f6 i{background:linear-gradient(#ffe600,#ff2d95,#7b2ff7,#00c2ff)}
+.rk-fire.off{color:#9aa0b5}.rk-fire.off i{background:#b4b9ca}
+.rk-adcard .rk-fire{color:#ffd45a}
+@media (max-width:520px){
+ .topbar .topbar-actions{gap:8px!important;padding:2px 4px;box-sizing:border-box}
+ #app .topbar .topbar-actions button{min-height:32px!important;padding:4px 2px!important;font-size:11.5px!important}
+ #app .topbar .topbar-actions .bo-icon{width:13px;height:13px}
+}
+.rk-pod:has(.fx-art) .rk-no{display:none}
+.rk-adcard .rk-frame{margin:7px 18px 7px 8px}
+@media (max-width:359px){#app .topbar .topbar-actions{gap:5px!important}#app .topbar .topbar-actions .bo-icon{display:none}}
+.rk-me{display:flex;align-items:center;margin:2px 0 6px}
+.rk-me .rk-mepic{flex:none;padding:0;border:0;background:none;margin-right:8px}
+.rk-me .rk-ava{width:32px;height:32px;margin:0}
+.rk-me .rk-name{font-weight:700;font-size:13px}
+.rk-edit{flex:none;margin-left:6px;padding:6px 9px;border:1px solid #ded8f2;border-radius:8px;background:#f5f3ff;color:#40365e;font:600 12px sans-serif}
