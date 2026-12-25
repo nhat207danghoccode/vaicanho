@@ -2290,7 +2290,7 @@ B. Đúng"></textarea>
     <input type="range" id="pmVolume" min="0" max="1" step="0.01" value="0.6">
     <i class="fas fa-volume-high"></i>
   </div>
-  <audio id="pmAudio" src="https://github.com/nhat207danghoccode/vaicanho/raw/refs/heads/main/n.mp3" loop preload="metadata"></audio>
+  <audio id="pmAudio" src="n.mp3" onerror="this.onerror=null;this.src='https://github.com/nhat207danghoccode/vaicanho/raw/refs/heads/main/n.mp3'" loop preload="metadata"></audio>
 </div>
 
 <div class="popover popover-theme" id="popoverTheme">
@@ -2438,17 +2438,19 @@ window.listenFirebaseCorrections = function(subject,callback){
 };
 </script>
 
+<!-- mon.js: file cạnh trang trước, không có mới lấy từ link -->
+<script src="mon.js"></script>
 <script>
-/* Lấy danh sách môn và file đề thẳng từ GitHub */
 (function(){
+  if(typeof SUBJECTS!=='undefined') return;
   var B='https://raw.githubusercontent.com/nhat207danghoccode/vaicanho/refs/heads/main/';
   try{
     var x=new XMLHttpRequest(); x.open('GET',B+'mon.js?_='+Date.now(),false); x.send();
     if(x.status!==200) throw new Error('HTTP '+x.status);
     var s=document.createElement('script');
-    s.textContent=x.responseText+'\n;Object.keys(SUBJECTS).forEach(function(k){SUBJECTS[k].ds=new URL(SUBJECTS[k].ds,"'+B+'").href;});';
+    s.textContent=x.responseText; /* giữ ds là tên file: fetchQuestionText đọc file cạnh trang trước, rồi mới tới link */
     document.head.appendChild(s);
-  }catch(e){ console.error('Không tải được mon.js từ GitHub',e); document.write('<script src="./mon.js"><\/script>'); }
+  }catch(e){ console.error('Không tải được mon.js',e); }
 })();
 </script>
 <script>
@@ -4387,9 +4389,11 @@ function openClassroom3D(){
  if(!frame.dataset.loaded){
   frame.dataset.loaded='1';
   /* GitHub raw trả HTML dạng chữ thường nên phải tải về rồi nạp vào khung; assets lấy qua jsDelivr để đúng kiểu file */
+  fetch(BEAR_URL,{method:'HEAD'}).then(r=>{if(!r.ok)throw 0;frame.src=BEAR_URL;}).catch(()=>{
   fetch('https://raw.githubusercontent.com/nhat207danghoccode/vaicanho/refs/heads/main/1.html?_='+Date.now()).then(r=>{if(!r.ok)throw new Error(r.status);return r.text();})
    .then(h=>{frame.srcdoc=h.replace(/<head[^>]*>/i,m=>m+'<base href="https://cdn.jsdelivr.net/gh/nhat207danghoccode/vaicanho@main/">');})
-   .catch(()=>{frame.src=BEAR_URL;});
+   .catch(()=>{frame.src='https://nhat207danghoccode.github.io/vaicanho/1.html';});
+  });
  }
  setTimeout(function(){flushPhysicalCheer();try{frame.contentWindow.postMessage({type:'nexus-visible'},'*');}catch(e){}},180);
 }
@@ -4405,7 +4409,7 @@ function openFortuneTab(){
  const shell=document.getElementById('fortuneTabShell');
  const frame=document.getElementById('fortuneTabFrame');
  shell.classList.add('on');shell.setAttribute('aria-hidden','false');
- if(!frame.dataset.loaded){frame.src='bt.html';frame.dataset.loaded='1';}
+ if(!frame.dataset.loaded){fetch('bt.html',{method:'HEAD'}).then(r=>{if(!r.ok)throw 0;frame.src='bt.html';}).catch(()=>{frame.src='https://nhat207danghoccode.github.io/vaicanho/bt.html';});frame.dataset.loaded='1';}
 }
 function closeFortuneTab(){
  const shell=document.getElementById('fortuneTabShell');
@@ -4743,7 +4747,7 @@ document.addEventListener('keydown',e=>{
 <!-- OFFLINE-SW:end -->
 
 
-<script src="./device-tracker.js" data-site="vaicanho" defer></script>
+<script src="device-tracker.js" onerror="var s=document.createElement('script');s.src='https://nhat207danghoccode.github.io/vaicanho/device-tracker.js';s.dataset.site='vaicanho';document.body.appendChild(s)" data-site="vaicanho" defer></script>
 
 <script>
 /* ===== NÚT "XEM SỐ NGƯỜI HỌC": đếm online từng giây + báo tin nhắn Nexus ===== */
@@ -5672,10 +5676,10 @@ function openOneByOne(){
   s.classList.add('on');s.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
   if(f.dataset.loaded){f.contentWindow.syncSubject?.();return;}
   f.dataset.loaded='1';
-  fetch('https://raw.githubusercontent.com/nhat207danghoccode/vaicanho/refs/heads/main/tungcau.html?_='+Date.now(),{cache:'no-store'})
-    .then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.text();})
+  const get=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.text();});
+  get('tungcau.html').catch(()=>get('https://raw.githubusercontent.com/nhat207danghoccode/vaicanho/refs/heads/main/tungcau.html?_='+Date.now()))
     .then(t=>{f.srcdoc=t;})
-    .catch(e=>{console.error('Không tải được tungcau.html từ GitHub',e);f.src='tungcau.html';});
+    .catch(e=>{console.error('Không tải được tungcau.html',e);f.srcdoc='<p style="font:16px sans-serif;padding:20px">Không tải được, kiểm tra mạng rồi mở lại.</p>';delete f.dataset.loaded;});
 }
 function closeOneByOne(){const s=document.getElementById('oneShell');s.classList.remove('on');s.setAttribute('aria-hidden','true');document.body.style.overflow='';}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeOneByOne()});
