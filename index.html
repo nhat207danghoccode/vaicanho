@@ -4259,6 +4259,13 @@ function applyTheme(c1, c2){
   Object.entries({"7c3aed":58,"ede9fe":95,"ddd6fe":92,"16162a":13,"080812":5,"24183c":16,"e9ddff":93,"d8c5ff":89,"9b7bea":70,"a78bfa":76,"a855f7":65,"6d28d9":50,"9333ea":56,"6d5dfc":68,"221a4d":20,"e4e0ff":94,"efecff":96,"3d2a8c":36,"120d2b":11,"c9bbff":87,"2e2268":27,"322a63":28,"ddd8fb":92,"4318b8":41,"6531e8":55,"e4e0fb":93,"35285f":26,"e2def0":91,"e2defa":93,"ded9fb":92,"ece8fd":95,"e9e4fd":94,"8b6cf0":68,"5e45c9":53,"dedbff":93,"5b3fe0":56,"5b2fe0":53,"f2efff":97,"080512":5}).forEach(([k,l]) => c1 === "#000000" ? r.style.removeProperty("--k"+k) : r.style.setProperty("--k"+k, `hsl(${hue} ${sat}% ${l}%)`));
   r.style.setProperty("--c1", c1);
   r.style.setProperty("--c2", c2);
+  const isDefault = c1.toLowerCase() === "#000000" && c2.toLowerCase() === "#000000";
+  r.style.setProperty("--ui-panel", isDefault ? "#f8f7ff" : `color-mix(in srgb, ${c1} 6%, white)`);
+  r.style.setProperty("--ui-panel-border", isDefault ? "#ffffff" : `color-mix(in srgb, ${c1} 18%, white)`);
+  r.style.setProperty("--ui-panel-shadow", isDefault ? "0 8px 24px -12px #6c55d955" : `0 8px 24px -12px color-mix(in srgb, ${c1} 35%, transparent)`);
+  r.style.setProperty("--ui-heading", isDefault ? "#2e2268" : `color-mix(in srgb, ${c1} 72%, #171525)`);
+  r.style.setProperty("--ui-logo-bg", isDefault ? "#120d2b" : c1);
+  r.style.setProperty("--ui-logo-fg", isDefault ? "#c9bbff" : "#ffffff");
   r.style.setProperty("--c1-soft", lighten(c1, 0.88));
   r.style.setProperty("--c2-soft", lighten(c2, 0.88));
   r.style.setProperty("--c1-line", lighten(c1, 0.7));
@@ -5977,6 +5984,80 @@ html body #mainApp .q-item.wrong-question .q-idx{background:#ffdede!important;co
  html body #mainApp .q-foot .act i{font-size:11px!important}
 }
 </style>
+<style id="mobileTabsFix">
+/* điện thoại: hai hàng nút lọc theo kiểu bản cũ */
+@media(max-width:900px){
+ html body #mainApp .layout .sidebar{display:flex!important;flex-direction:row!important;position:static!important;width:100%!important;min-width:0!important;height:auto!important;gap:8px!important;padding:0 0 4px!important;margin:0!important;overflow-x:auto!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;scrollbar-width:none}
+ html body #mainApp .sidebar::after,html body #mainApp .sidebar::before{display:none!important}
+ html body #mainApp .sidebar .side-btn{display:flex!important;flex:0 0 auto!important;align-items:center!important;width:auto!important;height:48px!important;min-height:48px!important;padding:8px 14px 8px 8px!important;gap:11px!important;font-size:13px!important;font-weight:600!important;white-space:nowrap!important;background:#fff!important;color:#4b4b63!important;border:1px solid #e9ebf2!important;border-radius:11px!important}
+ html body #mainApp .sidebar .side-btn.activeTab{color:#16162a!important;font-weight:700!important;box-shadow:0 1px 3px #14143210!important}
+ html body #mainApp .sidebar .side-btn i{display:flex!important;align-items:center!important;justify-content:center!important;width:30px!important;height:30px!important;border-radius:8px!important;background:#f2f3f8!important;color:#9092a6!important}
+ html body #mainApp .sidebar .side-btn.activeTab i{background:linear-gradient(135deg,var(--k7c3aed,#7c3aed),var(--k7c3aed,#ec4899))!important;color:#fff!important}
+ html body #mainApp .sidebar .side-btn .count{display:none!important}
+ html body #mainApp #chipsRow{display:flex!important;gap:8px!important;width:100%!important;min-width:0!important;overflow-x:auto!important;margin:0 0 10px!important;scrollbar-width:none}
+ html body #mainApp #chipsRow .chip{flex:0 0 auto!important;height:31px!important;padding:7px 14px!important;gap:6px!important;font-size:12px!important;font-weight:600!important;border-radius:999px!important;background:#fff!important;color:#4b4b63!important;border:1px solid #e9ebf2!important;box-shadow:0 1px 3px #14143210!important}
+ html body #mainApp #chipsRow .chip.on{background:linear-gradient(135deg,var(--k7c3aed,#7c3aed),var(--k7c3aed,#ec4899))!important;color:#fff!important;border-color:transparent!important}
+}
+</style>
+
+<style id="theme-sync-fix">
+/* Đồng bộ toàn bộ vùng đầu trang với màu chủ đề đang chọn */
+html body #mainApp .topbar-inner{
+  background:var(--ui-panel,#f8f7ff)!important;
+  border-color:var(--ui-panel-border,#fff)!important;
+  box-shadow:var(--ui-panel-shadow,0 8px 24px -12px #6c55d955)!important;
+}
+html body #mainApp .topbar .logo{
+  background:var(--ui-logo-bg,#120d2b)!important;
+  color:var(--ui-logo-fg,#c9bbff)!important;
+  border-color:color-mix(in srgb,var(--c1) 24%,transparent)!important;
+}
+html body #mainApp .topbar h1{color:var(--ui-heading,#2e2268)!important}
+html body #mainApp .topbar-title p i{color:var(--c1)!important}
+html body #mainApp #chipsRow .chip.on{
+  background:linear-gradient(135deg,var(--c1),var(--c2))!important;
+  border-color:var(--c1)!important;color:#fff!important;
+}
+html body #mainApp #chipsRow .chip.on *{color:#fff!important}
+html body #mainApp #infoStrip{
+  border-color:color-mix(in srgb,var(--c1) 14%,#e4e4e7)!important;
+}
+html body #mainApp #infoStrip .quick-actions #oneBtn{
+  background:linear-gradient(135deg,var(--c1),var(--c2))!important;
+  border-color:var(--c1)!important;
+}
+</style>
+
+<style id="theme-sync-tabs-v2">
+/* Đồng bộ hàng tab chọn môn/chế độ với màu chủ đề; giữ màu trung tính cho tab chưa chọn */
+html body #mainApp .sidebar .side-btn{
+  border-color:color-mix(in srgb,var(--c1) 16%,#e9ebf2)!important;
+  background:color-mix(in srgb,var(--c1) 3%,#fff)!important;
+}
+html body #mainApp .sidebar .side-btn.activeTab{
+  background:color-mix(in srgb,var(--c1) 9%,#fff)!important;
+  border-color:color-mix(in srgb,var(--c1) 32%,#e9ebf2)!important;
+  color:var(--ui-heading,#2e2268)!important;
+  box-shadow:0 2px 8px color-mix(in srgb,var(--c1) 12%,transparent)!important;
+}
+html body #mainApp .sidebar .side-btn i{
+  background:color-mix(in srgb,var(--c1) 7%,#f2f3f8)!important;
+  color:color-mix(in srgb,var(--c1) 55%,#9092a6)!important;
+}
+html body #mainApp .sidebar .side-btn.activeTab i{
+  background:linear-gradient(135deg,var(--c1),var(--c2))!important;
+  color:#fff!important;
+}
+html body #mainApp #chipsRow .chip{
+  border-color:color-mix(in srgb,var(--c1) 15%,#e9ebf2)!important;
+}
+html body #mainApp #chipsRow .chip.on{
+  background:linear-gradient(135deg,var(--c1),var(--c2))!important;
+  border-color:transparent!important;color:#fff!important;
+}
+html body #mainApp #chipsRow .chip.on *{color:#fff!important}
+</style>
+
 </body>
 </html>
 
