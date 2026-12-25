@@ -2167,7 +2167,7 @@ B. Đúng"></textarea>
           </button>
 <button id="nxBtn" class="qbtn" type="button" onclick="openClassroom3D()" style="position:relative;background:linear-gradient(135deg,#0ea5e9,#2563eb);color:#fff;border-color:transparent;font-weight:800;max-width:100%">
   <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-  <span id="nxLabel" style="display:inline-block;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom">Xem số người học</span>
+  <span id="nxLabel" style="display:inline-block;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom">Góc chill</span>
   <span id="nxCount" title="Đang học" style="display:inline-flex;align-items:center;gap:4px;margin-left:6px;padding:1px 8px;border-radius:99px;background:rgba(255,255,255,.2);font-size:12px;font-variant-numeric:tabular-nums"><i style="width:6px;height:6px;border-radius:50%;background:#4ade80;display:inline-block"></i><b id="nxCountNum" style="font-weight:800">0</b></span>
   <span id="nxBadge" style="display:none;position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#ff3b5c;color:#fff;font-size:11.5px;font-weight:800;line-height:20px;text-align:center;box-shadow:0 0 0 3px rgba(255,59,92,.25)">0</span>
 </button>
@@ -4535,13 +4535,14 @@ html.bg-white body{background:#fff!important;color:#202338!important}
 #classroom3DClose svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 #classroom3DFrame{flex:1 1 auto;width:100%;min-height:0;border:0;display:block;background:#080b16}
 </style>
-<div id="classroom3DShell" aria-hidden="true"><div id="classroom3DBar"><button id="classroom3DClose" type="button" onclick="closeClassroom3D()" aria-label="Quay lại"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Quay lại</span></button></div><iframe id="classroom3DFrame" title="Nexus" allow="autoplay; fullscreen; gamepad; gyroscope; accelerometer"></iframe></div>
+<div id="classroom3DShell" aria-hidden="true"><div id="classroom3DBar"><button id="classroom3DClose" type="button" onclick="closeClassroom3D()" aria-label="Quay lại"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Quay lại</span></button></div><iframe id="classroom3DFrame" title="Góc chill" allow="autoplay; fullscreen; gamepad; gyroscope; accelerometer"></iframe></div>
 <script>
+const BEAR_URL='bear-office/index.html'; // đường dẫn tới Bear, đổi nếu mày để chỗ khác
 function openClassroom3D(){
  const shell=document.getElementById('classroom3DShell');
  const frame=document.getElementById('classroom3DFrame');
  shell.classList.add('on');shell.setAttribute('aria-hidden','false');
- if(!frame.dataset.loaded){frame.src='1.html';frame.dataset.loaded='1';}
+ if(!frame.dataset.loaded){frame.src=BEAR_URL;frame.dataset.loaded='1';}
  setTimeout(function(){flushPhysicalCheer();try{frame.contentWindow.postMessage({type:'nexus-visible'},'*');}catch(e){}},180);
 }
 function closeClassroom3D(){const shell=document.getElementById('classroom3DShell');shell.classList.remove('on');shell.setAttribute('aria-hidden','true');}
@@ -4775,24 +4776,22 @@ document.addEventListener('keydown',e=>{
     render();
   })});
 
-  /* Mượn đúng bộ vẽ khung trong 1.html để khung giống hệt Nexus */
-  async function loadFrames(){
-    const urls=(typeof QUESTION_BASES!=='undefined'?QUESTION_BASES.map(b=>new URL('1.html',b).href):[]).concat('1.html');
-    for(const url of urls){
-      try{
-        const res=await fetch(url); if(!res.ok) continue;
-        const hit=(await res.text()).match(/const nexusDocument = ("(?:[^"\\]|\\.)*");/); if(!hit) continue;
-        const doc=JSON.parse(hit[1]);
-        const a=doc.indexOf('const FRAME_SVG'), b=doc.indexOf('const lsGet'); if(a<0||b<a) continue;
-        const lib=new Function(doc.slice(a,b)+';return {svg:FRAME_SVG,catalog:FRAME_CATALOG,custom:customFrameSvg};')();
-        const css=(doc.match(/@keyframes fx\w+\s*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}|^\.fx-[^{}\n]*\{[^{}]*\}(?:\.fx-[^{}\n]*\{[^{}]*\})*/gm)||[]).join('\n');
-        const fire=(doc.match(/^(?::root\{--fm|\.fire[.{ :]|\.f[1-6]\{|@keyframes burn)[^\n]*$/gm)||[])
-          .map(l=>/^[.]/.test(l)?l.replace(/(^|\})\s*\./g,'$1#meCard .'):l).join('\n');
-        fxCss=css+'\n'+fire; addCss(fxCss);
-        art=lib; artDone=true; render(); return;
-      }catch(e){console.warn('Không lấy được khung Nexus:',e)}
-    }
-    artDone=true; render();
+  /* Mượn bộ vẽ khung của Bear (assets/frames.js) */
+  function loadFrames(){
+    const sc=document.createElement('script');
+    sc.src=new URL('assets/frames.js?v=3',new URL(BEAR_URL,location.href)).href;
+    sc.onload=()=>{
+      art={svg:window.boRankSvg,catalog:window.boCatalog,custom:window.boFrameSvg};
+      if(!art.svg) art=null;
+      const fm="url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13 1c1 5 7 7 7 14a8 8 0 0 1-16 0c0-3 1.5-5 3-6 0 2 1 3 2 3C8 7 10 3 13 1z'/%3E%3C/svg%3E\") center/contain no-repeat";
+      const colors=['#ffd43b,#ff7a00','#ffd43b,#ff7a00','#ffb300,#ff2d55','#ff5db1,#7b2ff7','#5ff2ff,#2456ff','#d4ff5c,#0077ff','#ffe600,#ff2d95,#7b2ff7'];
+      fxCss='#meCard .fire{display:inline-flex;align-items:center;gap:2px;font-size:11px;font-weight:800}#meCard .fire i{width:11px;height:14px;-webkit-mask:'+fm+';mask:'+fm+'}'
+        +colors.map((c,i)=>'#meCard .f'+i+' i{background:linear-gradient('+c+')}').join('')
+        +'#meCard .fire.off{color:#9aa0b5}#meCard .fire.off i{background:#b4b9ca}';
+      addCss(fxCss); artDone=true; render();
+    };
+    sc.onerror=()=>{artDone=true;render()};
+    document.head.appendChild(sc);
   }
 
   function connect(){
@@ -5046,7 +5045,7 @@ document.addEventListener('keydown',e=>{
     var sig=[onlineCount(),noticeOn?notice.name+notice.text:'',total].join('|');
     if(sig===lastSig) return; lastSig=sig;
     num.textContent=onlineCount();
-    lab.textContent=noticeOn?('💬 '+notice.name+': '+notice.text):'Xem số người học';
+    lab.textContent=noticeOn?('💬 '+notice.name+': '+notice.text):'Góc chill';
     if(!noticeOn&&total>0){bd.style.display='block';bd.textContent=total>99?'99+':total;}
     else bd.style.display='none';
   }
