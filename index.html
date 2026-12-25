@@ -5966,6 +5966,13 @@ html body #mainApp .q-item.wrong-question .q-idx{background:#ffdede!important;co
  new MutationObserver(f).observe(b,{childList:true,subtree:true,characterData:true}); f();
 })();
 </script>
+<style id="actMobileFix">
+/* điện thoại: thu nhỏ nút Trả lời và Sửa đáp án */
+@media(max-width:900px){
+ html body #mainApp .q-foot .act{min-height:34px!important;height:34px!important;padding:0 10px!important;font-size:12px!important;border-radius:10px!important;gap:6px!important}
+ html body #mainApp .q-foot .act i{font-size:11px!important}
+}
+</style>
 </body>
 </html>
 
