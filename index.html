@@ -6261,6 +6261,16 @@ body:not(:has(#subjectSelect.on)) #v2Sheet.on{display:flex}
 #v2Sheet>div{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));background:#fff;border-radius:20px 20px 0 0;max-height:80vh;overflow:auto}
 #v2Sheet button{padding:13px;border-radius:12px;background:#f1f1f8;font-size:13px;font-weight:600;color:#151c36}
 body:has(#subjectSelect.on) #v2Nav,body:has(#subjectSelect.on) .dock{display:none!important}
+
+html body #mainApp #quiz-container .opt{align-items:center!important;background:#fafbfd!important;border:1.5px solid #e8e9f0!important;border-radius:12px!important;padding:12px 14px!important}
+html body #mainApp #quiz-container .opt .letter{display:flex!important;align-items:center;justify-content:center;width:28px!important;height:28px!important;border-radius:8px!important;border:1px solid #c9c6f0!important;background:#e9e7fa!important;font-weight:800!important}
+html body #mainApp #quiz-container .opt:has(input:checked):not(.correct):not(.wrong){background:#e8e7f8!important;border-color:var(--v2a,#4338ca)!important;box-shadow:0 0 0 3px #4338ca1f!important}
+html body #mainApp #quiz-container .opt:has(input:checked):not(.correct):not(.wrong) .letter{background:var(--v2a,#4338ca)!important;border-color:transparent!important;color:#fff!important}
+html body #mainApp #quiz-container .opt:has(input:checked):not(.correct):not(.wrong) .txt{font-weight:700!important}
+html body #mainApp #quiz-container .opt.correct{background:#e3f7ee!important;border-color:#2fbf8a!important}
+html body #mainApp #quiz-container .opt.wrong{background:#ffeaec!important;border-color:#e5566a!important}
+html body #mainApp #quiz-container .opt.correct .letter{background:#2fbf8a!important;border-color:transparent!important;color:#fff!important}
+html body #mainApp #quiz-container .opt.wrong .letter{background:#e5566a!important;border-color:transparent!important;color:#fff!important}
 }
 </style>
 <script id="v2SkinJs">
