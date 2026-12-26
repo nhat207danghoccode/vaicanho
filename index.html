@@ -21,6 +21,24 @@ window.lumiPickAvatar=function(done){
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Trắc nghiệm • Nguyễn Phi Nhật</title>
+<link rel="manifest" href="app.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Trắc nghiệm">
+<link rel="apple-touch-icon" href="icon-180.png">
+<script>
+/* Mở từ icon màn hình chính / app đã cài: vào toàn màn hình ở lần chạm đầu (iOS tự ẩn thanh trình duyệt nhờ thẻ meta) */
+(function(){
+  var m=function(q){return window.matchMedia&&matchMedia('(display-mode: '+q+')').matches};
+  if(!(m('standalone')||m('fullscreen')||m('minimal-ui')))return;
+  var d=document.documentElement,req=d.requestFullscreen||d.webkitRequestFullscreen;
+  if(!req||/iPhone|iPod/.test(navigator.userAgent)||navigator.standalone)return;
+  function go(){removeEventListener('pointerup',go,true);removeEventListener('keydown',go,true);
+    if(document.fullscreenElement||m('fullscreen'))return;try{var p=req.call(d);if(p&&p.catch)p.catch(function(){})}catch(e){}}
+  addEventListener('pointerup',go,true);addEventListener('keydown',go,true);
+})();
+</script>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
