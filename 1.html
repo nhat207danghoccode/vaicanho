@@ -749,10 +749,10 @@ window.mapScene=(root,k)=>{K=k;if(id==='cafe')return cafe(root,k);
  const dust=new Group();t.add(dust);return {office:t,dustPoints:dust,updateDust:()=>{}}};
 // cầm đồ lên dùng thật
 const tick=window.boCafe;let first=true;
-function props(b){const {Z,ce,Rt,_t,Ge,Group}=K,g=()=>{const o=new Group();b.rig.bodyGroup.add(o);return o},add=(p,geo,c,x,y,z)=>{const o=new Z(geo,new ce({color:c,roughness:.7}));o.position.set(x,y,z);o.userData.bearId=b.id;p.add(o);return o};
+function props(b){const {Z,ce,Rt,_t,Ge,Group}=K,g=()=>{const o=new Group();o.name='boProp';b.rig.bodyGroup.add(o);return o},add=(p,geo,c,x,y,z)=>{const o=new Z(geo,new ce({color:c,roughness:.7}));o.position.set(x,y,z);o.userData.bearId=b.id;p.add(o);return o};
  const book=g(),cup=g(),cake=g();
- for(const s of[-1,1]){add(book,new Ge(.3,.4,.035),0x2f6b5a,s*.15,0,0).rotation.y=-s*.3;add(book,new Ge(.27,.36,.03),0xfff6e0,s*.14,.035,-.035).rotation.y=-s*.3}
- const page=new Group();book.add(page);add(page,new Ge(.26,.35,.008),0xffffff,.13,0,-.07);
+ for(const s of[-1,1]){add(book,new Ge(.3,.4,.035),0x2f6b5a,s*.15,0,0).rotation.y=s*.3;add(book,new Ge(.27,.36,.03),0xfff6e0,s*.14,.035,-.035).rotation.y=s*.3}
+ const page=new Group();book.add(page);page.position.z=-.015;add(page,new Ge(.26,.35,.006),0xfff6e0,.13,.035,0);
  add(cup,new Rt(.12,.09,.2,18),0xfffaf0,0,0,0);add(cup,new Rt(.105,.105,.012,18),0x5a3420,0,.1,0);add(cup,new Rt(.122,.105,.06,18),0xc8434f,0,-.01,0);
  add(cake,new Rt(.17,.17,.025,20),0xf4ead8,0,-.08,0);const slice=new Group();cake.add(slice);add(slice,new Rt(.11,.11,.12,3),0xffe0a8,0,0,0);add(slice,new Rt(.115,.115,.04,3),0xf2779a,0,.08,0);add(slice,new _t(.04,10,8),0xc0203b,0,.13,0);
  return {book,cup,cake,page,slice}}
@@ -763,7 +763,7 @@ window.boCafe=t=>{tick(t);for(const f of anim)f(t);const api=window.boApi;if(!ap
   P.book.visible=mode==='book';P.cup.visible=mode==='cup';P.cake.visible=mode==='cake';if(!mode)return;
   r.heldCup.visible=false;b.actionLabel=mode==='book'?'Đọc sách':mode==='cup'?'Uống nước nóng':'Ăn bánh';
   const c=(t*.28+i*.37)%1,up=c>.55&&c<.9?Math.sin((c-.55)/.35*Math.PI):0;
-  if(mode==='book'){P.book.position.set(0,1.02,.66);P.book.rotation.x=.5;P.book.scale.setScalar(.8);const f=(t*.22+i*.3)%1;P.page.rotation.y=f>.85?-(f-.85)/.15*Math.PI:0;r.leftArm.rotation.set(-1,0,.15);r.rightArm.rotation.set(-1,0,-.15);r.headGroup.rotation.set(.22,Math.sin(t*1.6+i)*.1,0)}
+  if(mode==='book'){P.book.position.set(0,1.02,.66);P.book.rotation.x=.5;P.book.scale.setScalar(.8);const f=(t*.22+i*.3)%1;P.page.visible=f>.85;P.page.rotation.y=.3+Math.max(0,f-.85)/.15*(Math.PI-.6);r.leftArm.rotation.set(-1,0,.15);r.rightArm.rotation.set(-1,0,-.15);r.headGroup.rotation.set(.22,Math.sin(t*1.6+i)*.1,0)}
   if(mode==='cup'){P.cup.position.set(.18-up*.14,.98+up*.25,.62+up*.06);P.cup.rotation.x=-up*.7;r.rightArm.rotation.set(-.8-up*1.3,0,-.2);r.headGroup.rotation.x=-up*.22}
   if(mode==='cake'){P.cake.position.set(-.05,.98,.64);const bite=(Math.floor(t*.28+i*.37)%4);P.slice.scale.setScalar(1-bite*.2);P.slice.position.set(.04+up*.05,up*.25,up*.04);r.rightArm.rotation.set(-.8-up*1.3,0,-.3);r.leftArm.rotation.set(-.8,0,.2);const chew=c>.9||c<.1;r.headGroup.rotation.x=.12+(chew?Math.abs(Math.sin(t*14))*.1:0)}})};
 })();
@@ -6256,7 +6256,19 @@ views.adm=()=>{
  const box=el('div','rk-adm'),sel=el('select');
  Object.keys(all).filter(id=>all[id]&&!all[id].adm).sort((a,b)=>String(all[a].name).localeCompare(String(all[b].name))).forEach(id=>{const o=el('option','',(all[id].name||'Ẩn danh')+(all[id].hidden?' (đã ẩn)':''));o.value=id;sel.append(o);});
  if(all[who])sel.value=who;who=sel.value;const m=all[who];
- if(!m){body.append(el('p','','Chưa có thành viên.'));return;}
+  { // chuỗi của chính ADM (lưu ở admStreak, áp cho mọi máy ADM)
+    const rows=Object.keys(all).filter(id=>all[id]&&all[id].adm===true),
+      v=rows.map(id=>Number(all[id].admStreak)).filter(Number.isFinite),cur=v.length?Math.max(...v):999;
+    const inp=el('input');inp.type='number';inp.min='0';inp.placeholder='Số ngày';
+    const set=mode=>{const d=parseFloat(inp.value);if(!(d>=0)){alertLine='Nhập số trước đã.';inp.blur();views.adm();return;}
+      const n=Math.max(0,Math.min(9999,Math.round(mode==='add'?cur+d:mode==='sub'?cur-d:d)));
+      const ids=rows.length?rows:[me];ids.forEach(id=>all[id]=Object.assign({},all[id],{adm:true,admStreak:n}));
+      run(Promise.all(ids.map(id=>send('nexusMembers/'+id,{adm:true,admStreak:n}))),'Đã cập nhật chuỗi ADM.');};
+    const row=el('div','rk-line');row.append(inp);
+    [['Cộng','add'],['Trừ','sub'],['Đặt','set']].forEach(([t,k])=>{const b=el('button','',t);b.onclick=()=>{b.blur();set(k);};row.append(b);});
+    box.append(el('b','','Chuỗi ADM: '+cur+' ngày'),row);
+  }
+  if(!m){box.append(el('p','','Chưa có thành viên.'));body.append(box);return;}
  sel.onchange=()=>{who=sel.value;alertLine='';sel.blur();views.adm();};
  const act=(label,fn)=>{const b=el('button','',label);b.onclick=()=>{b.blur();fn();};return b;};
  const line=(...x)=>{const d=el('div','rk-line');d.append(...x);box.append(d);};
@@ -6266,10 +6278,10 @@ views.adm=()=>{
  const val=i=>{const v=parseFloat(i.value);if(v>=0)return v;alertLine='Nhập số trước đã.';i.blur();views.adm();return null;};
  const time=mode=>{const h=val(hours);if(h===null)return;const s=Math.round(h*3600);
   patch({studySec:mode==='add'?{'.sv':{increment:s}}:mode==='sub'?Math.max(0,(m.studySec||0)-s):s},'Đã cập nhật giờ học.');};
- const fire=add=>{const d=val(days);if(d===null)return;patch({streak:Math.min(9999,Math.round(add?(Number(m.streak)||0)+d:d)),lastDay:day(0),gift:true},'Đã cập nhật chuỗi.');};
+ const fire=mode=>{const d=val(days);if(d===null)return;const c=Number(m.streak)||0;patch({streak:Math.max(0,Math.min(9999,Math.round(mode==='add'?c+d:mode==='sub'?c-d:d))),lastDay:day(0),gift:true},'Đã cập nhật chuỗi.');};
  box.append(sel,el('small','','Giờ học: '+fmt(m.studySec||0)+' · Chuỗi: '+(m.streak||0)+' ngày'));
  line(hours,act('Cộng',()=>time('add')),act('Trừ',()=>time('sub')),act('Đặt',()=>time('set')));
- line(days,act('Cộng',()=>fire(true)),act('Đặt',()=>fire(false)));
+ line(days,act('Cộng',()=>fire('add')),act('Trừ',()=>fire('sub')),act('Đặt',()=>fire('set')));
  const has=ticked(who);
  line(act(has?'Thu hồi tích xanh':'Cấp tích xanh',()=>{const up={};
    if(has){up[enc('nx~'+who)]=null;if(m.lk){up[enc(m.lk)]=null;Object.keys(all).forEach(i=>{if(all[i]&&all[i].lk===m.lk)up[enc('nx~'+i)]=null;});}}else up[enc('nx~'+who)]=true;
@@ -6318,7 +6330,8 @@ function build(api){
   const src=api.bears[id]||big[i],root=src.rig.root.clone(true);
   const from=[],to=[];src.rig.root.traverse(o=>from.push(o));root.traverse(o=>{to.push(o);o.userData={};});
   const part={};Object.keys(src.rig).forEach(k=>{const n=from.indexOf(src.rig[k]);if(n>=0)part[k]=to[n];});
-  if(part.ring)part.ring.visible=false;if(part.heldCup)part.heldCup.visible=false;
+  const held=[];root.traverse(o=>{if(o.name==='boProp')held.push(o);});held.forEach(o=>o.parent.remove(o));
+   if(part.ring)part.ring.visible=false;if(part.heldCup)part.heldCup.visible=false;
   root.position.set(AT.x+x,0,AT.z);root.rotation.set(0,-x*.9,0);root.scale.multiplyScalar(.6);
   part.headGroup.scale.multiplyScalar(1.18);scene.add(root);made.push(root);return part;
  });
