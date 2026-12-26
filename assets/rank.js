@@ -72,6 +72,7 @@ function adCard(members){ // thẻ ADM, gộp mọi máy ADM làm một
  tick.innerHTML=boIcon('check');name.append(tick);sub.append(flame(days.length?Math.max(...days):999,true),'Quản trị viên');
  info.append(name,sub);c.append(framed(m,0),info,el('span','rk-adtag','ADM'));return c;
 }
+window.boAdCard=adCard;
 function draw(members,presence){
  const top=Object.keys(members).map(id=>Object.assign({id},members[id]))
   .filter(m=>!m.adm&&!m.hidden&&!m.hideTop&&m.studySec>0)
@@ -104,7 +105,7 @@ function load(){
   .then(()=>{busy=false;});
 }
 function show(on){
- panel.classList.toggle('hidden',!on);clearInterval(timer);
+ panel.classList.toggle('hidden',!on);window.boPause=on;clearInterval(timer);
  if(on){if(!body.childElementCount)body.textContent='Đang tải...';load();timer=setInterval(load,60000);}
 }
 function render(){if(view==='board')draw(all,online);else views[view]();}
@@ -113,8 +114,12 @@ function tab(key,label){const b=el('button',key===view?'active':'',label);b.oncl
 tab('board','Bảng');tab('quests','Nhiệm vụ');tab('frames','Tủ khung');if(isAdm)tab('adm','Menu ADM');
 
 // ----- tủ khung -----
+// chỉ vẽ khung đang nhìn thấy: vẽ cả trăm SVG động cùng lúc làm điện thoại hết RAM và tự tải lại trang
+const lazy=window.IntersectionObserver&&new IntersectionObserver(list=>list.forEach(e=>{const f=e.target,s=f.querySelector('.fx');
+ if(e.isIntersecting){if(!s)f.insertAdjacentHTML('beforeend',boFrameSvg(f.dataset.k));}else if(s)s.remove();}),{rootMargin:'80px'});
+const putFrame=(f,key)=>{if(!lazy)return f.insertAdjacentHTML('beforeend',boFrameSvg(key));f.dataset.k=key;lazy.observe(f);};
 const preview=(key,label,cur,fn)=>{const b=el('button','rk-choice'+(cur?' active':'')),f=el('span','rk-frame');f.append(el('span','rk-ava',''));
- if(key)f.insertAdjacentHTML('beforeend',boFrameSvg(key));b.append(f,el('small','',label));b.onclick=fn;return b;};
+ if(key)putFrame(f,key);b.append(f,el('small','',label));b.onclick=fn;return b;};
 const run=(p,msg)=>p.then(()=>{alertLine=msg;load();}).catch(()=>{alertLine='Không lưu được, kiểm tra quyền Firebase.';render();});
 let alertLine='';
 // ----- nhiệm vụ + tủ khung (cùng mốc và phần thưởng với Nexus cũ) -----
@@ -139,7 +144,7 @@ function state(q){
  const cur=q.type==='hour'?(Number(m.studySec)||0)/3600:q.type==='week'?(m.week===thisWeek()?Number(m.weekSec)||0:0)/3600:myStreak();
  return {claimed,ready:!claimed&&cur>=q.v,pct:claimed?100:Math.min(100,cur/q.v*100),text:q.type==='streak'?Math.min(Math.floor(cur),q.v)+'/'+q.v+' ngày':Math.min(cur,q.v).toFixed(1)+'/'+q.v+' giờ'};
 }
-const frameIcon=key=>{const f=el('span','rk-frame');f.append(el('span','rk-ava',''));if(key)f.insertAdjacentHTML('beforeend',boFrameSvg(key));return f;};
+const frameIcon=key=>{const f=el('span','rk-frame');f.append(el('span','rk-ava',''));if(key)putFrame(f,key);return f;};
 const noProfile=()=>{if(all[me])return false;body.append(el('p','','Máy này chưa có hồ sơ Nexus. Vào trang trắc nghiệm một lần rồi mở lại.'));return true;};
 let saving=false;
 function savePatch(patch,msg){
@@ -216,4 +221,17 @@ views.adm=()=>{
 
 btn.onclick=()=>show(panel.classList.contains('hidden'));
 close.onclick=()=>show(false);
+})();
+
+// thẻ ADM ngay trên map (khung, chuỗi, tích xanh như trong BXH), bấm vào mở bảng xếp hạng
+(() => {
+ const wrap=document.getElementById('viewportWrap');
+ if(!wrap||!window.boAdCard)return;
+ const b=document.createElement('div');b.id='admChip';b.title='Tài khoản quản trị viên';
+ document.head.appendChild(document.createElement('style')).textContent='#admChip{position:absolute;right:8px;top:8px;z-index:6;max-width:62%;cursor:pointer}#admChip .rk-adcard{margin:0;padding:3px 12px 3px 4px;border:1px solid #f5c451;border-radius:999px;background:#fffcf2;color:#3f2d1c;box-shadow:0 4px 12px #0002}#admChip .rk-adinfo small{display:flex;align-items:center;gap:4px;font-size:10.5px;color:#8a7a68;white-space:nowrap}#admChip .rk-adinfo small .rk-fire{margin:0;color:#e8651a}#admChip .rk-adtag{display:none}';
+ b.onclick=()=>{const r=document.getElementById('btnRank');if(r)r.click();};
+ const show=all=>{const c=window.boAdCard(all||{})||window.boAdCard({adm:{adm:true,name:'Nhật NPC'}});if(c){b.textContent='';b.append(c);if(!b.parentNode)wrap.append(b);}};
+ show({});
+ const load=()=>fetch('https://anime-f57e6-default-rtdb.asia-southeast1.firebasedatabase.app/rooms/nhom1/nexusMembers.json').then(r=>r.ok?r.json():null).then(show).catch(()=>{});
+ load();setInterval(()=>{if(!document.hidden)load();},300000);
 })();
