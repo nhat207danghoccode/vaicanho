@@ -577,13 +577,6 @@
       </button>
     </div>
 
-    <button class="chill-btn" id="modeToggle" type="button" title="Chuyển giữa cuộn toàn bộ và từng câu">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M8 5h12M8 12h12M8 19h12"/><path d="m3 5 1 1 2-2M3 12h3M3 19h3"/>
-      </svg>
-      <span id="modeToggleText">Chế độ: Cuộn</span>
-    </button>
-
     <a class="chill-btn" href="#" title="Góc Chill" onclick="window.parent.closeOneByOne();window.parent.openClassroom3D();return false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
         <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>
@@ -762,7 +755,7 @@ let picked = [];
 let marked = [];
 let score = 0;
 let filter = "";   // "" | "bad" | "marked" | "type4" | "type2"
-let viewMode = "scroll"; // mặc định cuộn toàn bộ câu hỏi
+let viewMode = "single"; // chỉ sử dụng chế độ từng câu
 
 const shuffle = arr => {
   const a = arr.slice();
@@ -1008,8 +1001,7 @@ function setActiveChip(name) {
 }
 
 function render() {
-  if (viewMode === "scroll") renderScroll();
-  else renderSingle();
+  renderSingle();
 }
 
 function renderScroll() {
@@ -1342,23 +1334,6 @@ function applyQuickAction(action) {
   closeDrawer();
   toast(`Bắt đầu làm ${list.length} câu`, "ok");
 }
-
-/* ===== Chuyển chế độ cuộn / từng câu ===== */
-function updateModeToggle() {
-  $("modeToggleText").textContent = viewMode === "scroll" ? "Chế độ: Cuộn" : "Chế độ: Từng câu";
-  $("modeToggle").setAttribute("aria-pressed", viewMode === "single" ? "true" : "false");
-}
-$("modeToggle").addEventListener("click", () => {
-  viewMode = viewMode === "scroll" ? "single" : "scroll";
-  updateModeToggle();
-  render();
-  if (viewMode === "scroll") {
-    const target = $("scrollQuestion" + idx);
-    if (target) target.scrollIntoView({behavior:"smooth", block:"center"});
-  } else {
-    window.scrollTo({top:0, behavior:"smooth"});
-  }
-});
 
 /* ===== Drawer ===== */
 function openDrawer() {
