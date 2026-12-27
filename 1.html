@@ -367,6 +367,10 @@ window.boClean=t=>t.replace(/ ?(\ud83c[\udc00-\udfff]|\ud83d[\udc00-\udfff]|\ud8
     
   </head>
   <body>
+<div id="boLoad" role="status"><i></i>Đang dựng văn phòng…</div>
+<style>#boLoad{position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;background:#d3f1e9;color:#3b2f5c;font:600 16px system-ui,sans-serif}
+#boLoad i{width:42px;height:42px;border-radius:50%;border:5px solid #b9a8ee;border-top-color:#7054c5;animation:boSpin .9s linear infinite}@keyframes boSpin{to{transform:rotate(360deg)}}</style>
+<script>(()=>{const off=()=>document.getElementById('boLoad')?.remove();addEventListener('load',()=>requestAnimationFrame(()=>requestAnimationFrame(off)));setTimeout(off,15000)})()</script>
     <div id="app">
       <!-- Top Navigation Bar -->
       <header class="topbar">
@@ -6654,7 +6658,8 @@ body:has(#btnChill.active) #inspectorCard{bottom:calc(84px + env(safe-area-inset
 #inspectorCard .act-tile{width:100%!important;min-width:0!important;height:34px!important;justify-content:center;padding:0 3px!important;gap:3px;font-size:10.5px!important;line-height:1.15;white-space:normal!important;text-align:center}
 #inspectorCard .act-tile svg{flex:none;width:12px;height:12px}
 </style>
-<script src="bear_brain.js"></script>
+<script>/* dựng map và nhân vật trước, nạp não sau */
+addEventListener('load',()=>requestAnimationFrame(()=>setTimeout(()=>{const s=document.createElement('script');s.src='bear_brain.js';document.body.appendChild(s)},0)))</script>
 
 
 
