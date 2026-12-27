@@ -4434,6 +4434,7 @@ if(savedTheme){
 <style>
 #classroom3DShell{display:none;position:fixed;inset:0;z-index:2147483000;background:#fff;flex-direction:column}
 #classroom3DShell.on{display:flex}
+#classroom3DShell.pre:not(.on){display:flex;visibility:hidden;pointer-events:none;z-index:-1}
 #classroom3DBar{flex:0 0 auto;display:flex;align-items:center;height:48px;box-sizing:content-box;padding:env(safe-area-inset-top,0px) 10px 0;background:#fff;border-bottom:1px solid #e8eaf3}
 #classroom3DClose{display:inline-flex;align-items:center;gap:4px;height:36px;margin:0;padding:0 14px 0 8px;border:0;border-radius:10px;background:transparent;color:#1d2142;font:700 14px 'Be Vietnam Pro',system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s}
 #classroom3DClose:hover,#classroom3DClose:active{background:#eef0fb}
@@ -4447,21 +4448,33 @@ if(savedTheme){
 <div id="classroom3DShell" aria-hidden="true"><div id="classroom3DBar"><button id="classroom3DClose" type="button" onclick="closeClassroom3D()" aria-label="Quay lại"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Quay lại</span></button></div><iframe id="classroom3DFrame" title="Góc chill" allow="autoplay; fullscreen; gamepad; gyroscope; accelerometer"></iframe></div>
 <script>
 const BEAR_URL='1.html'; // trang Bear (kèm thư mục assets nằm cạnh)
+let bearReady=false;
+function loadBear(){
+ const frame=document.getElementById('classroom3DFrame');
+ if(frame.dataset.loaded)return;
+ frame.dataset.loaded='1';
+ frame.addEventListener('load',function done(){if(!frame.getAttribute('src')&&!frame.srcdoc)return;bearReady=true;document.getElementById('ccLoad')?.remove();frame.removeEventListener('load',done)});
+  /* GitHub raw trả HTML dạng chữ thường nên phải tải về rồi nạp vào khung; assets lấy qua jsDelivr để đúng kiểu file */
+  fetch(BEAR_URL,{method:'HEAD'}).then(r=>{if(!r.ok)throw 0;frame.src=BEAR_URL;}).catch(()=>{
+  fetch('https://raw.githubusercontent.com/nhat207danghoccode/vaicanho/refs/heads/main/1.html',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.text();})
+   .then(h=>{frame.srcdoc=h.replace(/<head[^>]*>/i,m=>m+'<base href="https://cdn.jsdelivr.net/gh/nhat207danghoccode/vaicanho@main/">');})
+   .catch(()=>{frame.src='https://nhat207danghoccode.github.io/vaicanho/1.html';});
+  });
+}
+/* Tải sẵn sau khi trang chính đã hiện vài giây; bỏ qua nếu máy yếu hoặc đang tiết kiệm dữ liệu */
+addEventListener('load',()=>setTimeout(()=>{
+ if(navigator.connection?.saveData||navigator.deviceMemory<4)return;
+ const go=()=>{document.getElementById('classroom3DShell').classList.add('pre');loadBear();};
+ window.requestIdleCallback?requestIdleCallback(go,{timeout:5000}):go();
+},4000));
 function openClassroom3D(){
  const shell=document.getElementById('classroom3DShell');
  const frame=document.getElementById('classroom3DFrame');
  shell.classList.add('on');shell.setAttribute('aria-hidden','false');
  document.documentElement.classList.add('chill-open');document.body.classList.add('chill-open');fitClassroom3D();
- if(!frame.dataset.loaded){
-  frame.dataset.loaded='1';
-   const wait=document.createElement('div');wait.id='ccLoad';wait.textContent='Đang vào góc chill…';wait.style.top=frame.offsetTop+'px';shell.append(wait);
-   frame.addEventListener('load',function done(){if(!frame.getAttribute('src')&&!frame.srcdoc)return;setTimeout(()=>wait.remove(),200);frame.removeEventListener('load',done)});
-  /* GitHub raw trả HTML dạng chữ thường nên phải tải về rồi nạp vào khung; assets lấy qua jsDelivr để đúng kiểu file */
-  fetch(BEAR_URL,{method:'HEAD'}).then(r=>{if(!r.ok)throw 0;frame.src=BEAR_URL;}).catch(()=>{
-  fetch('https://raw.githubusercontent.com/nhat207danghoccode/vaicanho/refs/heads/main/1.html?_='+Date.now()).then(r=>{if(!r.ok)throw new Error(r.status);return r.text();})
-   .then(h=>{frame.srcdoc=h.replace(/<head[^>]*>/i,m=>m+'<base href="https://cdn.jsdelivr.net/gh/nhat207danghoccode/vaicanho@main/">');})
-   .catch(()=>{frame.src='https://nhat207danghoccode.github.io/vaicanho/1.html';});
-  });
+ if(!bearReady){
+  if(!document.getElementById('ccLoad')){const wait=document.createElement('div');wait.id='ccLoad';wait.textContent='Đang vào góc chill…';wait.style.top=frame.offsetTop+'px';shell.append(wait);}
+  loadBear();
  }
  setTimeout(function(){flushPhysicalCheer();try{frame.contentWindow.postMessage({type:'nexus-visible'},'*');}catch(e){}},180);
 }

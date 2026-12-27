@@ -2,6 +2,19 @@
 <html lang="vi">
   <head>
 <script>
+/* Được index tải sẵn (khung đang ẩn): dựng xong thì ngủ, không tính giờ học, không ghi dữ liệu */
+(()=>{const f=window.frameElement;if(!f||!f.parentElement||f.parentElement.id!=='classroom3DShell')return;
+const shown=()=>f.parentElement.classList.contains('on');
+Object.defineProperty(document,'hidden',{configurable:true,get:()=>!shown()||parent.document.hidden});
+let warm=Infinity;addEventListener('load',()=>warm=performance.now()+1500);
+const raf=window.requestAnimationFrame.bind(window);
+window.requestAnimationFrame=cb=>raf(function run(t){if(shown()||performance.now()<warm)cb(t);else setTimeout(()=>raf(run),250)});
+const net=window.fetch.bind(window);
+window.fetch=(u,o)=>!shown()&&o&&o.method&&!/^(GET|HEAD)$/i.test(o.method)?Promise.reject(new Error('hidden')):net(u,o);
+addEventListener('message',e=>{if(e.data&&e.data.type==='nexus-visible'){document.dispatchEvent(new Event('visibilitychange'));dispatchEvent(new Event('resize'));}});
+})();
+</script>
+<script>
 window.boLow = /[?&]lite/.test(location.search); // thêm ?lite nếu máy giật
 window.boReady = false;
 (function(){
