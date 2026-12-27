@@ -704,6 +704,7 @@ window.boCore={base:command,doing,held,free,
   if(s.k==='talk'){if(talkNow)return false;const a=ids[0],c=ids[1]||s.partner[0]||Object.keys(A.bears).find(i=>i!==a&&!doing[i]);if(!c)return false;if(doing[c])release(c,false);hush=0;const ok=meet(a,c,true)||meet(c,a,true);if(ok)s.ids=[a,c];return !!ok}
   ids.forEach((i,n)=>solo(i,s.k,n?'':'Ok, làm liền'));return true}};
 window.boCommand=command;
+window.boShip_={kit,hold,release,doing,NAME,GRIP};
 const bar2=document.createElement('form');bar2.id='boCmd';bar2.hidden=true;
 bar2.innerHTML='<output></output><div><input maxlength="120" placeholder="Ra lệnh hoặc: dạy AI: làm một ngụm = uống nước" aria-label="Nhắn nhân vật" autocomplete="off"><button type="submit" aria-label="Gửi">'+boEmIcon('send')+'</button></div>';
 const open=document.createElement('button');open.id='boCmdOpen';open.type='button';open.setAttribute('aria-label','Nhắn nhân vật');open.title='Ra lệnh hoặc dạy AI câu mới';open.innerHTML=boEmIcon('chat');
@@ -875,4 +876,181 @@ window.boCommand=function(input){
  steps.forEach(s=>{if(!s.after.length&&!s.delay){s.first=true;s.ids.forEach(i=>C.release(i,false))}});
  plan.push(...steps);run();
  return steps.map((s,n)=>`${n+1}. ${who(s.ids)} → ${s.neg?'KHÔNG ':''}${VI[s.k]}${s.obj?' ['+s.obj+']':''}${s.partner.length?' (với/cho '+who(s.partner)+')':''}${s.label?' · '+s.label:''}`).concat(r.notes).join('\n')};
+})();
+
+/* ===== SHIPPER: hiện ra từ hư không, giao hàng rồi rời map ===== */
+(()=>{'use strict';
+const S=window.boShip_;if(!S)return;
+const {kit,hold,release,doing,NAME,GRIP}=S,api=()=>window.boApi,core=()=>window.boCore;
+const rnd=l=>l[Math.random()*l.length|0],mapId=()=>(window.MAP||{}).id||'office';
+const LANE=5.5,IN=-9,OUT=9.5; // làn đỗ xe phía trước, điểm hiện ra và biến mất
+
+/* vật phẩm mới: [nhãn, lời shipper, lời khách, biểu cảm] */
+const HANG={
+ pizza:['Ăn pizza','Pizza nóng hổi đây!','Thơm quá trời, ăn liền!','happy'],
+ boba:['Uống trà sữa','Trà sữa full topping nè!','Đúng món đang thèm','happy'],
+ flower:['Ôm bó hoa','Có người gửi hoa nè!','Ai tặng mà dễ thương vậy','cute'],
+ gift:['Mở hộp quà','Quà của bạn đây!','Hồi hộp ghê, mở coi nào','happy'],
+ headset:['Thử tai nghe mới','Tai nghe đặt hôm trước nè!','Đẹp quá, đeo thử liền','cute'],
+ books:['Xem sách mới','Sách mới về tới rồi!','Mùi giấy mới thơm ghê','calm']};
+Object.assign(GRIP,{pizza:[-.3,.3,-.02],boba:[null,.13,0],flower:[-.1,.14,-.2],gift:[-.25,.25,-.05],headset:[-.22,.22,0],books:[-.27,.27,0],parcel:[-.28,.28,-.04]});
+for(const k in HANG)NAME[k]=HANG[k][0];NAME.parcel='Ký nhận hàng';
+
+function mesh(p,geo,c,x=0,y=0,z=0){const {Z,ce}=api().k,o=new Z(geo,new ce({color:c,roughness:.65}));o.position.set(x,y,z);o.castShadow=true;p.add(o);return o}
+const box=(p,w,h,d,c,x,y,z)=>mesh(p,new (api().k.Ge)(w,h,d),c,x,y,z);
+const ball=(p,r,c,x,y,z)=>mesh(p,new (api().k._t)(r,16,12),c,x,y,z);
+const cyl=(p,a,b,h,c,x,y,z,n=18)=>mesh(p,new (api().k.Rt)(a,b,h,n),c,x,y,z);
+const group=(p,x=0,y=0,z=0)=>{const g=new (api().k.Group)();g.position.set(x,y,z);p&&p.add(g);return g};
+
+function parcel(g){box(g,.42,.3,.32,0xc9955a,0,0,0);box(g,.08,.31,.33,0xf2d9a0,0,0,0);box(g,.14,.09,.01,0xffffff,.11,.05,.17);return g}
+const MAKE={
+ parcel,
+ pizza(g){box(g,.52,.07,.5,0xe8d3ae,0,0,0);box(g,.3,.012,.28,0xd9483b,0,.042,0);cyl(g,.09,.09,.014,0xffd45c,0,.052,0);g.rotation.x=.3},
+ boba(g){cyl(g,.11,.085,.27,0xd8b08c,0,0,0);cyl(g,.118,.118,.025,0xffffff,0,.145,0);cyl(g,.018,.018,.2,0xe0568a,.02,.25,0,8);for(let i=0;i<5;i++)ball(g,.022,0x3a2318,-.05+i*.025,-.09,.085)},
+ flower(g){cyl(g,.11,.025,.3,0xf6e7c8,0,-.1,0);[0xf2779a,0xffd45c,0xff8f6b,0xb98cf0,0xf2779a].forEach((c,i)=>{const x=(i-2)*.07,y=.1+(i%2)*.07;ball(g,.065,c,x,y,0);ball(g,.022,0xfff6d0,x,y,.06);box(g,.03,.09,.02,0x3f9a62,x*.7,y-.08,0)})},
+ gift(g){box(g,.36,.3,.32,0x7054c5,0,0,0);box(g,.07,.31,.33,0xffd45c,0,0,0);box(g,.37,.07,.33,0xffd45c,0,0,0);for(const s of[-1,1])ball(g,.065,0xffd45c,s*.065,.19,0).scale.y=.6},
+ headset(g){for(const s of[-1,1]){cyl(g,.09,.09,.08,0x3a4260,s*.17,-.04,0).rotation.z=Math.PI/2;box(g,.035,.17,.05,0x8a93b0,s*.17,.07,0)}box(g,.37,.035,.05,0x8a93b0,0,.16,0)},
+ books(g){[0x2f6b5a,0xc8434f,0x3f6fc4].forEach((c,i)=>{box(g,.38-i*.03,.07,.28,c,0,i*.08-.08,0);box(g,.34-i*.03,.045,.005,0xfff6e0,0,i*.08-.08,.142)})}};
+function itemIn(rig,name){const k=kit(rig);if(!k[name]){const g=group(rig.bodyGroup,0,1,.68);g.name='boItem';g.userData.kind=name;g.visible=false;MAKE[name](g);k[name]=g}return k[name]}
+
+/* nhân vật shipper: mũ bảo hiểm, đồng phục, balo, kiện hàng */
+function makeMan(root){
+ const m=group(root),UNI=0x12a37f,DARK=0x23304a,FUR=0xd99a5b;
+ const legs=[-1,1].map(s=>{const l=group(m,s*.15,.42,0);cyl(l,.11,.1,.4,DARK,0,-.2,0);box(l,.2,.1,.28,0x2a1d18,0,-.39,.05);return l});
+ const body=group(m,0,0,0);cyl(body,.3,.36,.62,UNI,0,.72,0);box(body,.5,.07,.05,0xffd45c,0,.78,.33);box(body,.17,.11,.02,0xffffff,.11,.91,.31);cyl(body,.365,.365,.07,DARK,0,.43,0);
+ const pack=group(body,0,.82,-.45);box(pack,.66,.66,.34,0xff8a2a,0,0,0);box(pack,.68,.08,.36,0xffffff,0,.12,0);box(pack,.22,.22,.02,0xffffff,0,-.13,-.18);
+ for(const s of[-1,1])box(body,.07,.5,.04,DARK,s*.21,.82,.31);
+ const head=group(body,0,1.36,0);ball(head,.36,FUR,0,0,0);ball(head,.15,0xf6dcc0,0,-.1,.28).scale.z=.7;ball(head,.05,0x241713,0,-.06,.39);
+ for(const s of[-1,1]){ball(head,.042,0x241713,s*.13,.04,.33);ball(head,.05,0xf29a9a,s*.23,-.09,.27).scale.z=.3;ball(head,.11,FUR,s*.36,.2,-.02)}
+ ball(head,.4,0xff5340,0,.17,-.03).scale.set(1.04,.72,1.05);box(head,.56,.05,.2,0xff5340,0,.2,.34);box(head,.09,.03,.62,0xffffff,0,.46,-.04);box(head,.5,.07,.04,0x9fe3ff,0,.27,.39);
+ const arms=[-1,1].map(s=>{const a=group(body,s*.34,.95,0);cyl(a,.085,.08,.42,UNI,0,-.2,0);ball(a,.09,FUR,0,-.43,0);return a});
+ const box1=parcel(group(body,0,.78,.55));
+ return{m,legs,arms,body,head,parcel:box1}}
+
+/* 3 phương tiện, đầu xe hướng +x */
+function wheel(g,r,x,z,w=.16){const h=group(g,x,r,z);h.rotation.x=Math.PI/2;cyl(h,r,r,w,0x1d1d26,0,0,0);cyl(h,r*.45,r*.45,w+.02,0xc9ced9,0,0,0);box(h,r*1.5,w+.03,.05,0x8a93b0,0,0,0);return h}
+const XE={
+ moto(g){const w=[wheel(g,.3,-.55,0),wheel(g,.3,.6,0)];box(g,.85,.22,.3,0xff5340,-.08,.5,0);box(g,.55,.1,.28,0x23304a,-.28,.66,0);box(g,.25,.55,.34,0xff5340,.45,.66,0);
+  box(g,.07,.4,.07,0x8a93b0,.55,1.02,0);box(g,.07,.06,.6,0x23304a,.53,1.2,0);ball(g,.09,0xfff3a0,.63,1.02,0);box(g,.46,.42,.44,0xff8a2a,-.72,.86,0);box(g,.47,.06,.45,0xffffff,-.72,.92,0);
+  return{w,seat:.3,speed:5}},
+ car(g){const Y=0xf6c317,D=0x151821,w=[];for(const x of[-.85,.85])for(const z of[-.56,.56])w.push(wheel(g,.27,x,z,.22));
+  box(g,2.3,.24,1.08,Y,0,.38,0);box(g,.8,.16,1.02,Y,.82,.54,0).rotation.z=-.16;box(g,.75,.3,.9,D,-.05,.64,0);box(g,.55,.3,.86,D,.33,.61,0).rotation.z=-.55;box(g,.5,.06,.9,Y,-.2,.82,0);
+  box(g,.62,.2,1.02,Y,-.78,.57,0);box(g,.22,.05,1.24,D,-1.12,.86,0);for(const z of[-.42,.42]){box(g,.07,.2,.07,D,-1.1,.72,z);box(g,.07,.07,.26,0xeafcff,1.16,.43,z*.9);box(g,.04,.07,.24,0xff3b4e,-1.16,.45,z*.9);box(g,.42,.13,.02,D,-.42,.43,z*1.3)}
+  return{w,seat:.05,speed:7.5}},
+ plane(g){const W=0xf4f7ff,C=0x2f7bd9,w=[wheel(g,.16,.45,-.42,.1),wheel(g,.16,.45,.42,.1),wheel(g,.12,-.95,0,.08)];
+  cyl(g,.36,.2,2.2,W,0,.72,0).rotation.z=-Math.PI/2;ball(g,.36,C,1.1,.72,0).scale.x=.7;ball(g,.27,0x9fe3ff,.45,1.02,0).scale.x=1.4;
+  box(g,.6,.07,3.3,C,.15,.78,0);box(g,.34,.06,1.2,C,-1,.82,0);box(g,.34,.5,.07,0xff5340,-1.05,1.1,0);for(const z of[-.42,.42])box(g,.06,.45,.06,0x8a93b0,.45,.38,z);
+  const prop=group(g,1.4,.72,0);box(prop,.05,1,.11,0x23304a,0,0,0);box(prop,.05,.11,1,0x23304a,0,0,0);ball(prop,.09,0xffd45c,.03,0,0);
+  return{w,prop,seat:.5,speed:6.5,fly:true}}};
+const KINDS=['moto','car','plane'],XENAME={moto:'xe máy',car:'siêu xe',plane:'máy bay'};
+
+/* cổng hư không: vòng hạt xoáy */
+function portal(root,x,y){const g=group(root,x,y,LANE),dots=[];
+ for(let i=0;i<28;i++)dots.push(ball(g,.09,[0x9f7bff,0x5fe0ff,0xffffff][i%3],0,0,0));
+ g.scale.setScalar(.01);return{g,dots,age:0}}
+
+let run=null,turn=0,wait=18,last=null,bubble=null,lastCust='';
+try{turn=+localStorage.getItem('boShipTurn')||0}catch(e){}
+
+function talk(text,secs=3){if(!run)return;run.say=text;run.sayFor=secs}
+function drawBubble(dt){
+ const A=api(),layer=document.getElementById('bubblesLayer');
+ if(!run||!layer||!run.say||(run.sayFor-=dt)<=0||!run.man.m.visible){bubble&&(bubble.hidden=true);return}
+ if(!bubble){bubble=document.createElement('div');bubble.className='note';bubble.style.cssText='position:absolute;left:0;top:0;transform:translate(-50%,-100%);padding:5px 11px;border-radius:12px;background:#fff;color:#241c55;font:700 12px system-ui;white-space:nowrap;box-shadow:0 4px 12px #0003;pointer-events:none;z-index:3'}
+ if(!bubble.isConnected)layer.append(bubble);
+ const p=run.man.m.position,v=A.vec.set(p.x,p.y+2.35,p.z).project(A.camera);
+ bubble.textContent=run.say;bubble.hidden=v.z>1;bubble.style.left=(v.x+1)*layer.clientWidth/2+'px';bubble.style.top=(1-v.y)*layer.clientHeight/2+'px'}
+
+function pickCustomer(want){
+ const A=api(),C=core(),ok=i=>!C.held.has(i)&&!C.talking(i)&&i!==A.state.selectedBearId&&!A.bears[i].walking;
+ if(want&&A.bears[want]&&want!==A.state.selectedBearId)return want;
+ let l=Object.keys(A.bears).filter(i=>ok(i)&&(!doing[i]||!doing[i].keep));
+ if(l.length>1)l=l.filter(i=>i!==lastCust);return l.length?rnd(l):null}
+
+function start(want,item,kind){
+ const A=api();if(run||!A||!A.k||!core()?.ready())return false;
+ const cust=pickCustomer(want);if(!cust)return false;
+ let scene=Object.values(A.bears)[0].rig.root;while(scene.parent)scene=scene.parent;
+ kind=XE[kind]?kind:KINDS[turn++%KINDS.length];try{localStorage.setItem('boShipTurn',turn)}catch(e){}
+ const root=group(scene),car=group(root,IN,0,LANE),spec=XE[kind](car),man=makeMan(root),cp=A.bears[cust].rig.root.position;
+ const lim=innerWidth<innerHeight?1:3.5,park=Math.max(-lim,Math.min(lim,cp.x));
+ car.visible=man.m.visible=false;
+ run={map:mapId(),root,car,spec,man,kind,cust,park,item:HANG[item]?item:rnd(Object.keys(HANG)),step:'open',t:0,clock:0,portals:[portal(root,IN,spec.fly?3.6:.9)],say:'',sayFor:0};
+ lastCust=cust;A.say(cust,'Ủa, có đơn của mình hả?',3);
+ return true}
+
+function free(i){if(doing[i]?.job==='ship')release(i,true)}
+function end(){if(!run)return;const A=api();free(run.cust);core().held.delete(run.cust);A&&run.root.parent?.remove(run.root);
+ run.root.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});run=null;bubble&&(bubble.hidden=true);wait=80+Math.random()*70}
+const to=s=>{run.step=s;run.t=0};
+
+function ride(on){const r=run,m=r.man;
+ if(on){m.m.position.set(r.car.position.x-(r.kind==='car'?.15:.2),r.car.position.y+r.spec.seat,LANE);m.m.rotation.y=Math.PI/2;
+  m.legs.forEach(l=>l.rotation.x=-1.4);m.arms.forEach(a=>a.rotation.set(-1.1,0,0));m.parcel.visible=false}
+ else{m.legs.forEach(l=>l.rotation.x=0);m.arms.forEach(a=>a.rotation.set(0,0,0))}}
+
+function walk(x,z,dt){const m=run.man,p=m.m.position,dx=x-p.x,dz=z-p.z,d=Math.hypot(dx,dz),step=2.6*dt;
+ p.y=Math.abs(Math.sin(run.clock*11))*.06;
+ const s=Math.sin(run.clock*11)*.65;m.legs[0].rotation.x=s;m.legs[1].rotation.x=-s;
+ if(m.parcel.visible)m.arms.forEach(a=>a.rotation.set(-1.25,0,0));else{m.arms[0].rotation.x=-s;m.arms[1].rotation.x=s}
+ if(d<=step){p.set(x,0,z);m.legs.forEach(l=>l.rotation.x=0);return true}
+ p.x+=dx/d*step;p.z+=dz/d*step;m.m.rotation.y=Math.atan2(dx,dz);return false}
+
+function tick(dt){
+ const r=run,A=api(),b=A.bears[r.cust],m=r.man,car=r.car,sp=r.spec,cp=b.rig.root.position;
+ r.t+=dt;r.clock+=dt;
+ for(const q of[...r.portals]){q.age+=dt;const k=Math.min(1,q.age/.35,Math.max(0,(1.6-q.age)/.4));q.g.scale.setScalar(Math.max(.01,k));
+  q.dots.forEach((o,i)=>{const a=i*.55+q.age*6,R=.35+(i%7)*.13;o.position.set(Math.sin(a)*.25,Math.sin(a)*R,Math.cos(a)*R)});
+  if(q.age>1.6){r.root.remove(q.g);r.portals.splice(r.portals.indexOf(q),1)}}
+ const moving=['arrive','leave'].includes(r.step);
+ if(moving)sp.w.forEach(w=>w.rotation.y-=dt*sp.speed*3);
+ if(sp.prop)sp.prop.rotation.x+=dt*(moving||r.step==='open'?28:4);
+ const dist=Math.hypot(cp.x-m.m.position.x,cp.z-m.m.position.z),spot=[cp.x+(cp.x>0?-1:1)*.95,Math.min(LANE-.6,cp.z+.75)];
+ // giữ khách đứng chờ nhận hàng
+ if(['near','give','use'].includes(r.step)){core().held.add(r.cust);
+  if(doing[r.cust]?.job!=='ship'){if(doing[r.cust])release(r.cust,false);hold(r.cust,r.step==='near'?'':r.step==='give'?'parcel':r.item,999);Object.assign(doing[r.cust],{job:'ship',keep:true,move:r.step==='near'?'wave':''});itemIn(b.rig,'parcel');itemIn(b.rig,r.item)}}
+ if(r.step==='open'){if(r.t>.5){car.visible=m.m.visible=true;car.position.set(IN,sp.fly?3.2:0,LANE);const k=Math.min(1,(r.t-.5)/.5);car.scale.setScalar(k);m.m.scale.setScalar(k);ride(true);if(k>=1)to('arrive')}}
+ else if(r.step==='arrive'){const dur=(r.park-IN)/sp.speed+.7,k=Math.min(1,r.t/dur),e=1-(1-k)*(1-k);
+  car.position.x=IN+(r.park-IN)*e;car.position.y=sp.fly?3.2*Math.pow(1-k,2):0;car.rotation.z=sp.fly?-.18*Math.sin(k*Math.PI):r.kind==='moto'?Math.sin(r.t*14)*.012:0;ride(true);
+  if(k>=1){car.rotation.z=0;ride(false);m.m.position.set(r.park+.1,0,LANE-.95);m.parcel.visible=true;talk('Shipper tới đây! Đơn của '+b.name+' nè',3.5);to('near')}}
+ else if(r.step==='near'){if(b.walking||b.targetPos){if(r.t>12)to('back');return}
+  if(walk(spot[0],spot[1],dt)){m.m.rotation.y=Math.atan2(cp.x-spot[0],cp.z-spot[1]);b.targetRotY=Math.max(-1.4,Math.min(1.4,Math.atan2(spot[0]-cp.x,spot[1]-cp.z)));
+   talk(HANG[r.item][1],3);A.say(r.cust,'Dạ, mình đây nè!',2.5);release(r.cust,false);to('give')}}
+ else if(r.step==='give'){ // chuyền kiện hàng, khách ký nhận
+  m.arms.forEach(a=>a.rotation.set(-1.45,0,0));if(r.t>.9)m.parcel.visible=false;
+  if(r.t>2.6){release(r.cust,false);b.expression=HANG[r.item][3];A.say(r.cust,HANG[r.item][2],4);talk('Chúc ngon miệng, vui vẻ nha!',2.5);if(!['pizza','boba'].includes(r.item))r.say='Nhớ cho tui 5 sao nha!';to('use')}}
+ else if(r.step==='use'){if(r.t<2.4){m.arms[1].rotation.set(0,0,2.5+Math.sin(r.clock*9)*.35);m.arms[0].rotation.set(0,0,0)}else{const d=doing[r.cust];if(d?.job==='ship'){Object.assign(d,{job:'unbox',secs:10,end:0,keep:true});core().held.delete(r.cust)}to('back')}}
+ else if(r.step==='back'){m.parcel.visible=false;if(walk(r.park+.1,LANE-.95,dt)){ride(true);talk('Đi đơn tiếp đây!',2);to('leave')}}
+ else if(r.step==='leave'){const k=r.t/((OUT-r.park)/sp.speed+.7),e=Math.min(1,k*k);
+  car.position.x=r.park+(OUT-r.park)*e;car.position.y=sp.fly?3.2*e*e:0;car.rotation.z=sp.fly?.3*Math.min(1,k*1.5):0;ride(true);
+  if(k>.8&&!r.exit){r.exit=true;r.portals.push(portal(r.root,OUT,sp.fly?3.6:.9))}
+  if(k>=1){const s=Math.max(.01,1-(k-1)*3);car.scale.setScalar(s);m.m.scale.setScalar(s);if(k>1.35){car.visible=m.m.visible=false}if(k>1.9)end()}}
+}
+
+const frame=window.boProps;
+window.boProps=t=>{const A=api(),C=core();
+ // đổi map là nhân vật được dựng lại: tạo lại món đồ trước khi game cầm nó
+ if(A&&A.k)for(const i in doing){const it=doing[i].item;if(MAKE[it]&&A.bears[i])itemIn(A.bears[i].rig,it)}
+ frame(t);if(!A||!A.k||!C)return;
+ const dt=last===null?0:Math.max(0,Math.min(.1,t-last));last=t;
+ if(run&&(run.map!==mapId()||!C.ready()&&!A.state.paused))end();
+ if(A.state.paused)return;
+ if(run)tick(dt);else if(C.ready()&&(wait-=dt)<=0&&!start())wait=5;
+ drawBubble(dt)};
+
+/* lệnh chat: "gọi ship", "ship pizza cho <tên> bằng máy bay" */
+const base=window.boCommand;
+window.boCommand=text=>{
+ const s=String(text||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+ if(!/\b(ship|shipper|giao hang|dat hang|dat do)\b/.test(s)||/\b(dung|khoi|huy|day ai)\b/.test(s))return base(text);
+ const A=api();if(!A||!C_ready())return base(text);
+ if(run)return 'Shipper đang giao một đơn rồi, chờ xíu nha.';
+ const bare=x=>String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+ const who=Object.keys(A.bears).find(i=>(' '+s+' ').includes(' '+bare(A.bears[i].name)+' '));
+ const item=[['pizza',/pizza/],['boba',/tra sua/],['flower',/\bhoa\b/],['gift',/\bqua\b/],['headset',/tai nghe/],['books',/\bsach\b/]].find(x=>x[1].test(s))?.[0];
+ const kind=/may bay/.test(s)?'plane':/lambo|sieu xe|o to|xe hoi/.test(s)?'car':/xe may/.test(s)?'moto':undefined;
+ if(!start(who,item,kind))return 'Chưa bạn nào rảnh để nhận hàng, thử lại sau nha.';
+ return 'Shipper đang tới bằng '+XENAME[run.kind]+', giao cho '+A.bears[run.cust].name+'.'};
+const C_ready=()=>!!core()?.ready();
+window.boShipper={start,stop:end,state:()=>run&&{step:run.step,kind:run.kind,cust:run.cust,item:run.item}};
 })();
