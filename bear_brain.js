@@ -154,9 +154,7 @@ function solo(id,job,ack){const A=api(),b=A.bears[id];
   if(job==='window'){const v=VIEW[(window.MAP||{}).id];if(v)b.actionLabel=b.status=v}
   doing[id].job=job;
   if(ack!==undefined){A.say(id,ack,3);return}
-  if(talkNow||answer||clock<hush){A.say(id,'',0);return}
-  const line=talk(job)[0],re=REPLY[line];
-  if(re){A.say(id,line,3.2);answer={from:id,text:re,at:clock+2.6}}else A.say(id,'Suy nghĩ: '+line,4)}
+  A.say(id,'',0)}
 const SOLID={cafe:[[0,-2.55,.75],[-3.22,2,.65],[-1.68,2,.65],[-4.75,-1.15,.7],[4.78,-.02,.65],[3.45,2.35,1.9],[3.6,-4.55,1.6]],
   camp:[[0,.3,1.1],[.9,2.4,1.4],[-4.6,-3.4,.9]],sakura:[[-2,-3.6,1.7],[0,-3.6,1.7],[2,-3.6,1.7],[4.8,-3.4,1.1]],sea:[[1.9,-3.9,1.4]]};
 function blocked(x,z){const id=(window.MAP||{}).id;
@@ -171,9 +169,22 @@ function spot(a,c,loose){ // chỗ đứng nói chuyện: cách bạn ~2 bước
   }
   return loose?{x:o.x+side*1.7,z:o.z+.35}:null;
 }
+/* ---- sếp giao việc: [lời sếp|lời nhân viên|việc làm sau đó] ---- */
+const GIAO={
+ seo:['SEO ơi, lọc bộ từ khoá tuần này nha|Dạ sếp, em làm liền|typing','Thứ hạng web tụt rồi, coi lại giúp anh|Dạ để em soi số liệu|read','Gửi anh báo cáo traffic trước 5 giờ|Dạ 4 giờ em gửi|typing'],
+ it:['IT, web đang lỗi, fix gấp nha|Ok sếp, em vô log coi liền|typing','Máy in lại kẹt, ngó qua giùm|Dạ lại nó nữa hả sếp|typing','Rà lại bảo mật server đi em|Dạ em đọc lại cấu hình|read'],
+ content:['Content, viết cho anh bài ra mắt|Dạ mai em nộp nháp|typing','Bài hôm qua sửa lại đoạn mở đầu|Dạ em sửa ngay|typing','Đọc kỹ brief của khách rồi hẵng viết|Dạ em đọc liền|read'],
+ social:['Social, lên lịch đăng tuần sau đi|Dạ em xếp lịch ngay|typing','Coi giùm anh bình luận trên fanpage|Dạ để em trả lời khách|phone','Video mới lên xu hướng chưa em?|Để em check liền sếp|phone'],
+ any:['Làm xong chưa đó?|Dạ gần xong rồi sếp|typing','Chiều nay họp, chuẩn bị số liệu nha|Dạ em chuẩn bị ngay|read','Cả ngày rồi, đi làm ly cà phê đi|Dạ cảm ơn sếp|coffee']};
+let giao=null;
+const office=()=>((window.MAP||{}).id||'office')==='office';
+function bossTurns(emp){const L=[...(GIAO[emp]||[]),...GIAO.any],f=L.filter(x=>!recent.includes(x)),x=(f.length?f:L)[Math.random()*(f.length||L.length)|0];recent.push(x);recent=recent.slice(-40);const[a,b,job]=x.split('|');giao={emp,job,at:Date.now()};return[a,b]}
+setInterval(()=>{if(!giao||(talkNow&&talkNow.ids.includes(giao.emp)))return;const g=giao;giao=null;
+ if(Date.now()-g.at<30000&&!doing[g.emp]&&!window.boCore?.held.has(g.emp)&&api().bears[g.emp])solo(g.emp,g.job,'')},600);
 function meet(a,c,loose){
+  if(office()&&c==='boss'){c=a;a='boss'}
   const A=api(),x=A.bears[a],o=A.bears[c],s=spot(a,c,loose);if(!s)return false;
-  const turns=talk('talk'),dir=s.x>o.rig.root.position.x?1:-1; // quay 3/4 về phía nhau, vẫn thấy mặt
+  const turns=office()&&a==='boss'?bossTurns(c):talk('talk'),dir=s.x>o.rig.root.position.x?1:-1; // quay 3/4 về phía nhau, vẫn thấy mặt
   x.targetPos=s;x.targetRotY=-dir*.8;o.targetRotY=dir*.8;x.action='stand';o.action='stand';
   answer=null;for(const i in A.bears)A.say(i,'',0);
   const said=turns.join(' | '),item=/miếng bánh|ăn kem|trà sữa|một ván/i.test(said)?itemOf(said):'';hold(a,item,999);hold(c,item,999);if(!item){x.actionLabel=o.actionLabel='Đang tám'}
@@ -190,8 +201,9 @@ function decide(){
   for(let k=0;k<8&&(job===n.last||busy(job)||(job==='sofa_sleep'&&n.e>.5)||(job==='talk'&&clock<hush));k++)job=pick();
   if(busy(job)||(job==='talk'&&clock<hush))job='chin';
   const fav=window.boTraits?.(a)?.auto;if(fav&&job!=='talk'&&Math.random()<.35&&!busy(fav))job=fav;
+  if(!talkNow&&clock>=hush&&list.length>1&&Math.random()<.5)job='talk';
   n.last=job;
-  if(job==='talk'){const others=list.filter(i=>i!==a);if(!talkNow&&others.length){n.s=0;n.b*=.3;const fresh=others.filter(i=>[a,i].sort().join()!==lastPair),c=(fresh.length?fresh:others)[Math.random()*(fresh.length||others.length)|0];lastPair=[a,c].sort().join();need[c].s*=.3;if(meet(a,c))return}job='chin'}
+  if(job==='talk'){const x=office()&&list.includes('boss')&&Math.random()<.6?'boss':a,others=list.filter(i=>i!==x);if(!talkNow&&others.length){n.s=0;n.b*=.3;const fresh=others.filter(i=>[x,i].sort().join()!==lastPair),c=(fresh.length?fresh:others)[Math.random()*(fresh.length||others.length)|0];lastPair=[x,c].sort().join();need[c].s*=.3;if(meet(x,c))return}job='chin'}
   if(job==='coffee'){job=some('coffee','coffee','eat');n.t=0}
   else if(job==='typing')job=some('typing','read');
   else if(job==='chin'){job=some('chin','phone','game');n.b=0}
