@@ -61,7 +61,16 @@ cafe:['Quán nay mở nhạc hay ghê|Nghe là muốn nhảy luôn','Mưa vầy 
 camp:['Lửa sắp tàn rồi|Để tui thêm củi','Nhìn kìa, sao băng|Trời ơi, chưa kịp ước','Đêm nay lạnh ghê|Nhảy một bài cho ấm','Nướng khoai được chưa?|Chờ chút cho chín đều'],
 sakura:['Hoa nở rộ luôn|Tuyệt vời, đáng công đi','Gió thổi hoa bay kìa|Đứng đây vẫy tay chụp một tấm','Nắng ấm dễ ngủ ghê|Ngáp nãy giờ nè','Bánh mochi ngon hông?|Chuẩn luôn, dẻo lắm'],
 sea:['Cá heo kìa|Vỗ tay cho nó nhảy tiếp','Con cá to quá trời|Hoan hô, tối nay kể mãi','Thuyền lắc ghê|Đứng khởi động giữ thăng bằng','Hoàng hôn đẹp quá|Đồng ý, ngồi ngắm thêm']};
-function talk(topic){ // trả về các lượt thoại của một đoạn
+const RIENG={office:'sếp|deadline|báo cáo|mail|email|file|bug|code|server|web|máy in|máy lạnh|dự án|hợp đồng|biên bản|từ khoá|từ khóa|fanpage|traffic|số liệu|máy tính|laptop|tan làm|công ty|họp|thưởng tết|kế hoạch|brief|viết bài|order trưa|hồ sơ|đi làm|làm việc',
+ cafe:'quán|nghe mưa',camp:'lửa|củi|lều|đom đóm|cắm trại|hạt dẻ|sột soạt|rừng',sakura:'anh đào|hoa rơi|hoa nở|hoa bay|trải bạt|mochi|cá koi',sea:'cá heo|san hô|rương|thuyền|đáy biển|con cá|cá voi|bong bóng'};
+const CAM={office:'',cafe:'sao băng|nắng|về nhà|chưa về',camp:'mưa|cửa sổ|về nhà|chưa về',sakura:'mưa|sao băng|cửa sổ|về nhà|chưa về',sea:'mưa|gió|nắng|trời nóng|trời lạnh|sao băng|hoàng hôn|cửa sổ|về nhà|chưa về'};
+function hop(lines){const m=(window.MAP||{}).id||'office',s=padded([].concat(lines).join(' '));
+ const co=l=>l&&l.split('|').some(w=>s.includes(' '+w+' '));
+ return !co(CAM[m])&&!Object.keys(RIENG).some(k=>k!==m&&co(RIENG[k]))}
+function talk(topic){for(let i=0;i<40;i++){const t=talkRaw(topic);if(hop(t))return t}
+ const m=(window.MAP||{}).id||'office';return topic==='talk'?((CANH[m]&&rnd(CANH[m]).split('|'))||['Nghỉ xíu không?','Đi liền']):['Nghỉ xíu đã']}
+window.boTalkTest=()=>talk('talk');
+function talkRaw(topic){ // trả về các lượt thoại của một đoạn
   const mine=taught().filter(t=>topic==='talk'?t.length>1:t.length===1);
   const map=(window.MAP||{}).id||'office';
   // đoạn nói chuyện phải có người đáp và không kết thúc bằng câu hỏi bỏ lửng
@@ -132,7 +141,8 @@ function motion(b,m,t){
   else{R.set(-.5-Math.max(0,c)*.5,0,.25);H.x=a*.04} // khoa tay khi đang nói
 }
 for(const k in MOVE)JOB[k]=['sit','',6];
-function itemOf(text){ // câu nói nhắc tới cái gì thì cầm cái đó
+function itemOf(text){const it=itemRaw(text);return !office()&&(it==='laptop'||it==='paper')?'book':it}
+function itemRaw(text){ // câu nói nhắc tới cái gì thì cầm cái đó
   const s=' '+text.toLowerCase().replace(/[.,?!|]/g,' ').replace(/\s+/g,' ')+' ',has=(...w)=>w.some(x=>s.includes(' '+x+' '));
   if(has('game','ván','leo hạng','bắt gôn'))return has('bắt gôn')?'ball':'game';
   if(has('đá banh'))return'ball';
@@ -218,7 +228,7 @@ const NOPE=/ (chưa|không|khỏi|đừng) /,LATER=/ (lát|chiều nay|chiều t
 function act(q,line){ // nhắc tới đồ thì cầm ra, xin/mời thì chuyền đúng chiều
   const me=q.ids[q.k%2],you=q.ids[1-q.k%2],w=padded(line);
   for(const i of q.ids)if(doing[i])doing[i].move='';
-  const m=moveOf(w);
+  let m=moveOf(w);if(GO[m]&&!office())m='';
   mood(api().bears[me],w);face(api().bears[me],api().bears[you]);face(api().bears[you],api().bears[me]);
   if(GO[m]&&office()){q.after={id:me,job:m};return}
   if(m==='highfive'){for(const i of q.ids){hold(i,'',999);doing[i].move=m}return}
@@ -248,11 +258,11 @@ function hen(q){
   if(!at||/ (không|khỏi|đừng|thôi) /.test(last))return false;
   const h=HUA.find(([r])=>r.test(all));if(!h)return false;
   const list=loadHen().filter(x=>x.job!==h[1]);
-  list.push({at,job:h[1],ids:/ (cả nhóm|mọi người|cả nhà) /.test(all)?Object.keys(api().bears):q.ids});
+  list.push({at,job:h[1],map:cur(),ids:/ (cả nhóm|mọi người|cả nhà) /.test(all)?Object.keys(api().bears):q.ids});
   LS('boHen',JSON.stringify(list.slice(-8)));return true}
 setInterval(()=>{const A=api();if(!A||!A.k||!on||talkNow||!A.state.autoLife||A.state.paused||document.querySelector('#btnChill.active'))return;
   const list=loadHen(),now=Date.now(),i=list.findIndex(x=>x.at<=now);if(i<0||meeting)return;
-  const [x]=list.splice(i,1);LS('boHen',JSON.stringify(list));if(now-x.at>36e5*3)return; // trễ quá thì bỏ
+  const [x]=list.splice(i,1);LS('boHen',JSON.stringify(list));if(now-x.at>36e5*3||(x.map||'office')!==cur())return; // trễ quá thì bỏ
   const ids=x.ids.filter(id=>A.bears[id]&&!window.boCore?.held.has(id)&&id!==A.state.selectedBearId);
   ids.forEach((id,n)=>{if(n>=(LIMIT[x.job]||9))return;if(doing[id])release(id,false);solo(id,x.job);doing[id].keep=true;if(!n)A.say(id,'Tới giờ rồi, làm như đã hẹn nè!',4)})},5000);
 /* ---- ly riêng cho từng bé: đặt giống vị trí ly của SEO ---- */
@@ -272,14 +282,17 @@ const SAY={typing:['Lại bug nữa rồi…','Gõ nốt đoạn này','Lưu fil
   phone:['Clip này mắc cười ghê','Lướt xíu thôi'],game:['Thêm ván nữa thôi','Ui, suýt thắng'],sofa_rest:['Nghỉ cho lại sức'],sofa_sleep:['Ngủ mười phút thôi nha'],window:['Ngoài kia đẹp ghê']};
 /* ---- đồ vật để đi tới: [x, z đứng] ---- */
 const GO={ac:[1.2,-3.9],fix:[3.25,-3.6],cabinet:[-1.35,-3.8]};
-let propsDone=false;
+let propsDone=false,propsAdded=[],lastMap='';
+function doiMap(A){const m=cur();if(m===lastMap)return;const first=!lastMap;lastMap=m;if(first)return;
+  for(const i in doing)release(i,false);for(const i in need)delete need[i];talkNow=answer=meeting=giao=forced=null;recent=[];chatAt=0;hush=0;
+  for(const i in A.bears)A.say(i,'',0);propsAdded.forEach(o=>o.parent?.remove(o));propsAdded=[];propsDone=cupsDone=false;dark?.remove();window.boPlanClear?.()}
 function addProps(A){
   if(propsDone||!office()||!A.bears.boss?.rig.root.parent)return;
   const {Z,ce,Ge,Group}=A.k,par=A.bears.boss.rig.root.parent;
   const box=(g,w,h,d,c,x,y,z)=>{const o=new Z(new Ge(w,h,d),new ce({color:c,roughness:.6}));o.position.set(x,y,z);g.add(o)};
   const ac=new Group();box(ac,1.3,.42,.28,0xffffff,0,0,0);box(ac,1.1,.05,.02,0x8a93b0,0,-.13,.15);box(ac,.08,.05,.02,0x49d17c,.5,.08,.15);ac.position.set(1.2,2.45,-4.85);
   const pr=new Group();box(pr,.7,.3,.5,0xdfe3ee,0,0,0);box(pr,.5,.02,.3,0x3a4260,0,.16,0);box(pr,.4,.3,.02,0xffffff,0,.28,-.2);pr.position.set(3.25,1.2,-4.5);
-  par.add(ac,pr);propsDone=true}
+  par.add(ac,pr);propsAdded=[ac,pr];propsDone=true}
 function walkTo(b,x,z,rot){b.targetPos={x,z};b.targetRotY=rot;b.action='stand'}
 /* ---- mặt theo câu nói, quay về phía người đang nói ---- */
 function mood(b,w){
@@ -303,6 +316,7 @@ function event(kind){
   endTalk();
   const star=ids[Math.random()*ids.length|0];
   if(kind==='cup'&&!office())return false;
+  if(kind==='power'&&!office())return false;
   ids.forEach(i=>{const b=A.bears[i];
     if(kind==='birthday'){setDoing(i,10,i===star?'cheer':'clap');b.expression='happy';A.say(i,i===star?'Trời ơi, cảm ơn cả nhà!':'Chúc mừng sinh nhật!',5)}
     else if(kind==='cup'){setDoing(i,10,'','cup');b.expression='happy';A.say(i,i===star?'Trà sữa tới rồi nè!':'Của tui đâu, của tui đâu',5)}
@@ -345,6 +359,7 @@ function hold(id,item,secs){const b=api().bears[id];doing[id]={item,secs,end:0};
 function release(id,goHome){const A=api(),b=A.bears[id];b.rig.boQ=1;delete doing[id];kits.has(b.rig)&&Object.values(kit(b.rig)).forEach(g=>g.visible=false);
   b.expression='calm';if(goHome)A.act(id,'sit')}
 function solo(id,job,ack){const A=api(),b=A.bears[id];
+  if(GO[job]&&!office()){job='stretch';if(ack)ack='Vươn vai cái đã'}
   if(job==='coffee'&&deskCup(id))job='sip'; // có ly trên bàn thì khỏi đi lấy
   if(job==='typing'&&((window.MAP||{}).id||'office')!=='office')job='read'; // map ngoài trời không có máy tính
   const [cmd,item,secs]=JOB[job];A.act(id,cmd);hold(id,item,secs);
@@ -355,7 +370,7 @@ function solo(id,job,ack){const A=api(),b=A.bears[id];
   doing[id].job=job;doing[id].keep=ack!==undefined;
   if(job==='sip'&&ack===ACK.coffee)ack='Ừ, uống liền đây';
   if(ack!==undefined){A.say(id,ack,3);return}
-  const L=PERS[id]&&Math.random()<.4?PERS[id][1]:SAY[job];A.say(id,L&&Math.random()<.4?L[Math.random()*L.length|0]:'',3)}
+  const L=(PERS[id]&&Math.random()<.4?PERS[id][1]:SAY[job]||[]).filter(x=>hop(x));A.say(id,L.length&&Math.random()<.4?L[Math.random()*L.length|0]:'',3)}
 const SOLID={cafe:[[0,-2.55,.75],[-3.22,2,.65],[-1.68,2,.65],[-4.75,-1.15,.7],[4.78,-.02,.65],[3.45,2.35,1.9],[3.6,-4.55,1.6]],
   camp:[[0,.3,1.1],[.9,2.4,1.4],[-4.6,-3.4,.9]],sakura:[[-2,-3.6,1.7],[0,-3.6,1.7],[2,-3.6,1.7],[4.8,-3.4,1.1]],sea:[[1.9,-3.9,1.4]]};
 function blocked(x,z){const id=(window.MAP||{}).id;
@@ -458,11 +473,13 @@ function decide(){
   if(busy(job))job='read';
   if(job==='typing'||job==='read')n.w=(n.w||0)+1;
   if(n.w>=3){job=n.tired?'sofa_rest':'yawn';if(busy(job))job='yawn';n.tired=!n.tired;if(!n.tired)n.w=0}
+  if(GO[job]&&!office())job='stretch';
   solo(a,job);
   if(MOVE[job])api().say(a,MOVE[job][1],3);
 }
 const drive=t=>{
   const A=api();window.boAIOn=on;if(!A||!A.k)return;
+  doiMap(A);
   const stop=!on||!A.state.autoLife||!!document.querySelector('#btnChill.active');
   if(stop){for(const id in doing)release(id,false);talkNow=answer=meeting=null;return}
   if(A.state.paused){for(const id in doing){const d=doing[id];!A.bears[id].walking&&(d.item?pose(A.bears[id],d.item,clock):d.move&&motion(A.bears[id],d.move,clock))}return}
@@ -826,6 +843,7 @@ window.boAnalyze=analyze;
 const C=window.boCore;if(!C)return;
 const api=()=>window.boApi,names=()=>Object.fromEntries(Object.entries(api().bears).map(([i,b])=>[i,b.name]));
 let plan=[],ctx={};
+window.boPlanClear=()=>{plan=[];ctx={};C.held.clear()};
 /* ---- tính cách ---- */
 const TRAITS=[
  {ten:'ham ngủ',mê:['sofa_sleep','sofa_rest'],ghét:['typing','read','stretch','ball'],auto:'sofa_sleep',vui:['Chuẩn ý tui luôn… khò','Cái này tui giỏi nhất'],cãi:['Cho ngủ thêm 5 phút đi mà…','Oáp… bắt tui làm thiệt hả?']},
