@@ -60,6 +60,7 @@ function talk(topic){ // trả về các lượt thoại của một đoạn
   const map=(window.MAP||{}).id||'office';
   // đoạn nói chuyện phải có người đáp và không kết thúc bằng câu hỏi bỏ lửng
   const bad=t=>(topic==='talk'&&(t.length<2||/\?\s*$/.test(t[t.length-1])))||(map==='sea'&&/gió|mưa|trời (nóng|lạnh)/i.test(t.join(' ')));
+  if(topic==='talk'){const x=life(map);if(x)return x}
   if(map==='office'&&OFFICE[topic]&&!(mine.length&&Math.random()<.5)){const L=OFFICE[topic],fresh=L.filter(x=>!recent.includes(cap(x.split('|')[0]))),t=(fresh.length?fresh:L)[Math.random()*(fresh.length||L.length)|0].split('|').map(cap);recent.push(t[0]);recent=recent.slice(-40);return t}
   let t,k=0;
   do t=mine.length&&Math.random()<.5?mine[Math.random()*mine.length|0]:boNet.write(map,topic,topic==='talk'?.6:.7).split(' | ');
@@ -77,7 +78,7 @@ const busy=job=>Object.values(doing).filter(d=>d.job===job).length>=(LIMIT[job]|
 const REPLY={'Ai uống không, tui pha luôn':'Cho tui một ly nha','Nhớ uống nước nha mọi người':'Rồi, uống liền nè',
   'Đừng ai gọi tui đó':'Ok, ngủ đi, tui canh cho'};
 const VIEW={camp:'Ngắm rừng đêm',sakura:'Ngắm hoa',sea:'Ngắm cá'};
-const NAME={cup:'Uống nước',cake:'Ăn bánh',bowl:'Ăn mì',book:'Đọc tài liệu',phone:'Lướt điện thoại',game:'Chơi game',pillow:'Đang ngủ',ball:'Chơi banh'};
+const NAME={cup:'Uống nước',cake:'Ăn bánh',bowl:'Ăn mì',book:'Đọc tài liệu',phone:'Lướt điện thoại',game:'Chơi game',pillow:'Đang ngủ',ball:'Chơi banh',paper:'Xem tài liệu',laptop:'Làm trên laptop'};
 // việc: [lệnh đi/đứng của game, vật phẩm, số giây làm]
 const JOB={coffee:['coffee','cup',9],eat:['sit','cake',9],read:['sit','book',11],typing:['typing','',10],phone:['sit','phone',9],game:['sit','game',10],
   sofa_sleep:['sofa_sleep','pillow',14],sofa_rest:['sofa_rest','phone',9],stretch:['stretch','',5],window:['window','',8],chin:['chin','',7]};
@@ -86,7 +87,9 @@ function itemOf(text){ // câu nói nhắc tới cái gì thì cầm cái đó
   if(has('game','ván','leo hạng','bắt gôn'))return has('bắt gôn')?'ball':'game';
   if(has('đá banh'))return'ball';
   if(has('điện thoại','phim','mạng','chụp','video','bài này','sạc'))return'phone';
-  if(has('mì','cơm','mì gói'))return'bowl';
+  if(has('hợp đồng','biên bản','báo cáo','số liệu','tài liệu','hồ sơ','brief','giấy','máy in'))return'paper';
+  if(has('mail','email','file','web','server','bug','laptop','máy tính','từ khoá','từ khóa'))return'laptop';
+  if(has('mì','cơm','mì gói','chè','phở','bún'))return'bowl';
   if(has('bánh','kem','kẹo','khoai','ăn'))return'cake';
   if(has('uống','trà','cacao','nước','cà phê','trà sữa','ly'))return'cup';
   if(has('bài','bài tập','học','kiểm tra','đề','thi','vở','đọc','cuốn','truyện','từ vựng','công thức','trắc nghiệm'))return'book';
@@ -106,6 +109,8 @@ function kit(rig){
   g=mk('game');add(g,new Ge(.36,.19,.07),0x7054c5);for(const s of[-1,1])add(g,new _t(.085,12,10),0x7054c5,s*.19,-.03);add(g,new _t(.028,8,8),0xff5d6c,.1,.03,-.05);add(g,new Ge(.08,.025,.02),0xffffff,-.1,.02,-.045);
   g=mk('pillow');add(g,new _t(.25,18,14),0xbcd8ff).scale.set(1.35,.75,.55);
   g=mk('ball');add(g,new _t(.22,18,14),0xffffff);for(const [x,y] of[[0,0],[.12,.12],[-.12,-.1]])add(g,new _t(.06,8,8),0x222222,x,y,.18);
+  g=mk('paper');add(g,new Ge(.3,.4,.015),0xffffff);for(let i=0;i<5;i++)add(g,new Ge(.22,.016,.006),0x6b7090,0,.12-i*.06,-.012);
+  g=mk('laptop');add(g,new Ge(.46,.03,.3),0x9aa3b8);add(g,new Ge(.46,.28,.025),0x3a4260,0,.14,.15);add(g,new Ge(.4,.22,.006),0x7fd8ff,0,.14,.134);
   kits.set(rig,k);return k;
 }
 /* ---- tay nắm đúng vào đồ: kéo bàn tay tới mép món đồ ---- */
@@ -120,7 +125,7 @@ function reach(arm,x,y,z){
   upper.quaternion.setFromUnitVectors(v.clone().set(0,1,0),v.clone().normalize());upper.scale.y=(len+.1)/.44;
 }
 // [lệch x tay trái, lệch x tay phải, lệch y] so với tâm món đồ; null = tay đó để tự do
-const GRIP={cup:[null,.15,0],cake:[-.21,.21,-.07],bowl:[-.2,.2,-.02],book:[-.29,.29,-.08],phone:[null,.12,-.08],game:[-.24,.24,-.03],pillow:[-.36,.36,0],ball:[-.27,.27,0]};
+const GRIP={cup:[null,.15,0],cake:[-.21,.21,-.07],bowl:[-.2,.2,-.02],book:[-.29,.29,-.08],phone:[null,.12,-.08],game:[-.24,.24,-.03],pillow:[-.36,.36,0],ball:[-.27,.27,0],paper:[-.17,.17,-.08],laptop:[-.25,.25,0]};
 function grip(rig){
   const items=rig.bodyGroup.children.filter(o=>o.name==='boItem'||o.name==='boProp');
   const g=items.find(o=>o.visible);if(!g)return;
@@ -142,6 +147,23 @@ function pose(b,item,t){
   else if(item==='game'){const s=Math.sin(t*11)*.06;g.position.set(0,.98,.7);g.rotation.x=.5;L.set(-1+s,0,.25);R.set(-1-s,0,-.25);H.set(.18,0,s)}
   else if(item==='pillow'){g.position.set(0,.88,.62);L.set(-.9,0,.35);R.set(-.9,0,-.35);H.set(.28,0,.18)}
   else if(item==='ball'){const q=Math.abs(Math.sin(t*3.2));g.position.set(0,.93+q*.22,.74);g.rotation.x=t*3}
+  else if(item==='paper'){g.position.set(0,1.02,.68);g.rotation.x=.45;L.set(-1,0,.15);R.set(-1,0,-.15);H.set(.24,0,0)}
+  else if(item==='laptop'){g.position.set(0,.92,.68);g.rotation.x=0;const s=Math.sin(t*14)*.06;L.set(-.9+s,0,.2);R.set(-.9-s,0,-.2);H.set(.22,0,0)}
+  const d=doing[b.id];if(d&&d.from){if(d.t0===undefined)d.t0=t;const p=Math.min(1,(t-d.t0)/.9); // đồ bay từ tay bạn đưa sang
+    if(p<1){const w=api().bears[d.from].rig.root.position.clone();w.y+=1;g.position.lerp(r.bodyGroup.worldToLocal(w),1-p)}}
+}
+function act(q,line){ // nhắc tới đồ thì cầm ra, mời/đưa thì chuyền sang bạn
+  const me=q.ids[q.k%2],you=q.ids[1-q.k%2],it=itemOf(line)||q.item;if(!it)return;q.item=it;
+  hold(me,it,999);
+  if(/cho (tui|em|anh|mình|một)|pha luôn|mời|đưa|gửi (anh|em|sếp)|của .* nè|cầm/i.test(line)){hold(you,it,999);doing[you].from=me}
+}
+const HUA=[[/cà phê|trà sữa|pha/,'coffee'],[/ăn|cơm|bánh|ốc|chè/,'eat'],[/ngủ|chợp mắt/,'sofa_sleep'],[/nghỉ/,'sofa_rest'],[/game|ván/,'game'],[/mail|báo cáo|file|bug|gửi|sửa|máy in/,'typing'],[/đọc|hợp đồng|số liệu/,'read']];
+function follow(q){ // đã hứa thì làm thật
+  if((giao&&q.ids.includes(giao.emp))||q.turns.length<2)return;
+  const last=q.turns[q.turns.length-1].toLowerCase(),id=q.ids[(q.turns.length-1)%2];
+  if(/chưa|không|khỏi|thôi/.test(last)||!/^(dạ|ok|ừ|đi|rồi|được|để)|liền|ngay/.test(last))return;
+  const h=HUA.find(([r])=>r.test(q.turns.join(' ').toLowerCase()));
+  if(h&&!busy(h[1])&&!window.boCore?.held.has(id))solo(id,h[1])
 }
 const free=()=>{const A=api();return Object.keys(A.bears).filter(i=>!doing[i]&&!window.boCore?.held.has(i)&&i!==A.state.selectedBearId&&!A.bears[i].walking)};
 function hold(id,item,secs){const b=api().bears[id];doing[id]={item,secs,end:0};if(item)b.actionLabel=NAME[item]}
@@ -178,25 +200,63 @@ const GIAO={
  any:['Làm xong chưa đó?|Dạ gần xong rồi sếp|typing','Chiều nay họp, chuẩn bị số liệu nha|Dạ em chuẩn bị ngay|read','Cả ngày rồi, đi làm ly cà phê đi|Dạ cảm ơn sếp|coffee']};
 let giao=null;
 const office=()=>((window.MAP||{}).id||'office')==='office';
-function bossTurns(emp){const L=[...(GIAO[emp]||[]),...GIAO.any],f=L.filter(x=>!recent.includes(x)),x=(f.length?f:L)[Math.random()*(f.length||L.length)|0];recent.push(x);recent=recent.slice(-40);const[a,b,job]=x.split('|');giao={emp,job,at:Date.now()};return[a,b]}
+function bossTurns(emp){const L=office()?[...(GIAO[emp]||[]),...GIAO.any]:[NHO[cur()]||GIAO.any[2]],f=L.filter(x=>!recent.includes(x)),x=(f.length?f:L)[Math.random()*(f.length||L.length)|0];recent.push(x);recent=recent.slice(-40);const[a,b,job]=x.split('|');giao={emp,job,at:Date.now()};return[a,b]}
 setInterval(()=>{if(!giao||(talkNow&&talkNow.ids.includes(giao.emp)))return;const g=giao;giao=null;
  if(Date.now()-g.at<30000&&!doing[g.emp]&&!window.boCore?.held.has(g.emp)&&api().bears[g.emp])solo(g.emp,g.job,'')},600);
 function meet(a,c,loose){
   if(office()&&c==='boss'){c=a;a='boss'}
   const A=api(),x=A.bears[a],o=A.bears[c],s=spot(a,c,loose);if(!s)return false;
-  const turns=office()&&a==='boss'?bossTurns(c):talk('talk'),dir=s.x>o.rig.root.position.x?1:-1; // quay 3/4 về phía nhau, vẫn thấy mặt
+  const turns=forced||(a==='boss'&&(office()||Math.random()<.35)?bossTurns(c):talk('talk')),dir=s.x>o.rig.root.position.x?1:-1; // quay 3/4 về phía nhau, vẫn thấy mặt
   x.targetPos=s;x.targetRotY=-dir*.8;o.targetRotY=dir*.8;x.action='stand';o.action='stand';
   answer=null;for(const i in A.bears)A.say(i,'',0);
-  const said=turns.join(' | '),item=/miếng bánh|ăn kem|trà sữa|một ván/i.test(said)?itemOf(said):'';hold(a,item,999);hold(c,item,999);if(!item){x.actionLabel=o.actionLabel='Đang tám'}
-  talkNow={ids:[a,c],turns,k:0,at:0};return true;
+  hold(a,'',999);hold(c,'',999);x.actionLabel=o.actionLabel='Đang tám';
+  thân(a,c);talkNow={ids:[a,c],turns,k:0,at:0};return true;
 }
 window.boProps=t=>{drive(t);const A=api();if(A)Object.values(A.bears).forEach(b=>{if(!b.walking||doing[b.id]?.carry)grip(b.rig)})};
+/* ---- đời sống: theo giờ, chuyện nhiều hồi, trưởng nhóm đi tuần, thân thiết ---- */
+const rnd=l=>l[Math.random()*l.length|0],cur=()=>(window.MAP||{}).id||'office';
+const GIO=[ // sáng, trưa, chiều, tối
+ ['Chào buổi sáng nha|Sáng rồi mà còn buồn ngủ ghê','Ăn sáng chưa đó?|Chưa, lát ăn bù'],
+ ['Trưa rồi, ăn gì đây?|Gì cũng được, miễn là lẹ','No quá, muốn ngủ ghê|Chợp mắt mười phút đi'],
+ ['Chiều rồi mà đuối quá|Ráng chút nữa thôi','Làm miếng bánh xế không?|Đợi câu này nãy giờ'],
+ ['Tối rồi, chưa về hả?|Ráng xong cái này rồi về','Tối nay coi phim gì?|Phim hài cho nhẹ đầu']];
+const CANH={
+ cafe:['Mưa hoài ha|Ngồi đây nghe mưa cũng chill','Bản nhạc này hay ghê|Để tui xin tên bài','Ly của bạn ngon không?|Hơi ngọt, mà dính','Chỗ cạnh cửa sổ còn trống kìa|Xí chỗ liền'],
+ camp:['Lửa sắp tàn rồi|Để tui đi kiếm thêm củi','Trời nhiều sao ghê|Nằm đếm chơi không?','Ai đem kẹo dẻo nướng vậy?|Tui nè, lại đây','Nghe gì sột soạt không?|Đừng hù tui nha'],
+ sakura:['Hoa rơi đẹp quá|Chụp cho tui một tấm đi','Trải bạt chỗ này được hông?|Được, gió mát lắm','Cơm hộp ai làm mà khéo ghê|Tui dậy từ sớm đó','Năm sau đi nữa nha|Chắc chắn luôn'],
+ sea:['Con cá kia nhìn tui hoài|Chắc nó thích bạn','San hô màu này lạ ghê|Đừng đụng, để yên cho nó lớn','Bong bóng của bạn to quá|Tại tui cười nhiều','Nghe nói dưới kia có rương báu|Lát rủ nhau đi tìm']};
+const HOI={ // mỗi chuyện kể lần lượt từng hồi
+ office:[['Máy in kẹt giấy nữa rồi|Để tui mở ra coi','Máy in sửa xong chưa?|Xong rồi, ngon lành','Ủa máy in lại kêu bíp bíp|Thôi, tui đầu hàng']],
+ cafe:[['Có ai bỏ quên cây dù kìa|Để tui cất giùm','Chủ cây dù quay lại chưa?|Chưa thấy đâu','Có người tới nhận dù rồi|Còn cho tụi mình bánh nữa']],
+ camp:[['Cái lều nghiêng quá kìa|Lát tui cột lại','Lều cột xong chưa?|Xong, chắc như đá','Gió thổi bay mất một góc lều|Ai nói chắc như đá đâu']],
+ sakura:[['Con mèo nào ngồi lên bạt kìa|Cho nó ngồi ké đi','Mèo đâu mất rồi?|Nó tha theo miếng chả','Mèo quay lại kìa|Còn dắt thêm bạn nữa']],
+ sea:[['Có cái chai trôi ngang qua|Bên trong có giấy đó','Mở được cái chai chưa?|Được rồi, là tấm bản đồ','Bản đồ dẫn về đúng chỗ tụi mình|Công cốc ghê']]};
+const NHO={cafe:'Gọi giùm mình ly nữa nha|Ok, đi liền|coffee',camp:'Coi giùm nồi mì đi|Để đó tui lo|noodles',sakura:'Dọn bánh ra đi|Có ngay|snack',sea:'Đi ngó quanh xem có gì lạ không|Tuân lệnh|window'};
+const hoi={};
+function life(map){
+ const r=Math.random(),h=new Date().getHours(),b=h>=5&&h<11?0:h>=11&&h<14?1:h>=14&&h<18?2:3;
+ let x=null;
+ if(r<.2&&HOI[map]){const s=hoi[map]||(hoi[map]={n:0,at:0});if(Date.now()>s.at){x=HOI[map][0][s.n%HOI[map][0].length];s.n++;s.at=Date.now()+45000}}
+ if(!x&&r<.4)x=rnd(GIO[b]);
+ if(!x&&CANH[map]&&r<.85)x=rnd(CANH[map]);
+ return x?x.split('|'):null}
+let bond={};try{bond=JSON.parse(localStorage.getItem('bearBond1'))||{}}catch(e){}
+const pair=(a,c)=>[a,c].sort().join('+');
+function thân(a,c){const k=pair(a,c);bond[k]=(bond[k]||0)+1;try{localStorage.setItem('bearBond1',JSON.stringify(bond))}catch(e){}}
+function chọnBạn(a,l){const w=l.map(i=>1+Math.min(12,bond[pair(a,i)]||0)*.25);let r=Math.random()*w.reduce((x,y)=>x+y,0);return l.find((_,n)=>(r-=w[n])<0)||l[0]}
+window.boBonds=()=>Object.entries(bond).sort((a,b)=>b[1]-a[1]).slice(0,3);
+let forced=null;
+setInterval(()=>{ // trưởng nhóm đi tuần
+ const A=api(),C=window.boCore;if(!A||!C?.ready()||talkNow||answer||clock<hush||doing.boss||C.held.has('boss')||A.state.selectedBearId==='boss'||!A.bears.boss)return;
+ const i=Object.keys(doing).find(i=>i!=='boss'&&['phone','game'].includes(doing[i].job)&&!C.held.has(i));if(!i)return;
+ release(i,false);forced=rnd([['Đang làm gì đó?','Dạ em… đang nghiên cứu mà!'],['Lướt vui không?','Dạ em cất liền nè!'],['Bắt quả tang nha','Em nghỉ có xíu thôi mà']]);
+ if(meet('boss',i,true))giao={emp:i,job:cur()==='office'?'typing':'read',at:Date.now()};forced=null},9000);
 let chatAt=0;
 function chatter(){ // ngớt chuyện khoảng 2-3 giây là có cặp mới
   const A=api(),held=window.boCore?.held,list=free(),light=['chin','phone','game','stretch','window'];
   for(const i in doing)if(list.length<2&&light.includes(doing[i].job)&&!held?.has(i)&&i!==A.state.selectedBearId){release(i,false);list.push(i)}
   if(list.length<2)return;
-  const any=l=>l[Math.random()*l.length|0],a=office()&&list.includes('boss')&&Math.random()<.5?'boss':any(list),others=list.filter(i=>i!==a),fresh=others.filter(i=>[a,i].sort().join()!==lastPair),c=any(fresh.length?fresh:others);
+  const any=l=>l[Math.random()*l.length|0],a=office()&&list.includes('boss')&&Math.random()<.5?'boss':any(list),others=list.filter(i=>i!==a),fresh=others.filter(i=>[a,i].sort().join()!==lastPair),c=chọnBạn(a,fresh.length?fresh:others);
   if(meet(a,c)||meet(a,c,true))lastPair=[a,c].sort().join()}
 function decide(){
   const h=(new Date().getHours()+new Date().getMinutes()/60)/24*2*Math.PI,list=free();
@@ -227,10 +287,10 @@ const drive=t=>{
   if(A.state.selectedBearId&&doing[A.state.selectedBearId]){const id=A.state.selectedBearId;if(talkNow&&talkNow.ids.includes(id)){talkNow.ids.forEach(i=>release(i,false));talkNow=null}else release(id,false)}
   if(talkNow){const q=talkNow,w=A.bears[q.ids[0]];
     if(!w.walking&&t>=q.at){
-      if(q.k<q.turns.length){A.say(q.ids[q.k%2],q.turns[q.k],3.8);
+      if(q.k<q.turns.length){A.say(q.ids[q.k%2],q.turns[q.k],3.8);act(q,q.turns[q.k]);
         if(/đấm/i.test(q.turns[q.k]))q.hit={id:q.ids[q.k%2],until:t+1.2};
         q.k++;q.at=t+4}
-      else{q.ids.forEach(i=>release(i,true));talkNow=null}
+      else{q.ids.forEach(i=>release(i,true));talkNow=null;follow(q)}
     }}
   if(answer&&t>=answer.at){ // bé rảnh ở gần nhất đáp lại
     const p=A.bears[answer.from].rig.root.position,d=i=>A.bears[i].rig.root.position.distanceTo(p);
@@ -294,6 +354,16 @@ function command(text){
   if(/tu tu|tu sat|muon chet|chet cho (xong|roi)|chan song|(khong|ko|k|kh|hok|hong|khum) (con )?(muon|thiet) song|tu lam (dau|hai)/.test(bare(norm(text)))&&!/(^| )từ từ( |$)/.test(norm(text)))
     return 'Mình lo cho bạn lắm. Đừng ở một mình lúc này: nói ngay với người lớn bạn tin, hoặc gọi 111. Đang nguy hiểm thì gọi 115.';
   if(!on||!A.state.autoLife||A.state.paused||document.querySelector('#btnChill.active'))return 'Bật AI, tắt Tạm dừng và Góc chill thì các bạn mới nghe được.';
+  const q=' '+norm(text)+' ',now=new Date();
+  if(/ mấy giờ /.test(q))return 'Bây giờ là '+now.getHours()+' giờ '+now.getMinutes()+' phút.';
+  if(/ (thứ mấy|ngày mấy|ngày bao nhiêu) /.test(q))return 'Hôm nay '+now.toLocaleDateString('vi-VN',{weekday:'long',day:'numeric',month:'numeric',year:'numeric'})+'.';
+  if(/ (ai rảnh|ai đang làm gì|mọi người đang làm gì) /.test(q))return Object.values(A.bears).map(b=>b.name+': '+(b.actionLabel||'đang rảnh')).join('; ');
+  const m=text.match(/(-?\d+(?:[.,]\d+)?)\s*([-+*x:\/])\s*(-?\d+(?:[.,]\d+)?)/);
+  if(m){const a=+m[1].replace(',','.'),b=+m[3].replace(',','.'),r={'+':a+b,'-':a-b,'*':a*b,x:a*b,':':a/b,'/':a/b}[m[2]];return Number.isFinite(r)?'Kết quả là '+Math.round(r*1e6)/1e6:'Không chia cho 0 được nha.'}
+  const want=/ (đưa|lấy|mang|cho|cầm) /.test(q)&&!/ (đừng|khỏi) /.test(q)&&itemOf(text);
+  if(want){const t=targets(text).ids,list=t.length?t:[free()[0]||Object.keys(A.bears)[0]];
+    list.forEach(i=>{if(talkNow&&talkNow.ids.includes(i)){talkNow.ids.forEach(j=>release(j,false));talkNow=null}hold(i,want,10);A.say(i,'Dạ có ngay nè',3)});
+    return list.map(i=>A.bears[i].name).join(', ')+' lấy ra rồi nè.'}
   const {ids,rest}=targets(text),neg=/ (đừng|khỏi|không được|thôi đừng|dung|khoi|cấm) /.test(rest);
   let what=intent(rest);
   if(!what)what=ids.length>1?'talk':null;
@@ -573,7 +643,7 @@ const TRAITS=[
  {ten:'mê game',mê:['game','phone'],ghét:['read','typing','sofa_sleep'],auto:'game',vui:['Lên kèo!','Đợi câu này nãy giờ'],cãi:['Đang dở trận mà!','Một ván nữa thôi rồi làm…']},
  {ten:'năng động',mê:['ball','stretch','window','talk'],ghét:['sofa_sleep','sofa_rest','phone'],auto:'stretch',vui:['Đi liền đi liền!','Khoái nha!'],cãi:['Ngồi không chán lắm á…','Tui còn sung mà!']}];
 window.boTraits=id=>{const A=window.boApi,n=Object.keys(A.bears).indexOf(id);return TRAITS[Math.max(0,n)%TRAITS.length]};
-const pick=a=>a[Math.random()*a.length|0];
+const pick=a=>a[Math.random()*a.length|0],mood={};
 const who=ids=>ids.map(i=>api().bears[i].name).join(', ')||'một bé đang rảnh';
 const idle=i=>!C.doing[i]&&!api().bears[i].walking&&!C.talking(i);
 function run(){
@@ -585,7 +655,8 @@ function run(){
   s.at??=now+s.delay*1000;if(now<s.at)continue;
   if(!s.ids.length){const f=C.free().filter(i=>!C.held.has(i));if(!f.length)continue;s.ids=[f[0]]}
   if(!s.first&&!s.ids.every(idle)){s.ids.forEach(i=>C.doing[i]?.job==='chat'&&C.release(i));continue}
-  if(!s.neg&&!['back','quiet','talk'].includes(s.k)&&!s.mood){s.mood=true;const i=s.ids[0],t=window.boTraits(i),love=t.mê.includes(s.k),r=Math.random();
+  if(!s.neg&&!['back','quiet','talk'].includes(s.k)&&!s.mood){s.mood=true;const i=s.ids[0],t=window.boTraits(i),love=t.mê.includes(s.k),r=Math.random(),m=mood[i]?.until>Date.now()?mood[i]:null;
+   if(m){api().say(i,m.good?'Có ngay, có ngay!':'Còn giận đó nha…',2.8);s.at=now+(m.good?900:4000);if(!m.good){s.ids.forEach(x=>C.release(x,false));s.first=true}continue}
    if(love&&r<.6){api().say(i,pick(t.vui),2.4);s.at=now+1800;continue}
    if(t.ghét.includes(s.k)&&r<.45){s.ids.forEach(x=>C.release(x,false));api().say(i,pick(t.cãi),2.8);s.at=now+3000;s.first=true;continue}}
   s.started=C.exec(s);if(s.started&&s.secs&&s.k!=='talk')s.until=now+s.secs*1000;
@@ -597,7 +668,13 @@ window.boCommand=function(input){
  const bare=strip(raw.toLowerCase());
  if(/tu tu|tu sat|muon chet|chet cho|chan song|muon song|tu lam (dau|hai)|^(day|hoc) ai|huong dan|tro giup|cau da hoc|bo nho hoc/.test(bare)||!api()?.k)return base(raw);
  if(/tinh cach|tinh net/.test(bare))return Object.entries(api().bears).map(([i,b])=>b.name+': '+window.boTraits(i).ten).join('\n');
+ const low=raw.toLowerCase().normalize('NFC');
+ if(/(^| )(thân|than thiet|ai thân)/.test(low)&&/ai|thiết|thiet/.test(low)){const L=window.boBonds?.()||[];return L.length?L.map(([k,n])=>who(k.split('+').filter(i=>api().bears[i]))+': '+n+' lần tám').join('\n'):'Chưa cặp nào thân cả.'}
  const r=analyze(raw,names(),ctx);
+ const good=/giỏi|tốt lắm|làm tốt|khen|tuyệt vời|gioi lam|lam tot/.test(low),bad=/tệ quá|lười|dở quá|làm ăn kiểu|mắng|te qua|luoi qua/.test(low);
+ if((good||bad)&&!r.steps.length){const all=Object.keys(api().bears),named=all.filter(i=>low.includes(api().bears[i].name.toLowerCase())),ids=named.length?named:all;
+  ids.forEach(i=>{mood[i]={good,until:Date.now()+90000};api().say(i,pick(good?['Hihi, em cảm ơn!','Được khen là có sức liền','Em còn làm tốt hơn nữa']:['Buồn ghê…','Em cố rồi mà','Hứ, dỗi luôn']),3.5)});
+  return who(ids)+(good?' đang rất hăng.':' đang dỗi một lúc.')}
  if(r.question){const ids=r.steps[0]?.ids.length?r.steps[0].ids:Object.keys(api().bears);return ids.map(i=>api().bears[i].name+': '+(api().bears[i].actionLabel||'đang rảnh')).join(' · ')}
  if(!r.steps.length)return r.notes[0]||base(raw);
  if(!C.ready())return base(raw);
