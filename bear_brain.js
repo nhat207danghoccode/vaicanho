@@ -947,20 +947,62 @@ function makeMan(root){
 
 /* 3 phương tiện, đầu xe hướng +x */
 function wheel(g,r,x,z,w=.16){const h=group(g,x,r,z);h.rotation.x=Math.PI/2;cyl(h,r,r,w,0x1d1d26,0,0,0);cyl(h,r*.45,r*.45,w+.02,0xc9ced9,0,0,0);box(h,r*1.5,w+.03,.05,0x8a93b0,0,0,0);return h}
+/* thanh nối 2 điểm */
+function bar(g,c,a,b,r=.03){const o=cyl(g,r,r,1,c,(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2,8),v=o.position.clone().set(b[0]-a[0],b[1]-a[1],b[2]-a[2]),n=v.length();o.scale.y=n;o.quaternion.setFromUnitVectors(v.clone().set(0,1,0),v.normalize());return o}
 const XE={
- moto(g){const w=[wheel(g,.3,-.55,0),wheel(g,.3,.6,0)];box(g,.85,.22,.3,0xff5340,-.08,.5,0);box(g,.55,.1,.28,0x23304a,-.28,.66,0);box(g,.25,.55,.34,0xff5340,.45,.66,0);
-  box(g,.07,.4,.07,0x8a93b0,.55,1.02,0);box(g,.07,.06,.6,0x23304a,.53,1.2,0);ball(g,.09,0xfff3a0,.63,1.02,0);box(g,.46,.42,.44,0xff8a2a,-.72,.86,0);box(g,.47,.06,.45,0xffffff,-.72,.92,0);
-  return{w,seat:.3,speed:5}},
- car(g){const Y=0xf6c317,D=0x151821,w=[];for(const x of[-.85,.85])for(const z of[-.56,.56])w.push(wheel(g,.27,x,z,.22));
-  box(g,2.3,.24,1.08,Y,0,.38,0);box(g,.8,.16,1.02,Y,.82,.54,0).rotation.z=-.16;box(g,.75,.3,.9,D,-.05,.64,0);box(g,.55,.3,.86,D,.33,.61,0).rotation.z=-.55;box(g,.5,.06,.9,Y,-.2,.82,0);
-  box(g,.62,.2,1.02,Y,-.78,.57,0);box(g,.22,.05,1.24,D,-1.12,.86,0);for(const z of[-.42,.42]){box(g,.07,.2,.07,D,-1.1,.72,z);box(g,.07,.07,.26,0xeafcff,1.16,.43,z*.9);box(g,.04,.07,.24,0xff3b4e,-1.16,.45,z*.9);box(g,.42,.13,.02,D,-.42,.43,z*1.3)}
-  return{w,seat:.05,speed:7.5}},
- plane(g){const W=0xf4f7ff,C=0x2f7bd9,w=[wheel(g,.16,.45,-.42,.1),wheel(g,.16,.45,.42,.1),wheel(g,.12,-.95,0,.08)];
-  cyl(g,.36,.2,2.2,W,0,.72,0).rotation.z=-Math.PI/2;ball(g,.36,C,1.1,.72,0).scale.x=.7;ball(g,.27,0x9fe3ff,.45,1.02,0).scale.x=1.4;
-  box(g,.6,.07,3.3,C,.15,.78,0);box(g,.34,.06,1.2,C,-1,.82,0);box(g,.34,.5,.07,0xff5340,-1.05,1.1,0);for(const z of[-.42,.42])box(g,.06,.45,.06,0x8a93b0,.45,.38,z);
-  const prop=group(g,1.4,.72,0);box(prop,.05,1,.11,0x23304a,0,0,0);box(prop,.05,.11,1,0x23304a,0,0,0);ball(prop,.09,0xffd45c,.03,0,0);
-  return{w,prop,seat:.5,speed:6.5,fly:true}}};
-const KINDS=['moto','car','plane'],XENAME={moto:'xe máy',car:'siêu xe',plane:'máy bay'};
+ moto(g){const K=0xf1ead8,N=0x8b6f5c,D=0x26262c,S=0xc3c8d2,w=[wheel(g,.3,-.62,0),wheel(g,.3,.68,0)];
+  box(g,.78,.14,.4,K,.04,.36,0);box(g,.5,.14,.34,N,-.06,.48,0);box(g,.55,.28,.38,K,-.55,.56,0); // sàn để chân, thân sau
+  bar(g,S,[.68,.3,.13],[.45,.95,.1],.04);bar(g,S,[.68,.3,-.13],[.45,.95,-.1],.04);box(g,.42,.09,.3,K,.68,.63,0);
+  box(g,.2,.6,.34,K,.43,.82,0).rotation.z=.25;ball(g,.17,K,.36,1.14,0);cyl(g,.12,.12,.07,S,.5,1.15,0).rotation.z=Math.PI/2;ball(g,.085,0xfff6c0,.53,1.15,0);
+  bar(g,D,[.34,1.2,0],[.26,1.4,0],.04);bar(g,D,[.26,1.4,-.36],[.26,1.4,.36],.028);for(const z of[-.3,.3]){ball(g,.05,D,.24,1.4,z*1.25);bar(g,D,[.3,1.42,z*.8],[.34,1.58,z],.012);ball(g,.055,D,.34,1.59,z)}
+  box(g,.34,.02,.42,S,.86,.86,0);for(const y of[.98,1.11])for(const z of[-.21,.21])bar(g,S,[.69,y,z],[1.03,y,z],.011);for(const y of[.98,1.11])for(const x of[.69,1.03])bar(g,S,[x,y,-.21],[x,y,.21],.011);
+  for(const x of[.69,.8,.92,1.03])for(const z of[-.21,.21])bar(g,S,[x,.86,z],[x,1.11,z],.008);
+  bar(g,K,[-.25,.55,0],[-.25,.74,0],.06);box(g,.34,.14,.34,N,-.25,.8,0);box(g,.46,.14,.34,N,-.72,.82,0);bar(g,K,[-.95,.8,0],[-.99,1.2,0],.04);box(g,.1,.22,.34,N,-.99,1.22,0);
+  for(const z of[-.19,.19]){bar(g,S,[-.62,.3,z],[-.78,.74,z],.02);for(let i=0;i<4;i++)ball(g,.045,D,-.66-i*.028,.4+i*.077,z).scale.y=.45}
+  return{w,seat:.45,speed:5}},
+ car(g){const P=0x7a22c9,D=0x121218,G=0x1b2233,w=[];
+  // khối vát: mỗi đầu là [y đáy, y đỉnh, nửa rộng đáy, nửa rộng đỉnh]
+  const solid=(p,c,xa,xb,A,B,gloss=c===P)=>{const geo=new (api().k.Ge)(1,1,1),v=geo.attributes.position;
+   for(let i=0;i<v.count;i++){const e=v.getX(i)>0?B:A,top=v.getY(i)>0;v.setXYZ(i,v.getX(i)>0?xb:xa,top?e[1]:e[0],Math.sign(v.getZ(i))*(top?e[3]:e[2]))}
+   geo.computeVertexNormals();const o=mesh(p,geo,c);if(gloss){o.material.roughness=.25;o.material.metalness=.35}return o};
+  solid(g,D,-1.38,1.5,[.17,.27,.58,.58],[.17,.22,.5,.5]);                 // gầm và mép cản trước
+  solid(g,P,.55,1.48,[.24,.6,.62,.52],[.22,.31,.46,.4]);                  // mũi nhọn
+  solid(g,P,-.55,.55,[.24,.58,.6,.53],[.24,.6,.62,.52]);                  // thân giữa
+  solid(g,P,-1.34,-.55,[.3,.66,.62,.54],[.24,.58,.6,.53]);                // đuôi
+  solid(g,G,.02,.62,[.57,.91,.47,.33],[.57,.6,.5,.46]);                   // kính lái
+  solid(g,G,-.42,.02,[.57,.91,.47,.33],[.57,.91,.47,.33]);                // kính hông
+  solid(g,P,-.44,.06,[.9,.95,.34,.3],[.9,.94,.33,.3]);                    // nóc
+  solid(g,P,-1.18,-.42,[.62,.69,.45,.4],[.6,.93,.46,.32]);                // lưng dốc
+  for(let i=0;i<4;i++){const x=-.98+i*.13;box(g,.07,.02,.44-i*.03,D,x,.735+i*.062,0).rotation.z=.4}
+  solid(g,D,-1.4,-1.33,[.26,.62,.55,.5],[.26,.62,.55,.5]);box(g,.1,.04,1.1,P,-1.34,.69,0);
+  for(const s of[-1,1]){
+   box(g,.1,.06,.3,0xff3b4e,-1.41,.52,s*.34);box(g,.06,.08,.07,0xc3c8d2,-1.42,.32,s*.2);
+   const l=box(g,.3,.03,.1,D,1.12,.445,s*.34);l.rotation.z=-.3;l.rotation.y=s*.16;box(g,.2,.022,.03,0xeafcff,1.16,.447,s*.35).rotation.z=-.3;
+   box(g,.16,.09,.2,D,1.45,.25,s*.27);                                    // hốc gió trước
+   const v=box(g,.34,.24,.05,D,-.56,.45,s*.605);v.rotation.z=-.35;        // hốc gió hông
+   box(g,.14,.07,.2,P,.45,.69,s*.64);box(g,.04,.03,.14,D,.45,.64,s*.56);  // gương
+   box(g,1.05,.06,.05,D,.02,.25,s*.61)}
+  for(const x of[-.9,.92])for(const s of[-1,1]){const h=group(g,x,.32,s*.6);h.rotation.x=Math.PI/2;
+   cyl(h,.32,.32,.22,0x17171d,0,0,0,24);cyl(h,.225,.225,.225,0x3a3d48,0,0,0,24);cyl(h,.19,.19,.232,0x0b0b0f,0,0,0,24);
+   for(let i=0;i<5;i++){const q=i*Math.PI*.4,o=box(h,.2,.25,.035,0x2a2c35,Math.cos(q)*.1,0,Math.sin(q)*.1);o.rotation.y=-q}
+   cyl(h,.05,.05,.27,0x8a93b0,0,0,0,10);w.push(h);box(g,.07,.17,.012,0xff2436,x+.13,.32,s*.722)}
+  const doors=[-1,1].map(s=>{const d=group(g,.5,.5,s*.625);solid(d,P,-.84,0,[-.2,.1,.012,.012],[-.2,.08,.012,.012]);
+   const k=box(d,.62,.3,.02,G,-.48,.23,-s*.11);k.rotation.x=-s*.38;box(d,.14,.025,.02,D,-.66,.03,s*.02);return{d,s}});
+  let open=0;return{w,seat:.05,speed:7.5,anim(dt,step){open+=((['near','give','use','back'].includes(step)?1:0)-open)*Math.min(1,dt*4);
+   for(const {d,s} of doors){d.rotation.z=-open*1.1;d.position.z=s*(.625+open*.09);d.rotation.x=s*open*.12}}}},
+ plane(g){const G=0x8a5a30,D=0x553419,C=0xd8bd8c,w=[];
+  const hull=cyl(g,.3,.12,1.5,G,-.1,.58,0,8);hull.rotation.z=Math.PI/2;cyl(g,.01,.3,.55,D,.92,.58,0,8).rotation.z=-Math.PI/2;box(g,.9,.05,.5,D,-.05,.86,0);
+  for(const z of[-.42,.42]){bar(g,D,[-.7,.05,z],[.7,.05,z],.045);bar(g,D,[.7,.05,z],[.85,.18,z],.04);for(const x of[-.4,.4])bar(g,D,[x,.05,z],[x*.7,.52,z*.5],.035)}
+  for(const z of[-.25,.25])bar(g,D,[-.28,.8,z],[0,1.75,0],.035);bar(g,D,[0,.8,0],[0,1.85,0],.045);ball(g,.08,D,0,1.88,0);
+  const wings=[-1,1].map(s=>{const h=group(g,0,1.05,s*.28),L=1.9;
+   bar(h,D,[.18,0,0],[.02,0,s*L],.035);bar(h,D,[-.42,0,0],[-.06,0,s*L],.03);
+   for(let i=0;i<=8;i++){const q=i/8,f=.18-.16*q,b=-.42+.36*q;bar(h,G,[f,0,s*L*q],[b,0,s*L*q],.018);if(i<8)bar(h,G,[f,0,s*L*q],[-.42+.36*(q+.125),0,s*L*(q+.125)],.012);
+    if(i<8)box(h,(f-b)*.8,.008,L/9,C,(f+b)/2,-.015,s*L*(q+.062))}
+   bar(g,0x3a2a1c,[0,1.85,0],[.1,1.05,s*1.3],.008);return{h,s}});
+  bar(g,D,[-.8,.6,0],[-1.6,.72,0],.03);for(const s of[-1,1]){bar(g,D,[-1.15,.65,0],[-1.7,.74,s*.45],.018)}box(g,.42,.012,.5,C,-1.45,.72,0);
+  let ph=0;return{w,seat:.55,speed:6,fly:true,anim(dt,step){const f=step==='arrive'||step==='leave'||step==='open';ph+=dt*(f?9:2);
+   for(const {h,s} of wings)h.rotation.x=-s*(f?Math.sin(ph)*.38+.06:Math.sin(ph)*.06+.04)}}}};
+const KINDS=['moto','car','plane'],XENAME={moto:'xe điện',car:'siêu xe',plane:'máy bay cánh vỗ'};
 
 /* cổng hư không: vòng hạt xoáy */
 function portal(root,x,y){const g=group(root,x,y,LANE),dots=[];
@@ -1003,6 +1045,7 @@ function end(){if(!run)return;const A=api();free(run.cust);core().held.delete(ru
 const to=s=>{run.step=s;run.t=0};
 
 function ride(on){const r=run,m=r.man;
+ const an=!(on&&r.kind==='car');m.body.visible=an;m.legs.forEach(l=>l.visible=an); // xe mui kín: người ngồi bên trong
  if(on){m.m.position.set(r.car.position.x-(r.kind==='car'?.15:.2),r.car.position.y+r.spec.seat,LANE);m.m.rotation.y=Math.PI/2;
   m.legs.forEach(l=>l.rotation.x=-1.4);m.arms.forEach(a=>a.rotation.set(-1.1,0,0));m.parcel.visible=false}
  else{m.legs.forEach(l=>l.rotation.x=0);m.arms.forEach(a=>a.rotation.set(0,0,0))}}
@@ -1022,7 +1065,7 @@ function tick(dt){
   if(q.age>1.6){r.root.remove(q.g);r.portals.splice(r.portals.indexOf(q),1)}}
  const moving=['arrive','leave'].includes(r.step);
  if(moving)sp.w.forEach(w=>w.rotation.y-=dt*sp.speed*3);
- if(sp.prop)sp.prop.rotation.x+=dt*(moving||r.step==='open'?28:4);
+ sp.anim?.(dt,r.step);
  const dist=Math.hypot(cp.x-m.m.position.x,cp.z-m.m.position.z),spot=[cp.x+(cp.x>0?-1:1)*.95,Math.min(LANE-.6,cp.z+.75)];
  // giữ khách đứng chờ nhận hàng
  if(['near','give','use'].includes(r.step)){core().held.add(r.cust);
@@ -1066,7 +1109,7 @@ window.boCommand=text=>{
  const bare=x=>String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
  const who=Object.keys(A.bears).find(i=>(' '+s+' ').includes(' '+bare(A.bears[i].name)+' '));
  const item=[['pizza',/pizza/],['boba',/tra sua/],['flower',/\bhoa\b/],['gift',/\bqua\b/],['headset',/tai nghe/],['books',/\bsach\b/]].find(x=>x[1].test(s))?.[0];
- const kind=/may bay/.test(s)?'plane':/lambo|sieu xe|o to|xe hoi/.test(s)?'car':/xe may/.test(s)?'moto':undefined;
+ const kind=/may bay/.test(s)?'plane':/lambo|sieu xe|o to|xe hoi/.test(s)?'car':/xe may|xe dien|xe dap/.test(s)?'moto':undefined;
  if(!start(who,item,kind))return 'Chưa bạn nào rảnh để nhận hàng, thử lại sau nha.';
  return 'Shipper đang tới bằng '+XENAME[run.kind]+', giao cho '+A.bears[run.cust].name+'.'};
 const C_ready=()=>!!core()?.ready();
