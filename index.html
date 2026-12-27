@@ -4439,7 +4439,10 @@ if(savedTheme){
 #classroom3DClose:hover,#classroom3DClose:active{background:#eef0fb}
 #classroom3DClose:focus-visible{outline:2px solid #4b5bff;outline-offset:1px}
 #classroom3DClose svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-#classroom3DFrame{flex:1 1 auto;width:100%;min-height:0;border:0;display:block;background:#080b16}
+#classroom3DFrame{flex:1 1 auto;width:100%;min-height:0;border:0;display:block;background:#d3f1e9}
+#ccLoad{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;pointer-events:none;text-align:center;color:#3b2f5c;font:600 15px system-ui,sans-serif;white-space:nowrap}
+#ccLoad::before{content:'';display:block;width:40px;height:40px;margin:0 auto 12px;border-radius:50%;border:5px solid #b9a8ee;border-top-color:#7054c5;animation:ccSpin .9s linear infinite}
+@keyframes ccSpin{to{transform:rotate(360deg)}}
 </style>
 <div id="classroom3DShell" aria-hidden="true"><div id="classroom3DBar"><button id="classroom3DClose" type="button" onclick="closeClassroom3D()" aria-label="Quay lại"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Quay lại</span></button></div><iframe id="classroom3DFrame" title="Góc chill" allow="autoplay; fullscreen; gamepad; gyroscope; accelerometer"></iframe></div>
 <script>
@@ -4451,6 +4454,8 @@ function openClassroom3D(){
  document.documentElement.classList.add('chill-open');document.body.classList.add('chill-open');fitClassroom3D();
  if(!frame.dataset.loaded){
   frame.dataset.loaded='1';
+   const wait=document.createElement('div');wait.id='ccLoad';wait.textContent='Đang vào góc chill…';shell.append(wait);
+   frame.addEventListener('load',function done(){if(!frame.getAttribute('src')&&!frame.srcdoc)return;wait.remove();frame.removeEventListener('load',done)});
   /* GitHub raw trả HTML dạng chữ thường nên phải tải về rồi nạp vào khung; assets lấy qua jsDelivr để đúng kiểu file */
   fetch(BEAR_URL,{method:'HEAD'}).then(r=>{if(!r.ok)throw 0;frame.src=BEAR_URL;}).catch(()=>{
   fetch('https://raw.githubusercontent.com/nhat207danghoccode/vaicanho/refs/heads/main/1.html?_='+Date.now()).then(r=>{if(!r.ok)throw new Error(r.status);return r.text();})
