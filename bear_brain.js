@@ -960,36 +960,47 @@ const XE={
   bar(g,K,[-.25,.55,0],[-.25,.74,0],.06);box(g,.34,.14,.34,N,-.25,.8,0);box(g,.46,.14,.34,N,-.72,.82,0);bar(g,K,[-.95,.8,0],[-.99,1.2,0],.04);box(g,.1,.22,.34,N,-.99,1.22,0);
   for(const z of[-.19,.19]){bar(g,S,[-.62,.3,z],[-.78,.74,z],.02);for(let i=0;i<4;i++)ball(g,.045,D,-.66-i*.028,.4+i*.077,z).scale.y=.45}
   return{w,seat:.45,speed:5}},
- car(g){const P=0x7a22c9,D=0x121218,G=0x1b2233,w=[];
-  // khối vát: mỗi đầu là [y đáy, y đỉnh, nửa rộng đáy, nửa rộng đỉnh]
-  const solid=(p,c,xa,xb,A,B,gloss=c===P)=>{const geo=new (api().k.Ge)(1,1,1),v=geo.attributes.position;
-   for(let i=0;i<v.count;i++){const e=v.getX(i)>0?B:A,top=v.getY(i)>0;v.setXYZ(i,v.getX(i)>0?xb:xa,top?e[1]:e[0],Math.sign(v.getZ(i))*(top?e[3]:e[2]))}
-   geo.computeVertexNormals();const o=mesh(p,geo,c);if(gloss){o.material.roughness=.25;o.material.metalness=.35}return o};
-  solid(g,D,-1.38,1.5,[.17,.27,.58,.58],[.17,.22,.5,.5]);                 // gầm và mép cản trước
-  solid(g,P,.55,1.48,[.24,.6,.62,.52],[.22,.31,.46,.4]);                  // mũi nhọn
-  solid(g,P,-.55,.55,[.24,.58,.6,.53],[.24,.6,.62,.52]);                  // thân giữa
-  solid(g,P,-1.34,-.55,[.3,.66,.62,.54],[.24,.58,.6,.53]);                // đuôi
-  solid(g,G,.02,.62,[.57,.91,.47,.33],[.57,.6,.5,.46]);                   // kính lái
-  solid(g,G,-.42,.02,[.57,.91,.47,.33],[.57,.91,.47,.33]);                // kính hông
-  solid(g,P,-.44,.06,[.9,.95,.34,.3],[.9,.94,.33,.3]);                    // nóc
-  solid(g,P,-1.18,-.42,[.62,.69,.45,.4],[.6,.93,.46,.32]);                // lưng dốc
-  for(let i=0;i<4;i++){const x=-.98+i*.13;box(g,.07,.02,.44-i*.03,D,x,.735+i*.062,0).rotation.z=.4}
-  solid(g,D,-1.4,-1.33,[.26,.62,.55,.5],[.26,.62,.55,.5]);box(g,.1,.04,1.1,P,-1.34,.69,0);
+ car(g){const P=0x7a22c9,D=0x121218,G=0x0f1526,w=[];
+  const paint=(o,r=.18,m=.45)=>{o.material.roughness=r;o.material.metalness=m;return o};
+  // đường cong mượt đi qua các mốc [x, giá trị]
+  const curve=pts=>x=>{let i=0;while(i<pts.length-2&&x>pts[i+1][0])i++;const [a,b]=[pts[i],pts[i+1]],p=pts[i-1]||a,n=pts[i+2]||b,t=Math.max(0,Math.min(1,(x-a[0])/(b[0]-a[0]))),
+   m0=(b[1]-p[1])/(b[0]-p[0])*(b[0]-a[0]),m1=(n[1]-a[1])/(n[0]-a[0])*(b[0]-a[0]),t2=t*t,t3=t2*t;return a[1]*(2*t3-3*t2+1)+m0*(t3-2*t2+t)+b[1]*(3*t2-2*t3)+m1*(t3-t2)};
+  // vỏ xe: uốn một khối hộp chia nhỏ theo mặt cắt, bo vai, khoét vòm bánh
+  const loft=(c,xa,xb,low,high,wide,{fender=0,arch=0,tuck=.14}={})=>{const geo=new (api().k.Ge)(1,1,1,72,5,12),v=geo.attributes.position;
+   for(let i=0;i<v.count;i++){const x=xa+(v.getX(i)+.5)*(xb-xa),t=v.getY(i)+.5,q=v.getZ(i)*2,a=Math.abs(q);
+    let lo=low(x),hi=high(x);
+    if(fender)hi+=a*a*a*(.21*Math.exp(-(((x-.92)/.3)**2))+.05*Math.exp(-(((x+.9)/.34)**2)));
+    if(arch&&a>.6)for(const cx of[-.9,.92]){const d=Math.abs(x-cx);if(d<.37)lo=Math.max(lo,Math.min(hi-.025,.32+Math.sqrt(.37*.37-d*d)))}
+    v.setXYZ(i,x,lo+(hi-lo)*t-.045*a**8*t,q*wide(x)*(1-tuck*t*t*t-.05*(1-t)**3))}
+   geo.computeVertexNormals();return mesh(g,geo,c)};
+  const flat=y=>()=>y;
+  const W=curve([[-1.38,.57],[-.9,.68],[-.25,.57],[.35,.58],[.92,.66],[1.3,.55],[1.52,.34]]);
+  const top=curve([[-1.38,.64],[-1,.7],[-.5,.67],[0,.6],[.55,.56],[1,.45],[1.35,.34],[1.52,.25]]);
+  paint(loft(P,-1.36,1.52,curve([[-1.36,.3],[-.6,.23],[1.2,.22],[1.52,.2]]),top,W,{fender:1,arch:1}));
+  loft(D,-1.3,1.47,flat(.15),flat(.25),x=>W(x)*.82,{tuck:0});                       // gầm
+  loft(D,1.3,1.6,flat(.16),flat(.19),curve([[1.3,.6],[1.6,.4]]),{tuck:0});          // cản trước
+  const roof=curve([[-.82,.64],[-.45,.85],[-.08,.95],[.2,.9],[.7,.55]]),cw=curve([[-.82,.42],[-.2,.5],[.7,.46]]);
+  paint(loft(G,-.82,.7,flat(.54),roof,cw,{tuck:.36}),.05,.7);                        // kính vòm
+  paint(loft(P,-.5,.12,x=>roof(x)-.035,x=>roof(x)+.012,x=>cw(x)*.66,{tuck:.05}));    // nóc
+  for(let i=0;i<4;i++){const x=-1.12+i*.13;box(g,.06,.025,.5-i*.03,D,x,top(x)+.008,0)}
+  box(g,.08,.34,1.02,D,-1.35,.44,0);
+  const wing=paint(box(g,.22,.04,1.2,P,-1.3,.76,0));wing.rotation.z=.12;for(const z of[-.4,.4])box(g,.06,.12,.04,D,-1.28,.69,z);
   for(const s of[-1,1]){
-   box(g,.1,.06,.3,0xff3b4e,-1.41,.52,s*.34);box(g,.06,.08,.07,0xc3c8d2,-1.42,.32,s*.2);
-   const l=box(g,.3,.03,.1,D,1.12,.445,s*.34);l.rotation.z=-.3;l.rotation.y=s*.16;box(g,.2,.022,.03,0xeafcff,1.16,.447,s*.35).rotation.z=-.3;
-   box(g,.16,.09,.2,D,1.45,.25,s*.27);                                    // hốc gió trước
-   const v=box(g,.34,.24,.05,D,-.56,.45,s*.605);v.rotation.z=-.35;        // hốc gió hông
-   box(g,.14,.07,.2,P,.45,.69,s*.64);box(g,.04,.03,.14,D,.45,.64,s*.56);  // gương
-   box(g,1.05,.06,.05,D,.02,.25,s*.61)}
+   box(g,.05,.05,.32,0xff3b4e,-1.4,.55,s*.32);const e=cyl(g,.055,.055,.08,0xc3c8d2,-1.39,.33,s*.17);e.rotation.z=Math.PI/2;
+   const l=box(g,.28,.03,.11,D,1.2,top(1.2)+.006,s*.31);l.rotation.z=-.42;l.rotation.y=s*.22;const n=box(g,.2,.022,.03,0xeafcff,1.23,top(1.23)+.02,s*.33);n.rotation.z=-.42;n.rotation.y=s*.22;
+   box(g,.06,.06,.22,D,1.5,.22,s*.19);
+   const k=box(g,.3,.2,.05,D,-.45,.43,s*(W(-.45)-.01));k.rotation.z=-.45;
+   paint(ball(g,.07,P,.48,.71,s*.64)).scale.set(1.4,.7,1);box(g,.04,.03,.14,D,.46,.67,s*.55);
+   box(g,.95,.07,.06,D,.01,.22,s*.6)}
+  const glow=cyl(g,1,1,.004,0xb46bff,0,.012,0,40);glow.scale.set(1.6,1,.8);glow.material.transparent=true;glow.material.opacity=.18;glow.castShadow=false;
   for(const x of[-.9,.92])for(const s of[-1,1]){const h=group(g,x,.32,s*.6);h.rotation.x=Math.PI/2;
-   cyl(h,.32,.32,.22,0x17171d,0,0,0,24);cyl(h,.225,.225,.225,0x3a3d48,0,0,0,24);cyl(h,.19,.19,.232,0x0b0b0f,0,0,0,24);
-   for(let i=0;i<5;i++){const q=i*Math.PI*.4,o=box(h,.2,.25,.035,0x2a2c35,Math.cos(q)*.1,0,Math.sin(q)*.1);o.rotation.y=-q}
-   cyl(h,.05,.05,.27,0x8a93b0,0,0,0,10);w.push(h);box(g,.07,.17,.012,0xff2436,x+.13,.32,s*.722)}
-  const doors=[-1,1].map(s=>{const d=group(g,.5,.5,s*.625);solid(d,P,-.84,0,[-.2,.1,.012,.012],[-.2,.08,.012,.012]);
-   const k=box(d,.62,.3,.02,G,-.48,.23,-s*.11);k.rotation.x=-s*.38;box(d,.14,.025,.02,D,-.66,.03,s*.02);return{d,s}});
+   cyl(h,.32,.32,.22,0x17171d,0,0,0,32);paint(cyl(h,.23,.23,.226,0xd6d9e2,0,0,0,32),.2,.8);cyl(h,.205,.205,.232,0x0b0b0f,0,0,0,32);
+   for(let i=0;i<5;i++){const q=i*Math.PI*.4;for(const d of[-.12,.12]){const o=paint(box(h,.2,.244,.022,0x4a4e5c,Math.cos(q+d)*.1,0,Math.sin(q+d)*.1),.25,.7);o.rotation.y=-q-d}}
+   paint(cyl(h,.05,.05,.256,0xd6d9e2,0,0,0,16),.2,.8);w.push(h);box(g,.07,.17,.012,0xff2436,x+.13,.32,s*.724)}
+  const doors=[-1,1].map(s=>{const d=group(g,.5,.5,s*.625);paint(box(d,.84,.27,.026,P,-.42,-.06,0));
+   const k=paint(box(d,.62,.28,.02,G,-.48,.23,-s*.13),.05,.7);k.rotation.x=-s*.42;k.name='kinhCua';k.visible=false;box(d,.14,.025,.02,D,-.66,.03,s*.02);return{d,s}});
   let open=0;return{w,seat:.05,speed:7.5,anim(dt,step){open+=((['near','give','use','back'].includes(step)?1:0)-open)*Math.min(1,dt*4);
-   for(const {d,s} of doors){d.rotation.z=-open*1.1;d.position.z=s*(.625+open*.09);d.rotation.x=s*open*.12}}}},
+   for(const {d,s} of doors){d.rotation.z=-open*1.1;d.position.z=s*(.625+open*.09);d.rotation.x=s*open*.12;d.children.forEach(o=>{if(o.name==='kinhCua')o.visible=open>.15})}}}},
  plane(g){const G=0x8a5a30,D=0x553419,C=0xd8bd8c,w=[];
   const hull=cyl(g,.3,.12,1.5,G,-.1,.58,0,8);hull.rotation.z=Math.PI/2;cyl(g,.01,.3,.55,D,.92,.58,0,8).rotation.z=-Math.PI/2;box(g,.9,.05,.5,D,-.05,.86,0);
   for(const z of[-.42,.42]){bar(g,D,[-.7,.05,z],[.7,.05,z],.045);bar(g,D,[.7,.05,z],[.85,.18,z],.04);for(const x of[-.4,.4])bar(g,D,[x,.05,z],[x*.7,.52,z*.5],.035)}
