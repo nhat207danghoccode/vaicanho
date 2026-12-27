@@ -48,11 +48,19 @@ try{localStorage.removeItem('boAIKey')}catch(e){}
 const api=()=>window.boApi;
 const cap=t=>t.replace(/^./,x=>x.toUpperCase());
 const taught=()=>(LS('boTaught')||'').split('\n').map(l=>l.split('|').map(x=>x.trim()).filter(Boolean)).filter(t=>t.length);
+const OFFICE={
+ talk:['Báo cáo tới đâu rồi?|Còn một trang nữa','Họp mấy giờ vậy?|Ba giờ, đừng quên nha','Sếp vừa nhắn gì đó|Thôi chết, để tui coi','Trưa nay ăn gì?|Cơm tấm đi','Mail khách trả chưa?|Gửi hồi nãy rồi','Deadline thứ mấy ta?|Thứ sáu, còn kịp','Máy in lại kẹt giấy|Để tui gỡ cho','Lương về chưa?|Chưa, đang ngóng đây'],
+ typing:['Gửi nốt cái mail này','File này lưu chưa ta','Deadline dí quá'],
+ read:['Đọc lại hợp đồng cái','Xem lại biên bản họp','Số liệu này hơi lạ'],
+ coffee:['Không cà phê không chạy nổi','Pha ly nữa rồi làm tiếp'],
+ eat:['Ăn lẹ còn vô họp'],phone:['Lướt xíu, sếp không thấy đâu'],game:['Một ván giờ nghỉ thôi'],
+ sofa_sleep:['Chợp mắt giờ trưa thôi'],sofa_rest:['Nghỉ giải lao cái'],stretch:['Ngồi máy mỏi lưng ghê'],window:['Nhìn xa cho đỡ mỏi mắt'],chin:['Nên làm việc nào trước ta']};
 function talk(topic){ // trả về các lượt thoại của một đoạn
   const mine=taught().filter(t=>topic==='talk'?t.length>1:t.length===1);
   const map=(window.MAP||{}).id||'office';
   // đoạn nói chuyện phải có người đáp và không kết thúc bằng câu hỏi bỏ lửng
   const bad=t=>(topic==='talk'&&(t.length<2||/\?\s*$/.test(t[t.length-1])))||(map==='sea'&&/gió|mưa|trời (nóng|lạnh)/i.test(t.join(' ')));
+  if(map==='office'&&OFFICE[topic]&&!(mine.length&&Math.random()<.5)){const L=OFFICE[topic],fresh=L.filter(x=>!recent.includes(cap(x.split('|')[0]))),t=(fresh.length?fresh:L)[Math.random()*(fresh.length||L.length)|0].split('|').map(cap);recent.push(t[0]);recent=recent.slice(-40);return t}
   let t,k=0;
   do t=mine.length&&Math.random()<.5?mine[Math.random()*mine.length|0]:boNet.write(map,topic,topic==='talk'?.6:.7).split(' | ');
   while((bad(t)||recent.includes(t[0]))&&++k<20);
@@ -69,7 +77,7 @@ const busy=job=>Object.values(doing).filter(d=>d.job===job).length>=(LIMIT[job]|
 const REPLY={'Ai uống không, tui pha luôn':'Cho tui một ly nha','Nhớ uống nước nha mọi người':'Rồi, uống liền nè',
   'Đừng ai gọi tui đó':'Ok, ngủ đi, tui canh cho'};
 const VIEW={camp:'Ngắm rừng đêm',sakura:'Ngắm hoa',sea:'Ngắm cá'};
-const NAME={cup:'Uống nước',cake:'Ăn bánh',bowl:'Ăn mì',book:'Đọc bài',phone:'Lướt điện thoại',game:'Chơi game',pillow:'Đang ngủ',ball:'Chơi banh'};
+const NAME={cup:'Uống nước',cake:'Ăn bánh',bowl:'Ăn mì',book:'Đọc tài liệu',phone:'Lướt điện thoại',game:'Chơi game',pillow:'Đang ngủ',ball:'Chơi banh'};
 // việc: [lệnh đi/đứng của game, vật phẩm, số giây làm]
 const JOB={coffee:['coffee','cup',9],eat:['sit','cake',9],read:['sit','book',11],typing:['typing','',10],phone:['sit','phone',9],game:['sit','game',10],
   sofa_sleep:['sofa_sleep','pillow',14],sofa_rest:['sofa_rest','phone',9],stretch:['stretch','',5],window:['window','',8],chin:['chin','',7]};
@@ -181,6 +189,7 @@ function decide(){
   let job=pick();
   for(let k=0;k<8&&(job===n.last||busy(job)||(job==='sofa_sleep'&&n.e>.5)||(job==='talk'&&clock<hush));k++)job=pick();
   if(busy(job)||(job==='talk'&&clock<hush))job='chin';
+  const fav=window.boTraits?.(a)?.auto;if(fav&&job!=='talk'&&Math.random()<.35&&!busy(fav))job=fav;
   n.last=job;
   if(job==='talk'){const others=list.filter(i=>i!==a);if(!talkNow&&others.length){n.s=0;n.b*=.3;const fresh=others.filter(i=>[a,i].sort().join()!==lastPair),c=(fresh.length?fresh:others)[Math.random()*(fresh.length||others.length)|0];lastPair=[a,c].sort().join();need[c].s*=.3;if(meet(a,c))return}job='chin'}
   if(job==='coffee'){job=some('coffee','coffee','eat');n.t=0}
@@ -257,7 +266,7 @@ function targets(text){
   for(const i in A.bears){const n=words(A.bears[i].name||i).join(' ');for(const v of plain?[bare(n)]:[n]){const m=' '+v+' ';if(rest.includes(m)){ids.push(i);rest=rest.replace(m,' ')}}}
   return{ids,rest};
 }
-const ACK={coffee:'Ừ, đi lấy nước liền',eat:'Ăn liền nè',read:'Ok, học thôi',phone:'Xem xíu thôi nha',game:'Một ván thôi đó',sofa_sleep:'Ngủ một lát đây',sofa_rest:'Nghỉ xíu nha',stretch:'Vươn vai cái nào',window:'Ra ngắm một lát',typing:'Làm liền đây',back:'Về chỗ đây',greet:'Chào nha',sad:'Có tụi mình ở đây nè, từ từ kể nghe',thanks:'Hihi, có gì đâu',bye:'Bye bye, mai ghé nữa nha',happy:'Ghê vậy! Chúc mừng nha',tease:'Ơ, sao nói tui vậy'};
+const ACK={coffee:'Ừ, đi lấy nước liền',eat:'Ăn liền nè',read:'Ok, đọc liền',phone:'Xem xíu thôi nha',game:'Một ván thôi đó',sofa_sleep:'Ngủ một lát đây',sofa_rest:'Nghỉ xíu nha',stretch:'Vươn vai cái nào',window:'Ra ngắm một lát',typing:'Làm liền đây',back:'Về chỗ đây',greet:'Chào nha',sad:'Có tụi mình ở đây nè, từ từ kể nghe',thanks:'Hihi, có gì đâu',bye:'Bye bye, mai ghé nữa nha',happy:'Ghê vậy! Chúc mừng nha',tease:'Ơ, sao nói tui vậy'};
 const CHAT=['greet','sad','thanks','bye','happy','tease','ask_doing','ask_name','joke'];
 const JOKES=['Con gì đập thì sống? Con tim đó','Cái gì càng lấy càng to? Cái hố','Sách toán buồn vì có quá nhiều bài toán','Tui định kể chuyện cái bút hết mực, mà nó không viết được'];
 function command(text){
@@ -536,6 +545,15 @@ window.boAnalyze=analyze;
 const C=window.boCore;if(!C)return;
 const api=()=>window.boApi,names=()=>Object.fromEntries(Object.entries(api().bears).map(([i,b])=>[i,b.name]));
 let plan=[],ctx={};
+/* ---- tính cách ---- */
+const TRAITS=[
+ {ten:'ham ngủ',mê:['sofa_sleep','sofa_rest'],ghét:['typing','read','stretch','ball'],auto:'sofa_sleep',vui:['Chuẩn ý tui luôn… khò','Cái này tui giỏi nhất'],cãi:['Cho ngủ thêm 5 phút đi mà…','Oáp… bắt tui làm thiệt hả?']},
+ {ten:'ham ăn',mê:['eat','noodles','snack','coffee'],ghét:['stretch','ball','typing'],auto:'eat',vui:['Có đồ ăn là có tui!','Nghe tới ăn là tỉnh liền'],cãi:['Bụng đói sao làm nổi…','Làm xong có bánh không đó?']},
+ {ten:'mọt sách',mê:['read','typing'],ghét:['game','phone','ball'],auto:'read',vui:['Đúng lúc đang muốn đọc','Để tui làm cho kỹ'],cãi:['Còn dở một chương mà…','Có bổ ích không đó?']},
+ {ten:'mê game',mê:['game','phone'],ghét:['read','typing','sofa_sleep'],auto:'game',vui:['Lên kèo!','Đợi câu này nãy giờ'],cãi:['Đang dở trận mà!','Một ván nữa thôi rồi làm…']},
+ {ten:'năng động',mê:['ball','stretch','window','talk'],ghét:['sofa_sleep','sofa_rest','phone'],auto:'stretch',vui:['Đi liền đi liền!','Khoái nha!'],cãi:['Ngồi không chán lắm á…','Tui còn sung mà!']}];
+window.boTraits=id=>{const A=window.boApi,n=Object.keys(A.bears).indexOf(id);return TRAITS[Math.max(0,n)%TRAITS.length]};
+const pick=a=>a[Math.random()*a.length|0];
 const who=ids=>ids.map(i=>api().bears[i].name).join(', ')||'một bé đang rảnh';
 const idle=i=>!C.doing[i]&&!api().bears[i].walking&&!C.talking(i);
 function run(){
@@ -547,6 +565,9 @@ function run(){
   s.at??=now+s.delay*1000;if(now<s.at)continue;
   if(!s.ids.length){const f=C.free().filter(i=>!C.held.has(i));if(!f.length)continue;s.ids=[f[0]]}
   if(!s.first&&!s.ids.every(idle)){s.ids.forEach(i=>C.doing[i]?.job==='chat'&&C.release(i));continue}
+  if(!s.neg&&!['back','quiet','talk'].includes(s.k)&&!s.mood){s.mood=true;const i=s.ids[0],t=window.boTraits(i),love=t.mê.includes(s.k),r=Math.random();
+   if(love&&r<.6){api().say(i,pick(t.vui),2.4);s.at=now+1800;continue}
+   if(t.ghét.includes(s.k)&&r<.45){s.ids.forEach(x=>C.release(x,false));api().say(i,pick(t.cãi),2.8);s.at=now+3000;s.first=true;continue}}
   s.started=C.exec(s);if(s.started&&s.secs&&s.k!=='talk')s.until=now+s.secs*1000;
   if(['back','quiet'].includes(s.k)||s.neg)s.done=true}
  plan=plan.filter(s=>!s.done);C.held.clear();plan.forEach(s=>s.ids.forEach(i=>C.held.add(i)))}
@@ -555,6 +576,7 @@ window.boCommand=function(input){
  const raw=String(input||'').trim(),base=C.base;
  const bare=strip(raw.toLowerCase());
  if(/tu tu|tu sat|muon chet|chet cho|chan song|muon song|tu lam (dau|hai)|^(day|hoc) ai|huong dan|tro giup|cau da hoc|bo nho hoc/.test(bare)||!api()?.k)return base(raw);
+ if(/tinh cach|tinh net/.test(bare))return Object.entries(api().bears).map(([i,b])=>b.name+': '+window.boTraits(i).ten).join('\n');
  const r=analyze(raw,names(),ctx);
  if(r.question){const ids=r.steps[0]?.ids.length?r.steps[0].ids:Object.keys(api().bears);return ids.map(i=>api().bears[i].name+': '+(api().bears[i].actionLabel||'đang rảnh')).join(' · ')}
  if(!r.steps.length)return r.notes[0]||base(raw);
