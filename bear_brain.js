@@ -931,18 +931,34 @@ const MAKE={
  books(g){[0x2f6b5a,0xc8434f,0x3f6fc4].forEach((c,i)=>{box(g,.38-i*.03,.07,.28,c,0,i*.08-.08,0);box(g,.34-i*.03,.045,.005,0xfff6e0,0,i*.08-.08,.142)})}};
 function itemIn(rig,name){const k=kit(rig);if(!k[name]){const g=group(rig.bodyGroup,0,1,.68);g.name='boItem';g.userData.kind=name;g.visible=false;MAKE[name](g);k[name]=g}return k[name]}
 
-/* nhân vật shipper: mũ bảo hiểm, đồng phục, balo, kiện hàng */
+/* nhân vật shipper: gấu mũ bảo hiểm, áo khoác đồng phục, thùng giao hàng, giày, găng */
 function makeMan(root){
- const m=group(root),UNI=0x12a37f,DARK=0x23304a,FUR=0xd99a5b;
- const legs=[-1,1].map(s=>{const l=group(m,s*.15,.42,0);cyl(l,.11,.1,.4,DARK,0,-.2,0);box(l,.2,.1,.28,0x2a1d18,0,-.39,.05);return l});
- const body=group(m,0,0,0);cyl(body,.3,.36,.62,UNI,0,.72,0);box(body,.5,.07,.05,0xffd45c,0,.78,.33);box(body,.17,.11,.02,0xffffff,.11,.91,.31);cyl(body,.365,.365,.07,DARK,0,.43,0);
- const pack=group(body,0,.82,-.45);box(pack,.66,.66,.34,0xff8a2a,0,0,0);box(pack,.68,.08,.36,0xffffff,0,.12,0);box(pack,.22,.22,.02,0xffffff,0,-.13,-.18);
- for(const s of[-1,1])box(body,.07,.5,.04,DARK,s*.21,.82,.31);
- const head=group(body,0,1.36,0);ball(head,.36,FUR,0,0,0);ball(head,.15,0xf6dcc0,0,-.1,.28).scale.z=.7;ball(head,.05,0x241713,0,-.06,.39);
- for(const s of[-1,1]){ball(head,.042,0x241713,s*.13,.04,.33);ball(head,.05,0xf29a9a,s*.23,-.09,.27).scale.z=.3;ball(head,.11,FUR,s*.36,.2,-.02)}
- ball(head,.4,0xff5340,0,.17,-.03).scale.set(1.04,.72,1.05);box(head,.56,.05,.2,0xff5340,0,.2,.34);box(head,.09,.03,.62,0xffffff,0,.46,-.04);box(head,.5,.07,.04,0x9fe3ff,0,.27,.39);
- const arms=[-1,1].map(s=>{const a=group(body,s*.34,.95,0);cyl(a,.085,.08,.42,UNI,0,-.2,0);ball(a,.09,FUR,0,-.43,0);return a});
+ const m=group(root),UNI=0x12b886,UNI2=0x0b7a5a,DARK=0x28324e,FUR=0xe3a766,CREAM=0xfbe6cc,EYE=0x1d1412,ORG=0xff7a1a,HAT=0xff4757,WHITE=0xffffff;
+ const gloss=o=>{o.material.roughness=.2;o.material.metalness=.25;return o};
+ const oval=(p,r,c,x,y,z,sx,sy,sz)=>{const o=ball(p,r,c,x,y,z);o.scale.set(sx,sy,sz);return o};
+ const legs=[-1,1].map(s=>{const l=group(m,s*.15,.46,0);cyl(l,.12,.095,.34,DARK,0,-.18,0);oval(l,.13,WHITE,0,-.4,.05,.95,.62,1.35);oval(l,.12,HAT,0,-.37,.07,.92,.55,1.2);return l});
+ const body=group(m,0,0,0);
+ oval(body,.34,UNI,0,.74,0,1,1.12,.9);cyl(body,.27,.3,.16,DARK,0,.48,0);
+ box(body,.035,.42,.03,WHITE,0,.76,.305);ball(body,.028,0xffd43b,0,.96,.29);
+ for(const s of[-1,1]){const k=box(body,.2,.07,.09,UNI2,s*.1,1.05,.22);k.rotation.z=s*.45;box(body,.16,.04,.03,0xfff3a0,s*.16,.66,.285).rotation.y=s*.5;box(body,.07,.42,.04,DARK,s*.22,.84,.25).rotation.z=-s*.12}
+ const badge=cyl(body,.065,.065,.025,0xffd43b,.14,.9,.29);badge.rotation.x=Math.PI/2;
+ // thùng giao hàng giữ nhiệt
+ const pk=group(body,0,.86,-.47);box(pk,.66,.6,.32,ORG,0,0,0);box(pk,.6,.66,.3,ORG,0,0,0);box(pk,.7,.12,.36,DARK,0,.31,0);box(pk,.68,.05,.34,WHITE,0,-.2,0);
+ const ic=cyl(pk,.15,.15,.02,WHITE,0,.02,-.17);ic.rotation.x=Math.PI/2;box(pk,.16,.11,.02,ORG,0,0,-.185);box(pk,.16,.025,.02,DARK,0,.06,-.187);
+ // đầu to tròn
+ const head=group(body,0,1.42,0);oval(head,.39,FUR,0,0,0,1.06,.96,1);
+ for(const s of[-1,1]){ball(head,.13,FUR,s*.37,.22,-.06);ball(head,.08,CREAM,s*.38,.22,.04);
+  gloss(oval(head,.062,EYE,s*.145,.02,.355,1,1.25,.6));ball(head,.02,WHITE,s*.145+.022,.055,.395);ball(head,.01,WHITE,s*.145-.018,.005,.395);
+  oval(head,.065,0xff8fa3,s*.25,-.09,.3,1.2,.75,.35)}
+ oval(head,.16,CREAM,0,-.12,.3,1.15,.85,.75);oval(head,.052,EYE,0,-.065,.42,1.2,.85,.8);
+ box(head,.012,.06,.012,EYE,0,-.12,.422);for(const s of[-1,1])box(head,.06,.013,.012,EYE,s*.026,-.158,.415).rotation.z=s*.45;
+ // mũ bảo hiểm bóng, có kính gạt lên
+ gloss(oval(head,.42,HAT,0,.17,-.05,1.06,.72,1.04));gloss(box(head,.6,.045,.2,HAT,0,.22,.32)).rotation.x=-.12;
+ gloss(oval(head,.2,0x9fe3ff,0,.34,.27,1.75,.5,.6));box(head,.09,.025,.56,WHITE,0,.475,-.08);
+ for(const s of[-1,1]){gloss(oval(head,.1,WHITE,s*.415,.1,-.04,.45,1,1));const d=box(head,.03,.34,.03,DARK,s*.39,-.08,.08);d.rotation.z=s*.28}
+ const arms=[-1,1].map(s=>{const a=group(body,s*.33,.97,0);ball(a,.11,UNI,0,0,0);cyl(a,.095,.08,.36,UNI,0,-.18,0);cyl(a,.092,.092,.06,WHITE,0,-.33,0);ball(a,.1,DARK,0,-.43,0);return a});
  const box1=parcel(group(body,0,.78,.55));
+ m.scale.setScalar(1.08);
  return{m,legs,arms,body,head,parcel:box1}}
 
 /* 3 phương tiện, đầu xe hướng +x */
@@ -960,7 +976,7 @@ const XE={
   bar(g,K,[-.25,.55,0],[-.25,.74,0],.06);box(g,.34,.14,.34,N,-.25,.8,0);box(g,.46,.14,.34,N,-.72,.82,0);bar(g,K,[-.95,.8,0],[-.99,1.2,0],.04);box(g,.1,.22,.34,N,-.99,1.22,0);
   for(const z of[-.19,.19]){bar(g,S,[-.62,.3,z],[-.78,.74,z],.02);for(let i=0;i<4;i++)ball(g,.045,D,-.66-i*.028,.4+i*.077,z).scale.y=.45}
   return{w,seat:.45,speed:5}},
- car(g){const P=0x7a22c9,D=0x121218,G=0x0f1526,w=[];
+ car(g,P=0x7a22c9,H=P,G=0x0f1526){const D=0x121218,w=[]; // P: thân, H: nóc/đuôi/gương
   const paint=(o,r=.18,m=.45)=>{o.material.roughness=r;o.material.metalness=m;return o};
   // đường cong mượt đi qua các mốc [x, giá trị]
   const curve=pts=>x=>{let i=0;while(i<pts.length-2&&x>pts[i+1][0])i++;const [a,b]=[pts[i],pts[i+1]],p=pts[i-1]||a,n=pts[i+2]||b,t=Math.max(0,Math.min(1,(x-a[0])/(b[0]-a[0]))),
@@ -981,18 +997,20 @@ const XE={
   loft(D,1.3,1.6,flat(.16),flat(.19),curve([[1.3,.6],[1.6,.4]]),{tuck:0});          // cản trước
   const roof=curve([[-.82,.64],[-.45,.85],[-.08,.95],[.2,.9],[.7,.55]]),cw=curve([[-.82,.42],[-.2,.5],[.7,.46]]);
   paint(loft(G,-.82,.7,flat(.54),roof,cw,{tuck:.36}),.05,.7);                        // kính vòm
-  paint(loft(P,-.5,.12,x=>roof(x)-.035,x=>roof(x)+.012,x=>cw(x)*.66,{tuck:.05}));    // nóc
+  paint(loft(H,-.5,.12,x=>roof(x)-.035,x=>roof(x)+.012,x=>cw(x)*.66,{tuck:.05}));    // nóc
   for(let i=0;i<4;i++){const x=-1.12+i*.13;box(g,.06,.025,.5-i*.03,D,x,top(x)+.008,0)}
   box(g,.08,.34,1.02,D,-1.35,.44,0);
-  const wing=paint(box(g,.22,.04,1.2,P,-1.3,.76,0));wing.rotation.z=.12;for(const z of[-.4,.4])box(g,.06,.12,.04,D,-1.28,.69,z);
+  const wing=paint(box(g,.22,.04,1.2,H,-1.3,.76,0));wing.rotation.z=.12;for(const z of[-.4,.4])box(g,.06,.12,.04,D,-1.28,.69,z);
   for(const s of[-1,1]){
    box(g,.05,.05,.32,0xff3b4e,-1.4,.55,s*.32);const e=cyl(g,.055,.055,.08,0xc3c8d2,-1.39,.33,s*.17);e.rotation.z=Math.PI/2;
    const l=box(g,.28,.03,.11,D,1.2,top(1.2)+.006,s*.31);l.rotation.z=-.42;l.rotation.y=s*.22;const n=box(g,.2,.022,.03,0xeafcff,1.23,top(1.23)+.02,s*.33);n.rotation.z=-.42;n.rotation.y=s*.22;
    box(g,.06,.06,.22,D,1.5,.22,s*.19);
    const k=box(g,.3,.2,.05,D,-.45,.43,s*(W(-.45)-.01));k.rotation.z=-.45;
-   paint(ball(g,.07,P,.48,.71,s*.64)).scale.set(1.4,.7,1);box(g,.04,.03,.14,D,.46,.67,s*.55);
-   box(g,.95,.07,.06,D,.01,.22,s*.6)}
-  const glow=cyl(g,1,1,.004,0xb46bff,0,.012,0,40);glow.scale.set(1.6,1,.8);glow.material.transparent=true;glow.material.opacity=.18;glow.castShadow=false;
+   paint(ball(g,.07,H,.48,.71,s*.64)).scale.set(1.4,.7,1);box(g,.04,.03,.14,D,.46,.67,s*.55);
+   box(g,.95,.07,.06,D,.01,.22,s*.6);
+   if(H!==P){paint(box(g,.9,.075,.03,H,.0,.31,s*.605));for(let i=0;i<3;i++){const t=box(g,.09,.2,.02,H,-.82+i*.15,.5,s*(W(-.82+i*.15)-.012));t.rotation.z=-.55}
+    const h=paint(box(g,.62,.014,.09,H,.98,top(.98)+.012,s*.16));h.rotation.z=-.24}}
+  const glow=cyl(g,1,1,.004,H!==P?0xff6b6b:0xb46bff,0,.012,0,40);glow.scale.set(1.6,1,.8);glow.material.transparent=true;glow.material.opacity=.18;glow.castShadow=false;
   for(const x of[-.9,.92])for(const s of[-1,1]){const h=group(g,x,.32,s*.6);h.rotation.x=Math.PI/2;
    cyl(h,.32,.32,.22,0x17171d,0,0,0,32);paint(cyl(h,.23,.23,.226,0xd6d9e2,0,0,0,32),.2,.8);cyl(h,.205,.205,.232,0x0b0b0f,0,0,0,32);
    for(let i=0;i<5;i++){const q=i*Math.PI*.4;for(const d of[-.12,.12]){const o=paint(box(h,.2,.244,.022,0x4a4e5c,Math.cos(q+d)*.1,0,Math.sin(q+d)*.1),.25,.7);o.rotation.y=-q-d}}
@@ -1001,6 +1019,36 @@ const XE={
    const k=paint(box(d,.62,.28,.02,G,-.48,.23,-s*.13),.05,.7);k.rotation.x=-s*.42;k.name='kinhCua';k.visible=false;box(d,.14,.025,.02,D,-.66,.03,s*.02);return{d,s}});
   let open=0;return{w,seat:.05,speed:7.5,anim(dt,step){open+=((['near','give','use','back'].includes(step)?1:0)-open)*Math.min(1,dt*4);
    for(const {d,s} of doors){d.rotation.z=-open*1.1;d.position.z=s*(.625+open*.09);d.rotation.x=s*open*.12;d.children.forEach(o=>{if(o.name==='kinhCua')o.visible=open>.15})}}}},
+ car2(g){const P=0x7a22c9,D=0x121218,G=0x1b2233,w=[];
+  // khối vát: mỗi đầu là [y đáy, y đỉnh, nửa rộng đáy, nửa rộng đỉnh]
+  const solid=(p,c,xa,xb,A,B,gloss=c===P)=>{const geo=new (api().k.Ge)(1,1,1),v=geo.attributes.position;
+   for(let i=0;i<v.count;i++){const e=v.getX(i)>0?B:A,top=v.getY(i)>0;v.setXYZ(i,v.getX(i)>0?xb:xa,top?e[1]:e[0],Math.sign(v.getZ(i))*(top?e[3]:e[2]))}
+   geo.computeVertexNormals();const o=mesh(p,geo,c);if(gloss){o.material.roughness=.25;o.material.metalness=.35}return o};
+  solid(g,D,-1.38,1.5,[.17,.27,.58,.58],[.17,.22,.5,.5]);                 // gầm và mép cản trước
+  solid(g,P,.55,1.48,[.24,.6,.62,.52],[.22,.31,.46,.4]);                  // mũi nhọn
+  solid(g,P,-.55,.55,[.24,.58,.6,.53],[.24,.6,.62,.52]);                  // thân giữa
+  solid(g,P,-1.34,-.55,[.3,.66,.62,.54],[.24,.58,.6,.53]);                // đuôi
+  solid(g,G,.02,.62,[.57,.91,.47,.33],[.57,.6,.5,.46]);                   // kính lái
+  solid(g,G,-.42,.02,[.57,.91,.47,.33],[.57,.91,.47,.33]);                // kính hông
+  solid(g,P,-.44,.06,[.9,.95,.34,.3],[.9,.94,.33,.3]);                    // nóc
+  solid(g,P,-1.18,-.42,[.62,.69,.45,.4],[.6,.93,.46,.32]);                // lưng dốc
+  for(let i=0;i<4;i++){const x=-.98+i*.13;box(g,.07,.02,.44-i*.03,D,x,.735+i*.062,0).rotation.z=.4}
+  solid(g,D,-1.4,-1.33,[.26,.62,.55,.5],[.26,.62,.55,.5]);box(g,.1,.04,1.1,P,-1.34,.69,0);
+  for(const s of[-1,1]){
+   box(g,.1,.06,.3,0xff3b4e,-1.41,.52,s*.34);box(g,.06,.08,.07,0xc3c8d2,-1.42,.32,s*.2);
+   const l=box(g,.3,.03,.1,D,1.12,.445,s*.34);l.rotation.z=-.3;l.rotation.y=s*.16;box(g,.2,.022,.03,0xeafcff,1.16,.447,s*.35).rotation.z=-.3;
+   box(g,.16,.09,.2,D,1.45,.25,s*.27);                                    // hốc gió trước
+   const v=box(g,.34,.24,.05,D,-.56,.45,s*.605);v.rotation.z=-.35;        // hốc gió hông
+   box(g,.14,.07,.2,P,.45,.69,s*.64);box(g,.04,.03,.14,D,.45,.64,s*.56);  // gương
+   box(g,1.05,.06,.05,D,.02,.25,s*.61)}
+  for(const x of[-.9,.92])for(const s of[-1,1]){const h=group(g,x,.32,s*.6);h.rotation.x=Math.PI/2;
+   cyl(h,.32,.32,.22,0x17171d,0,0,0,24);cyl(h,.225,.225,.225,0x3a3d48,0,0,0,24);cyl(h,.19,.19,.232,0x0b0b0f,0,0,0,24);
+   for(let i=0;i<5;i++){const q=i*Math.PI*.4,o=box(h,.2,.25,.035,0x2a2c35,Math.cos(q)*.1,0,Math.sin(q)*.1);o.rotation.y=-q}
+   cyl(h,.05,.05,.27,0x8a93b0,0,0,0,10);w.push(h);box(g,.07,.17,.012,0xff2436,x+.13,.32,s*.722)}
+  const doors=[-1,1].map(s=>{const d=group(g,.5,.5,s*.625);solid(d,P,-.84,0,[-.2,.1,.012,.012],[-.2,.08,.012,.012]);
+   const k=box(d,.62,.3,.02,G,-.48,.23,-s*.11);k.rotation.x=-s*.38;box(d,.14,.025,.02,D,-.66,.03,s*.02);return{d,s}});
+  let open=0;return{w,seat:.05,speed:7.5,anim(dt,step){open+=((['near','give','use','back'].includes(step)?1:0)-open)*Math.min(1,dt*4);
+   for(const {d,s} of doors){d.rotation.z=-open*1.1;d.position.z=s*(.625+open*.09);d.rotation.x=s*open*.12}}}},
  plane(g){const G=0x8a5a30,D=0x553419,C=0xd8bd8c,w=[];
   const hull=cyl(g,.3,.12,1.5,G,-.1,.58,0,8);hull.rotation.z=Math.PI/2;cyl(g,.01,.3,.55,D,.92,.58,0,8).rotation.z=-Math.PI/2;box(g,.9,.05,.5,D,-.05,.86,0);
   for(const z of[-.42,.42]){bar(g,D,[-.7,.05,z],[.7,.05,z],.045);bar(g,D,[.7,.05,z],[.85,.18,z],.04);for(const x of[-.4,.4])bar(g,D,[x,.05,z],[x*.7,.52,z*.5],.035)}
@@ -1013,14 +1061,14 @@ const XE={
   bar(g,D,[-.8,.6,0],[-1.6,.72,0],.03);for(const s of[-1,1]){bar(g,D,[-1.15,.65,0],[-1.7,.74,s*.45],.018)}box(g,.42,.012,.5,C,-1.45,.72,0);
   let ph=0;return{w,seat:.55,speed:6,fly:true,anim(dt,step){const f=step==='arrive'||step==='leave'||step==='open';ph+=dt*(f?9:2);
    for(const {h,s} of wings)h.rotation.x=-s*(f?Math.sin(ph)*.38+.06:Math.sin(ph)*.06+.04)}}}};
-const KINDS=['moto','car','plane'],XENAME={moto:'xe điện',car:'siêu xe',plane:'máy bay cánh vỗ'};
+const KINDS=['moto','car','plane','car2'],XENAME={moto:'xe điện',car:'siêu xe bo cong',car2:'siêu xe góc cạnh',plane:'máy bay cánh vỗ'};
 
 /* cổng hư không: vòng hạt xoáy */
 function portal(root,x,y){const g=group(root,x,y,LANE),dots=[];
  for(let i=0;i<28;i++)dots.push(ball(g,.09,[0x9f7bff,0x5fe0ff,0xffffff][i%3],0,0,0));
  g.scale.setScalar(.01);return{g,dots,age:0}}
 
-let run=null,turn=0,wait=18,last=null,bubble=null,lastCust='';
+let orders=[],run=null,turn=0,wait=8,last=null,bubble=null,lastCust='';
 try{turn=+localStorage.getItem('boShipTurn')||0}catch(e){}
 
 function talk(text,secs=3){if(!run)return;run.say=text;run.sayFor=secs}
@@ -1040,7 +1088,7 @@ function pickCustomer(want){
 
 function start(want,item,kind){
  const A=api();if(run||!A||!A.k||!core()?.ready())return false;
- const cust=pickCustomer(want);if(!cust)return false;
+ const cust=pickCustomer(want||orders.shift());if(!cust)return false;
  let scene=Object.values(A.bears)[0].rig.root;while(scene.parent)scene=scene.parent;
  kind=XE[kind]?kind:KINDS[turn++%KINDS.length];try{localStorage.setItem('boShipTurn',turn)}catch(e){}
  const root=group(scene),car=group(root,IN,0,LANE),spec=XE[kind](car),man=makeMan(root),cp=A.bears[cust].rig.root.position;
@@ -1052,12 +1100,14 @@ function start(want,item,kind){
 
 function free(i){if(doing[i]?.job==='ship')release(i,true)}
 function end(){if(!run)return;const A=api();free(run.cust);core().held.delete(run.cust);A&&run.root.parent?.remove(run.root);
- run.root.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});run=null;bubble&&(bubble.hidden=true);wait=80+Math.random()*70}
+ run.root.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});run=null;bubble&&(bubble.hidden=true);wait=orders.length?1:18+Math.random()*20}
 const to=s=>{run.step=s;run.t=0};
+function next(){const r=run,A=api();let c;while((c=orders.shift())&&(!A.bears[c]||c===r.cust));if(!c)return false;
+ core().held.delete(r.cust);r.cust=lastCust=c;r.item=rnd(Object.keys(HANG));r.man.parcel.visible=true;talk('Đơn tiếp theo: '+A.bears[c].name+' nè!',3);A.say(c,'Tới lượt mình rồi!',2.5);to('near');return true}
 
 function ride(on){const r=run,m=r.man;
- const an=!(on&&r.kind==='car');m.body.visible=an;m.legs.forEach(l=>l.visible=an); // xe mui kín: người ngồi bên trong
- if(on){m.m.position.set(r.car.position.x-(r.kind==='car'?.15:.2),r.car.position.y+r.spec.seat,LANE);m.m.rotation.y=Math.PI/2;
+ const an=!(on&&r.kind.startsWith('car'));m.body.visible=an;m.legs.forEach(l=>l.visible=an); // xe mui kín: người ngồi bên trong
+ if(on){m.m.position.set(r.car.position.x-(r.kind.startsWith('car')?.15:.2),r.car.position.y+r.spec.seat,LANE);m.m.rotation.y=Math.PI/2;
   m.legs.forEach(l=>l.rotation.x=-1.4);m.arms.forEach(a=>a.rotation.set(-1.1,0,0));m.parcel.visible=false}
  else{m.legs.forEach(l=>l.rotation.x=0);m.arms.forEach(a=>a.rotation.set(0,0,0))}}
 
@@ -1070,7 +1120,7 @@ function walk(x,z,dt){const m=run.man,p=m.m.position,dx=x-p.x,dz=z-p.z,d=Math.hy
 
 function tick(dt){
  const r=run,A=api(),b=A.bears[r.cust],m=r.man,car=r.car,sp=r.spec,cp=b.rig.root.position;
- r.t+=dt;r.clock+=dt;
+ r.t+=dt;r.clock+=dt;m.head.rotation.z=Math.sin(r.clock*2.3)*.07;
  for(const q of[...r.portals]){q.age+=dt;const k=Math.min(1,q.age/.35,Math.max(0,(1.6-q.age)/.4));q.g.scale.setScalar(Math.max(.01,k));
   q.dots.forEach((o,i)=>{const a=i*.55+q.age*6,R=.35+(i%7)*.13;o.position.set(Math.sin(a)*.25,Math.sin(a)*R,Math.cos(a)*R)});
   if(q.age>1.6){r.root.remove(q.g);r.portals.splice(r.portals.indexOf(q),1)}}
@@ -1081,48 +1131,70 @@ function tick(dt){
  // giữ khách đứng chờ nhận hàng
  if(['near','give','use'].includes(r.step)){core().held.add(r.cust);
   if(doing[r.cust]?.job!=='ship'){if(doing[r.cust])release(r.cust,false);hold(r.cust,r.step==='near'?'':r.step==='give'?'parcel':r.item,999);Object.assign(doing[r.cust],{job:'ship',keep:true,move:r.step==='near'?'wave':''});itemIn(b.rig,'parcel');itemIn(b.rig,r.item)}}
- if(r.step==='open'){if(r.t>.5){car.visible=m.m.visible=true;car.position.set(IN,sp.fly?3.2:0,LANE);const k=Math.min(1,(r.t-.5)/.5);car.scale.setScalar(k);m.m.scale.setScalar(k);ride(true);if(k>=1)to('arrive')}}
+ if(r.step==='open'){if(r.t>.5){car.visible=m.m.visible=true;car.position.set(IN,sp.fly?3.2:0,LANE);const k=Math.min(1,(r.t-.5)/.5);car.scale.setScalar(k);m.m.scale.setScalar(k*1.08);ride(true);if(k>=1)to('arrive')}}
  else if(r.step==='arrive'){const dur=(r.park-IN)/sp.speed+.7,k=Math.min(1,r.t/dur),e=1-(1-k)*(1-k);
   car.position.x=IN+(r.park-IN)*e;car.position.y=sp.fly?3.2*Math.pow(1-k,2):0;car.rotation.z=sp.fly?-.18*Math.sin(k*Math.PI):r.kind==='moto'?Math.sin(r.t*14)*.012:0;ride(true);
   if(k>=1){car.rotation.z=0;ride(false);m.m.position.set(r.park+.1,0,LANE-.95);m.parcel.visible=true;talk('Shipper tới đây! Đơn của '+b.name+' nè',3.5);to('near')}}
- else if(r.step==='near'){if(b.walking||b.targetPos){if(r.t>12)to('back');return}
+ else if(r.step==='near'){if(b.walking||b.targetPos){if(r.t>12&&!next())to('back');return}
   if(walk(spot[0],spot[1],dt)){m.m.rotation.y=Math.atan2(cp.x-spot[0],cp.z-spot[1]);b.targetRotY=Math.max(-1.4,Math.min(1.4,Math.atan2(spot[0]-cp.x,spot[1]-cp.z)));
    talk(HANG[r.item][1],3);A.say(r.cust,'Dạ, mình đây nè!',2.5);release(r.cust,false);to('give')}}
  else if(r.step==='give'){ // chuyền kiện hàng, khách ký nhận
   m.arms.forEach(a=>a.rotation.set(-1.45,0,0));if(r.t>.9)m.parcel.visible=false;
   if(r.t>2.6){release(r.cust,false);b.expression=HANG[r.item][3];A.say(r.cust,HANG[r.item][2],4);talk('Chúc ngon miệng, vui vẻ nha!',2.5);if(!['pizza','boba'].includes(r.item))r.say='Nhớ cho tui 5 sao nha!';to('use')}}
- else if(r.step==='use'){if(r.t<2.4){m.arms[1].rotation.set(0,0,2.5+Math.sin(r.clock*9)*.35);m.arms[0].rotation.set(0,0,0)}else{const d=doing[r.cust];if(d?.job==='ship'){Object.assign(d,{job:'unbox',secs:10,end:0,keep:true});core().held.delete(r.cust)}to('back')}}
+ else if(r.step==='use'){if(r.t<2.4){m.arms[1].rotation.set(0,0,2.5+Math.sin(r.clock*9)*.35);m.arms[0].rotation.set(0,0,0)}else{const d=doing[r.cust];if(d?.job==='ship'){Object.assign(d,{job:'unbox',secs:10,end:0,keep:true});core().held.delete(r.cust)}if(!next())to('back')}}
  else if(r.step==='back'){m.parcel.visible=false;if(walk(r.park+.1,LANE-.95,dt)){ride(true);talk('Đi đơn tiếp đây!',2);to('leave')}}
  else if(r.step==='leave'){const k=r.t/((OUT-r.park)/sp.speed+.7),e=Math.min(1,k*k);
   car.position.x=r.park+(OUT-r.park)*e;car.position.y=sp.fly?3.2*e*e:0;car.rotation.z=sp.fly?.3*Math.min(1,k*1.5):0;ride(true);
   if(k>.8&&!r.exit){r.exit=true;r.portals.push(portal(r.root,OUT,sp.fly?3.6:.9))}
-  if(k>=1){const s=Math.max(.01,1-(k-1)*3);car.scale.setScalar(s);m.m.scale.setScalar(s);if(k>1.35){car.visible=m.m.visible=false}if(k>1.9)end()}}
+  if(k>=1){const s=Math.max(.01,1-(k-1)*3);car.scale.setScalar(s);m.m.scale.setScalar(s*1.08);if(k>1.35){car.visible=m.m.visible=false}if(k>1.9)end()}}
 }
 
+let mapNow=mapId(),passWait=4,passTurn=0;const passers=[];
+function drop(p){p.root.parent?.remove(p.root);p.root.traverse(o=>{o.geometry?.dispose();o.material?.dispose()})}
+function passing(dt){const A=api();
+ if((passWait-=dt)<=0&&passers.length<2){passWait=7+Math.random()*8;
+  let scene=Object.values(A.bears)[0].rig.root;while(scene.parent)scene=scene.parent;
+  const kind=KINDS[passTurn++%KINDS.length],dir=Math.random()<.5?1:-1,root=group(scene),car=group(root,-11*dir,0,LANE+1.5),spec=XE[kind](car);
+  car.rotation.y=dir>0?0:Math.PI;
+  if(!kind.startsWith('car')){const man=makeMan(car);man.m.position.set(-.18,spec.seat,0);man.m.rotation.y=Math.PI/2;man.parcel.visible=false;man.legs.forEach(l=>l.rotation.x=-1.4);man.arms.forEach(a=>a.rotation.set(-1.1,0,0))}
+  passers.push({root,car,spec,dir,t:0})}
+ for(const p of[...passers]){p.t+=dt;p.car.position.x+=p.dir*p.spec.speed*.8*dt;p.car.position.y=p.spec.fly?2.6+Math.sin(p.t*2)*.3:0;
+  p.spec.w.forEach(w=>w.rotation.y-=dt*p.spec.speed*3);p.spec.anim?.(dt,'leave');
+  if(p.car.position.x*p.dir>11){passers.splice(passers.indexOf(p),1);drop(p)}}}
 const frame=window.boProps;
 window.boProps=t=>{const A=api(),C=core();
  // đổi map là nhân vật được dựng lại: tạo lại món đồ trước khi game cầm nó
  if(A&&A.k)for(const i in doing){const it=doing[i].item;if(MAKE[it]&&A.bears[i])itemIn(A.bears[i].rig,it)}
  frame(t);if(!A||!A.k||!C)return;
  const dt=last===null?0:Math.max(0,Math.min(.1,t-last));last=t;
+ if(mapNow!==mapId()){mapNow=mapId();orders=[];passers.splice(0).forEach(drop)}
  if(run&&(run.map!==mapId()||!C.ready()&&!A.state.paused))end();
+ if(!C.ready()&&!A.state.paused)passers.splice(0).forEach(drop);
  if(A.state.paused)return;
  if(run)tick(dt);else if(C.ready()&&(wait-=dt)<=0&&!start())wait=5;
- drawBubble(dt)};
+ drawBubble(dt);if(C.ready())passing(dt)};
 
-/* lệnh chat: "gọi ship", "ship pizza cho <tên> bằng máy bay" */
+/* lệnh chat: "tất cả đặt hàng", "<tên> đặt hàng", "ship pizza cho <tên> bằng máy bay" */
 const base=window.boCommand;
+const khongDau=x=>String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
 window.boCommand=text=>{
- const s=String(text||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
- if(!/\b(ship|shipper|giao hang|dat hang|dat do)\b/.test(s)||/\b(dung|khoi|huy|day ai)\b/.test(s))return base(text);
+ const s=' '+khongDau(text).replace(/[^a-z0-9]+/g,' ').trim()+' ';
+ if(!/ (ship|shipper|giao hang|dat hang|dat do|order) /.test(s)||/ (dung|khoi|huy|day ai) /.test(s))return base(text);
  const A=api();if(!A||!C_ready())return base(text);
- if(run)return 'Shipper đang giao một đơn rồi, chờ xíu nha.';
- const bare=x=>String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
- const who=Object.keys(A.bears).find(i=>(' '+s+' ').includes(' '+bare(A.bears[i].name)+' '));
- const item=[['pizza',/pizza/],['boba',/tra sua/],['flower',/\bhoa\b/],['gift',/\bqua\b/],['headset',/tai nghe/],['books',/\bsach\b/]].find(x=>x[1].test(s))?.[0];
- const kind=/may bay/.test(s)?'plane':/lambo|sieu xe|o to|xe hoi/.test(s)?'car':/xe may|xe dien|xe dap/.test(s)?'moto':undefined;
- if(!start(who,item,kind))return 'Chưa bạn nào rảnh để nhận hàng, thử lại sau nha.';
- return 'Shipper đang tới bằng '+XENAME[run.kind]+', giao cho '+A.bears[run.cust].name+'.'};
+ const ids=Object.keys(A.bears),all=/ (tat ca|ca nha|ca lop|ca dam|moi nguoi|mn|cac ban|ca nhom) /.test(s);
+ const who=all?ids:ids.filter(i=>s.includes(' '+khongDau(A.bears[i].name)+' '));
+ const item=[['pizza',/ pizza /],['boba',/ tra sua /],['flower',/ (bo )?hoa /],['gift',/ (hop )?qua /],['headset',/ tai nghe /],['books',/ sach /]].find(x=>x[1].test(s))?.[0];
+ const kind=/ may bay /.test(s)?'plane':/ goc canh /.test(s)?'car2':/ bo cong /.test(s)?'car':/ (lambo|sieu xe|o to|xe hoi) /.test(s)?(Math.random()<.5?'car':'car2'):/ xe (may|dien|dap) /.test(s)?'moto':undefined;
+ const list=who.length?who:[pickCustomer()].filter(Boolean);
+ if(!list.length)return 'Chưa bạn nào rảnh để nhận hàng, thử lại sau nha.';
+ if(list.includes(A.state.selectedBearId)){A.bears[A.state.selectedBearId].rig.ring.visible=false;A.state.selectedBearId=null}
+ core().exec({k:'back',ids:list.filter(i=>i!==run?.cust),neg:false});
+ const names=list.map(i=>A.bears[i].name).join(', ');
+ const more=list.filter(i=>!orders.includes(i)&&!(run&&run.cust===i&&!['back','leave'].includes(run.step)));
+ if(run){orders.push(...more);return 'Đã thêm đơn: '+names+'. Shipper giao lần lượt nha.'}
+ orders=orders.concat(more.slice(1));
+ if(!start(more[0],item,kind)){orders=list.slice();wait=1}
+ return 'Shipper đang tới'+(run?' bằng '+XENAME[run.kind]:'')+', giao cho '+names+'.'};
 const C_ready=()=>!!core()?.ready();
-window.boShipper={start,stop:end,state:()=>run&&{step:run.step,kind:run.kind,cust:run.cust,item:run.item}};
+window.boShipper={start,stop:end,state:()=>run&&{step:run.step,kind:run.kind,cust:run.cust,item:run.item,queue:orders.length,passers:passers.length}};
 })();
