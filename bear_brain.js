@@ -49,7 +49,7 @@ const api=()=>window.boApi;
 const cap=t=>t.replace(/^./,x=>x.toUpperCase());
 const taught=()=>(LS('boTaught')||'').split('\n').map(l=>l.split('|').map(x=>x.trim()).filter(Boolean)).filter(t=>t.length);
 const OFFICE={
- talk:['Báo cáo tới đâu rồi?|Còn một trang nữa','Họp mấy giờ vậy?|Ba giờ, đừng quên nha','Sếp vừa nhắn gì đó|Thôi chết, để tui coi','Trưa nay ăn gì?|Cơm tấm đi','Mail khách trả chưa?|Gửi hồi nãy rồi','Deadline thứ mấy ta?|Thứ sáu, còn kịp','Máy in lại kẹt giấy|Để tui gỡ cho','Lương về chưa?|Chưa, đang ngóng đây'],
+ talk:['Cuối tuần đi đâu chơi?|Ở nhà ngủ bù','Ai order trà sữa không?|Cho tui một ly','Máy lạnh lạnh quá hen|Để tui tăng lên chút','Nghe nói sắp có thưởng Tết|Thiệt hông đó','Họp nãy sếp nói gì vậy?|Tui cũng đang định hỏi','Cái bug hôm qua xong chưa?|Xong, mà lòi thêm hai cái','Chiều tan làm đi ăn ốc không?|Đi, rủ cả nhóm luôn','Báo cáo tới đâu rồi?|Còn một trang nữa','Họp mấy giờ vậy?|Ba giờ, đừng quên nha','Sếp vừa nhắn gì đó|Thôi chết, để tui coi','Trưa nay ăn gì?|Cơm tấm đi','Mail khách trả chưa?|Gửi hồi nãy rồi','Deadline thứ mấy ta?|Thứ sáu, còn kịp','Máy in lại kẹt giấy|Để tui gỡ cho','Lương về chưa?|Chưa, đang ngóng đây'],
  typing:['Gửi nốt cái mail này','File này lưu chưa ta','Deadline dí quá'],
  read:['Đọc lại hợp đồng cái','Xem lại biên bản họp','Số liệu này hơi lạ'],
  coffee:['Không cà phê không chạy nổi','Pha ly nữa rồi làm tiếp'],
@@ -191,6 +191,13 @@ function meet(a,c,loose){
   talkNow={ids:[a,c],turns,k:0,at:0};return true;
 }
 window.boProps=t=>{drive(t);const A=api();if(A)Object.values(A.bears).forEach(b=>{if(!b.walking||doing[b.id]?.carry)grip(b.rig)})};
+let chatAt=0;
+function chatter(){ // ngớt chuyện khoảng 2-3 giây là có cặp mới
+  const A=api(),held=window.boCore?.held,list=free(),light=['chin','phone','game','stretch','window'];
+  for(const i in doing)if(list.length<2&&light.includes(doing[i].job)&&!held?.has(i)&&i!==A.state.selectedBearId){release(i,false);list.push(i)}
+  if(list.length<2)return;
+  const any=l=>l[Math.random()*l.length|0],a=office()&&list.includes('boss')&&Math.random()<.5?'boss':any(list),others=list.filter(i=>i!==a),fresh=others.filter(i=>[a,i].sort().join()!==lastPair),c=any(fresh.length?fresh:others);
+  if(meet(a,c)||meet(a,c,true))lastPair=[a,c].sort().join()}
 function decide(){
   const h=(new Date().getHours()+new Date().getMinutes()/60)/24*2*Math.PI,list=free();
   Object.keys(api().bears).forEach(i=>{const n=need[i]||(need[i]={e:Math.random(),t:Math.random(),s:Math.random(),b:Math.random()});n.e=Math.max(0,n.e-.02);n.t=Math.min(1,n.t+.03);n.s=Math.min(1,n.s+.04);n.b=Math.min(1,n.b+.04)});
@@ -239,6 +246,7 @@ const drive=t=>{
   }
   const hit=talkNow&&talkNow.hit;if(hit&&t<hit.until)A.bears[hit.id].rig.rightArm.rotation.set(-1.6+Math.sin(t*14)*.5,0,-.2);
   if(t>=nextAt){nextAt=t+4;decide()}
+  if(talkNow||answer||clock<hush)chatAt=0;else if(!chatAt)chatAt=t+2.5;else if(t>=chatAt){chatAt=0;chatter()}
 };
 
 /* ---- nút + bảng cài đặt ---- */
