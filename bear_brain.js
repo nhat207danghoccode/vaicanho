@@ -55,11 +55,18 @@ const OFFICE={
  coffee:['Không cà phê không chạy nổi','Pha ly nữa rồi làm tiếp'],
  eat:['Ăn lẹ còn vô họp'],phone:['Lướt xíu, sếp không thấy đâu'],game:['Một ván giờ nghỉ thôi'],
  sofa_sleep:['Chợp mắt giờ trưa thôi'],sofa_rest:['Nghỉ giải lao cái'],stretch:['Ngồi máy mỏi lưng ghê'],window:['Nhìn xa cho đỡ mỏi mắt'],chin:['Nên làm việc nào trước ta']};
+const MORE={
+office:['Máy lạnh lạnh quá|Để tui tăng lên chút','Máy in kẹt nữa rồi|Để tui gỡ cho','Dự án được duyệt rồi nè|Hoan hô, tối ăn mừng','Ngồi từ sáng tới giờ mỏi lưng ghê|Đứng dậy khởi động chút đi','File hôm qua quên lưu|Trời ơi, làm lại hả','Order trưa nay chưa?|Để tui gọi ship liền','Ý tưởng này sao ta?|Chờ tui suy nghĩ chút','Sếp khen bản kế hoạch kìa|Đỉnh quá, chúc mừng nha','Hôm nay nhiều việc ghê|Mệt quá, buồn ngủ nữa','Họp dời sang thứ Hai nha|Đồng ý, đỡ gấp','Tăng ca không?|Chịu thua, nay có hẹn','Kể nghe chuyện mắc cười nè|Haha, chưa kể đã cười'],
+cafe:['Quán nay mở nhạc hay ghê|Nghe là muốn nhảy luôn','Mưa vầy buồn ngủ quá|Uống ly cà phê cho tỉnh','Bánh mới ra lò kìa|Order hai phần đi','Góc này chụp hình đẹp nè|Chuẩn luôn, ánh sáng xịn'],
+camp:['Lửa sắp tàn rồi|Để tui thêm củi','Nhìn kìa, sao băng|Trời ơi, chưa kịp ước','Đêm nay lạnh ghê|Nhảy một bài cho ấm','Nướng khoai được chưa?|Chờ chút cho chín đều'],
+sakura:['Hoa nở rộ luôn|Tuyệt vời, đáng công đi','Gió thổi hoa bay kìa|Đứng đây vẫy tay chụp một tấm','Nắng ấm dễ ngủ ghê|Ngáp nãy giờ nè','Bánh mochi ngon hông?|Chuẩn luôn, dẻo lắm'],
+sea:['Cá heo kìa|Vỗ tay cho nó nhảy tiếp','Con cá to quá trời|Hoan hô, tối nay kể mãi','Thuyền lắc ghê|Đứng khởi động giữ thăng bằng','Hoàng hôn đẹp quá|Đồng ý, ngồi ngắm thêm']};
 function talk(topic){ // trả về các lượt thoại của một đoạn
   const mine=taught().filter(t=>topic==='talk'?t.length>1:t.length===1);
   const map=(window.MAP||{}).id||'office';
   // đoạn nói chuyện phải có người đáp và không kết thúc bằng câu hỏi bỏ lửng
   const bad=t=>(topic==='talk'&&(t.length<2||/\?\s*$/.test(t[t.length-1])))||(map==='sea'&&/gió|mưa|trời (nóng|lạnh)/i.test(t.join(' ')));
+  if(topic==='talk'&&MORE[map]&&Math.random()<.45){const f=MORE[map].filter(x=>!recent.includes(x.split('|')[0])),L=f.length?f:MORE[map],t=L[Math.random()*L.length|0].split('|');recent.push(t[0]);recent=recent.slice(-40);return t}
   if(topic==='talk'){const x=life(map);if(x)return x}
   if(map==='office'&&OFFICE[topic]&&!(mine.length&&Math.random()<.5)){const L=OFFICE[topic],fresh=L.filter(x=>!recent.includes(cap(x.split('|')[0]))),t=(fresh.length?fresh:L)[Math.random()*(fresh.length||L.length)|0].split('|').map(cap);recent.push(t[0]);recent=recent.slice(-40);return t}
   let t,k=0;
@@ -80,8 +87,47 @@ const REPLY={'Ai uống không, tui pha luôn':'Cho tui một ly nha','Nhớ u�
 const VIEW={camp:'Ngắm rừng đêm',sakura:'Ngắm hoa',sea:'Ngắm cá'};
 const NAME={cup:'Uống nước',cake:'Ăn bánh',bowl:'Ăn mì',book:'Đọc tài liệu',phone:'Lướt điện thoại',game:'Chơi game',pillow:'Đang ngủ',ball:'Chơi banh',paper:'Xem tài liệu',laptop:'Làm trên laptop'};
 // việc: [lệnh đi/đứng của game, vật phẩm, số giây làm]
-const JOB={coffee:['coffee','cup',9],eat:['sit','cake',9],read:['sit','book',11],typing:['typing','',10],phone:['sit','phone',9],game:['sit','game',10],
+const JOB={sip:['sit','cup',9],coffee:['coffee','cup',9],eat:['sit','cake',9],read:['sit','book',11],typing:['typing','',10],phone:['sit','phone',9],game:['sit','game',10],
   sofa_sleep:['sofa_sleep','pillow',14],sofa_rest:['sofa_rest','phone',9],stretch:['stretch','',5],window:['window','',8],chin:['chin','',7]};
+/* ---- động tác không cần đồ: [nhãn, câu đáp, mẫu câu kích hoạt] ---- */
+const MOVE={
+ wave:['Vẫy tay','Hai nè!',/ (vẫy tay|chào buổi|hello|bye|tạm biệt) /],
+ clap:['Vỗ tay','Hoan hô!',/ (vỗ tay|hoan hô|chúc mừng|giỏi quá|đỉnh quá) /],
+ cheer:['Ăn mừng','Yeahh!',/ (ăn mừng|tuyệt vời|yeah|có thưởng|xong rồi) /],
+ dance:['Đang nhảy','Quẩy lên nào!',/ (nhảy|quẩy|múa) /],
+ laugh:['Đang cười','Haha!',/ (cười|haha|hihi|mắc cười) /],
+ think:['Đang nghĩ','Để nghĩ coi…',/ (suy nghĩ|để nghĩ|tính sao|làm sao giờ|nhức đầu) /],
+ yawn:['Đang ngáp','Oáp…',/ (ngáp|buồn ngủ|đuối quá|mệt quá) /],
+ nod:['Gật đầu','Ừa, đúng đó',/ (gật đầu|đồng ý|chuẩn luôn|đúng đó) /],
+ shake:['Lắc đầu','Hông nha',/ (lắc đầu|hông được|chịu thua) /],
+ facepalm:['Ôm mặt','Trời ơi…',/ (ôm mặt|thôi chết|trời ơi|quên mất) /],
+ exercise:['Tập thể dục','Một hai, một hai!',/ (thể dục|mỏi lưng|mỏi vai|khởi động) /],
+ ac:['Chỉnh máy lạnh','Để tui chỉnh máy lạnh',/ (tăng lên|giảm xuống|chỉnh máy lạnh) /],
+ fix:['Đang sửa đồ','Để tui sửa cho',/ (để tui gỡ|sửa máy in|gỡ cho|sửa cho) /],
+ call:['Đang gọi điện','Alo, nghe nè',/ (gọi điện|alo|gọi ship|order) /]};
+const moveOf=w=>Object.keys(MOVE).find(k=>MOVE[k][2].test(w));
+function motion(b,m,t){
+  const r=b.rig,L=r.leftArm.rotation,R=r.rightArm.rotation,H=r.headGroup.rotation,a=Math.sin(t*8),c=Math.sin(t*4);
+  r.heldCup.visible=false;Object.values(kit(r)).forEach(o=>o.visible=false);r.bodyGroup.children.forEach(o=>{if(o.name==='boProp')o.visible=false});
+  if(MOVE[m])b.actionLabel=MOVE[m][0];
+  L.set(0,0,0);R.set(0,0,0);H.set(0,0,0);
+  if(m==='wave')R.set(0,0,2.5+a*.35);
+  else if(m==='clap'){const q=Math.abs(a)*.35;L.set(-1.3,0,q);R.set(-1.3,0,-q)}
+  else if(m==='cheer'){L.set(0,0,-2.6-a*.2);R.set(0,0,2.6+a*.2);H.x=-.2}
+  else if(m==='dance'){L.set(-.6,0,-1.2-c);R.set(-.6,0,1.2-c);H.z=c*.25}
+  else if(m==='laugh'){L.set(-.7,0,.4);R.set(-.7,0,-.4);H.x=-.2+a*.08}
+  else if(m==='think'){R.set(-1.9,0,-.4);H.set(.1,0,.2)}
+  else if(m==='yawn'){R.set(-2,0,-.35);L.set(0,0,-2.2);H.x=-.3}
+  else if(m==='nod')H.x=Math.abs(c)*.3;
+  else if(m==='shake')H.y=c*.45;
+  else if(m==='facepalm'){R.set(-2.3,0,-.35);H.x=.35}
+  else if(m==='exercise'){L.set(c>0?-3:0,0,-.3);R.set(c>0?0:-3,0,.3)}
+  else if(m==='ac'){R.set(-2.7+a*.1,0,0);H.x=-.3}
+  else if(m==='fix'){L.set(-1+a*.25,0,.2);R.set(-1-a*.25,0,-.2);H.x=.35}
+  else if(m==='call'){R.set(-1.9,0,.3);H.z=-.15}
+  else{R.set(-.5-Math.max(0,c)*.5,0,.25);H.x=a*.04} // khoa tay khi đang nói
+}
+for(const k in MOVE)JOB[k]=['sit','',6];
 function itemOf(text){ // câu nói nhắc tới cái gì thì cầm cái đó
   const s=' '+text.toLowerCase().replace(/[.,?!|]/g,' ').replace(/\s+/g,' ')+' ',has=(...w)=>w.some(x=>s.includes(' '+x+' '));
   if(has('game','ván','leo hạng','bắt gôn'))return has('bắt gôn')?'ball':'game';
@@ -96,6 +142,7 @@ function itemOf(text){ // câu nói nhắc tới cái gì thì cầm cái đó
   if(has('ngủ','chợp mắt','ngáp'))return'pillow';
   return'';
 }
+const deskCup=id=>api().bears[id].rig.root.parent?.getObjectByName('boCup_'+id); // ly thật trên bàn
 function kit(rig){
   let k=kits.get(rig);if(k)return k;
   const {Z,ce,Rt,_t,Ge,Group}=api().k;k={};
@@ -116,10 +163,11 @@ function kit(rig){
 /* ---- tay nắm đúng vào đồ: kéo bàn tay tới mép món đồ ---- */
 let moved=[];
 window.boArmsReset=()=>{for(const [o,p,q,sy] of moved){o.position.copy(p);o.quaternion.copy(q);o.scale.y=sy}moved=[]};
-function reach(arm,x,y,z){
+function reach(arm,x,y,z,q=1){
   const [upper,hand]=arm.children;if(!upper||!hand)return;
   for(const o of[upper,hand])moved.push([o,o.position.clone(),o.quaternion.clone(),o.scale.y]);
   arm.rotation.set(0,0,0);
+  if(q<1){const h=hand.position;x=arm.position.x+h.x+(x-arm.position.x-h.x)*q;y=arm.position.y+h.y+(y-arm.position.y-h.y)*q;z=arm.position.z+h.z+(z-arm.position.z-h.z)*q}
   const v=hand.position.clone().set(x-arm.position.x,y-arm.position.y,z-arm.position.z),len=v.length();
   hand.position.copy(v);upper.position.copy(v).multiplyScalar(.5);
   upper.quaternion.setFromUnitVectors(v.clone().set(0,1,0),v.clone().normalize());upper.scale.y=(len+.1)/.44;
@@ -128,12 +176,12 @@ function reach(arm,x,y,z){
 const GRIP={cup:[null,.15,0],cake:[-.21,.21,-.07],bowl:[-.2,.2,-.02],book:[-.29,.29,-.08],phone:[null,.12,-.08],game:[-.24,.24,-.03],pillow:[-.36,.36,0],ball:[-.27,.27,0],paper:[-.17,.17,-.08],laptop:[-.25,.25,0]};
 function grip(rig){
   const items=rig.bodyGroup.children.filter(o=>o.name==='boItem'||o.name==='boProp');
-  const g=items.find(o=>o.visible);if(!g)return;
+  const g=items.find(o=>o.visible)||(rig.boQ<1&&items.find(o=>o.userData.kind==='cup'));if(!g)return;
   // đồ có sẵn của cảnh được tạo theo thứ tự: sách, ly, bánh
   const kind=g.name==='boItem'?g.userData.kind:['book','cup','cake'][items.filter(o=>o.name==='boProp').indexOf(g)];
   const p=g.position,[l,r,dy]=GRIP[kind]||[null,null,0];
   if(l!==null)reach(rig.leftArm,p.x+l,p.y+dy,p.z);
-  if(r!==null)reach(rig.rightArm,p.x+r,p.y+dy,p.z);
+  if(r!==null)reach(rig.rightArm,p.x+r,p.y+dy,p.z,rig.boQ);
 }
 function pose(b,item,t){
   const r=b.rig,k=kit(r);
@@ -151,30 +199,53 @@ function pose(b,item,t){
   else if(item==='laptop'){g.position.set(0,.92,.68);g.rotation.x=0;const s=Math.sin(t*14)*.06;L.set(-.9+s,0,.2);R.set(-.9-s,0,-.2);H.set(.22,0,0)}
   const d=doing[b.id];if(d&&d.from){if(d.t0===undefined)d.t0=t;const p=Math.min(1,(t-d.t0)/.9); // đồ bay từ tay bạn đưa sang
     if(p<1){const w=api().bears[d.from].rig.root.position.clone();w.y+=1;g.position.lerp(r.bodyGroup.worldToLocal(w),1-p)}}
+  r.boQ=1;let cup=d&&!d.from&&item==='cup'&&d.end&&deskCup(b.id);
+  if(cup){const a=cup.getWorldPosition(cup.position.clone()),o=r.root.getWorldPosition(cup.position.clone());if(Math.hypot(a.x-o.x,a.z-o.z)>2)cup=null}
+  if(d)d.taken=false;
+  if(item==='cup'){const c=cup?cup.children[0].material.color.getHex():null;k.cup.children[0].material.color.setHex(c??0xfffaf0);k.cup.children[2].material.color.setHex(c??0xc8434f)}
+  if(cup){const e=t-(d.end-d.secs),left=d.end-t,lim=x=>Math.max(0,Math.min(1,x));
+    r.boQ=lim(Math.min(e,left)/.5); // .5s với tay, .7s nhấc lên hoặc đặt xuống
+    const p=lim((Math.min(e,left)-.5)/.7),w=cup.getWorldPosition(cup.position.clone());w.y+=.07;
+    g.position.lerp(r.bodyGroup.worldToLocal(w),1-p);g.rotation.x*=p;if(p<1)H.x=.15;
+    d.taken=e>=.5&&left>=.5;g.visible=d.taken}
 }
-function act(q,line){ // nhắc tới đồ thì cầm ra, mời/đưa thì chuyền sang bạn
-  const me=q.ids[q.k%2],you=q.ids[1-q.k%2],it=itemOf(line)||q.item;if(!it)return;q.item=it;
+const padded=t=>' '+t.toLowerCase().replace(/[.,?!…|]/g,' ').replace(/\s+/g,' ')+' ';
+const NOPE=/ (chưa|không|khỏi|đừng) /,LATER=/ (lát|chiều nay|chiều tan|tối nay|mai|hồi nãy|tan làm|cuối tuần|trưa nay) /;
+function act(q,line){ // nhắc tới đồ thì cầm ra, xin/mời thì chuyền đúng chiều
+  const me=q.ids[q.k%2],you=q.ids[1-q.k%2],w=padded(line);
+  for(const i of q.ids)if(doing[i])doing[i].move='';
+  const m=moveOf(w);
+  if(m){hold(me,'',999);doing[me].move=m;return}
+  if(doing[me]&&!doing[me].item)doing[me].move='talk';
+  const ask=/ cho (tui|em|anh|mình|một) /.test(w),offer=/ (pha luôn|mời|đưa|cầm) |của .* nè /.test(w);
+  if(!ask&&!offer&&(/\?/.test(line)||NOPE.test(w)||LATER.test(w)))return;
+  const it=itemOf(line)||q.item;if(!it)return;q.item=it;
   hold(me,it,999);
-  if(/cho (tui|em|anh|mình|một)|pha luôn|mời|đưa|gửi (anh|em|sếp)|của .* nè|cầm/i.test(line)){hold(you,it,999);doing[you].from=me}
+  if(ask){hold(you,it,999);doing[me].from=you}
+  else if(offer){hold(you,it,999);doing[you].from=me}
 }
-const HUA=[[/cà phê|trà sữa|pha/,'coffee'],[/ăn|cơm|bánh|ốc|chè/,'eat'],[/ngủ|chợp mắt/,'sofa_sleep'],[/nghỉ/,'sofa_rest'],[/game|ván/,'game'],[/mail|báo cáo|file|bug|gửi|sửa|máy in/,'typing'],[/đọc|hợp đồng|số liệu/,'read']];
+const HUA=[[/cà phê|trà sữa|pha/,'coffee'],[/ (ăn|cơm|bánh|ốc|chè) /,'eat'],[/ngủ|chợp mắt/,'sofa_sleep'],[/nghỉ/,'sofa_rest'],[/game|ván/,'game'],[/mail|báo cáo|file|bug|gửi|sửa|máy in/,'typing'],[/đọc|hợp đồng|số liệu/,'read']];
 function follow(q){ // đã hứa thì làm thật
   if((giao&&q.ids.includes(giao.emp))||q.turns.length<2)return;
-  const last=q.turns[q.turns.length-1].toLowerCase(),id=q.ids[(q.turns.length-1)%2];
-  if(/chưa|không|khỏi|thôi/.test(last)||!/^(dạ|ok|ừ|đi|rồi|được|để)|liền|ngay/.test(last))return;
-  const h=HUA.find(([r])=>r.test(q.turns.join(' ').toLowerCase()));
-  if(h&&!busy(h[1])&&!window.boCore?.held.has(id))solo(id,h[1])
+  const last=padded(q.turns[q.turns.length-1]),id=q.ids[(q.turns.length-1)%2];
+  if(NOPE.test(last)||LATER.test(padded(q.turns.join(' '))))return;
+  if(!/^ (dạ|ok|ừ|đi|rồi|được|để) | (liền|ngay|để tui|để em|để đó) /.test(last))return;
+  const h=HUA.find(([r])=>r.test(last))||HUA.find(([r])=>r.test(padded(q.turns.join(' '))));
+  if(h&&!busy(h[1])&&!window.boCore?.held.has(id)){solo(id,h[1]);doing[id].keep=true}
 }
 const free=()=>{const A=api();return Object.keys(A.bears).filter(i=>!doing[i]&&!window.boCore?.held.has(i)&&i!==A.state.selectedBearId&&!A.bears[i].walking)};
 function hold(id,item,secs){const b=api().bears[id];doing[id]={item,secs,end:0};if(item)b.actionLabel=NAME[item]}
-function release(id,goHome){const A=api(),b=A.bears[id];delete doing[id];kits.has(b.rig)&&Object.values(kit(b.rig)).forEach(g=>g.visible=false);
+function release(id,goHome){const A=api(),b=A.bears[id];b.rig.boQ=1;delete doing[id];kits.has(b.rig)&&Object.values(kit(b.rig)).forEach(g=>g.visible=false);
   b.expression='calm';if(goHome)A.act(id,'sit')}
 function solo(id,job,ack){const A=api(),b=A.bears[id];
+  if(job==='coffee'&&deskCup(id))job='sip'; // có ly trên bàn thì khỏi đi lấy
   if(job==='typing'&&((window.MAP||{}).id||'office')!=='office')job='read'; // map ngoài trời không có máy tính
   const [cmd,item,secs]=JOB[job];A.act(id,cmd);hold(id,item,secs);
   if(job==='coffee'){doing[id]={item:'',secs:2,end:0,fetch:true,job};b.actionLabel='Đi lấy nước'}
+  if(MOVE[job]){doing[id].move=job;b.actionLabel=MOVE[job][0]}
   if(job==='window'){const v=VIEW[(window.MAP||{}).id];if(v)b.actionLabel=b.status=v}
-  doing[id].job=job;
+  doing[id].job=job;doing[id].keep=ack!==undefined;
+  if(job==='sip'&&ack===ACK.coffee)ack='Ừ, uống liền đây';
   if(ack!==undefined){A.say(id,ack,3);return}
   A.say(id,'',0)}
 const SOLID={cafe:[[0,-2.55,.75],[-3.22,2,.65],[-1.68,2,.65],[-4.75,-1.15,.7],[4.78,-.02,.65],[3.45,2.35,1.9],[3.6,-4.55,1.6]],
@@ -212,7 +283,7 @@ function meet(a,c,loose){
   hold(a,'',999);hold(c,'',999);x.actionLabel=o.actionLabel='Đang tám';
   thân(a,c);talkNow={ids:[a,c],turns,k:0,at:0};return true;
 }
-window.boProps=t=>{drive(t);const A=api();if(A)Object.values(A.bears).forEach(b=>{if(!b.walking||doing[b.id]?.carry)grip(b.rig)})};
+window.boProps=t=>{drive(t);const A=api();if(A)Object.entries(A.bears).forEach(([id,b])=>{const c=deskCup(id);if(c)c.visible=!doing[id]?.taken;if(!b.walking||doing[b.id]?.carry)grip(b.rig)})};
 /* ---- đời sống: theo giờ, chuyện nhiều hồi, trưởng nhóm đi tuần, thân thiết ---- */
 const rnd=l=>l[Math.random()*l.length|0],cur=()=>(window.MAP||{}).id||'office';
 const GIO=[ // sáng, trưa, chiều, tối
@@ -248,13 +319,13 @@ window.boBonds=()=>Object.entries(bond).sort((a,b)=>b[1]-a[1]).slice(0,3);
 let forced=null;
 setInterval(()=>{ // trưởng nhóm đi tuần
  const A=api(),C=window.boCore;if(!A||!C?.ready()||talkNow||answer||clock<hush||doing.boss||C.held.has('boss')||A.state.selectedBearId==='boss'||!A.bears.boss)return;
- const i=Object.keys(doing).find(i=>i!=='boss'&&['phone','game'].includes(doing[i].job)&&!C.held.has(i));if(!i)return;
+ const i=Object.keys(doing).find(i=>i!=='boss'&&['phone','game'].includes(doing[i].job)&&!doing[i].keep&&!C.held.has(i));if(!i)return;
  release(i,false);forced=rnd([['Đang làm gì đó?','Dạ em… đang nghiên cứu mà!'],['Lướt vui không?','Dạ em cất liền nè!'],['Bắt quả tang nha','Em nghỉ có xíu thôi mà']]);
  if(meet('boss',i,true))giao={emp:i,job:cur()==='office'?'typing':'read',at:Date.now()};forced=null},9000);
 let chatAt=0;
 function chatter(){ // ngớt chuyện khoảng 2-3 giây là có cặp mới
   const A=api(),held=window.boCore?.held,list=free(),light=['chin','phone','game','stretch','window'];
-  for(const i in doing)if(list.length<2&&light.includes(doing[i].job)&&!held?.has(i)&&i!==A.state.selectedBearId){release(i,false);list.push(i)}
+  for(const i in doing)if(list.length<2&&light.includes(doing[i].job)&&!doing[i].keep&&!held?.has(i)&&i!==A.state.selectedBearId){release(i,false);list.push(i)}
   if(list.length<2)return;
   const any=l=>l[Math.random()*l.length|0],a=office()&&list.includes('boss')&&Math.random()<.5?'boss':any(list),others=list.filter(i=>i!==a),fresh=others.filter(i=>[a,i].sort().join()!==lastPair),c=chọnBạn(a,fresh.length?fresh:others);
   if(meet(a,c)||meet(a,c,true))lastPair=[a,c].sort().join()}
@@ -275,14 +346,16 @@ function decide(){
   else if(job==='typing')job=some('typing','read');
   else if(job==='chin'){job=some('chin','phone','game');n.b=0}
   else if(job==='sofa_sleep')n.e=1;else if(job==='sofa_rest')n.e=Math.min(1,n.e+.4);else n.b=0;
+  if(Math.random()<.2)job=some(...Object.keys(MOVE));
   if(busy(job))job='read';
   solo(a,job);
+  if(MOVE[job])api().say(a,MOVE[job][1],3);
 }
 const drive=t=>{
   const A=api();window.boAIOn=on;if(!A||!A.k)return;
   const stop=!on||!A.state.autoLife||!!document.querySelector('#btnChill.active');
   if(stop){for(const id in doing)release(id,false);talkNow=answer=null;return}
-  if(A.state.paused){for(const id in doing){const d=doing[id];d.item&&!A.bears[id].walking&&pose(A.bears[id],d.item,clock)}return}
+  if(A.state.paused){for(const id in doing){const d=doing[id];!A.bears[id].walking&&(d.item?pose(A.bears[id],d.item,clock):d.move&&motion(A.bears[id],d.move,clock))}return}
   clock=t;
   if(A.state.selectedBearId&&doing[A.state.selectedBearId]){const id=A.state.selectedBearId;if(talkNow&&talkNow.ids.includes(id)){talkNow.ids.forEach(i=>release(i,false));talkNow=null}else release(id,false)}
   if(talkNow){const q=talkNow,w=A.bears[q.ids[0]];
@@ -299,9 +372,9 @@ const drive=t=>{
   for(const id in doing){const d=doing[id],b=A.bears[id];
     if(b.walking||b.targetPos){if(d.carry)pose(b,d.item,t);continue} // tới nơi rồi mới cầm đồ (ly nước thì bưng theo)
     if(!d.end)d.end=t+d.secs;
-    if(d.item)pose(b,d.item,t);
+    if(d.item)pose(b,d.item,t);else if(d.move)motion(b,d.move,t);
     if(t>d.end&&!(talkNow&&talkNow.ids.includes(id))){
-      if(d.fetch){A.act(id,'sit');doing[id]={item:'cup',secs:9,end:0,carry:true,job:'coffee'};b.actionLabel=NAME.cup}
+      if(d.fetch){A.act(id,'sit');doing[id]={item:'cup',secs:9,end:0,carry:true,job:'coffee',keep:d.keep};b.actionLabel=NAME.cup}
       else release(id,true)}
   }
   const hit=talkNow&&talkNow.hit;if(hit&&t<hit.until)A.bears[hit.id].rig.rightArm.rotation.set(-1.6+Math.sin(t*14)*.5,0,-.2);
@@ -365,6 +438,11 @@ function command(text){
     list.forEach(i=>{if(talkNow&&talkNow.ids.includes(i)){talkNow.ids.forEach(j=>release(j,false));talkNow=null}hold(i,want,10);A.say(i,'Dạ có ngay nè',3)});
     return list.map(i=>A.bears[i].name).join(', ')+' lấy ra rồi nè.'}
   const {ids,rest}=targets(text),neg=/ (đừng|khỏi|không được|thôi đừng|dung|khoi|cấm) /.test(rest);
+  const known=intent(rest),mv=!neg&&(!known||known==='greet'||known==='bye')&&moveOf(padded(rest));
+  if(mv){const all=Object.keys(A.bears),who=ids.length?ids:[free()[0]||all[0]];
+    if(talkNow&&talkNow.ids.some(i=>who.includes(i))){talkNow.ids.forEach(i=>release(i,true));talkNow=null}
+    who.forEach(i=>{if(doing[i])release(i,false);if(A.state.selectedBearId===i){A.state.selectedBearId=null;A.bears[i].rig.ring.visible=false}solo(i,mv,MOVE[mv][1])});
+    return (who.length===all.length?'Cả nhà':who.map(i=>A.bears[i].name).join(', '))+' làm liền nè.'}
   let what=intent(rest);
   if(!what)what=ids.length>1?'talk':null;
   const asked=ids.length?A.bears[ids[0]].name:'';
