@@ -2196,6 +2196,9 @@ B. Đúng"></textarea>
 <button id="gtToggleBtn" class="qbtn" type="button" onclick="toggleAiExplain()" style="background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;border-color:transparent;font-weight:800">
   <i class="fas fa-robot"></i> <span id="gtToggleText">Giải thích AI: Tắt</span>
 </button>
+<button class="qbtn" type="button" onclick="openBXH()">
+  <i class="fas fa-trophy"></i> Xếp hạng
+</button>
 <button class="qbtn" type="button" onclick="openHDSD()">
   <i class="fas fa-circle-question"></i> Hướng dẫn
 </button>
@@ -4707,6 +4710,52 @@ document.addEventListener('keydown',e=>{
     paint(c);
     if(art) try{localStorage.setItem('lumi_mecard',JSON.stringify(c))}catch(e){}
   }
+  /* Bảng xếp hạng nhanh: dùng lại dữ liệu đã tải cho thẻ của bản thân */
+  window.openBXH=()=>{
+    if(document.getElementById('bxhQ'))return;
+    if(!document.getElementById('bxhCss')){const s=document.createElement('style');s.id='bxhCss';s.textContent="#bxhQ{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:flex-end;justify-content:center;background:#14103080;font-family:'Be Vietnam Pro',system-ui,sans-serif;color:#151c36}#bxhQ .p{width:min(100%,460px);max-height:80vh;max-height:80dvh;display:flex;flex-direction:column;background:#fff;border-radius:22px 22px 0 0;overflow:hidden}#bxhQ header{display:flex;justify-content:space-between;align-items:center;padding:16px 18px 10px;font-weight:800;font-size:16px}#bxhQ header button{border:0;background:#f1f0fa;width:30px;height:30px;border-radius:50%;font-size:18px;color:#565c74;cursor:pointer}#bxhQ .l{overflow-y:auto;overscroll-behavior:contain;padding:0 10px calc(14px + env(safe-area-inset-bottom,0px))}#bxhQ .r{display:flex;align-items:center;gap:10px;padding:8px;border-radius:14px;font-size:13px}#bxhQ .r.me{background:#eeebff}#bxhQ .n{width:24px;text-align:center;font-weight:800;color:#8a8fa8;flex:none}#bxhQ .r:nth-child(-n+3) .n{font-size:20px}#bxhQ .a{width:36px;height:36px;border-radius:50%;background:#ddd center/cover no-repeat;flex:none}#bxhQ .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}#bxhQ .h{font-size:12px;color:#565c74;white-space:nowrap}#bxhQ p{text-align:center;color:#8a8fa8;font-size:13px}#bxhQ .r{padding:14px 8px;gap:8px}#bxhQ .a{position:relative;margin:0 14px}#bxhQ .a>i{position:absolute;inset:0;border-radius:50%;background:center/cover no-repeat}#bxhQ .a>.fx{position:absolute;left:-25%;top:-25%;width:150%;height:150%;max-width:none;overflow:visible;pointer-events:none;z-index:1}#bxhQ .t b{display:inline-block;width:13px;height:13px;margin-left:4px;border-radius:50%;background:#3280f6;color:#fff;font:900 8px/13px sans-serif;text-align:center;vertical-align:1px}#bxhQ .s{font-size:12px;font-weight:800;color:#f5761a;white-space:nowrap}#bxhQ .r.adm{background:#fff5d6;border:1.5px solid #e8c250;margin-bottom:6px}#bxhQ .tag{padding:2px 8px;border-radius:7px;background:#f5b93a;color:#5a3500;font-size:10px;font-weight:800}#bxhQ .s{display:inline-flex;align-items:center;gap:2px}#bxhQ .s i{width:16px;height:20px;-webkit-mask:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13 1c1 5 7 7 7 14a8 8 0 0 1-16 0c0-3 1.5-5 3-6 0 2 1 3 2 3C8 7 10 3 13 1z'/%3E%3C/svg%3E\") center/contain no-repeat;mask:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13 1c1 5 7 7 7 14a8 8 0 0 1-16 0c0-3 1.5-5 3-6 0 2 1 3 2 3C8 7 10 3 13 1z'/%3E%3C/svg%3E\") center/contain no-repeat}#bxhQ .f0 i{background:linear-gradient(#ffd43b,#ff7a00)}#bxhQ .f1 i{background:linear-gradient(#ffd43b,#ff7a00)}#bxhQ .f2 i{background:linear-gradient(#ffb300,#ff2d55)}#bxhQ .f3 i{background:linear-gradient(#ff5db1,#7b2ff7)}#bxhQ .f4 i{background:linear-gradient(#5ff2ff,#2456ff)}#bxhQ .f5 i{background:linear-gradient(#d4ff5c,#00b894 55%,#0077ff)}#bxhQ .f6 i{background:linear-gradient(#ffe600,#ff2d95,#7b2ff7,#00c2ff)}#bxhQ .f4 i,#bxhQ .f5 i,#bxhQ .f6 i{width:19px;height:23px}#bxhQ .s.off{color:#9aa0b5}#bxhQ .s.off i{background:#b4b9ca}";document.head.append(s)}
+    const add=(to,tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;to.append(e);return e};
+    const wrap=add(document.body,'div');wrap.id='bxhQ';
+    const box=add(wrap,'div','p'),head=add(box,'header');add(head,'span','','Xếp hạng học tập');
+    const x=add(head,'button','','×');x.type='button';x.setAttribute('aria-label','Đóng');
+    const list=add(box,'div','l');let sig=null,timer;
+    /* chỉ vẽ khung đang nhìn thấy để điện thoại đỡ nặng */
+    const fxOf=new WeakMap(),lazy=new IntersectionObserver(es=>es.forEach(e=>{const a=e.target,f=a.querySelector('.fx');
+      if(e.isIntersecting){if(!f)a.insertAdjacentHTML('beforeend',fxOf.get(a))}else if(f)f.remove()}),{root:list,rootMargin:'80px'});
+    const tk=k=>!!ticks[tickId(k)];
+    const line=(cls,no,p,name,tick,fire,lit,end,endCls)=>{
+      const row=add(list,'div','r'+cls);if(no!=null)add(row,'span','n',no);
+      const a=add(row,'span','a'),img=add(a,'i');if(p.avatar)img.style.backgroundImage='url("'+p.avatar+'")';
+      if(p.fx){fxOf.set(a,p.fx);lazy.observe(a)}
+      const t=add(row,'span','t',name);if(tick)add(t,'b','','✓');
+      const s=add(row,'span','s f'+(fire>=100?6:fire>=60?5:fire>=30?4:fire>=14?3:fire>=7?2:fire>=3?1:0)+(lit?'':' off'));add(s,'i');s.append(String(fire));add(row,'span',endCls,end);
+    };
+    const draw=()=>{
+      const uid=ls('classroom_uid'),mine=(members[uid]||{}).lk;
+      const top=Object.entries(members).filter(([,m])=>m&&!m.adm&&!m.hidden&&!m.hideTop&&m.studySec>0&&m.name!=='Nhật NPC')
+        .sort((a,b)=>b[1].studySec-a[1].studySec||a[0].localeCompare(b[0]));
+      const own=id=>top.slice(0,3).some(x=>x[0]===id)||tk('nx~'+id);
+      const rows=top.slice(0,30).map(([id,m])=>{const p=window.lumiPerson(id);return {id,m,p,
+        tick:own(id)||!!(m.lk&&(tk(m.lk)||Object.keys(members).some(i=>members[i]&&members[i].lk===m.lk&&own(i)))),
+        fire:streak(id,m,false),lit:(m.lk?Object.values(members).filter(r=>r&&!r.adm&&r.lk===m.lk):[m]).some(r=>r.lastDay===day(0))}});
+      const adms=Object.entries(members).filter(([,m])=>m&&m.adm===true).sort((a,b)=>(b[1].profileAt||0)-(a[1].profileAt||0)||(b[1].lastSeen||0)-(a[1].lastSeen||0));
+      let ad=null;
+      if(adms.length){const [id,m]=adms[0],p=window.lumiPerson(id);
+        const pic=(adms.find(x=>okImg(x[1].avatar))||[])[1];if(pic)p.avatar=pic.avatar;
+        ad={p,name:m.name||'ADM',fire:streak(id,m,true)}}
+      const now=JSON.stringify([gotMembers,!!art,ad&&[ad.name,ad.fire,ad.p.avatar.length,ad.p.fx.length],rows.map(r=>[r.id,r.m.name,r.m.studySec,r.m.hideTime,r.p.avatar.length,r.p.fx.length,r.tick,r.fire,r.lit])]);
+      if(now===sig)return;sig=now;const y=list.scrollTop;lazy.disconnect();list.textContent='';
+      if(!gotMembers&&!rows.length){add(list,'p','','Đang tải…');return}
+      if(ad)line(' adm',null,ad.p,ad.name,true,ad.fire,true,'ADM','tag');
+      if(!rows.length)add(list,'p','','Chưa có ai trên bảng.');
+      rows.forEach((r,i)=>{const s=r.m.studySec,hr=Math.floor(s/3600),mi=Math.floor(s%3600/60);
+        line(r.id===uid||(mine&&r.m.lk===mine)?' me':'',['🥇','🥈','🥉'][i]||i+1,r.p,r.m.name||'Ẩn danh',r.tick,r.fire,r.lit,r.m.hideTime?'Ẩn giờ':hr?hr+'g '+mi+'p':mi+' phút','h')});
+      list.scrollTop=y;
+    };
+    const shut=()=>{clearInterval(timer);lazy.disconnect();wrap.remove()};
+    x.onclick=shut;wrap.onclick=e=>{if(e.target===wrap)shut()};
+    draw();timer=setInterval(draw,2000);
+  };
   let fxCss='';
   function addCss(t){let st=document.getElementById('meFxCss');if(!st){st=document.createElement('style');st.id='meFxCss';document.head.appendChild(st)}st.textContent=t}
   q('.me-ava').style.cursor='pointer'; q('.me-ava').title='Đổi ảnh đại diện';
@@ -6393,6 +6442,7 @@ html body #mainApp #quiz-container .opt.wrong .letter{background:#e5566a!importa
   var sheet=document.createElement('div'); sheet.id='v2Sheet'; sheet.appendChild(document.createElement('div'));
   document.body.append(nav,sheet);
   var BI=[
+    [/Xếp hạng/,'#eab308','<path d="M8 4h8v5a4 4 0 01-8 0zM8 6H4c0 3 2 4 4 4M16 6h4c0 3-2 4-4 4M12 13v4M8 20h8"/>'],
     [/Hướng dẫn/,'#f97316','<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 .5c0 1.700-2.500 2-2.500 4M12 17h.01"/>'],
     [/Ghi chú/,'#f59e0b','<path d="M5 3h14v12l-6 6H5z"/><path d="M13 21v-6h6M8 8h8M8 12h5"/>'],
     [/Tạo đề/,'#10b981','<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M12 8v8M8 12h8"/>'],
