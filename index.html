@@ -5803,7 +5803,7 @@ window.lumiOneByOne={
       const letter=valid?c.answer:star&&(star.match(/^\*?([A-E])/)||[])[1];
       const a=item.arr.findIndex(o=>o.replace(/^\*/,'').startsWith(letter));
       if(!letter||a<0)return;
-      out.push({q:item.q,o:item.arr.map(o=>o.replace(/^\*?[A-E]\s*[\.\:\s]\s*/,'')),a,type:item.arr.length===2?'2':'4'});
+      out.push({num:i+1,q:item.q,o:item.arr.map(o=>o.replace(/^\*?[A-E]\s*[\.\:\s]\s*/,'')),a,type:item.arr.length===2?'2':'4'});
     });
     return out;
   }
@@ -6598,7 +6598,7 @@ html body #v2Sheet button:active i{transform:scale(.9)}
   try{closed=new Set(JSON.parse(ls('duel_seen'))||[])}catch(e){}
   const seen=id=>{closed.add(id);put('duel_seen',JSON.stringify([...closed].slice(-60)))};
   const LIMIT=30,ends={},picked={};
-  const side=d=>d.a===uid()?'a':d.b===uid()?'b':'';
+  const side=d=>d.players&&d.players[uid()]?d.players[uid()].t:'';
   const live=d=>d&&side(d)&&Date.now()-d.at<(d.status==='invite'?9e5:36e5);
   const upd=o=>db.ref(PATH+'/'+cur).update(Object.assign({at:Date.now()},o)).catch(fail);
   function modal(){let m=document.getElementById('dx');if(!m){m=el('div');m.id='dx';m.append(el('div'));document.body.append(m)}clearInterval(tick);m.firstChild.textContent='';return m.firstChild}
@@ -6616,90 +6616,130 @@ html body #v2Sheet button:active i{transform:scale(.9)}
   }
   addEventListener('popstate',()=>{if(locked)history.pushState({duel:1},'')});
   addEventListener('beforeunload',e=>{if(locked){e.preventDefault();e.returnValue=''}});
+  /* "3,7,10-15" -> Set số câu */
+  function parseNums(t){const set=new Set();String(t).split(/[,;]+/).forEach(x=>{const m=x.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);if(!m)return;let a=+m[1],b=+(m[2]||m[1]);if(a>b)[a,b]=[b,a];for(;a<=Math.min(b,5000);a++)set.add(a)});return set}
+  const txt=ph=>{const i=el('input');i.type='text';i.placeholder=ph;return i};
   function lobby(){
     if(!db)return showToast('Đang kết nối, đợi xíu nha');
     if(cur){shown='';return render()}
-    const box=modal(),n=numInput(10),key=currentSubject,sub=window.lumiOneByOne.subjects().find(s=>s.id===key);
-    box.append(swordH('Đấu 1v1'));
+    const box=modal(),key=currentSubject,sub=window.lumiOneByOne.subjects().find(s=>s.id===key);
+    box.append(swordH('Đấu solo'));
     if(!sub){box.append(el('p','','Chọn môn trước đã nha.'),btn('Đóng','',hide));return}
-    box.append(el('p','','Môn: '+sub.label+'. Số câu (tùy bạn):'),n,el('p','','Chọn đối thủ đang online:'));
-    const others=(window.lumiOnline?window.lumiOnline():[]).filter(x=>!x.me);
-    others.forEach(x=>{const o=person(x.uid),row=btn('','d-row',()=>{
-      Object.entries(duels).forEach(([k,d])=>{if(Date.now()-d.at>72e5)db.ref(PATH+'/'+k).remove()});
-      const r=db.ref(PATH).push();cur=r.key;shown='';
-      r.set({a:uid(),an:myName(),b:x.uid,bn:x.name.slice(0,30),n:num(n),subj:key,label:sub.label,status:'invite',turn:'b',at:Date.now()}).catch(fail);
-    });
-      const info=el('span','d-info');info.append(el('span','',x.name),tag(o));row.append(face(o),info,el('em','','Thách đấu'));box.append(row)});
+    const from=numInput(1),to=numInput(''),cnt=numInput(10),pick=txt('vd: 3,7,10-15');to.placeholder='cuối';
+    let mode=0;
+    const menu=el('div'),panels=[el('div'),el('div'),el('div')];menu.style.cssText='display:flex;gap:6px;flex:none';
+    panels.forEach(x=>x.style.cssText='display:flex;flex-direction:column;gap:8px;flex:none');
+    panels[0].append(el('p','','Số câu (bốc ngẫu nhiên cả môn):'),cnt);
+    const range=el('div');range.style.cssText='display:flex;gap:8px';range.append(from,to);from.placeholder='Từ câu';to.placeholder='Đến câu';
+    panels[1].append(el('p','','Đấu từ câu … đến câu … (ô sau trống = hết):'),range);
+    panels[2].append(el('p','','Nhập số câu muốn đấu:'),pick);
+    const tabs=['Ngẫu nhiên','Chọn khoảng','Tùy chọn'].map((t,k)=>{const b=btn(t,'',()=>show(k));b.style.cssText='flex:1;padding:9px 4px';menu.append(b);return b});
+    const show=k=>{mode=k;panels.forEach((x,j)=>x.style.display=j===k?'flex':'none');tabs.forEach((b,j)=>b.classList.toggle('pri',j===k))};
+    box.append(el('p','','Môn: '+sub.label),menu,...panels,el('p','','Chọn đối thủ đang online:'));show(0);
+    const chosen={},others=(window.lumiOnline?window.lumiOnline():[]).filter(x=>!x.me);
+    others.forEach(x=>{const o=person(x.uid),tagEl=el('em','','Thách đấu'),row=btn('','d-row',()=>{
+        if(chosen[x.uid])delete chosen[x.uid];
+        else if(Object.keys(chosen).length<9)chosen[x.uid]=x.name.slice(0,30);
+        else return showToast('Tối đa 10 người thôi');
+        tagEl.textContent=chosen[x.uid]?'✓ Đã chọn':'Thách đấu';
+      });
+      const info=el('span','d-info');info.append(el('span','',x.name),tag(o));row.append(face(o),info,tagEl);box.append(row)});
     if(!others.length)box.append(el('p','','Chưa có ai online. Rủ bạn mở web rồi thử lại.'));
-    box.append(btn('Đóng','',hide));
-  }
-  async function accept(d){
-    try{
-      const all=await window.lumiOneByOne.load(d.subj),n=Math.min(d.n,all.length);
-      for(let i=all.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[all[i],all[j]]=[all[j],all[i]]}
-      upd({status:'play',n,qs:all.slice(0,n),start:Date.now(),pa:{i:0,score:0},pb:{i:0,score:0}});
-    }catch(e){fail()}
+    let busy=false;
+    box.append(btn('Gửi lời mời','pri',async()=>{
+      if(!Object.keys(chosen).length)return showToast('Chọn ít nhất 1 bạn');
+      if(busy)return;busy=true;
+      try{
+        let all=await window.lumiOneByOne.load(key);const want=parseNums(pick.value);
+        if(mode===2)all=all.filter(q=>want.has(q.num));
+        if(mode===1){const f=+from.value||1,t=+to.value||Infinity;all=all.filter(q=>q.num>=Math.min(f,t)&&q.num<=Math.max(f,t))}
+        if(!all.length){busy=false;return showToast('Không có câu nào trong phần đã chọn')}
+        for(let i=all.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[all[i],all[j]]=[all[j],all[i]]}
+        const n=mode===0?Math.min(num(cnt),all.length):all.length;
+        const players={[uid()]:{t:1,n:myName(),ok:1}};Object.entries(chosen).forEach(([k,c])=>players[k]={t:1,n:c,ok:0});
+        Object.entries(duels).forEach(([k,d])=>{if(Date.now()-d.at>72e5)db.ref(PATH+'/'+k).remove()});
+        const r=db.ref(PATH).push();cur=r.key;shown='';
+        r.set({host:uid(),players,n,qs:all.slice(0,n),subj:key,label:sub.label,status:'invite',at:Date.now()}).catch(fail);
+      }catch(e){busy=false;fail()}
+    }),btn('Đóng','',hide));
   }
   function render(){
-    const d=duels[cur];if(!d)return;
-    const me=side(d),foe=me==='a'?'b':'a',name=d[foe+'n'],mine=d['p'+me]||{},his=d['p'+foe]||{};
-    const sig=[cur,d.status,d.turn,d.n,mine.i,his.i].join();if(sig===shown)return;shown=sig;
-    const box=modal();lock(d.status==='play'&&!(mine.i>=d.n&&his.i>=d.n));
-    if(d.status==='invite'&&d.turn===me)box.insertAdjacentHTML('beforeend','<svg class="env" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M3 7l9 7 9-7"/></svg>');
-    const head=el('div','d-head');head.append(d.status==='invite'&&d.turn===me?el('h3','','Thư mời thách đấu từ '+name):swordH('Đấu 1v1 · Đấu với '+name));box.append(head);
-    const vs=el('div','d-vs');
-    [d[me],d[foe]].forEach((id,k)=>{const o=person(id),c=el('div');c.append(face(o),el('span','',k?name:'Bạn'),tag(o));
-      const p=k?his:mine;if(d.status!=='invite'&&d.status!=='no')c.append(el('small','',(p.score||0)+' câu đúng ('+(p.i||0)+'/'+d.n+')'));
-      if(k){const mid=el('div','d-mid');mid.append(el('em','','VS'));if(d.status==='play'||d.status==='end')mid.append(el('b','',(mine.score||0)+' - '+(his.score||0)));vs.append(mid)}vs.append(c)});
+    const d=duels[cur];if(!d||!d.players)return;
+    const id=cur,my=uid(),mine=d.players[my]||{};
+    const list=Object.entries(d.players),done=p=>p.quit||(p.i||0)>=d.n;
+    const alive=list.filter(([k,p])=>!p.quit);
+    const over=d.status==='end'||(d.status==='play'&&(list.every(([k,p])=>done(p))||alive.length<2||Date.now()>d.start+d.n*35e3+3e4));
+    const sig=[id,d.status,over,list.map(([k,p])=>[k,p.ok,p.i,p.quit].join(':'))].join();if(sig===shown)return;shown=sig;
+    const box=modal();lock(d.status==='play'&&!over);
+    const ranked=[...list].sort(([,a],[,b])=>(!!a.quit-!!b.quit)||((b.score||0)-(a.score||0))||((a.ms||0)-(b.ms||0)));
+    const two=list.length===2,others=list.filter(([u])=>u!==my),boss=(d.players[d.host]||{}).n||'';
+    const invited=d.status==='invite'&&d.host!==my&&!mine.ok;
+    if(invited)box.insertAdjacentHTML('beforeend','<svg class="env" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M3 7l9 7 9-7"/></svg>');
+    const head=el('div','d-head');head.append(invited?el('h3','','Thư mời thách đấu từ '+boss):swordH(two&&others[0]?'Đấu solo · Đấu với '+others[0][1].n:'Đấu solo · '+list.length+' người'));box.append(head);
+    const vs=el('div','d-vs');if(!two){vs.style.flexWrap='wrap';vs.style.gap='6px'}
+    const order=d.status==='invite'||two?[[my,mine],...others]:ranked;
+    order.forEach(([u,p],r)=>{
+      const o=person(u),c=el('div');if(!two)c.style.cssText='flex:0 0 calc(20% - 5px);gap:1px;font-size:11px';
+      const f=face(o);if(!two)f.style.cssText='width:36px;height:36px;margin:5px';
+      c.append(f,el('span','',(!two&&d.status==='play'?(over&&!p.quit&&r<3?['🥇','🥈','🥉'][r]:(r+1)+'.')+' ':'')+(u===my?'Bạn':p.n)));if(two)c.append(tag(o));
+      c.append(el('small','',d.status==='play'?p.quit?'đã đầu hàng':(p.score||0)+(two?' câu đúng ('+(p.i||0)+'/'+d.n+')':' đúng'):d.status==='invite'?(p.ok?'sẵn sàng':'đang chờ'):''));
+      if(two&&r===1){const mid=el('div','d-mid');mid.append(el('em','','VS'));if(d.status==='play')mid.append(el('b','',(mine.score||0)+' - '+(p.score||0)));vs.append(mid)}
+      vs.append(c)});
+    if(!two&&!over){ // nhiều người: Bạn | VS | đối thủ
+      const cards=[...vs.children],meCard=cards[order.findIndex(([u])=>u===my)];
+      const side2=el('div');side2.style.cssText='flex:2 1 0;display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;align-content:center;gap:6px';
+      cards.forEach(c=>{if(c!==meCard){c.style.cssText='flex:0 0 calc(33.3% - 4px);min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11px';side2.append(c)}});
+      const big=meCard.querySelector('.d-ava');big.style.cssText='width:56px;height:56px;margin:10px';meCard.style.cssText='flex:1 1 0;font-size:13px';
+      const mid=el('div','d-mid');mid.append(el('em','','VS'));vs.style.flexWrap='nowrap';vs.append(meCard,mid,side2);
+    }
     box.append(vs);
+    if(invited)box.append(el('p','',boss+' mời đấu '+d.n+' câu môn '+d.label+'.'));
     if(d.status==='invite'){
-      if(d.turn===me){
-        const n=numInput(d.n);
-        box.append(el('p','',name+' đề nghị '+d.n+' câu môn '+d.label+'. Đồng ý, hoặc sửa số rồi đề nghị lại.'),n,
-          btn('Chấp nhận '+d.n+' câu','pri',()=>accept(d)),
-          btn('Đề nghị số khác','',()=>{if(num(n)!==d.n)upd({n:num(n),turn:foe})}));
-      }else box.append(el('p','','Đang chờ '+name+' đồng ý '+d.n+' câu môn '+d.label+'…'));
-      box.append(btn(d.turn===me?'Từ chối':'Hủy lời mời','',()=>{upd({status:'no',by:me});leave()}));
+      const cancel=()=>{upd({status:'no',by:mine.n});leave()};
+      const decline=()=>{db.ref(PATH+'/'+id+'/players/'+my).remove().catch(fail);leave()};
+      if(d.host===my){
+        const go=btn('Bắt đầu','pri',()=>upd({status:'play',start:Date.now()}));go.disabled=list.length<2||!list.every(([k,p])=>p.ok);
+        box.append(go,btn('Hủy lời mời','',cancel));
+      }else if(!mine.ok)box.append(btn('Chấp nhận','pri',()=>upd({['players/'+my+'/ok']:1})),btn('Từ chối','',decline));
+      else box.append(el('p','','Chờ mọi người và chủ phòng bắt đầu…'),btn('Rời phòng','',decline));
       return;
     }
-    if(d.status==='no'){seen(cur);box.append(el('p','',d.by===me?'Trận đã bị hủy.':name+(d.turn===d.by?' đã từ chối lời mời.':' đã hủy lời mời.')),btn('Đóng','',leave));return}
-    const over=d.status==='end'||(mine.i>=d.n&&his.i>=d.n);
-    if(over)seen(cur);
+    if(d.status==='no'){seen(id);box.append(el('p','',(d.by||'Có người')+' đã hủy hoặc từ chối trận.'),btn('Đóng','',leave));return}
     if(over){
-      let w;
-      if(d.quit)w=d.quit===me?'Bạn đã đầu hàng.':name+' đã đầu hàng. Bạn thắng!';
-      else{const diff=(mine.score-his.score)||(his.ms-mine.ms);w=diff>0?'Bạn thắng!':diff<0?'Bạn thua rồi.':'Hòa!'}
+      seen(id);clearInterval(tick);
+      const r=ranked.findIndex(([u])=>u===my);
+      const w=mine.quit?'Bạn đã đầu hàng.':!two?'Bạn đứng hạng '+(r+1)+' / '+list.length:r===0?'Bạn thắng!':'Bạn thua rồi.';
       box.append(el('h3','',w),btn('Đóng','pri',leave));return;
     }
-    if(mine.i>=d.n)box.append(el('p','','Bạn làm xong rồi, chờ '+name+'…'));
+    if(done(mine))box.append(el('p','',mine.quit?'Bạn đã đầu hàng.':'Bạn làm xong rồi, chờ mọi người…'));
     else{
-      const i=mine.i||0,q=d.qs[i],id=cur,key='dq_'+id+'_'+i;
+      const i=mine.i||0,q=d.qs[i],key='dq_'+id+'_'+i;
       let end=0;try{end=+sessionStorage.getItem(key)}catch(e){}
       if(!end){end=ends[key]||Date.now()+LIMIT*1000;try{sessionStorage.setItem(key,end)}catch(e){}}ends[key]=end;
       const bar=el('div','d-prog'),dots=el('span'),track=el('u'),fill=el('i');
       for(let k=0;k<(d.n>20?0:d.n);k++)dots.append(el('s',k<i?'done':k===i?'on':''));
       track.append(fill);bar.append(el('span','','Câu '+(i+1)+' / '+d.n),dots,track);
-      const card=el('div','d-q');card.append(el('small','','CÂU '+(i+1)),el('p','',q.q));
+      const card=el('div','d-q');card.append(el('small','','CÂU '+q.num),el('p','',q.q));
       const clock=el('div','d-clock');
       const send=(k,wait)=>{
-        if(picked[key])return;picked[key]=1;clearInterval(tick);
+        if(picked[key])return;picked[key]=1;
         opts[q.a].classList.add('ok');if(k>=0&&k!==q.a)opts[k].classList.add('bad');
-        const v={i:i+1,score:(mine.score||0)+(k===q.a?1:0),ms:Date.now()-d.start};
-        setTimeout(()=>{if(cur===id&&duels[id]&&duels[id].status==='play')upd({['p'+me]:v})},wait);
+        const v={score:(mine.score||0)+(k===q.a?1:0),ms:Date.now()-d.start,i:i+1};
+        setTimeout(()=>{const now=duels[id];if(cur===id&&now&&now.status==='play')upd(Object.fromEntries(Object.entries(v).map(([f,x])=>['players/'+my+'/'+f,x])))},wait);
       };
       const opts=q.o.map((text,k)=>{const o=btn('','d-opt',()=>send(k,700));o.append(el('b','',String.fromCharCode(65+k)),el('span','',text),el('i'));return o});
-      box.insertBefore(clock,box.querySelector('.d-vs'));
-      box.append(bar,card,...opts);
-      const step=()=>{const left=Math.max(0,end-Date.now());clock.textContent=Math.ceil(left/1000)+'s';fill.style.width=left/(LIMIT*10)+'%';if(!left)send(-1,700)};
+      box.insertBefore(clock,vs);box.append(bar,card,...opts);
+      const step=()=>{const left=Math.max(0,end-Date.now());clock.textContent=Math.ceil(left/1000)+'s';fill.style.width=left/(LIMIT*10)+'%';if(!left)send(-1,700);if(Date.now()>d.start+d.n*35e3+3e4){shown='';render()}};
       clearInterval(tick);tick=setInterval(step,200);step();
     }
-    let armed=false;const ff=btn('Đầu hàng','red',()=>{if(armed)return upd({status:'end',quit:me});armed=true;ff.textContent='Bấm lần nữa để đầu hàng';setTimeout(()=>{armed=false;ff.textContent='Đầu hàng'},3000)});
+    if(done(mine)){tick=setInterval(()=>{if(Date.now()>d.start+d.n*35e3+3e4){shown='';render()}},2000);return}
+    let armed=false;const ff=btn('Đầu hàng','red',()=>{if(armed)return upd({['players/'+my+'/quit']:1});armed=true;ff.textContent='Bấm lần nữa để đầu hàng';setTimeout(()=>{armed=false;ff.textContent='Đầu hàng'},3000)});
     box.append(ff);
     const x=btn('✕','d-x',()=>ff.click());x.setAttribute('aria-label','Đầu hàng');head.append(x);
   }
   function onDuels(v){
     duels=v||{};
-    if(cur&&!duels[cur])leave();
+    if(cur&&(!duels[cur]||(duels[cur].players&&!duels[cur].players[uid()])))leave();
     if(!cur){const f=Object.entries(duels).filter(([k,d])=>!closed.has(k)&&live(d)&&(d.status==='invite'||d.status==='play')).sort((x,y)=>y[1].at-x[1].at)[0];if(f){cur=f[0];shown=''}}
     if(cur)render();
   }
