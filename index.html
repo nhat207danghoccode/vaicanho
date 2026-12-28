@@ -6762,7 +6762,7 @@ html body #v2Sheet button:active i{transform:scale(.9)}
     if(!cur){const f=Object.entries(duels).filter(([k,d])=>!closed.has(k)&&live(d)&&(d.status==='invite'||d.status==='play')).sort((x,y)=>y[1].at-x[1].at)[0];if(f){cur=f[0];shown=''}}
     if(cur)render();
   }
-  const tab=el('button');tab.innerHTML='<svg viewBox="0 0 24 24" style="width:21px;height:21px;stroke-width:1.5"><path d="M5.8 13.8 16.7 2.7H21v4.2L9.2 17.2M10.4 6.9 6.4 2.7H2.2v4.2l5.5 5.5M16.3 12.7l2.1 2M13.3 15.8l2.1 2"/><rect x="-3.9" y="-1.1" width="7.8" height="2.2" rx="1.1" transform="translate(6.6 16.8) rotate(45)"/><rect x="-3.9" y="-1.1" width="7.8" height="2.2" rx="1.1" transform="translate(17.4 16.8) rotate(-45)"/><rect x="-2" y="-1.2" width="4" height="2.4" rx="1.2" transform="translate(4 19.5) rotate(-45)"/><rect x="-2" y="-1.2" width="4" height="2.4" rx="1.2" transform="translate(20 19.5) rotate(45)"/></svg>Đấu 1v1';
+  const tab=el('button');tab.innerHTML='<svg viewBox="0 0 24 24" style="width:21px;height:21px;stroke-width:1.5"><path d="M5.8 13.8 16.7 2.7H21v4.2L9.2 17.2M10.4 6.9 6.4 2.7H2.2v4.2l5.5 5.5M16.3 12.7l2.1 2M13.3 15.8l2.1 2"/><rect x="-3.9" y="-1.1" width="7.8" height="2.2" rx="1.1" transform="translate(6.6 16.8) rotate(45)"/><rect x="-3.9" y="-1.1" width="7.8" height="2.2" rx="1.1" transform="translate(17.4 16.8) rotate(-45)"/><rect x="-2" y="-1.2" width="4" height="2.4" rx="1.2" transform="translate(4 19.5) rotate(-45)"/><rect x="-2" y="-1.2" width="4" height="2.4" rx="1.2" transform="translate(20 19.5) rotate(45)"/></svg>Đấu Solo';
   tab.onclick=e=>{e.stopPropagation();lobby()};
   const nav=document.getElementById('v2Nav');nav.insertBefore(tab,nav.lastElementChild);
 
