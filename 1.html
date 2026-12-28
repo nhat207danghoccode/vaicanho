@@ -6489,7 +6489,7 @@ setInterval(async()=>{
 
 </script>
 <script type="text/plain">
-(()=>{ // Bear: đồng hồ học, báo top 3, giao diện BXH, ADM xoá sạch Firebase
+(()=>{ // Bear: đồng hồ học, báo top 3, giao diện BXH, ADM reset bảng xếp hạng
 const ROOT='https://anime-f57e6-default-rtdb.asia-southeast1.firebasedatabase.app/',BASE=ROOT+'rooms/nhom1/';
 const ls=k=>{try{return localStorage.getItem(k)||''}catch(e){return''}};
 let session=null;try{session=JSON.parse(ls('lumi_session'))}catch(e){}
@@ -6523,25 +6523,26 @@ async function poll(){
 }
 poll();setInterval(poll,15000);
 
-/* xoá sạch Firebase (chỉ hiện trong Menu ADM) */
+/* reset giờ học trên bảng xếp hạng (chỉ hiện trong Menu ADM), không đụng dữ liệu khác */
 async function wipe(btn){
-  if(prompt('Xoá TOÀN BỘ dữ liệu Firebase của mọi người, không hoàn tác được.\nGõ XOA HET để tiếp tục:')!=='XOA HET')return;
+  if(prompt('Đưa giờ học của mọi người trên bảng xếp hạng về 0.\nTên, ảnh, khung, chuỗi ngày và dữ liệu khác được giữ nguyên.\nGõ RESET để tiếp tục:')!=='RESET')return;
+  const label=btn.textContent,done=()=>{btn.disabled=false;btn.textContent=label};
   btn.disabled=true;btn.textContent='Đang sao lưu…';
   try{
-    const all=await json(ROOT+'.json').catch(async()=>({rooms:{nhom1:await json(BASE.slice(0,-1)+'.json')}}));
-    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(all)],{type:'application/json'}));a.download='firebase-sao-luu-'+Date.now()+'.json';a.click();
-    if(!confirm('Đã tải file sao lưu. Kiểm tra file xong bấm OK để xoá.')){btn.disabled=false;btn.textContent='Reset toàn bộ Firebase';return}
-    btn.textContent='Đang xoá…';
-    const del=u=>fetch(u,{method:'DELETE'}).then(r=>r.ok);
-    if(!await del(ROOT+'.json')){
-      const room=(all&&all.rooms&&all.rooms.nhom1)||{};
-      const res=await Promise.all(Object.keys(room).map(k=>del(BASE+encodeURIComponent(k)+'.json')));
-      alert('Rules không cho xoá ở gốc. Đã xoá '+res.filter(Boolean).length+'/'+res.length+' mục trong phòng nhom1; dữ liệu ngoài phòng này còn nguyên.');
-    }else alert('Đã xoá sạch.');
-    location.reload();
-  }catch(e){alert('Không sao lưu được nên chưa xoá gì.');btn.disabled=false;btn.textContent='Reset toàn bộ Firebase'}
+    const all=await json(BASE+'nexusMembers.json')||{};
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(all)],{type:'application/json'}));a.download='bxh-nexusMembers-'+Date.now()+'.json';a.click();
+    if(!confirm('Đã tải file sao lưu. Kiểm tra file xong bấm OK để reset.'))return done();
+    btn.textContent='Đang reset…';
+    const up={};
+    Object.keys(all).forEach(id=>{const m=all[id];if(!m||m.adm)return;
+      if(m.studySec)up[id+'/studySec']=0;
+      if(m.weekSec)up[id+'/weekSec']=0;});
+    const r=await fetch(BASE+'nexusMembers.json',{method:'PATCH',body:JSON.stringify(up)});
+    if(!r.ok)throw new Error(r.status);
+    alert('Đã reset bảng xếp hạng.');location.reload();
+  }catch(e){alert('Reset không thành công. Kiểm tra mạng hoặc quyền Firebase.');done()}
 }
-new MutationObserver(()=>{const box=document.querySelector('#rankPanel .rk-adm');if(box&&!box.querySelector('.rk-wipe')){const b=document.createElement('button');b.type='button';b.className='rk-wipe';b.textContent='Reset toàn bộ Firebase';b.onclick=()=>wipe(b);box.append(b)}
+new MutationObserver(()=>{const box=document.querySelector('#rankPanel .rk-adm');if(box&&!box.querySelector('.rk-wipe')){const b=document.createElement('button');b.type='button';b.className='rk-wipe';b.textContent='Reset bảng xếp hạng';b.onclick=()=>wipe(b);box.append(b)}
   const t=document.querySelector('#rankPanel .rk-head b');if(t&&!t.dataset.x){t.dataset.x=1;t.textContent='🏆 Xếp hạng học tập'}}).observe(document.body,{childList:true,subtree:true});
 })();
 
