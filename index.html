@@ -7061,6 +7061,8 @@ html body #v2Sheet button:active i{transform:scale(.9)}
 #streakParty>*{flex-shrink:0}
 #streakParty::before,#streakParty::after{content:"";margin:auto}
 
+#streakParty .sp-glow,#streakParty .sp-ring,#streakParty svg.sp-flame,#streakParty b.sp-ember{pointer-events:none}
+#streakParty button{position:relative;z-index:2;pointer-events:auto;touch-action:manipulation}
 #streakNotice{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:2147483500;padding:10px 16px;border-radius:999px;background:#1d2030;color:#fff;font:700 13px system-ui,sans-serif;white-space:nowrap;box-shadow:0 8px 24px #0005}
 </style>
 <script>
@@ -7085,13 +7087,17 @@ window.lumiStreakParty=function(n,from){
    '<path fill="url(#spB)" d="M104 66C110 96 144 116 144 156C144 188 126 208 100 208C72 208 54 188 56 160C57 142 66 132 76 122C76 136 82 143 90 144C84 112 90 88 104 66Z"/>'+
    '<path fill="url(#spC)" d="M101 126C106 148 126 158 126 180C126 196 115 206 100 206C85 206 74 196 74 180C74 162 92 150 101 126Z"/></svg></div>'+
    '<div class="sp-num"><div class="sp-roll"><span>'+from+'</span><span>'+n+'</span></div></div>'+
-   '<h3>ngày chuỗi</h3><p>'+([2,3,4,5,6,7].includes(n)||n%100===0?'Bạn đã đạt mốc '+n+' ngày. Quá đỉnh!':'Lửa đang cháy. Mai quay lại để giữ chuỗi nhé!')+'</p>'+
+   '<h3>ngày chuỗi</h3><p>'+([2,3,4,5,6,7].includes(n)?'Bạn đã đạt mốc '+n+' ngày. Quá đỉnh!':'Lửa đang cháy. Mai quay lại để giữ chuỗi nhé!')+'</p>'+
    '<div class="sp-week">'+week+'</div><button type="button">Tiếp tục</button>';
   for(let k=0;k<22;k++){const e=document.createElement('b'),z=2+Math.random()*4;e.className='sp-ember';
     e.style.cssText='left:'+Math.random()*100+'%;width:'+z+'px;height:'+z+'px;animation-duration:'+(2.5+Math.random()*3)+'s;animation-delay:'+Math.random()*3+'s;--x:'+(Math.random()*90-45)+'px';el.appendChild(e)}
   document.body.appendChild(el);
   setTimeout(()=>{el.querySelector('.sp-roll').style.transform='translateY(-92px)';navigator.vibrate?.([40,50,90])},750);
-  el.querySelector('button').onclick=()=>el.remove();
+  /* đóng bằng chạm, bấm hoặc phím Esc; touchend phòng máy không sinh ra click */
+  const close=e=>{e.preventDefault();e.stopPropagation();el.remove();removeEventListener('keydown',esc,true)};
+  const esc=e=>{if(e.key==='Escape')close(e)};
+  const ok=el.querySelector('button');ok.addEventListener('click',close);ok.addEventListener('touchend',close);
+  addEventListener('keydown',esc,true);
 };
 
 window.lumiStreakGuide=function(replay){
@@ -7101,7 +7107,7 @@ window.lumiStreakGuide=function(replay){
    '<li><span>⏱️</span><div>Chỉ cần <b>mở web mỗi ngày</b> là được tính 1 ngày chuỗi, ở trang nào cũng được.</div></li>'+
    '<li><span>🩶</span><div>Sang ngày mới lửa chuyển <b>xám</b>, mở web là <b>cháy lại</b>.</div></li>'+
    '<li><span>💔</span><div><b>Cả ngày không thắp</b> là chuỗi về 0. Lỡ đúng 1 ngày thì được <b>khôi phục</b>, mỗi tuần 1 lần.</div></li>'+
-   '<li><span>🏆</span><div>Hiệu ứng ăn mừng ở mốc <b>2, 3, 4, 5, 6, 7</b> ngày, sau đó mỗi 100 ngày. 7 ngày là lửa xịn nhất.</div></li>'+
+   '<li><span>🏆</span><div>Hiệu ứng ăn mừng ở mốc <b>2, 3, 4, 5, 6, 7</b> ngày (mỗi mốc một màu lửa). 7 ngày là lửa xịn nhất.</div></li>'+
    '<li><span>👆</span><div>Mở BXH, bấm ngọn lửa của bạn để xem lại bảng này.</div></li></ul>'+
    (replay>0?'<button type="button" class="sg-replay">Xem hiệu ứng của mình</button>':'')+'<button type="button" class="sg-ok">Đã hiểu</button></div>';
   document.body.appendChild(el);
@@ -7112,7 +7118,7 @@ window.lumiStreakGuide=function(replay){
 
 
 
-;(()=>{const level=n=>n>=100?Math.floor(n/100)*100:[7,6,5,4,3,2].find(x=>n>=x)||0;let mine=0;
+;(()=>{const level=n=>[7,6,5,4,3,2].find(x=>n>=x)||0;let mine=0;
 setInterval(()=>{let c,old=null;try{c=JSON.parse(localStorage.getItem('lumi_mecard'))}catch(e){}
  if(!c||!c.uid||document.hidden||document.querySelector('#subjectSelect.on'))return;mine=Number(c.streak)||0;if(c.off||!mine)return;
  const day=new Date(Date.now()+7*36e5).toISOString().slice(0,10),key='lumi_streak_fx3_'+(c.rank==='ADM'?'admin':c.uid);
