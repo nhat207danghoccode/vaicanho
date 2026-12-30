@@ -6306,5 +6306,24 @@ document.addEventListener('touchmove',e=>{
 },{passive:false});
 })();
 </script>
+<style>/* bong bóng chat gọn lại, không che kín map */
+#bubblesLayer .speech-bubble{font-size:12px!important;line-height:1.35;padding:5px 10px!important;border-radius:14px!important;white-space:normal!important;width:max-content;max-width:min(190px,52vw)!important}
+#bubblesLayer .speech-bubble:after{width:10px;height:10px;bottom:-6px}
+#bubblesLayer .speech-bubble.bo-more{display:none!important}</style>
+<script>
+/* mỗi lúc chỉ hiện vài câu mới nhất (điện thoại 2, máy tính 4) */
+(()=>{const seen=new WeakMap();
+(function tick(){
+ const on=[];
+ document.querySelectorAll('#bubblesLayer .speech-bubble').forEach(b=>{
+  if(b.classList.contains('hidden')){seen.delete(b);b.classList.remove('bo-more');return}
+  let s=seen.get(b);if(!s||s.text!==b.textContent)seen.set(b,s={text:b.textContent,at:performance.now()});
+  on.push([s.at,b]);
+ });
+ const max=innerWidth<=700?2:4;
+ on.sort((a,b)=>b[0]-a[0]).forEach(([,b],i)=>b.classList.toggle('bo-more',i>=max));
+ requestAnimationFrame(tick);
+})()})();
+</script>
 </body>
 </html>

@@ -4481,14 +4481,20 @@ function openClassroom3D(){
  const shell=document.getElementById('classroom3DShell');
  const frame=document.getElementById('classroom3DFrame');
  shell.classList.add('on');shell.setAttribute('aria-hidden','false');
- document.documentElement.classList.add('chill-open');document.body.classList.add('chill-open');fitClassroom3D();
+ document.documentElement.classList.add('chill-open');document.body.classList.add('chill-open');lockPage(true);fitClassroom3D();
  if(!bearReady){
   if(!document.getElementById('ccLoad')){const wait=document.createElement('div');wait.id='ccLoad';wait.textContent='Đang vào góc chill…';wait.style.top=frame.offsetTop+'px';shell.append(wait);}
   loadBear();
  }
  setTimeout(function(){flushPhysicalCheer();try{frame.contentWindow.postMessage({type:'nexus-visible'},'*');}catch(e){}},180);
 }
-function closeClassroom3D(){const shell=document.getElementById('classroom3DShell');shell.classList.remove('on');shell.setAttribute('aria-hidden','true');document.documentElement.classList.remove('chill-open');document.body.classList.remove('chill-open');}
+function closeClassroom3D(){const shell=document.getElementById('classroom3DShell');shell.classList.remove('on');shell.setAttribute('aria-hidden','true');document.documentElement.classList.remove('chill-open');document.body.classList.remove('chill-open');lockPage(false);}
+/* iOS Safari bỏ qua overflow:hidden, nên ghim hẳn trang nền để vuốt map không kéo thanh địa chỉ */
+let pageY=null;
+function lockPage(on){const b=document.body.style;
+ if(on&&pageY===null){pageY=window.scrollY;b.position='fixed';b.top=-pageY+'px';b.left=b.right='0';b.width='100%';}
+ else if(!on&&pageY!==null){b.position=b.top=b.left=b.right=b.width='';window.scrollTo({top:pageY,behavior:'instant'});pageY=null;}}
+document.getElementById('classroom3DShell').addEventListener('touchmove',e=>{if(e.cancelable)e.preventDefault()},{passive:false});
 /* Bàn phím mở: khung co theo phần màn hình còn thấy, không bị đẩy cả trang */
 function fitClassroom3D(){const s=document.getElementById('classroom3DShell'),v=window.visualViewport;if(!v||!s.classList.contains('on'))return;
  if(v.scale>1.01){s.style.top=s.style.height=s.style.bottom='';return;}
