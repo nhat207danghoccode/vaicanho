@@ -6684,7 +6684,7 @@ html body #mainApp #quiz-container .opt.wrong .letter{background:#e5566a!importa
   ];
   function openSheet(at){
     var box=sheet.firstChild; box.textContent='';
-    var list=[].slice.call(document.querySelectorAll('#infoStrip .quick-actions button, aside.sidebar [data-tab="NOTE"], aside.sidebar [data-tab="CREATE"], #cvBtn')).filter(function(b){return !/^(oneBtn|nxBtn)$/.test(b.id)});
+    var list=[].slice.call(document.querySelectorAll('#infoStrip .quick-actions button, aside.sidebar [data-tab="NOTE"], aside.sidebar [data-tab="CREATE"], #cvBtn')).filter(function(b){return !/^(oneBtn|nxBtn)$/.test(b.id)&&!/Hướng dẫn/.test(b.textContent)});
     list.forEach(function(o){var b=document.createElement('button'),name=o.id==='cvBtn'?'Cổ vũ bạn bè':o.textContent.trim();
       var k=BI.filter(function(x){return x[0].test(name)})[0]||[0,'#4338ca','<circle cx="12" cy="12" r="4"/>'];
       var dot=document.createElement('i');dot.style.background=k[1];dot.innerHTML=ic(k[2]);
