@@ -7528,6 +7528,18 @@ window.lumiSaveAsk=function(n){return new Promise(function(done){
   document.body.appendChild(w);
 })};
 </script>
+<style>#nxShell{position:fixed;inset:0;z-index:9996000;display:none;flex-direction:column;background:#eef1fa}#nxShell.on{display:flex}#nxShell button{flex:none;align-self:flex-start;margin:8px 10px;padding:8px 14px;border:0;border-radius:99px;background:#4338ca;color:#fff;font:700 12px 'Be Vietnam Pro',system-ui,sans-serif;cursor:pointer}#nxShell iframe{flex:1;width:100%;border:0}</style>
+<div id="nxShell" role="dialog" aria-label="Lumi"><button type="button">← Quay lại</button><iframe title="Lumi" allow="camera; microphone; fullscreen; clipboard-read; clipboard-write"></iframe></div>
+<script>
+(function(){
+  var box=document.getElementById('nxShell'), f=box.querySelector('iframe'), host=document.querySelector('#infoStrip .quick-actions');
+  box.querySelector('button').onclick=function(){box.classList.remove('on');f.removeAttribute('src');document.documentElement.style.overflow=''};
+  if(!host) return;
+  var b=document.createElement('button'); b.type='button'; b.textContent='Lumi';
+  b.onclick=function(){f.src='lumi.html';box.classList.add('on');document.documentElement.style.overflow='hidden'};
+  host.appendChild(b);
+})();
+</script>
 </body>
 </html>
 
