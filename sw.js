@@ -1,13 +1,14 @@
 /* Offline cho web động — NETWORK-FIRST: có mạng luôn lấy bản mới nhất, mất mạng mới dùng bản đã lưu */
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE = 'tracnghiem-' + VERSION;
 const PRECACHE = ["./", "./index.html", "mon.js", "DS.txt", "DS1.txt", "DS2.txt", "DS3.txt", "DS4.txt", "DS5.txt", "1.gif", "1.mp3", "2.mp3", "n.mp3", "web.mp3"];          // file có sẵn cùng thư mục, tải trước khi cài
 const NET_TIMEOUT = 5000;               // mạng chậm hơn 5s mà đã có bản lưu -> hiện bản lưu trước, mạng về sau vẫn cập nhật ngầm
 
-// Không bao giờ chặn: Firebase realtime/auth... (tự nó xử lý online/offline)
+// Không bao giờ chặn: Firebase realtime/auth... (tự nó xử lý online/offline) và API lịch
 const BYPASS = [
   'firestore.googleapis.com', 'firebasedatabase.app', 'identitytoolkit.googleapis.com',
-  'securetoken.googleapis.com', 'firebaseinstallations.googleapis.com', 'firebaseio.com'
+  'securetoken.googleapis.com', 'firebaseinstallations.googleapis.com', 'firebaseio.com',
+  'tkb.nhatnguyenphi2k7.workers.dev'
 ];
 // Thư viện/font có version cố định: cache-first + cập nhật ngầm
 const STATIC_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'www.gstatic.com', 'cdnjs.cloudflare.com', 'cdn.jsdelivr.net'];
