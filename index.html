@@ -2348,21 +2348,55 @@ html body #popoverMusic{width:min(300px,calc(100vw - 84px));max-height:calc(100d
 #popoverMusic #ymList button{display:flex;width:100%;gap:8px;align-items:center;text-align:left;font-size:12.5px;padding:5px 0}
 #ymList span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 #popoverMusic #ymList .ym-logo svg{width:17px;height:17px}
-.ym-note{text-align:center;border-top:1px solid var(--line);padding-top:8px;margin-top:6px}
+.ym-note{text-align:center;border-top:1px solid var(--line);padding-top:6px;margin-top:4px}
+html body #popoverMusic{width:min(264px,calc(100vw - 84px));padding:10px}
+#popoverMusic .ym-search{margin:7px 0}
+#popoverMusic .ym-video{min-height:0}
+.ym-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;margin-top:6px}
+#popoverMusic #ymPlay{width:34px;height:34px}.ym-ctrl{margin:0}
+.ym-lhead{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:6px;padding-top:6px;font-size:11.5px}
+#popoverMusic #ymAct{color:#e8212b;font-weight:700}
+#ymList{border:0;margin:0;padding:0;max-height:104px}
+.ym-item{display:flex;align-items:center;gap:4px}
+#popoverMusic #ymList .ym-pick{flex:1;min-width:0;padding:4px 0}
+.ym-pick img{width:60px;height:34px;object-fit:cover;border-radius:5px;flex:none}
+#popoverMusic #ymList .ym-pick span{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.3;font-size:12px}
+#popoverMusic #ymList .ym-del{width:28px;height:30px;flex:none;display:grid;place-items:center;opacity:.55}
+#popoverMusic #ymList .ym-del svg{width:14px;height:14px}
+#popoverMusic #ymStop{display:none}
+html body #popoverMusic.mini{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;column-gap:4px;width:176px;padding:6px;overflow:hidden;bottom:calc(86px + env(safe-area-inset-bottom,0px))!important}
+#popoverMusic.mini > :not(.ym-now,.ym-ctrl){display:none}
+#popoverMusic.mini :is(.ym-now,.ym-ctrl){display:contents}
+#popoverMusic.mini .ym-video{grid-column:1/-1;grid-row:1;width:100%;margin-bottom:6px;border-radius:8px}
+#popoverMusic.mini .ym-text{grid-column:1;grid-row:2;min-width:0;cursor:pointer;padding-left:2px}
+#popoverMusic.mini .ym-title{display:block;white-space:nowrap;text-overflow:ellipsis;margin:0;font-size:11.5px}
+#popoverMusic.mini .ym-sub{display:none}
+#popoverMusic.mini :is(#ymPrev,#ymNext,#ymMute){display:none}
+#popoverMusic.mini #ymPlay{grid-column:2;grid-row:2;width:28px;height:28px}
+#popoverMusic.mini #ymPlay svg{width:16px;height:16px}
+#popoverMusic.mini #ymStop{display:grid;place-items:center;grid-column:3;grid-row:2;width:26px;height:28px;opacity:.6}
+#popoverMusic.mini #ymStop svg{width:16px;height:16px}
+#popoverMusic.browse .ym-now{display:flex;gap:8px;align-items:center}
+#popoverMusic.browse .ym-video{width:96px;flex:none}
+#popoverMusic.browse .ym-text{min-width:0}#popoverMusic.browse .ym-title{margin:0}
+#popoverMusic.browse :is(#ymSeek,.ym-time,.ym-note,#ymPrev,#ymNext,#ymMute){display:none}
+#popoverMusic.browse #ymList{max-height:min(300px,40dvh)}
 </style>
-<div class="ym-row ym-head"><span class="ym-logo"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg></span><b>Nhạc YouTube</b><button type="button" onclick="closeAllPopovers()" aria-label="Đóng"><svg viewBox="0 0 24 24"><path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4 6.4 19 5 17.6 10.6 12 5 6.4z"/></svg></button></div>
+<div class="ym-row ym-head"><span class="ym-logo"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg></span><b>Nhạc YouTube</b><button type="button" onclick="closeAllPopovers()" aria-label="Thu nhỏ"><svg viewBox="0 0 24 24"><path d="M5 11h14v2H5z"/></svg></button></div>
 <form class="ym-row ym-search" id="ymForm"><input id="ymQ" placeholder="Tìm bài hát hoặc dán link…" autocomplete="off" enterkeyhint="search"><button aria-label="Tìm"><svg viewBox="0 0 24 24"><path d="M10 3a7 7 0 1 0 4.2 12.6l5 5 1.4-1.4-5-5A7 7 0 0 0 10 3zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10z"/></svg></button></form>
-<div class="ym-video"><div id="ymPlayer"></div></div>
-<div class="ym-title" id="ymTitle">Đang lấy tên video…</div>
-<div class="ym-sub" id="ymSub">YouTube</div>
+<div class="ym-now"><div class="ym-video"><div id="ymPlayer"></div></div>
+<div class="ym-text"><div class="ym-title" id="ymTitle">Đang lấy tên video…</div>
+<div class="ym-sub" id="ymSub">YouTube</div></div></div>
 <input type="range" id="ymSeek" min="0" max="1000" value="0" aria-label="Tua">
 <div class="ym-time"><span id="ymCur">00:00</span><span id="ymDur">00:00</span></div>
 <div class="ym-row ym-ctrl">
 <button type="button" id="ymPrev" aria-label="Bài trước"><svg viewBox="0 0 24 24"><path d="M6 5h2.5v14H6zM20 5v14L9.5 12z"/></svg></button>
 <button type="button" id="ymPlay" aria-label="Phát hoặc tạm dừng"></button>
 <button type="button" id="ymNext" aria-label="Bài sau"><svg viewBox="0 0 24 24"><path d="M15.5 5H18v14h-2.5zM4 5v14l10.5-7z"/></svg></button>
+<button type="button" id="ymStop" aria-label="Tắt nhạc"><svg viewBox="0 0 24 24"><path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4 6.4 19 5 17.6 10.6 12 5 6.4z"/></svg></button>
 <button type="button" id="ymMute" aria-label="Tắt hoặc bật tiếng"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 5V4L8 9zm12 -1.5v9a5 5 0 0 0 0-9z"/></svg></button>
 </div>
+<div class="ym-lhead"><b id="ymHead"></b><button type="button" id="ymAct"></button></div>
 <div id="ymList"></div>
 <div class="ym-note">Có quảng cáo thì bấm “Bỏ qua” trong video</div>
 </div>
@@ -4447,22 +4481,24 @@ const FALLBACK='lofi học bài';
 let hist=[];try{hist=JSON.parse(localStorage.getItem('nt_yt_hist'))||[]}catch(e){}
 const bad=t=>!t||t==='Video YouTube'||t==='Video mặc định';
 function remember(v,title){if(bad(title))return;const h=hist.find(x=>x.id===v);if(h&&h.title===title)return;
- if(h)h.title=title;else hist=[{id:v,title},...hist].slice(0,10);
- try{localStorage.setItem('nt_yt_hist',JSON.stringify(hist))}catch(e){}render()}
+ if(!h)return;h.title=title;save();render()}
+function save(){try{localStorage.setItem('nt_yt_hist',JSON.stringify(hist))}catch(e){}}
 async function name(v){try{const j=await get('https://noembed.com/embed?url=https://www.youtube.com/watch?v='+v);
  if(j.title){remember(v,j.title);if(v===id){$('ymTitle').textContent=j.title;msg(j.author_name||'YouTube')}}}catch(e){}}
 const ICO=p=>'<svg viewBox="0 0 24 24"><path d="'+(p?'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z':'M8 5v14l11-7z')+'"/></svg>';
-let id='DMEr8Ah4Gn0';try{id=JSON.parse(localStorage.getItem('nt_yt'))||id}catch(e){}
+const GOC='TzHruEvfU7M'; // bản nhạc gốc, mở khung là có sẵn
+let id=GOC;
 let player,ready=false,pending=null,list=[],at=-1,seeking=false;
 const spk=off=>$('ymMute').innerHTML='<svg viewBox="0 0 24 24"><path d="'+(off?'M4 9v6h4l5 5V4L8 9zm11.6 0L18 11.4 20.4 9l1.2 1.2-2.4 2.4 2.4 2.4-1.2 1.2-2.4-2.4-2.4 2.4-1.2-1.2 2.4-2.4-2.4-2.4z':'M4 9v6h4l5 5V4L8 9zm12 -1.5v9a5 5 0 0 0 0-9z')+'"/></svg>';
 const fmt=s=>[s/60,s%60].map(n=>String(Math.floor(n||0)).padStart(2,'0')).join(':');
 const msg=t=>$('ymSub').textContent=t;
-function state(p){$('ymPlay').innerHTML=ICO(p);dock.classList.toggle('playing',p)}
+let started=false;
+function state(p){if(p)started=true;$('ymPlay').innerHTML=ICO(p);dock.classList.toggle('playing',p)}
 function meta(){try{const v=player.getVideoData();if(v.title&&v.video_id===id){$('ymTitle').textContent=v.title;msg(v.author||'YouTube');remember(id,v.title)}}catch(e){}}
 function make(){
  player=new YT.Player('ymPlayer',{videoId:id,width:'100%',height:'100%',playerVars:{playsinline:1,rel:0},events:{
   onReady(){ready=true;meta();if(pending){player.loadVideoById(pending);pending=null}},
-  onStateChange(e){state(e.data===1);if(e.data===1)meta();if(e.data===0)step(1)},
+  onStateChange(e){state(e.data===1);if(e.data===1)meta();if(e.data===0){if(id===GOC){player.seekTo(0,true);player.playVideo()}else step(1)}},
   onError(){state(false);msg('Video này không phát được ở đây, chọn bài khác')}}});
 }
 function load(){
@@ -4474,14 +4510,33 @@ function load(){
   const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';
   t.onerror=()=>{t.remove();msg('Không tải được YouTube, kiểm tra mạng')};document.head.appendChild(t)}
 }
-function play(v){id=v;$('ymTitle').textContent='Đang lấy tên video…';name(v);try{localStorage.setItem('nt_yt',JSON.stringify(v))}catch(e){}
+function play(v){id=v;browse(false);if(!hist.some(h=>h.id===v)){hist=[{id:v,title:''},...hist].slice(0,10);save()}$('ymTitle').textContent='Đang lấy tên video…';name(v);
  if(ready)player.loadVideoById(v);else{pending=v;load()}}
+let armed=false;
+function browse(on){pop.classList.toggle('browse',on);if(!on){list=[];at=-1;armed=false}render()}
+// bàn phím iPhone che mất khung nằm sát đáy: lúc tìm kiếm thì đưa khung lên đầu vùng còn nhìn thấy
+function fit(){const v=window.visualViewport,st=pop.style;
+ if(!pop.classList.contains('browse')&&document.activeElement!==$('ymQ'))return ['top','bottom','max-height'].forEach(k=>st.removeProperty(k));
+ const set=(k,x)=>st.setProperty(k,x,'important'),h=v?v.height:innerHeight,kb=v?Math.max(0,innerHeight-v.height-v.offsetTop):0;
+ set('bottom',(kb?kb+8:14)+'px');set('max-height',h-16+'px')}
+if(window.visualViewport){visualViewport.addEventListener('resize',fit);visualViewport.addEventListener('scroll',fit)}
 function render(){
- const items=list.length?list:hist.filter(h=>!bad(h.title));
- $('ymList').innerHTML='';
- items.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<span class="ym-logo"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg></span><span></span>';
-  b.lastChild.textContent=v.title;b.onclick=()=>{at=list.length?i:-1;play(v.id)};$('ymList').appendChild(b)});
+ fit();
+ const found=list.length>0,items=found?list:hist.filter(h=>!bad(h.title)),open=pop.classList.contains('browse'),box=$('ymList');
+ $('ymHead').textContent=found?'Kết quả tìm kiếm':items.length?'Đã phát':'Chưa có lịch sử';
+ const act=$('ymAct');act.textContent=found||(open&&!items.length)?'Đóng':armed?'Bấm lần nữa để xóa':'Xóa tất cả';
+ act.hidden=!items.length&&!open;
+ box.innerHTML='';
+ items.forEach(v=>{const row=document.createElement('div');row.className='ym-item';
+  const b=document.createElement('button');b.type='button';b.className='ym-pick';
+  b.innerHTML='<img loading="lazy" alt="" src="https://i.ytimg.com/vi/'+v.id+'/mqdefault.jpg"><span></span>';
+  b.lastChild.textContent=v.title;b.onclick=()=>{play(v.id);remember(v.id,v.title)};row.appendChild(b);
+  if(!found){const x=document.createElement('button');x.type='button';x.className='ym-del';x.setAttribute('aria-label','Xóa khỏi lịch sử');x.innerHTML='<svg viewBox="0 0 24 24"><path d="M9 3h6l1 2h4v2H4V5h4zM6 9h12l-1 12H7z"/></svg>';
+   x.onclick=()=>{hist=hist.filter(h=>h.id!==v.id);save();render()};row.appendChild(x)}
+  box.appendChild(row)});
 }
+$('ymAct').onclick=()=>{if(list.length||!hist.length){$('ymQ').blur();return browse(false)}
+ if(!armed){armed=true;return render()}armed=false;hist=[];save();render()};
 function step(d){const l=list.length?list:hist;if(!l.length)return search(FALLBACK,true);let k=l.findIndex(x=>x.id===id);k=k<0?0:(k+d+l.length)%l.length;play(l[k].id)}
 async function get(u){const c=new AbortController(),t=setTimeout(()=>c.abort(),7000);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(t)}}
 function find(q){
@@ -4493,7 +4548,7 @@ function find(q){
 }
 let busy=false;
 async function search(q,auto){
- if(busy)return;busy=true;load();msg('Đang tìm…');
+ if(busy)return;busy=true;load();pop.classList.add('browse');render();msg('Đang tìm…');
  try{list=(await find(q)).slice(0,10);at=-1;render();msg('Chọn bài trong danh sách');if(auto){at=0;play(list[0].id)}}
  catch(e){msg('Không tìm được. Hãy dán link YouTube vào ô tìm kiếm')}
  busy=false;
@@ -4507,7 +4562,11 @@ $('ymMute').onclick=()=>{if(!ready)return;const m=player.isMuted();m?player.unMu
 $('ymSeek').oninput=()=>seeking=true;
 $('ymSeek').onchange=e=>{seeking=false;if(ready)player.seekTo(e.target.value/1000*player.getDuration(),true)};
 setInterval(()=>{if(!ready)return;const d=player.getDuration()||0,t=player.getCurrentTime()||0;$('ymCur').textContent=fmt(t);$('ymDur').textContent=fmt(d);if(!seeking&&d)$('ymSeek').value=t/d*1000},500);
-new MutationObserver(()=>{if(pop.classList.contains('on'))load()}).observe(pop,{attributes:true,attributeFilter:['class']});
+new MutationObserver(()=>{const c=pop.classList;
+ if(c.contains('on')){if(c.contains('mini'))c.remove('mini');load()}
+ else if(started&&!c.contains('mini')){c.add('mini');$('ymQ').blur();browse(false)}}).observe(pop,{attributes:true,attributeFilter:['class']});
+pop.querySelector('.ym-text').onclick=()=>{if(pop.classList.contains('mini'))pop.classList.add('on')};
+$('ymStop').onclick=()=>{started=false;if(ready)player.pauseVideo();pop.classList.remove('mini')};
 pop.addEventListener('click',e=>e.stopPropagation()); // danh sách vẽ lại không làm đóng khung
 state(false);render();name(id);hist.filter(h=>bad(h.title)).forEach(h=>name(h.id));
 })();
