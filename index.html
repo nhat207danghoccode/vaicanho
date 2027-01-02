@@ -2325,21 +2325,46 @@ B. Đúng"></textarea>
 </div>
 
 <div class="popover popover-music" id="popoverMusic">
-  <div class="pm-top">
-    <button class="pm-play" id="pmPlay"><i class="fas fa-play"></i></button>
-    <div class="pm-info">
-      <div class="pm-title" id="pmTitle">Chưa có nhạc</div>
-      <div class="pm-sub">Nhạc nền</div>
-    </div>
-  </div>
-  <div class="pm-bar" id="pmBar"><div class="pm-bar-fill" id="pmFill"></div></div>
-  <div class="pm-times"><span id="pmCurrent">0:00</span><span id="pmDuration">0:00</span></div>
-  <div class="pm-vol">
-    <i class="fas fa-volume-low"></i>
-    <input type="range" id="pmVolume" min="0" max="1" step="0.01" value="0.6">
-    <i class="fas fa-volume-high"></i>
-  </div>
-  <audio id="pmAudio" src="n.mp3" onerror="this.onerror=null;this.src='https://github.com/nhat207danghoccode/vaicanho/raw/refs/heads/main/n.mp3'" loop preload="metadata"></audio>
+<style>
+html body #popoverMusic{width:min(300px,calc(100vw - 84px));max-height:calc(100dvh - 40px);overflow-y:auto;padding:12px;bottom:14px;color:var(--txt)}
+#popoverMusic button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:0}
+#popoverMusic svg{width:20px;height:20px;fill:currentColor;display:block}
+.ym-row{display:flex;align-items:center;gap:8px}
+#popoverMusic .ym-logo{display:flex;flex:none;color:#f00}#popoverMusic .ym-logo svg{width:24px;height:24px}
+.ym-head b{flex:1;font-size:15px}
+.ym-search{margin:10px 0;border:1px solid var(--line);border-radius:10px;padding:3px 3px 3px 10px}
+#popoverMusic .ym-search input{flex:1;min-width:0;border:0;outline:0;background:none;color:inherit;font-size:16px}
+#popoverMusic .ym-search button{width:32px;height:30px;border-radius:8px;background:linear-gradient(135deg,#6d3be8,#e0245e);color:#fff;display:grid;place-items:center}
+.ym-video{aspect-ratio:16/9;min-height:124px;border-radius:10px;overflow:hidden;background:#000}
+.ym-video iframe{width:100%;height:100%;border:0;display:block}
+.ym-title{font-size:13px;font-weight:700;line-height:1.35;margin-top:8px}
+.ym-sub,.ym-time,.ym-note{font-size:11px;opacity:.65}
+#popoverMusic input[type=range]{width:100%;accent-color:#5b2fe0;margin:6px 0 0}
+.ym-time{display:flex;justify-content:space-between}
+.ym-ctrl{justify-content:center;gap:22px;position:relative;margin:4px 0}
+#popoverMusic #ymPlay{width:40px;height:40px;border-radius:50%;background:#e8212b;color:#fff;display:grid;place-items:center}
+#popoverMusic #ymMute{position:absolute;right:0}
+#ymList{border-top:1px solid var(--line);margin-top:8px;padding-top:6px;max-height:132px;overflow-y:auto}
+#popoverMusic #ymList button{display:flex;width:100%;gap:8px;align-items:center;text-align:left;font-size:12.5px;padding:5px 0}
+#ymList span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#popoverMusic #ymList .ym-logo svg{width:17px;height:17px}
+.ym-note{text-align:center;border-top:1px solid var(--line);padding-top:8px;margin-top:6px}
+</style>
+<div class="ym-row ym-head"><span class="ym-logo"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg></span><b>Nhạc YouTube</b><button type="button" onclick="closeAllPopovers()" aria-label="Đóng"><svg viewBox="0 0 24 24"><path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4 6.4 19 5 17.6 10.6 12 5 6.4z"/></svg></button></div>
+<form class="ym-row ym-search" id="ymForm"><input id="ymQ" placeholder="Tìm bài hát hoặc dán link…" autocomplete="off" enterkeyhint="search"><button aria-label="Tìm"><svg viewBox="0 0 24 24"><path d="M10 3a7 7 0 1 0 4.2 12.6l5 5 1.4-1.4-5-5A7 7 0 0 0 10 3zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10z"/></svg></button></form>
+<div class="ym-video"><div id="ymPlayer"></div></div>
+<div class="ym-title" id="ymTitle">Đang lấy tên video…</div>
+<div class="ym-sub" id="ymSub">YouTube</div>
+<input type="range" id="ymSeek" min="0" max="1000" value="0" aria-label="Tua">
+<div class="ym-time"><span id="ymCur">00:00</span><span id="ymDur">00:00</span></div>
+<div class="ym-row ym-ctrl">
+<button type="button" id="ymPrev" aria-label="Bài trước"><svg viewBox="0 0 24 24"><path d="M6 5h2.5v14H6zM20 5v14L9.5 12z"/></svg></button>
+<button type="button" id="ymPlay" aria-label="Phát hoặc tạm dừng"></button>
+<button type="button" id="ymNext" aria-label="Bài sau"><svg viewBox="0 0 24 24"><path d="M15.5 5H18v14h-2.5zM4 5v14l10.5-7z"/></svg></button>
+<button type="button" id="ymMute" aria-label="Tắt hoặc bật tiếng"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 5V4L8 9zm12 -1.5v9a5 5 0 0 0 0-9z"/></svg></button>
+</div>
+<div id="ymList"></div>
+<div class="ym-note">Có quảng cáo thì bấm “Bỏ qua” trong video</div>
 </div>
 
 <div class="popover popover-theme" id="popoverTheme">
@@ -4415,54 +4440,76 @@ if(savedTheme){
 </script>
 
 <script>
-(function() {
-  const audio = document.getElementById("pmAudio");
-  const pmPlay = document.getElementById("pmPlay");
-  const pmFill = document.getElementById("pmFill");
-  const pmCurrent = document.getElementById("pmCurrent");
-  const pmDuration = document.getElementById("pmDuration");
-  const pmBar = document.getElementById("pmBar");
-  const pmVolume = document.getElementById("pmVolume");
-  const pmTitle = document.getElementById("pmTitle");
-  const dockMusic = document.getElementById("dockMusic");
-
-  function formatTime(s){
-    if(isNaN(s)) return "0:00";
-    const m = Math.floor(s / 60);
-    const sec = Math.floor(s % 60);
-    return m + ":" + (sec < 10 ? "0" + sec : sec);
-  }
-  pmPlay.onclick = () => {
-    if(audio.paused) audio.play().catch(() => {});
-    else audio.pause();
-  };
-  audio.addEventListener("play", () => {
-    pmPlay.innerHTML = '<i class="fas fa-pause"></i>';
-    dockMusic.classList.add("playing");
-  });
-  audio.addEventListener("pause", () => {
-    pmPlay.innerHTML = '<i class="fas fa-play"></i>';
-    dockMusic.classList.remove("playing");
-  });
-  audio.addEventListener("timeupdate", () => {
-    if(audio.duration){
-      pmFill.style.width = (audio.currentTime / audio.duration) * 100 + "%";
-      pmCurrent.textContent = formatTime(audio.currentTime);
-    }
-  });
-  audio.addEventListener("loadedmetadata", () => {
-    pmDuration.textContent = formatTime(audio.duration);
-    if(audio.src){
-      const src = audio.src.split("/").pop().replace(/\.(mp3|wav|ogg)$/i, "");
-      pmTitle.textContent = decodeURIComponent(src) || "Nhạc nền";
-    }
-  });
-  pmBar.onclick = e => {
-    const rect = pmBar.getBoundingClientRect();
-    audio.currentTime = ((e.clientX - rect.left) / rect.width) * audio.duration;
-  };
-  pmVolume.oninput = e => { audio.volume = parseFloat(e.target.value); };
-  audio.volume = 0.6;
+(function(){
+const $=id=>document.getElementById(id),pop=$('popoverMusic'),dock=$('dockMusic');
+const YT_API_KEY=''; // tuỳ chọn: khoá YouTube Data API v3 để tìm kiếm ổn định
+const FALLBACK='lofi học bài';
+let hist=[];try{hist=JSON.parse(localStorage.getItem('nt_yt_hist'))||[]}catch(e){}
+const bad=t=>!t||t==='Video YouTube'||t==='Video mặc định';
+function remember(v,title){if(bad(title))return;const h=hist.find(x=>x.id===v);if(h&&h.title===title)return;
+ if(h)h.title=title;else hist=[{id:v,title},...hist].slice(0,10);
+ try{localStorage.setItem('nt_yt_hist',JSON.stringify(hist))}catch(e){}render()}
+async function name(v){try{const j=await get('https://noembed.com/embed?url=https://www.youtube.com/watch?v='+v);
+ if(j.title){remember(v,j.title);if(v===id){$('ymTitle').textContent=j.title;msg(j.author_name||'YouTube')}}}catch(e){}}
+const ICO=p=>'<svg viewBox="0 0 24 24"><path d="'+(p?'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z':'M8 5v14l11-7z')+'"/></svg>';
+let id='DMEr8Ah4Gn0';try{id=JSON.parse(localStorage.getItem('nt_yt'))||id}catch(e){}
+let player,ready=false,pending=null,list=[],at=-1,seeking=false;
+const spk=off=>$('ymMute').innerHTML='<svg viewBox="0 0 24 24"><path d="'+(off?'M4 9v6h4l5 5V4L8 9zm11.6 0L18 11.4 20.4 9l1.2 1.2-2.4 2.4 2.4 2.4-1.2 1.2-2.4-2.4-2.4 2.4-1.2-1.2 2.4-2.4-2.4-2.4z':'M4 9v6h4l5 5V4L8 9zm12 -1.5v9a5 5 0 0 0 0-9z')+'"/></svg>';
+const fmt=s=>[s/60,s%60].map(n=>String(Math.floor(n||0)).padStart(2,'0')).join(':');
+const msg=t=>$('ymSub').textContent=t;
+function state(p){$('ymPlay').innerHTML=ICO(p);dock.classList.toggle('playing',p)}
+function meta(){try{const v=player.getVideoData();if(v.title&&v.video_id===id){$('ymTitle').textContent=v.title;msg(v.author||'YouTube');remember(id,v.title)}}catch(e){}}
+function make(){
+ player=new YT.Player('ymPlayer',{videoId:id,width:'100%',height:'100%',playerVars:{playsinline:1,rel:0},events:{
+  onReady(){ready=true;meta();if(pending){player.loadVideoById(pending);pending=null}},
+  onStateChange(e){state(e.data===1);if(e.data===1)meta();if(e.data===0)step(1)},
+  onError(){state(false);msg('Video này không phát được ở đây, chọn bài khác')}}});
+}
+function load(){
+ if(player)return;
+ if(window.YT&&YT.Player)return make();
+ const old=window.onYouTubeIframeAPIReady;
+ window.onYouTubeIframeAPIReady=function(){if(old)old();if(!player)make()};
+ if(!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')){
+  const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';
+  t.onerror=()=>{t.remove();msg('Không tải được YouTube, kiểm tra mạng')};document.head.appendChild(t)}
+}
+function play(v){id=v;$('ymTitle').textContent='Đang lấy tên video…';name(v);try{localStorage.setItem('nt_yt',JSON.stringify(v))}catch(e){}
+ if(ready)player.loadVideoById(v);else{pending=v;load()}}
+function render(){
+ const items=list.length?list:hist.filter(h=>!bad(h.title));
+ $('ymList').innerHTML='';
+ items.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<span class="ym-logo"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg></span><span></span>';
+  b.lastChild.textContent=v.title;b.onclick=()=>{at=list.length?i:-1;play(v.id)};$('ymList').appendChild(b)});
+}
+function step(d){const l=list.length?list:hist;if(!l.length)return search(FALLBACK,true);let k=l.findIndex(x=>x.id===id);k=k<0?0:(k+d+l.length)%l.length;play(l[k].id)}
+async function get(u){const c=new AbortController(),t=setTimeout(()=>c.abort(),7000);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(t)}}
+function find(q){
+ const Q=encodeURIComponent(q),some=r=>{if(!r.length)throw 0;return r},jobs=[];
+ if(YT_API_KEY)jobs.push(get('https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=10&q='+Q+'&key='+YT_API_KEY).then(j=>some(j.items.map(v=>({id:v.id.videoId,title:new DOMParser().parseFromString(v.snippet.title,'text/html').body.textContent})))));
+ ['https://pipedapi.kavin.rocks','https://api.piped.private.coffee','https://pipedapi.adminforge.de'].forEach(b=>jobs.push(get(b+'/search?q='+Q+'&filter=videos').then(j=>some((j.items||[]).filter(v=>/v=/.test(v.url)).map(v=>({id:v.url.split('v=')[1].slice(0,11),title:v.title}))))));
+ ['https://inv.nadeko.net','https://yewtu.be','https://invidious.nerdvpn.de'].forEach(b=>jobs.push(get(b+'/api/v1/search?q='+Q+'&type=video').then(j=>some(j.filter(v=>v.videoId).map(v=>({id:v.videoId,title:v.title}))))));
+ return Promise.any(jobs);
+}
+let busy=false;
+async function search(q,auto){
+ if(busy)return;busy=true;load();msg('Đang tìm…');
+ try{list=(await find(q)).slice(0,10);at=-1;render();msg('Chọn bài trong danh sách');if(auto){at=0;play(list[0].id)}}
+ catch(e){msg('Không tìm được. Hãy dán link YouTube vào ô tìm kiếm')}
+ busy=false;
+}
+$('ymForm').onsubmit=e=>{e.preventDefault();const q=$('ymQ').value.trim();if(!q)return;
+ const m=q.match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/);
+ if(m){play(m[1]);$('ymQ').value=''}else search(q);$('ymQ').blur()};
+$('ymPlay').onclick=()=>{if(!ready){load();return msg('Đang tải, bấm lại sau giây lát')}player.getPlayerState()===1?player.pauseVideo():player.playVideo()};
+$('ymPrev').onclick=()=>step(-1);$('ymNext').onclick=()=>step(1);
+$('ymMute').onclick=()=>{if(!ready)return;const m=player.isMuted();m?player.unMute():player.mute();spk(!m)};
+$('ymSeek').oninput=()=>seeking=true;
+$('ymSeek').onchange=e=>{seeking=false;if(ready)player.seekTo(e.target.value/1000*player.getDuration(),true)};
+setInterval(()=>{if(!ready)return;const d=player.getDuration()||0,t=player.getCurrentTime()||0;$('ymCur').textContent=fmt(t);$('ymDur').textContent=fmt(d);if(!seeking&&d)$('ymSeek').value=t/d*1000},500);
+new MutationObserver(()=>{if(pop.classList.contains('on'))load()}).observe(pop,{attributes:true,attributeFilter:['class']});
+pop.addEventListener('click',e=>e.stopPropagation()); // danh sách vẽ lại không làm đóng khung
+state(false);render();name(id);hist.filter(h=>bad(h.title)).forEach(h=>name(h.id));
 })();
 </script>
 
